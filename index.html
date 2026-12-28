@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173f35">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" href="manifest.json">\n<link rel="preload" as="image" href="splash-screen.png">\n
 <title>Full Bucket</title>
 <style>
 :root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--red:#a64c3f}
@@ -44,9 +44,9 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 .back-to-top:focus-visible{outline:3px solid #c49a42;outline-offset:3px}
 .back-to-top[hidden]{display:none}
 @media(max-width:720px){.back-to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px}}
-</style>
+\n/* Full Bucket branded opening screen */\n#brandSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}\n#brandSplash img{display:block;width:100%;height:100%;object-fit:contain}\n#brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}\n@media(prefers-reduced-motion:reduce){#brandSplash{transition:none}}\n</style>
 </head>
-<body>
+<body>\n<div id="brandSplash" aria-label="Full Bucket loading screen"><img src="splash-screen.png" alt="Full Bucket — A lifetime in the making" fetchpriority="high"></div>\n
 <header><div class="eyebrow">A lifetime in the making</div><h1>Full Bucket</h1><p>Empty your bucket list before you kick it.</p></header>
 <main>
 <div class="toolbar">
@@ -68,7 +68,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 </div>
 </main>
 <footer>
-<div>Version 1.47 · Expand or collapse all visit histories · Remembered My Collections panel preference · Removed Recent Visits section · Reliable Add item form · At-a-glance visit summaries · Collapsible item visit histories · Visit-date sorting · Duplicate protection · Find collections quickly · Custom collection management · Six customizable progress boxes · Editable visit history · Search all collections · Custom collections · U.S. Territories & Washington, DC · Continents · U.S. State Capitals · MLB, MLS, NHL, NBA & NFL venues · Global Monuments catalog · Global Airports catalog · Countries catalog · Canadian Provinces & Territories catalog · Expanded NPS catalog · Latest rating sort · Local storage only · No photo uploads · No cloud database</div>
+<div>Version 1.48 · Expand or collapse all visit histories · Remembered My Collections panel preference · Removed Recent Visits section · Reliable Add item form · At-a-glance visit summaries · Collapsible item visit histories · Visit-date sorting · Duplicate protection · Find collections quickly · Custom collection management · Six customizable progress boxes · Editable visit history · Search all collections · Custom collections · U.S. Territories & Washington, DC · Continents · U.S. State Capitals · MLB, MLS, NHL, NBA & NFL venues · Global Monuments catalog · Global Airports catalog · Countries catalog · Canadian Provinces & Territories catalog · Expanded NPS catalog · Latest rating sort · Local storage only · No photo uploads · No cloud database</div>
 <div class="backup-tools"><span class="backup-label">Advanced · Full app backup</span><button id="backup" title="Download a complete JSON backup of your Full Bucket data">Download JSON backup</button><button id="restore" title="Restore Full Bucket data from a JSON backup">Restore JSON backup</button></div>
 <div class="note" id="catalogUpdateStatus" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)">Reference catalogs can be refreshed when you are online.</div>
 <input id="restoreFile" type="file" accept=".json,application/json" hidden>
@@ -969,4 +969,4 @@ $('csvFile').onchange=async e=>{
 };
 (async()=>{try{db=await openDB();await refresh();await seed();await refresh();await ensureNationalParkCatalog();selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
 </script>
-</body></html>
+\n// Show the approved branded splash briefly, then fade into the app.\n(()=>{const splash=document.getElementById('brandSplash');if(!splash)return;const hide=()=>{window.setTimeout(()=>{splash.classList.add('is-hidden');window.setTimeout(()=>splash.remove(),700)},1450)};if(document.readyState==='complete')hide();else window.addEventListener('load',hide,{once:true});})();\n</body></html>
