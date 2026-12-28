@@ -977,6 +977,7 @@ $('updateCatalogs').onclick=async()=>{
   if(!confirm('Update all reference catalogs, including current and former MLB, MLS, NHL, NBA, and NFL stadiums/arenas used since 1980? Shared buildings will be listed once with multiple leagues and teams. Existing items, visited status, ratings, notes, and visit history will be preserved. Nothing in your personal records will be deleted.'))return;
   const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Updating catalogs…';
   let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,airportWarning='';
+  let updateSucceeded=false;
   try{
     // These reference lists are bundled locally and can be checked offline.
     statesAdded=await ensureUSStateCatalog();
@@ -1003,6 +1004,7 @@ $('updateCatalogs').onclick=async()=>{
     const stamp=new Date().toISOString();try{localStorage.setItem(CATALOG_UPDATED_KEY,stamp)}catch{}
     await refresh();renderCatalogStamp();
     toast(`Catalog update complete: ${statesAdded} U.S. States/federal district, ${territoriesAdded} U.S. Territories, ${capitalsAdded} State Capitals, ${canadaAdded} Canadian regions, ${countriesAdded} countries, ${monumentsAdded} monuments, ${continentsAdded} continents, ${stadiumsAdded} stadiums/arenas added (${stadiumsUpdated} catalog records refreshed), ${result.addedParks} National Parks, ${result.addedOther} Other NPS Sites, and ${airportAdded} airports added.${airportWarning}`);
+    updateSucceeded=true;
   }catch(err){
     await refresh();
     const detail=[territoriesAdded?`${territoriesAdded} U.S. Territories added locally.`:'',continentsAdded?`${continentsAdded} Continents added locally.`:'',statesAdded?`${statesAdded} missing U.S. States added locally.`:'',canadaAdded?`${canadaAdded} missing Canadian regions added locally.`:'',countriesAdded?`${countriesAdded} missing countries added locally.`:'',monumentsAdded?`${monumentsAdded} Global Monuments added locally.`:''].filter(Boolean).join(' ');
@@ -1011,10 +1013,12 @@ $('updateCatalogs').onclick=async()=>{
   }
   finally{
     btn.disabled=false;btn.textContent='↻ Update catalogs';
-    await refreshAppCache();
-    const refreshedUrl=new URL(location.href);
-    refreshedUrl.searchParams.set('refresh',String(Date.now()));
-    location.replace(refreshedUrl.toString());
+    if(updateSucceeded){
+      await refreshAppCache();
+      const refreshedUrl=new URL(location.href);
+      refreshedUrl.searchParams.set('refresh',String(Date.now()));
+      location.replace(refreshedUrl.toString());
+    }
   }
 };
 $('importCSV').onclick=()=>$('csvFile').click();
