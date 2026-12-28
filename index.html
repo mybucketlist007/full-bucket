@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173f35">
-<link rel="manifest" href="manifest.json">\n<link rel="preload" as="image" href="splash-screen.png">\n
+<link rel="manifest" href="manifest.json">
+<link rel="preload" as="image" href="splash-screen.png">
+
 <title>Full Bucket</title>
 <style>
 :root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--red:#a64c3f}
@@ -44,9 +46,16 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 .back-to-top:focus-visible{outline:3px solid #c49a42;outline-offset:3px}
 .back-to-top[hidden]{display:none}
 @media(max-width:720px){.back-to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px}}
-\n/* Full Bucket branded opening screen */\n#brandSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}\n#brandSplash img{display:block;width:100%;height:100%;object-fit:contain}\n#brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}\n@media(prefers-reduced-motion:reduce){#brandSplash{transition:none}}\n</style>
+\n/* Full Bucket branded opening screen */
+#brandSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#brandSplash img{display:block;width:100%;height:100%;object-fit:contain}
+#brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#brandSplash{transition:none}}
+</style>
 </head>
-<body>\n<div id="brandSplash" aria-label="Full Bucket loading screen"><img src="splash-screen.png" alt="Full Bucket — A lifetime in the making" fetchpriority="high"></div>\n
+<body>
+<div id="brandSplash" aria-label="Full Bucket loading screen"><img src="splash-screen.png" alt="Full Bucket — A lifetime in the making" fetchpriority="high"></div>
+
 <header><div class="eyebrow">A lifetime in the making</div><h1>Full Bucket</h1><p>Empty your bucket list before you kick it.</p></header>
 <main>
 <div class="toolbar">
