@@ -11,7 +11,7 @@
 <style>
 :root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--red:#a64c3f}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:var(--green);color:white;padding:24px max(20px,calc((100vw - 1050px)/2))}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{margin:4px 0;font-size:30px;letter-spacing:-.03em}header p{margin:0;color:#d6e2dc}
+header{background:var(--green);color:white;padding:18px 20px}.header-inner{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:116px}.header-copy{min-width:0}.header-logo{display:block;width:116px;height:116px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 3px 5px #061b1655)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{margin:4px 0;font-size:30px;letter-spacing:-.03em}header p{margin:0;color:#d6e2dc}@media(max-width:520px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:26px}header p{font-size:13px}}
 main{max-width:1050px;margin:0 auto;padding:20px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white;font-weight:650;cursor:pointer;font-size:14px}button.secondary{background:#e4ebe5;color:var(--green)}button.danger{background:#f6e7e3;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
 .backup-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
@@ -60,7 +60,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 (()=>{const splash=document.getElementById('brandSplash');if(!splash)return;window.setTimeout(()=>{splash.style.opacity='0';splash.style.visibility='hidden';splash.style.pointerEvents='none';window.setTimeout(()=>splash.remove(),700)},2000)})();
 </script>
 
-<header><div class="eyebrow">A lifetime in the making</div><h1>Full Bucket</h1><p>Never Empty. Always Exploring.</p></header>
+<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">A lifetime in the making</div><h1>Full Bucket</h1><p>Never Empty. Always Exploring.</p></div><img class="header-logo" src="header-logo.svg" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
 <main>
 <div class="toolbar">
 <button id="addCollection">+ New collection</button>
