@@ -797,7 +797,7 @@ function renderDashboard(){
  for(let index=0;index<6;index++){
   const collectionId=dashboardSlots[index],c=collections.find(x=>x.id===collectionId);
   const card=document.createElement('div');card.className='stat'+(c?' selected-stat':' add-stat');
-  if(c){const ownItems=items.filter(x=>x.collectionId===c.id);const visited=ownItems.filter(x=>x.visited).length;const count=document.createElement('strong');count.textContent=`${visited}/${ownItems.length}`;const label=document.createElement('span');label.textContent=c.name;const hint=document.createElement('span');hint.className='stat-change';hint.textContent='Change';card.append(count,label,hint);card.title='Click to change this collection';card.onclick=()=>openDashboardPicker(index)}
+  if(c){const ownItems=items.filter(x=>x.collectionId===c.id);const visited=ownItems.filter(x=>x.visited).length;const count=document.createElement('strong');count.textContent=`${visited}/${ownItems.length}`;const label=document.createElement('span');label.textContent=c.name;card.append(count,label);card.title='Click to change this collection';card.onclick=()=>openDashboardPicker(index)}
   else{const b=document.createElement('button');b.type='button';b.textContent='+';b.setAttribute('aria-label',`Choose a collection for progress box ${index+1}`);b.onclick=()=>openDashboardPicker(index);card.append(b)}
   host.append(card);
  }
