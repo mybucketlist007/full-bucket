@@ -1,35 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Full Bucket travel bucket logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420" role="img" aria-label="Full Bucket travel adventure emblem">
 <defs>
- <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset=".45" stop-color="#e9a928"/><stop offset="1" stop-color="#a95c0d"/></linearGradient>
- <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#48c4dc"/><stop offset="1" stop-color="#087caa"/></linearGradient>
- <linearGradient id="green" x2="0" y2="1"><stop stop-color="#2c8b4b"/><stop offset="1" stop-color="#06452f"/></linearGradient>
+ <linearGradient id="bucket" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9a4"/><stop offset=".24" stop-color="#f6bd45"/><stop offset=".58" stop-color="#d8891d"/><stop offset="1" stop-color="#a85b13"/></linearGradient>
+ <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70d1d7"/><stop offset="1" stop-color="#147c91"/></linearGradient>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d5e8d8"/><stop offset="1" stop-color="#8eb9a0"/></linearGradient>
+ <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b5260"/><stop offset="1" stop-color="#092e3b"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0b0"/><stop offset=".45" stop-color="#f0bd4e"/><stop offset="1" stop-color="#b96b16"/></linearGradient>
+ <clipPath id="landscape"><path d="M45 208Q63 104 161 76Q251 36 350 121Q392 157 387 221Z"/></clipPath>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
-<!-- mountain and forest backdrop -->
-<path d="M34 155 105 63l30 35 47-78 52 74 25-22 42 83-13 28H47Z" fill="#0c493c" stroke="#092d27" stroke-width="8" stroke-linejoin="round"/>
-<path d="m105 63 30 35 47-78 28 40-28-8-18 27-18-15-27 29Z" fill="#f7f1dc"/>
-<path d="m182 20 52 74 25-22 42 83-54-43-20 10-34-49-24 14-18-39Z" fill="#d8e9e6"/>
-<g fill="url(#green)" stroke="#092d27" stroke-width="5" stroke-linejoin="round">
- <path d="m25 177 34-73 34 73H77l16 24H25l17-24Z"/>
- <path d="m226 174 34-82 37 82h-19l18 26h-72l18-26Z"/>
- <path d="m5 205 25-55 27 55H42l13 19H0l14-19Z"/>
+<!-- distant landscape rising from the bucket -->
+<g filter="url(#shadow)">
+ <path d="M36 222Q46 112 150 72L179 104 231 20 291 100 317 77 397 213Z" fill="#173e32" stroke="#092d27" stroke-width="8" stroke-linejoin="round"/>
+ <g clip-path="url(#landscape)">
+  <rect x="35" y="40" width="360" height="190" fill="url(#sky)"/>
+  <path d="m142 119 89-99 74 91-33-18-23 20-23-27-25 27-20-9Z" fill="#f8f3df" stroke="#b9c9bd" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m231 20 60 80-31-16-18 15-22-26-19 16-19-12Z" fill="#dce8e2"/>
+  <path d="M49 177q80-35 152-8t186-3v67H40Z" fill="#245b46"/>
+  <path d="M51 178q76-25 144-4t190-5v56H42Z" fill="url(#water)"/>
+  <path d="M50 190q86-12 143 4t188-6" fill="none" stroke="#b9e6d9" stroke-width="5" opacity=".8"/>
+  <path d="M56 208q86-11 142 2t172-4" fill="none" stroke="#e4d39a" stroke-width="3" opacity=".8"/>
+  <g fill="#0d4a36" stroke="#123b2e" stroke-width="3" stroke-linejoin="round">
+   <path d="m40 189 31-76 34 76H86l17 22H44l17-22Z"/>
+   <path d="m77 171 28-69 31 69h-18l15 21H80l14-21Z"/>
+   <path d="m305 174 32-79 35 79h-19l18 25h-68l18-25Z"/>
+   <path d="m350 190 25-60 27 60h-15l13 19h-54l13-19Z"/>
+  </g>
+  <g fill="#2e7650"><path d="m23 220 30-69 31 69H65l15 20H28l15-20Z"/><path d="m363 221 29-70 30 70h-18l15 20h-56l15-20Z"/></g>
+ </g>
 </g>
-<!-- globe -->
-<circle cx="118" cy="159" r="54" fill="url(#blue)" stroke="#102f35" stroke-width="8"/>
-<path d="M83 121q15-15 29-10l7 13-13 10-3 15-14-3-9-13Zm48 22 18 4 10 18-11 22-14 2-9-17 7-12Zm-28 31 17 8 7 18-13 8-15-15Z" fill="#9bd44e" stroke="#4d9a43" stroke-width="2"/>
-<!-- camera -->
-<path d="M171 112h79l13 18 17 6v54h-105v-61Z" fill="#222d31" stroke="#101a1c" stroke-width="7" stroke-linejoin="round"/>
-<path d="M185 112v-13h46l12 13" fill="#aeb9b8" stroke="#182326" stroke-width="6"/>
-<circle cx="222" cy="159" r="31" fill="#101b20" stroke="#c8d0c8" stroke-width="8"/>
-<circle cx="222" cy="159" r="20" fill="#07516b" stroke="#3e8494" stroke-width="5"/>
-<circle cx="213" cy="150" r="6" fill="#d9f6f4"/>
-<!-- bucket -->
-<path d="M38 202Q160 221 282 202l-18 86q-3 15-20 15H77q-17 0-20-15Z" fill="url(#gold)" stroke="#3c250d" stroke-width="9" stroke-linejoin="round"/>
-<path d="M40 205Q160 228 280 205" fill="none" stroke="#ffe9a0" stroke-width="10"/>
-<path d="M55 215q-7 63 19 77" fill="none" stroke="#fff0b8" stroke-width="7" opacity=".85"/>
-<path d="M264 220q-8 56-23 66" fill="none" stroke="#a85e12" stroke-width="8" opacity=".7"/>
-<!-- handle -->
-<path d="M44 212q-19 76 116 78 117 0 116-78" fill="none" stroke="#3b260f" stroke-width="13" stroke-linecap="round"/>
-<path d="M44 212q-19 76 116 78 117 0 116-78" fill="none" stroke="#f4cf72" stroke-width="7" stroke-linecap="round"/>
-<circle cx="45" cy="211" r="9" fill="#f6d77e" stroke="#59380f" stroke-width="4"/><circle cx="276" cy="211" r="9" fill="#f6d77e" stroke="#59380f" stroke-width="4"/>
-<path d="M75 304h171" stroke="#f0d38b" stroke-width="5" stroke-linecap="round"/>
+<!-- boarding passes behind the map -->
+<g transform="rotate(-13 119 193)" filter="url(#shadow)">
+ <path d="M52 139h107v94H52Z" fill="#f6f0dc" stroke="#b68a48" stroke-width="5"/>
+ <path d="M52 139h107v24H52Z" fill="#c9d9d0"/>
+ <path d="M65 178h75M65 188h55M65 199h68" stroke="#6d806f" stroke-width="4" stroke-linecap="round"/>
+ <path d="M120 170v49" stroke="#b7a17c" stroke-width="3" stroke-dasharray="4 4"/>
+ <path d="m92 168 9 10-9 10 9 10-9 10" fill="none" stroke="#d08a26" stroke-width="3"/>
+</g>
+<!-- passport -->
+<g transform="rotate(-8 157 232)" filter="url(#shadow)">
+ <rect x="75" y="168" width="112" height="145" rx="9" fill="url(#leather)" stroke="#092a36" stroke-width="6"/>
+ <rect x="83" y="176" width="96" height="129" rx="5" fill="none" stroke="#b68d42" stroke-width="2"/>
+ <circle cx="131" cy="226" r="30" fill="none" stroke="#e5bd62" stroke-width="3"/>
+ <path d="M101 226h60M131 196q-17 30 0 60M131 196q17 30 0 60M106 211q25 12 50 0M106 241q25-12 50 0" fill="none" stroke="#e5bd62" stroke-width="2"/>
+ <path d="M108 271h46" stroke="#e5bd62" stroke-width="3" stroke-linecap="round"/>
+ <text x="131" y="291" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="2" fill="#f5d78a">PASSPORT</text>
+</g>
+<!-- folded map -->
+<g transform="rotate(8 243 244)" filter="url(#shadow)">
+ <path d="M172 192 218 179l49 13 48-15v111l-48 15-49-13-46 14Z" fill="#e7d8a8" stroke="#967a49" stroke-width="4" stroke-linejoin="round"/>
+ <path d="m218 179 1 111m48-98v111" stroke="#b39a67" stroke-width="3"/>
+ <path d="M182 222q25-21 44 2t40-4q17-14 39 2M181 257q28-18 48 2t42-3q19-15 38-1" fill="none" stroke="#77a28a" stroke-width="5"/>
+ <path d="M193 203q28 5 36 22t29 12" fill="none" stroke="#4f8aaf" stroke-width="4"/>
+ <path d="M246 220q-15 0-15 14 0 13 15 26 15-13 15-26 0-14-15-14Z" fill="#bd4d2d" stroke="#8d2e1e" stroke-width="2"/>
+ <circle cx="246" cy="234" r="5" fill="#fff0d0"/>
+ <path d="M183 278q40-20 72 0t47-4" fill="none" stroke="#bd9b5b" stroke-width="2" stroke-dasharray="4 5"/>
+</g>
+<!-- globe at right -->
+<g filter="url(#shadow)">
+ <circle cx="320" cy="237" r="53" fill="#087fbd" stroke="#083f55" stroke-width="7"/>
+ <circle cx="320" cy="237" r="46" fill="none" stroke="#83d5e5" stroke-width="2" opacity=".8"/>
+ <path d="M289 203q13-14 28-10l8 12-9 11-17 3-8 14-11-9Zm41 19 18 4 10 16-12 20-15-4-8-18Zm-31 26 17 8 4 19-14 7-13-16Z" fill="#9bcf5a" stroke="#4b9746" stroke-width="2"/>
+ <path d="M276 220q44-27 88 0M276 253q44 27 88 0M320 184q-22 53 0 106M320 184q22 53 0 106" fill="none" stroke="#b6e7e9" stroke-width="2" opacity=".75"/>
+ <circle cx="301" cy="208" r="8" fill="#fff" opacity=".35"/>
+</g>
+<!-- golden bucket body -->
+<g filter="url(#shadow)">
+ <path d="M40 257Q211 279 382 257l-23 126q-4 22-27 22H91q-23 0-27-22Z" fill="url(#bucket)" stroke="#5b3511" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M47 267q163 24 328 0" fill="none" stroke="#fff0b6" stroke-width="9" stroke-linecap="round"/>
+ <path d="M70 286q-4 63 22 95" fill="none" stroke="#fff1bf" stroke-width="8" opacity=".75" stroke-linecap="round"/>
+ <path d="M351 285q-6 64-26 91" fill="none" stroke="#a85d16" stroke-width="8" opacity=".6" stroke-linecap="round"/>
+ <path d="M65 365q141 23 290 0" fill="none" stroke="#f7d67d" stroke-width="4" opacity=".8"/>
+ <path d="M44 270q-28 99 166 104 190 0 166-104" fill="none" stroke="#55330f" stroke-width="14" stroke-linecap="round"/>
+ <path d="M44 270q-28 99 166 104 190 0 166-104" fill="none" stroke="#f6d47a" stroke-width="7" stroke-linecap="round"/>
+ <circle cx="45" cy="270" r="11" fill="#f5d27b" stroke="#633b13" stroke-width="5"/><circle cx="375" cy="270" r="11" fill="#f5d27b" stroke="#633b13" stroke-width="5"/>
+ <path d="M105 403h210" stroke="#7d4a17" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+</g>
 </svg>
