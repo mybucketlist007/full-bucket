@@ -968,5 +968,8 @@ $('csvFile').onchange=async e=>{
   finally{e.target.value=''}
 };
 (async()=>{try{db=await openDB();await refresh();await seed();await refresh();await ensureNationalParkCatalog();selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
+
+// Show the approved branded splash after its image is ready, then fade into the app.
+(()=>{const splash=document.getElementById('brandSplash');if(!splash)return;const img=splash.querySelector('img');const showFor=()=>window.setTimeout(()=>{splash.classList.add('is-hidden');window.setTimeout(()=>splash.remove(),700)},1800);if(img&& !img.complete){img.addEventListener('load',showFor,{once:true});img.addEventListener('error',showFor,{once:true});}else{showFor();}})();
 </script>
-\n// Show the approved branded splash briefly, then fade into the app.\n(()=>{const splash=document.getElementById('brandSplash');if(!splash)return;const hide=()=>{window.setTimeout(()=>{splash.classList.add('is-hidden');window.setTimeout(()=>splash.remove(),700)},1450)};if(document.readyState==='complete')hide();else window.addEventListener('load',hide,{once:true});})();\n</body></html>
+\n</body></html>
