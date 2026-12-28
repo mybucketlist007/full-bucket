@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Full Bucket travel bucket logo">
+<defs>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffe58a"/><stop offset=".45" stop-color="#e9a928"/><stop offset="1" stop-color="#a95c0d"/></linearGradient>
+ <linearGradient id="blue" x2="0" y2="1"><stop stop-color="#48c4dc"/><stop offset="1" stop-color="#087caa"/></linearGradient>
+ <linearGradient id="green" x2="0" y2="1"><stop stop-color="#2c8b4b"/><stop offset="1" stop-color="#06452f"/></linearGradient>
+</defs>
+<!-- mountain and forest backdrop -->
+<path d="M34 155 105 63l30 35 47-78 52 74 25-22 42 83-13 28H47Z" fill="#0c493c" stroke="#092d27" stroke-width="8" stroke-linejoin="round"/>
+<path d="m105 63 30 35 47-78 28 40-28-8-18 27-18-15-27 29Z" fill="#f7f1dc"/>
+<path d="m182 20 52 74 25-22 42 83-54-43-20 10-34-49-24 14-18-39Z" fill="#d8e9e6"/>
+<g fill="url(#green)" stroke="#092d27" stroke-width="5" stroke-linejoin="round">
+ <path d="m25 177 34-73 34 73H77l16 24H25l17-24Z"/>
+ <path d="m226 174 34-82 37 82h-19l18 26h-72l18-26Z"/>
+ <path d="m5 205 25-55 27 55H42l13 19H0l14-19Z"/>
+</g>
+<!-- globe -->
+<circle cx="118" cy="159" r="54" fill="url(#blue)" stroke="#102f35" stroke-width="8"/>
+<path d="M83 121q15-15 29-10l7 13-13 10-3 15-14-3-9-13Zm48 22 18 4 10 18-11 22-14 2-9-17 7-12Zm-28 31 17 8 7 18-13 8-15-15Z" fill="#9bd44e" stroke="#4d9a43" stroke-width="2"/>
+<!-- camera -->
+<path d="M171 112h79l13 18 17 6v54h-105v-61Z" fill="#222d31" stroke="#101a1c" stroke-width="7" stroke-linejoin="round"/>
+<path d="M185 112v-13h46l12 13" fill="#aeb9b8" stroke="#182326" stroke-width="6"/>
+<circle cx="222" cy="159" r="31" fill="#101b20" stroke="#c8d0c8" stroke-width="8"/>
+<circle cx="222" cy="159" r="20" fill="#07516b" stroke="#3e8494" stroke-width="5"/>
+<circle cx="213" cy="150" r="6" fill="#d9f6f4"/>
+<!-- bucket -->
+<path d="M38 202Q160 221 282 202l-18 86q-3 15-20 15H77q-17 0-20-15Z" fill="url(#gold)" stroke="#3c250d" stroke-width="9" stroke-linejoin="round"/>
+<path d="M40 205Q160 228 280 205" fill="none" stroke="#ffe9a0" stroke-width="10"/>
+<path d="M55 215q-7 63 19 77" fill="none" stroke="#fff0b8" stroke-width="7" opacity=".85"/>
+<path d="M264 220q-8 56-23 66" fill="none" stroke="#a85e12" stroke-width="8" opacity=".7"/>
+<!-- handle -->
+<path d="M44 212q-19 76 116 78 117 0 116-78" fill="none" stroke="#3b260f" stroke-width="13" stroke-linecap="round"/>
+<path d="M44 212q-19 76 116 78 117 0 116-78" fill="none" stroke="#f4cf72" stroke-width="7" stroke-linecap="round"/>
+<circle cx="45" cy="211" r="9" fill="#f6d77e" stroke="#59380f" stroke-width="4"/><circle cx="276" cy="211" r="9" fill="#f6d77e" stroke="#59380f" stroke-width="4"/>
+<path d="M75 304h171" stroke="#f0d38b" stroke-width="5" stroke-linecap="round"/>
+</svg>
