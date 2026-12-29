@@ -41,8 +41,8 @@ function stateMatch(item,state,abbr){
  if(String(item.stateAbbreviation||'').toUpperCase()===abbr)return true;
  const padded=' '+fields.toLowerCase().replace(/[^a-z]+/g,' ')+' ';
  if(padded.includes(' '+state.toLowerCase()+' '))return true;
- const codeToken=new RegExp('(^|[^a-z])'+abbr.toLowerCase()+'([^a-z]|$)','i');
- if(codeToken.test(name)||codeToken.test(notes))return true;
+ const explicitCode=new RegExp('\\(\\s*'+abbr+'\\s*\\)','i');
+ if(explicitCode.test(name))return true;
  if(String(item.catalog||'')==='nps-national-park'&&padded.includes(' '+state.toLowerCase()+' '))return true;
  return false;
 }
