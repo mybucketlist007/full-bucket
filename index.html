@@ -82,7 +82,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 </div>
 </main>
 <footer>
-<div>Version 1.52 · AZA Zoos & Aquariums catalog · Expand or collapse all visit histories · Remembered My Collections panel preference · Removed Recent Visits section · Reliable Add item form · At-a-glance visit summaries · Collapsible item visit histories · Visit-date sorting · Duplicate protection · Find collections quickly · Custom collection management · Six customizable progress boxes · Editable visit history · Search all collections · Custom collections · U.S. Territories & Washington, DC · Continents · U.S. State Capitals · MLB, MLS, NHL, NBA & NFL venues · Global Monuments catalog · Airports catalog · Countries catalog · Canadian Provinces & Territories catalog · Expanded NPS catalog · Latest rating sort · Local storage only · No photo uploads · No cloud database</div>
+<div>Version 1.53 · AZA Zoos & Aquariums catalog · Expand or collapse all visit histories · Remembered My Collections panel preference · Removed Recent Visits section · Reliable Add item form · At-a-glance visit summaries · Collapsible item visit histories · Visit-date sorting · Duplicate protection · Find collections quickly · Custom collection management · Six customizable progress boxes · Editable visit history · Search all collections · Custom collections · U.S. Territories & Washington, DC · Continents · U.S. State Capitals · MLB, MLS, NHL, NBA & NFL venues · Global Monuments catalog · Airports catalog · Countries catalog · Canadian Provinces & Territories catalog · Expanded NPS catalog · Latest rating sort · Local storage only · No photo uploads · No cloud database</div>
 <div class="backup-tools"><span class="backup-label">Advanced · Full app backup</span><button id="backup" title="Download a complete JSON backup of your Full Bucket data">Download JSON backup</button><button id="restore" title="Restore Full Bucket data from a JSON backup">Restore JSON backup</button></div>
 <div class="note" id="catalogUpdateStatus" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)">Reference catalogs can be refreshed when you are online.</div>
 <input id="restoreFile" type="file" accept=".json,application/json" hidden>
@@ -1073,7 +1073,7 @@ $('updateCatalogs').onclick=async()=>{
     }catch(airportErr){airportWarning=' Airports could not be refreshed: '+airportErr.message;}
     const stamp=new Date().toISOString();try{localStorage.setItem(CATALOG_UPDATED_KEY,stamp)}catch{}
     await refresh();renderCatalogStamp();
-    toast(`Catalog update complete: ${zoosAdded} AZA-accredited zoos/aquariums, ${statesAdded} U.S. States/federal district, ${territoriesAdded} U.S. Territories, ${capitalsAdded} State Capitals, ${canadaAdded} Canadian regions, ${countriesAdded} countries, ${monumentsAdded} monuments, ${continentsAdded} continents, ${stadiumsAdded} stadiums/arenas added (${stadiumsUpdated} catalog records refreshed), ${result.addedParks} National Parks, ${result.addedOther} Other NPS Sites, and ${airportAdded} airports added.${airportWarning}`);
+     // Success is indicated by the refreshed catalog timestamp below; avoid a toast immediately before the automatic reload.
     updateSucceeded=true;
   }catch(err){
     await refresh();
