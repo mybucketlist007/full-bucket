@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>My Stats — Full Bucket</title>
+<style>
+:root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42;--pale:#f1f4ef;--red:#a64c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px 20px}.header-inner{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:116px}.header-copy{min-width:0}.header-logo{display:block;width:116px;height:116px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 3px 5px #061b1655)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{margin:4px 0;font-size:34px;letter-spacing:-.03em}header p{margin:0;color:#d6e2dc}.back{display:inline-flex;margin-top:12px;color:#d6e2dc;text-decoration:none;font-size:12px;border-bottom:1px solid #ffffff55;padding-bottom:2px}
+main{max-width:1050px;margin:0 auto;padding:20px}.sample{display:inline-flex;align-items:center;gap:8px;background:#f4ead1;color:#765d2c;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:700;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}.stat{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}.stat strong{display:block;font-size:27px;line-height:1.15;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+.panel{margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 8px;color:var(--green)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}.hint{font-size:12px;color:var(--muted);margin-top:3px}.legend{font-size:11px;color:var(--muted)}
+.filter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filter-actions{display:flex;gap:6px}.filter-actions button{border:0;border-radius:8px;padding:5px 9px;background:#e4ebe5;color:var(--green);font-size:11px;font-weight:650;cursor:pointer}.filter-actions button:hover{background:#dce6dd}.filter-actions .toggle-filters{border:1px solid var(--line);background:var(--paper)}.check-grid[hidden]{display:none}
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.check-option{display:flex;align-items:center;gap:8px;background:#f0f3ef;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;min-width:0}.check-option input{width:17px;height:17px;margin:0;accent-color:var(--green);flex:0 0 auto}.check-option span{overflow-wrap:anywhere}.collection-icon{width:25px;height:25px;flex:0 0 25px;color:var(--green);display:block}.collection-icon svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.chart{width:100%;height:auto;display:block}.chart text{font-family:inherit;fill:#68766f;font-size:11px}.chart .gridline{stroke:#dce3dc;stroke-width:1}.chart .bar{fill:#6f9283}.chart .bar{cursor:pointer;transition:opacity .15s,fill .15s}.chart .bar:hover{opacity:.78}.chart .bar.selected{fill:var(--gold);stroke:var(--green);stroke-width:2}.chart .year-bar:focus{outline:none}.chart .year-bar:focus .bar{stroke:var(--green);stroke-width:3}.chart .year-label{font-weight:650;cursor:pointer}.chart .value{fill:#20312c;font-size:11px;font-weight:700}.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress-row{margin:16px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}.progress-label strong{color:var(--green)}.progress-label span{color:var(--muted);font-size:11px;white-space:nowrap}.track{height:8px;background:#e1e8e1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--green)}.fill.gold{background:var(--gold)}
+.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{background:#f1f4ef;border-radius:10px;text-align:center;padding:10px 4px}.rating-cell strong{display:block;font-size:21px;color:var(--green)}.rating-cell span{font-size:10px;color:var(--muted)}
+.places{display:grid;gap:8px}.place{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff}.place-name{font-size:13px;font-weight:650;color:var(--ink)}.place-meta{font-size:11px;color:var(--muted);margin-top:2px}.grade{flex:0 0 auto;min-width:34px;text-align:center;border-radius:8px;padding:6px 8px;background:#e4ebe5;color:var(--green);font-weight:800;font-size:13px}.grade.low{background:#f5e9e5;color:var(--red)}
+.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.mile{min-width:0;min-height:112px}.mile span{font-size:10px;line-height:1.35;overflow-wrap:anywhere}.mile{background:#f1f4ef;border-radius:12px;padding:12px}.mile .symbol{font-size:22px;line-height:1.2}.mile strong{display:block;font-size:21px;color:var(--green);margin:5px 0 1px}.mile span{font-size:10px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.event{border-left:3px solid var(--gold);padding:4px 8px 6px 11px}.event b{display:block;color:var(--green);font-size:16px}.event span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
+@media(max-width:720px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}main{padding:14px}.two-col{grid-template-columns:1fr}.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestones{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.stat{min-height:90px;padding:10px}.stat strong{font-size:23px}}
+@media(max-width:390px){.check-grid{grid-template-columns:1fr 1fr}.rating-grid{gap:4px}.rating-cell{padding:8px 2px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Stats</h1><p>Never Empty. Always Exploring.</p><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>Home</a></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<main>
+
+<section class="panel">
+<div class="filter-head"><div><h2>Choose which collections count</h2><div class="hint">Check the collections you want included in your journey statistics.</div></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show collections</button><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></div></div>
+<div class="check-grid" id="collectionChecks" hidden>
+<label class="check-option"><input type="checkbox" value="parks" checked><span>U.S. National Parks</span></label>
+<label class="check-option"><input type="checkbox" value="states" checked><span>US States</span></label>
+<label class="check-option"><input type="checkbox" value="countries" checked><span>Countries</span></label>
+<label class="check-option"><input type="checkbox" value="venues" checked><span>Ballparks & Arenas</span></label>
+<label class="check-option"><input type="checkbox" value="airports" checked><span>Airports</span></label>
+<label class="check-option"><input type="checkbox" value="monuments" checked><span>Global Monuments</span></label>
+<label class="check-option"><input type="checkbox" value="cities" checked><span>Cities</span></label>
+</div>
+</section>
+<section class="stats">
+<div class="stat"><strong id="totalVisits">78</strong><span id="totalLabel">Total recorded visits</span></div>
+<div class="stat"><strong id="uniquePlaces">64</strong><span id="uniqueLabel">Unique destinations visited</span></div>
+<div class="stat"><strong id="topYear">2025</strong><span id="thirdLabel">Biggest exploring year</span></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected collections, including repeat visits.</div></div><div class="filter-actions"><button type="button" id="allYears" aria-pressed="true">All Years</button><span class="legend" id="yearSelection" style="align-self:center;padding:5px 4px">All Years</span></div></div>
+<svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Sample visits by year chart"></svg>
+<div class="chart-note">Select a year to filter every statistic on this page. Your records stay on this device.</div>
+</section>
+<div class="two-col">
+<section class="panel"><div class="eyebrow">Your collection progress</div><h2>Places Explored</h2><div class="hint">Progress updates as you change your collection selections.</div><div id="progressList"></div></section>
+<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Destinations visited in your selected collections and year.</div><div class="milestones" id="milestones"></div></section>
+</div>
+<section class="panel">
+<div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected collections.</div>
+<div class="rating-grid" id="ratingBreakdown"></div>
+<div class="two-col">
+<div><h2 style="font-size:15px">Highest rated</h2><div class="places" id="highestRated"></div></div>
+<div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
+</div>
+</section>
+<section class="panel"><div class="eyebrow">A few moments along the way</div><h2>Journey Highlights</h2><div class="hint">A compact look at your exploring milestones.</div><div class="timeline" id="journeyHighlights"><div class="event"><b>2019</b><span>First destination visited</span></div><div class="event"><b>2022</b><span>Reached 25 unique places</span></div><div class="event"><b>2025</b><span>Most adventurous year</span></div></div></section>
+</main>
+<footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
+<script>
+
+const DB_NAME='full-bucket-local',DB_VERSION=1;
+let collections=[],items=[],visits=[],selectedYear=null,years=[];
+const gradeOrder={S:5,A:4,B:3,C:2,D:1};
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((ok,no)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);req.onupgradeneeded=()=>{req.transaction.abort();no(new Error('Full Bucket data is not initialized on this device. Open the main app first.'))}})}
+function readAll(db,store){return new Promise((ok,no)=>{const req=db.transaction(store,'readonly').objectStore(store).getAll();req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})}
+function selected(){return [...document.querySelectorAll('#collectionChecks input:checked')].map(x=>x.value)}
+function visitYear(v){const y=Number(String(v.date||'').slice(0,4));return Number.isInteger(y)&&y>=1900&&y<=2200?y:null}
+function visitsForChosen(){const chosen=new Set(selected()),validItems=new Map(items.filter(i=>chosen.has(i.collectionId)).map(i=>[i.id,i]));return visits.filter(v=>validItems.has(v.itemId)&&visitYear(v)!==null&&(selectedYear===null||visitYear(v)===selectedYear)).map(v=>({...v,item:validItems.get(v.itemId)}))}
+function makeEvent(year,label){return '<div class="event"><b>'+year+'</b><span>'+label+'</span></div>'}
+function render(){
+ const chosen=selected(),chosenSet=new Set(chosen),filteredItems=items.filter(i=>chosenSet.has(i.collectionId)),itemsById=new Map(filteredItems.map(i=>[i.id,i]));
+ const filteredVisits=visits.filter(v=>itemsById.has(v.itemId)&&visitYear(v)!==null).map(v=>({...v,item:itemsById.get(v.itemId)}));
+ const counts=years.map(y=>filteredVisits.filter(v=>visitYear(v)===y).length);
+ const currentVisits=selectedYear===null?filteredVisits:filteredVisits.filter(v=>visitYear(v)===selectedYear);
+ const uniqueIds=new Set(currentVisits.map(v=>v.itemId));
+ const total=currentVisits.length,unique=uniqueIds.size;
+ const countByYear=years.map((y,i)=>({year:y,count:counts[i]}));
+ const peak=countByYear.reduce((a,b)=>b.count>a.count?b:a,{year:'—',count:0});
+ const activeCollections=new Set(currentVisits.map(v=>v.item.collectionId)).size;
+ $('totalVisits').textContent=total;
+ $('uniquePlaces').textContent=unique;
+ $('topYear').textContent=selectedYear===null?peak.year:activeCollections;
+ $('totalLabel').textContent=selectedYear===null?'Total recorded visits':'Visits in '+selectedYear;
+ $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
+ $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Collections explored';
+ $('yearSelection').textContent=selectedYear===null?'All Years':String(selectedYear);
+ $('allYears').setAttribute('aria-pressed',String(selectedYear===null));
+ drawChart(counts);
+ const progress=chosen.length?chosen.map(id=>{
+   const c=collections.find(x=>x.id===id);if(!c)return '';
+   const ownItems=filteredItems.filter(i=>i.collectionId===id);
+   const ownVisits=currentVisits.filter(v=>v.item.collectionId===id);
+   const uniqueVisited=new Set(ownVisits.map(v=>v.itemId)).size;
+   const pct=ownItems.length?Math.round(uniqueVisited/ownItems.length*100):0;
+   const value=selectedYear===null?uniqueVisited+' of '+ownItems.length+' · '+pct+'%':uniqueVisited+' destinations · '+ownVisits.length+' visits';
+   return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill '+(c.name.toLowerCase().includes('national parks')?'gold':'')+'" style="width:'+pct+'%"></div></div></div>';
+ }).join(''):'<div class="hint">Select at least one collection to see progress.</div>';
+ $('progressList').innerHTML=progress;
+ const permanentCollections=[
+  ['U.S. National Parks','🏞️'],
+  ['Other NPS Sites','🏛️'],
+  ['U.S. States','🇺🇸'],
+  ['Canadian Provinces & Territories','🍁'],
+  ['U.S. State Capitals','🏙️'],
+  ['Countries','🌎'],
+  ['Global Monuments','🗽'],
+  ['Ballparks & Arenas','🏟️'],
+  ['Airports','✈️'],
+  ['Continents','🌍'],
+  ['U.S. Territories','🏝️'],
+  ['Zoos and Aquariums','🦁'],
+  ['U.S. Bucket List','🧭']
+ ];
+ const milestones=permanentCollections.map(([name,symbol])=>{
+  const collection=collections.find(c=>c.name===name);
+  const count=collection&&chosenSet.has(collection.id)
+   ?new Set(currentVisits.filter(v=>v.item.collectionId===collection.id).map(v=>v.itemId)).size
+   :0;
+  return [symbol,count,name];
+ });
+ $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+escapeHTML(x[2])+'</span></div>').join('');
+ const distribution=['S','A','B','C','D'].map(g=>[g,currentVisits.filter(v=>v.grade===g).length]);
+ $('ratingBreakdown').innerHTML=distribution.map(x=>'<div class="rating-cell"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></div>').join('');
+ const rated=currentVisits.filter(v=>gradeOrder[v.grade]!==undefined).map(v=>({...v,item:items.find(i=>i.id===v.itemId)})).filter(v=>v.item).sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date)));
+ const makePlace=(v,low)=>{const c=collections.find(x=>x.id===v.item.collectionId);return '<div class="place"><div><div class="place-name">'+escapeHTML(v.item.name)+'</div><div class="place-meta">'+escapeHTML(c?.name||'')+' · '+escapeHTML(v.date)+'</div></div><span class="grade '+(low?'low':'')+'">'+v.grade+'</span></div>'};
+ const high=rated.length?rated.filter(v=>v.grade===rated[0].grade):[];
+ const low=rated.length?rated.filter(v=>v.grade===rated[rated.length-1].grade):[];
+ $('highestRated').innerHTML=high.length?high.map(v=>makePlace(v,false)).join(''):'<div class="hint">No rated visits for this selection.</div>';
+ $('lowestRated').innerHTML=low.length?low.map(v=>makePlace(v,true)).join(''):'<div class="hint">No rated visits for this selection.</div>';
+ const sortedAll=[...filteredVisits].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const highlights=$('journeyHighlights');
+ if(!sortedAll.length){highlights.innerHTML='<div class="hint">No dated visits yet for these collections.</div>'}
+ else if(selectedYear!==null){highlights.innerHTML=makeEvent(selectedYear,total+' recorded visits across '+activeCollections+' collections')+makeEvent(unique,'Unique destinations visited')+makeEvent(rated.length,rated.length+' visits with ratings')}
+ else{
+   const first=sortedAll[0],firstItem=items.find(i=>i.id===first.itemId);
+   const firstDate=first.date;
+   const uniqueByYear=[];let seen=new Set();
+   for(const v of sortedAll){if(!seen.has(v.itemId)){seen.add(v.itemId);uniqueByYear.push({year:visitYear(v),count:seen.size})}}
+   const milestone=uniqueByYear.find(x=>x.count>=25);
+   highlights.innerHTML=makeEvent(firstDate,'First recorded visit'+(firstItem?' · '+escapeHTML(firstItem.name):''))+(milestone?makeEvent(milestone.year,'Reached 25 unique destinations'):'')+makeEvent(peak.year,peak.count+' visits · busiest year');
+ }
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawChart(counts){
+ const max=Math.max(1,...counts),top=Math.ceil(max/5)*5||5,base=225,height=190;
+ let svg='<line class="gridline" x1="48" y1="35" x2="738" y2="35"/>';
+ for(let i=1;i<=4;i++){const y=base-(top*i/4)/top*height;svg+='<line class="gridline" x1="48" y1="'+y+'" x2="738" y2="'+y+'"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+Math.round(top*i/4)+'</text>'}
+ svg+='<text x="28" y="229" text-anchor="end">0</text>';
+ if(!years.length){svg+='<text x="380" y="135" text-anchor="middle">Your dated visits will appear here.</text>'}
+ years.forEach((year,i)=>{const v=counts[i],h=v/top*height,x=77+i* Math.min(82,650/Math.max(1,years.length-1)),y=base-h,active=selectedYear===year;svg+='<g class="year-bar" data-year="'+year+'" role="button" tabindex="0" aria-label="Show '+year+' statistics, '+v+' visits" aria-pressed="'+active+'"><rect class="bar '+(active?'selected':'')+'" x="'+x+'" y="'+y+'" width="'+Math.min(44,600/Math.max(1,years.length))+'" height="'+Math.max(h,2)+'" rx="6"/><text class="value" x="'+(x+22)+'" y="'+(y-8)+'" text-anchor="middle">'+v+'</text><text class="year-label" x="'+(x+22)+'" y="248" text-anchor="middle">'+year+'</text></g>'});
+ const chart=$('yearChart');chart.innerHTML=svg;
+ chart.querySelectorAll('.year-bar').forEach(bar=>{const choose=()=>{selectedYear=Number(bar.dataset.year);render()};bar.addEventListener('click',choose);bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});
+}
+function buildCollectionFilters(){
+ const grid=$('collectionChecks');grid.innerHTML='';
+ collections.forEach(c=>{const label=document.createElement('label');label.className='check-option';const input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=true;input.addEventListener('change',render);const span=document.createElement('span');span.textContent=c.name;label.append(input,span);grid.append(label)});
+}
+const grid=$('collectionChecks'),toggle=$('toggleCollections');
+toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show collections':'Hide collections';toggle.setAttribute('aria-expanded',String(!willHide))});
+$('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
+$('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
+$('allYears').addEventListener('click',()=>{selectedYear=null;render()});
+(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));years=[...new Set(visits.map(visitYear).filter(Boolean))].sort((a,b)=>a-b);buildCollectionFilters();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
+
+</script>
+</body></html>
