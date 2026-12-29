@@ -3,65 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
 <title>My Journey — Full Bucket Preview</title>
 <style>
-:root{--forest:#183f35;--forest2:#245747;--cream:#f7f3e9;--paper:#fffdf7;--gold:#c99b43;--sand:#e9dfca;--ink:#26352f;--muted:#78847c;--teal:#719b91;--line:#e9e4d8}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-header{background:linear-gradient(125deg,#173c33,#2b5c4b);color:#fff;padding:27px max(22px,calc((100% - 1080px)/2)) 30px}
-.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e6c77f;font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.back{color:#f5e7c5;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:9px 14px;font-size:12px}
-h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,49px);font-weight:500;margin:23px 0 5px}.sub{color:#d9e4dc;margin:0;font-size:14px}
-.wrap{max-width:1080px;margin:0 auto;padding:22px 20px 48px}.sample{display:inline-flex;align-items:center;gap:8px;background:#f1e6ca;color:#755a24;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:750;letter-spacing:.04em;margin-bottom:18px}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 14px #30453608}
-.metric{padding:17px 18px}.metric .num{font:500 32px Georgia,serif;color:var(--forest)}.metric .cap{font-size:11px;color:var(--muted);margin-top:4px}
-.panel{padding:21px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a7b3d;font-weight:800}.panel h2{font:500 24px Georgia,serif;margin:4px 0 0;color:var(--forest)}.hint{font-size:11px;color:var(--muted);margin-top:5px}
-.legend{font-size:11px;color:var(--muted);white-space:nowrap}.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font-family:inherit;fill:#849087;font-size:11px}.chart .gridline{stroke:#e9e5dc;stroke-width:1}.chart .bar{fill:#71988b}.chart .bar.current{fill:#c99b43}.chart .bar:hover{fill:#315e4d}.chart .value{fill:#43574d;font-size:11px;font-weight:700}
-.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
-.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.progress-row{margin:19px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin-bottom:8px}.progress-label strong{font-size:13px;color:var(--forest)}.progress-label span{color:var(--muted);font-size:11px}.track{height:10px;background:#eee9dd;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#4e7969,#91b0a0)}.fill.gold{background:linear-gradient(90deg,#b68a37,#e0c37b)}
-.milestones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mile{background:#f6f1e5;border-radius:13px;padding:14px}.mile .symbol{font-size:21px}.mile strong{display:block;font:500 21px Georgia,serif;color:var(--forest);margin:7px 0 2px}.mile span{font-size:10px;color:var(--muted)}
-.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.event{border-left:3px solid var(--gold);padding:4px 8px 6px 11px}.event b{display:block;color:var(--forest);font:500 17px Georgia,serif}.event span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
-footer{text-align:center;color:#8b948c;font-size:10px;padding:8px 0 0}
-@media(max-width:700px){.metrics{gap:8px}.metric{padding:13px}.metric .num{font-size:27px}.lower{grid-template-columns:1fr}.panel{padding:17px}.timeline{grid-template-columns:1fr 1fr}}
-@media(max-width:390px){.metric .num{font-size:23px}.metric .cap{font-size:10px}.panel h2{font-size:21px}}
+:root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42;--pale:#f1f4ef;--red:#a64c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px 20px}.header-inner{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:116px}.header-copy{min-width:0}.header-logo{display:block;width:116px;height:116px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 3px 5px #061b1655)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{margin:4px 0;font-size:34px;letter-spacing:-.03em}header p{margin:0;color:#d6e2dc}.back{display:inline-flex;margin-top:12px;color:#d6e2dc;text-decoration:none;font-size:12px;border-bottom:1px solid #ffffff55;padding-bottom:2px}
+main{max-width:1050px;margin:0 auto;padding:20px}.sample{display:inline-flex;align-items:center;gap:8px;background:#f4ead1;color:#765d2c;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:700;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}.stat{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}.stat strong{display:block;font-size:27px;line-height:1.15;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+.panel{margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 8px;color:var(--green)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}.hint{font-size:12px;color:var(--muted);margin-top:3px}.legend{font-size:11px;color:var(--muted)}
+.filter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filter-actions{display:flex;gap:6px}.filter-actions button{border:0;border-radius:8px;padding:5px 9px;background:#e4ebe5;color:var(--green);font-size:11px;font-weight:650;cursor:pointer}
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.check-option{display:flex;align-items:center;gap:8px;background:#f0f3ef;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;min-width:0}.check-option input{width:17px;height:17px;margin:0;accent-color:var(--green);flex:0 0 auto}.check-option span{overflow-wrap:anywhere}
+.chart{width:100%;height:auto;display:block}.chart text{font-family:inherit;fill:#68766f;font-size:11px}.chart .gridline{stroke:#dce3dc;stroke-width:1}.chart .bar{fill:#6f9283}.chart .bar.current{fill:var(--gold)}.chart .value{fill:#20312c;font-size:11px;font-weight:700}.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress-row{margin:16px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}.progress-label strong{color:var(--green)}.progress-label span{color:var(--muted);font-size:11px;white-space:nowrap}.track{height:8px;background:#e1e8e1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--green)}.fill.gold{background:var(--gold)}
+.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{background:#f1f4ef;border-radius:10px;text-align:center;padding:10px 4px}.rating-cell strong{display:block;font-size:21px;color:var(--green)}.rating-cell span{font-size:10px;color:var(--muted)}
+.places{display:grid;gap:8px}.place{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff}.place-name{font-size:13px;font-weight:650;color:var(--ink)}.place-meta{font-size:11px;color:var(--muted);margin-top:2px}.grade{flex:0 0 auto;min-width:34px;text-align:center;border-radius:8px;padding:6px 8px;background:#e4ebe5;color:var(--green);font-weight:800;font-size:13px}.grade.low{background:#f5e9e5;color:var(--red)}
+.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.mile{background:#f1f4ef;border-radius:12px;padding:12px}.mile .symbol{font-size:20px}.mile strong{display:block;font-size:21px;color:var(--green);margin:5px 0 1px}.mile span{font-size:10px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.event{border-left:3px solid var(--gold);padding:4px 8px 6px 11px}.event b{display:block;color:var(--green);font-size:16px}.event span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
+@media(max-width:720px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}main{padding:14px}.two-col{grid-template-columns:1fr}.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestones{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.stat{min-height:90px;padding:10px}.stat strong{font-size:23px}}
+@media(max-width:390px){.check-grid{grid-template-columns:1fr 1fr}.rating-grid{gap:4px}.rating-cell{padding:8px 2px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand">Full Bucket</div><a class="back" href="./">← Back to Full Bucket</a></div><h1>My Journey</h1><p class="sub">A visual look at everywhere you've been.</p></header>
-<main class="wrap">
+<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Journey</h1><p>Never Empty. Always Exploring.</p><a class="back" href="./">← Back to Full Bucket</a></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<main>
 <div class="sample">✦ DESIGN PREVIEW · SAMPLE DATA ONLY</div>
-<section class="metrics">
-<div class="metric"><div class="num">78</div><div class="cap">Total recorded visits</div></div>
-<div class="metric"><div class="num">64</div><div class="cap">Unique destinations</div></div>
-<div class="metric"><div class="num">2024</div><div class="cap">Biggest exploring year</div></div>
+<section class="panel">
+<div class="filter-head"><div><h2>Choose which collections count</h2><div class="hint">Check the collections you want included in your journey statistics.</div></div><div class="filter-actions"><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></div></div>
+<div class="check-grid" id="collectionChecks">
+<label class="check-option"><input type="checkbox" value="parks" checked><span>U.S. National Parks</span></label>
+<label class="check-option"><input type="checkbox" value="states" checked><span>U.S. States</span></label>
+<label class="check-option"><input type="checkbox" value="countries" checked><span>Countries</span></label>
+<label class="check-option"><input type="checkbox" value="venues" checked><span>Ballparks & Arenas</span></label>
+<label class="check-option"><input type="checkbox" value="airports" checked><span>Airports</span></label>
+<label class="check-option"><input type="checkbox" value="monuments" checked><span>Global Monuments</span></label>
+<label class="check-option"><input type="checkbox" value="cities" checked><span>Cities</span></label>
+</div>
+</section>
+<section class="stats">
+<div class="stat"><strong id="totalVisits">78</strong><span>Total recorded visits</span></div>
+<div class="stat"><strong id="uniquePlaces">64</strong><span>Unique destinations visited</span></div>
+<div class="stat"><strong id="topYear">2025</strong><span>Biggest exploring year</span></div>
 </section>
 <section class="panel">
-<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Every recorded visit, including return trips.</div></div><div class="legend">● Visits</div></div>
-<svg class="chart" viewBox="0 0 760 270" role="img" aria-label="Sample bar chart of visits by year from 2019 to 2026">
-<line class="gridline" x1="48" y1="35" x2="738" y2="35"/><line class="gridline" x1="48" y1="85" x2="738" y2="85"/><line class="gridline" x1="48" y1="135" x2="738" y2="135"/><line class="gridline" x1="48" y1="185" x2="738" y2="185"/><line class="gridline" x1="48" y1="225" x2="738" y2="225"/>
-<text x="27" y="39">20</text><text x="27" y="89">15</text><text x="27" y="139">10</text><text x="33" y="189">5</text><text x="36" y="229">0</text>
-<rect class="bar" x="78" y="195" width="43" height="30" rx="6"/><text class="value" x="99" y="187" text-anchor="middle">3</text><text x="99" y="247" text-anchor="middle">2019</text>
-<rect class="bar" x="160" y="175" width="43" height="50" rx="6"/><text class="value" x="181" y="167" text-anchor="middle">5</text><text x="181" y="247" text-anchor="middle">2020</text>
-<rect class="bar" x="242" y="145" width="43" height="80" rx="6"/><text class="value" x="263" y="137" text-anchor="middle">8</text><text x="263" y="247" text-anchor="middle">2021</text>
-<rect class="bar" x="324" y="165" width="43" height="60" rx="6"/><text class="value" x="345" y="157" text-anchor="middle">6</text><text x="345" y="247" text-anchor="middle">2022</text>
-<rect class="bar" x="406" y="105" width="43" height="120" rx="6"/><text class="value" x="427" y="97" text-anchor="middle">12</text><text x="427" y="247" text-anchor="middle">2023</text>
-<rect class="bar" x="488" y="75" width="43" height="150" rx="6"/><text class="value" x="509" y="67" text-anchor="middle">15</text><text x="509" y="247" text-anchor="middle">2024</text>
-<rect class="bar" x="570" y="45" width="43" height="180" rx="6"/><text class="value" x="591" y="37" text-anchor="middle">18</text><text x="591" y="247" text-anchor="middle">2025</text>
-<rect class="bar current" x="652" y="115" width="43" height="110" rx="6"/><text class="value" x="673" y="107" text-anchor="middle">11</text><text x="673" y="247" text-anchor="middle">2026*</text>
-</svg><div class="chart-note">*2026 is shown as a partial year in this sample.</div>
+<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected collections, including repeat visits.</div></div><div class="legend">● Visits</div></div>
+<svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Sample visits by year chart"></svg>
+<div class="chart-note">Illustrative sample numbers. Your own visit history will populate this chart in the finished feature.</div>
 </section>
-<div class="lower">
-<section class="panel"><div class="eyebrow">Your collection progress</div><h2>Places Explored</h2><div class="hint">A quick visual snapshot of each collection.</div>
-<div class="progress-row"><div class="progress-label"><strong>National Parks</strong><span>18 of 63 · 29%</span></div><div class="track"><div class="fill gold" style="width:29%"></div></div></div>
-<div class="progress-row"><div class="progress-label"><strong>U.S. States</strong><span>24 of 50 · 48%</span></div><div class="track"><div class="fill" style="width:48%"></div></div></div>
-<div class="progress-row"><div class="progress-label"><strong>Countries</strong><span>12 of 195 · 6%</span></div><div class="track"><div class="fill" style="width:6%"></div></div></div>
-<div class="progress-row"><div class="progress-label"><strong>Ballparks & Arenas</strong><span>10 of 30 · 33%</span></div><div class="track"><div class="fill" style="width:33%"></div></div></div>
-</section>
-<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Highlights from your exploring life.</div>
-<div class="milestones"><div class="mile"><div class="symbol">🏞️</div><strong>18</strong><span>National Parks visited</span></div><div class="mile"><div class="symbol">🧭</div><strong>24</strong><span>States explored</span></div><div class="mile"><div class="symbol">⭐</div><strong>2025</strong><span>Most visits in one year</span></div><div class="mile"><div class="symbol">↩️</div><strong>14</strong><span>Return visits recorded</span></div></div>
-</section>
+<div class="two-col">
+<section class="panel"><div class="eyebrow">Your collection progress</div><h2>Places Explored</h2><div class="hint">Progress updates as you change your collection selections.</div><div id="progressList"></div></section>
+<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Highlights based on the selected collections.</div><div class="milestones" id="milestones"></div></section>
 </div>
-<section class="panel"><div class="eyebrow">A few moments along the way</div><h2>Journey Highlights</h2><div class="hint">A visual timeline of memorable milestones.</div>
-<div class="timeline"><div class="event"><b>2019</b><span>First destination added</span></div><div class="event"><b>2022</b><span>First 25 destinations</span></div><div class="event"><b>2025</b><span>Most adventurous year</span></div></div>
+<section class="panel">
+<div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected collections.</div>
+<div class="rating-grid" id="ratingBreakdown"></div>
+<div class="two-col">
+<div><h2 style="font-size:15px">Highest rated</h2><div class="places" id="highestRated"></div></div>
+<div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
+</div>
 </section>
-<footer>Full Bucket · Never Empty. Always Exploring.</footer>
+<section class="panel"><div class="eyebrow">A few moments along the way</div><h2>Journey Highlights</h2><div class="hint">A compact look at your exploring milestones.</div><div class="timeline"><div class="event"><b>2019</b><span>First destination visited</span></div><div class="event"><b>2022</b><span>Reached 25 unique places</span></div><div class="event"><b>2025</b><span>Most adventurous year</span></div></div></section>
 </main>
+<footer>Version 1.58 · Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
+<script>
+const collectionData={
+ parks:{name:'U.S. National Parks',total:63,visited:18,years:[1,2,2,1,3,4,2,1]},
+ states:{name:'U.S. States',total:50,visited:24,years:[1,1,2,1,3,4,3,2]},
+ countries:{name:'Countries',total:195,visited:12,years:[0,0,1,1,1,2,2,1]},
+ venues:{name:'Ballparks & Arenas',total:30,visited:10,years:[1,1,1,1,2,2,2,1]},
+ airports:{name:'Airports',total:120,visited:35,years:[1,1,2,1,3,3,4,2]},
+ monuments:{name:'Global Monuments',total:75,visited:8,years:[0,0,0,1,1,2,2,1]},
+ cities:{name:'Cities',total:200,visited:22,years:[0,0,0,0,0,0,3,2]}
+};
+const years=[2019,2020,2021,2022,2023,2024,2025,2026];
+const rated=[
+ {name:'Grand Canyon National Park',collection:'parks',grade:'S',date:'2025'},
+ {name:'Fenway Park',collection:'venues',grade:'S',date:'2024'},
+ {name:'Yosemite National Park',collection:'parks',grade:'A',date:'2023'},
+ {name:'Chicago, Illinois',collection:'cities',grade:'A',date:'2025'},
+ {name:'Toronto Pearson Airport',collection:'airports',grade:'B',date:'2024'},
+ {name:'Mount Rushmore',collection:'monuments',grade:'C',date:'2022'},
+ {name:'Example Destination A',collection:'states',grade:'D',date:'2021'},
+ {name:'Example Destination B',collection:'countries',grade:'D',date:'2023'}
+];
+const gradeOrder={S:5,A:4,B:3,C:2,D:1};
+function selected(){return [...document.querySelectorAll('#collectionChecks input:checked')].map(x=>x.value)}
+function render(){
+ const chosen=selected(),data=chosen.map(k=>collectionData[k]);
+ const counts=years.map((_,i)=>chosen.reduce((n,k)=>n+collectionData[k].years[i],0));
+ const total=counts.reduce((a,b)=>a+b,0),unique=data.reduce((n,x)=>n+x.visited,0);
+ const peak=Math.max(...counts),peakYear=peak?years[counts.indexOf(peak)]:'—';
+ document.getElementById('totalVisits').textContent=total;
+ document.getElementById('uniquePlaces').textContent=unique;
+ document.getElementById('topYear').textContent=peakYear;
+ drawChart(counts);
+ document.getElementById('progressList').innerHTML=data.length?data.map(x=>'<div class="progress-row"><div class="progress-label"><strong>'+x.name+'</strong><span>'+x.visited+' of '+x.total+' · '+Math.round(x.visited/x.total*100)+'%</span></div><div class="track"><div class="fill '+(x.name==='U.S. National Parks'?'gold':'')+'" style="width:'+Math.round(x.visited/x.total*100)+'%"></div></div></div>').join(''):'<div class="hint">Select at least one collection to see progress.</div>';
+ const milestones=[
+  ['🏞️',data.filter(x=>x.name==='U.S. National Parks').reduce((n,x)=>n+x.visited,0),'Parks visited'],
+  ['🧭',data.filter(x=>x.name==='U.S. States').reduce((n,x)=>n+x.visited,0),'States explored'],
+  ['⭐',peakYear,'Most active year'],
+  ['↩️',Math.round(total*.18),'Return visits']
+ ];
+ document.getElementById('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>').join('');
+ const filtered=rated.filter(x=>chosen.includes(x.collection));
+ const distribution=['S','A','B','C','D'].map(g=>[g,filtered.filter(x=>x.grade===g).length]);
+ document.getElementById('ratingBreakdown').innerHTML=distribution.map(x=>'<div class="rating-cell"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></div>').join('');
+ const sorted=[...filtered].sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]);
+ const makePlace=(x,low)=>'<div class="place"><div><div class="place-name">'+x.name+'</div><div class="place-meta">'+collectionData[x.collection].name+' · '+x.date+'</div></div><span class="grade '+(low?'low':'')+'">'+x.grade+'</span></div>';
+ document.getElementById('highestRated').innerHTML=sorted.length?sorted.filter(x=>x.grade===sorted[0].grade).map(x=>makePlace(x,false)).join(''):'<div class="hint">No rated visits in the selected collections.</div>';
+ document.getElementById('lowestRated').innerHTML=sorted.length?sorted.filter(x=>x.grade===sorted[sorted.length-1].grade).map(x=>makePlace(x,true)).join(''):'<div class="hint">No rated visits in the selected collections.</div>';
+}
+function drawChart(counts){
+ const max=Math.max(5,...counts),top=Math.ceil(max/5)*5,base=225,height=190;
+ let svg='<line class="gridline" x1="48" y1="35" x2="738" y2="35"/>';
+ for(let i=1;i<=4;i++){const y=base-(top*i/4)/top*height;svg+='<line class="gridline" x1="48" y1="'+y+'" x2="738" y2="'+y+'"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+Math.round(top*i/4)+'</text>'}
+ svg+='<text x="28" y="229" text-anchor="end">0</text>';
+ counts.forEach((v,i)=>{const h=v/top*height,x=77+i*82,y=base-h;svg+='<rect class="bar '+(i===counts.length-1?'current':'')+'" x="'+x+'" y="'+y+'" width="44" height="'+h+'" rx="6"/><text class="value" x="'+(x+22)+'" y="'+(y-8)+'" text-anchor="middle">'+v+'</text><text x="'+(x+22)+'" y="248" text-anchor="middle">'+years[i]+'</text>'});
+ document.getElementById('yearChart').innerHTML=svg;
+}
+document.querySelectorAll('#collectionChecks input').forEach(x=>x.addEventListener('change',render));
+document.getElementById('selectAll').addEventListener('click',()=>{document.querySelectorAll('#collectionChecks input').forEach(x=>x.checked=true);render()});
+document.getElementById('clearAll').addEventListener('click',()=>{document.querySelectorAll('#collectionChecks input').forEach(x=>x.checked=false);render()});
+render();
+</script>
 </body></html>
