@@ -796,7 +796,7 @@ applyCollectionNavState();
 $('toggleCollectionNav').addEventListener('click',()=>{collectionNavCollapsed=!collectionNavCollapsed;try{localStorage.setItem(COLLECTION_NAV_PREF_KEY,String(collectionNavCollapsed))}catch{}applyCollectionNavState()});
 $('globalSearch').addEventListener('input',renderGlobalSearch);
 $('collectionFilter').addEventListener('input',renderCollectionList);
-$('collectionSort').addEventListener('change',renderCollectionList);
+
 $('globalSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){$('globalSearch').value='';renderGlobalSearch()}});
 const BUILT_IN_COLLECTIONS=new Set(['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List']);
 function isCustomCollection(c){return !BUILT_IN_COLLECTIONS.has(c.name)}
