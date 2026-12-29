@@ -112,16 +112,22 @@ function render(){
    return '<div class="progress-row"><div class="progress-label"><strong>'+x.name+'</strong><span>'+n+' visit'+(n===1?'':'s')+'</span></div><div class="track"><div class="fill '+(x.name==='U.S. National Parks'?'gold':'')+'" style="width:'+pct+'%"></div></div></div>';
  }).join(''):'<div class="hint">Select at least one collection to see progress.</div>';
  document.getElementById('progressList').innerHTML=progress;
+ const parkCount=selectedYear===null
+  ?(chosen.includes('parks')?collectionData.parks.visited:0)
+  :(chosen.includes('parks')?collectionData.parks.uniqueYears[years.indexOf(selectedYear)]:0);
+ const stateCount=selectedYear===null
+  ?(chosen.includes('states')?collectionData.states.visited:0)
+  :(chosen.includes('states')?collectionData.states.uniqueYears[years.indexOf(selectedYear)]:0);
  const milestones=selectedYear===null?[
-  ['🏞️',data.filter(x=>x.name==='U.S. National Parks').reduce((n,x)=>n+x.visited,0),'Parks visited'],
-  ['🧭',data.filter(x=>x.name==='U.S. States').reduce((n,x)=>n+x.visited,0),'States explored'],
+  ['🏞️',parkCount,'Parks visited'],
+  ['🧭',stateCount,'States explored'],
   ['⭐',peakYear,'Most active year'],
   ['↩️',Math.round(total*.18),'Return visits']
  ]:[
-  ['🧭',unique,'Unique destinations'],
-  ['📍',total,'Total visits'],
+  ['🏞️',parkCount,'Parks visited'],
+  ['🧭',stateCount,'States explored'],
   ['▦',activeCollections,'Collections explored'],
-  ['🏆',peak?Math.max(...chosen.map(k=>collectionData[k].years[years.indexOf(selectedYear)])):'—','Top collection visits']
+  ['📍',total,'Total visits']
  ];
  document.getElementById('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>').join('');
  const filtered=rated.filter(x=>chosen.includes(x.collection)&&(selectedYear===null||Number(x.date)===selectedYear));
