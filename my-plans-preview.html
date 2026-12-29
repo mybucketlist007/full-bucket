@@ -37,12 +37,12 @@ function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(D
 function readAll(db,store){return new Promise((resolve,reject)=>{const r=db.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function collectionName(id){return collections.find(c=>c.id===id)?.name||'Collection'}
 function stateMatch(item,state,abbr){
- const name=String(item.name||''),notes=String(item.notes||''),fields=[item.stateAbbreviation,item.state,item.region,item.location,item.catalogLocation,item.address,notes].filter(Boolean).join(' ');
+ const name=String(item.name||''),notes=String(item.notes||''),fields=[name,item.stateAbbreviation,item.state,item.region,item.location,item.catalogLocation,item.address,notes].filter(Boolean).join(' ');
  if(String(item.stateAbbreviation||'').toUpperCase()===abbr)return true;
  const padded=' '+fields.toLowerCase().replace(/[^a-z]+/g,' ')+' ';
  if(padded.includes(' '+state.toLowerCase()+' '))return true;
- const suffix=new RegExp('\\(\\s*'+abbr+'\\s*\\)','i');
- if(suffix.test(name)||suffix.test(notes))return true;
+ const codeToken=new RegExp('(^|[^a-z])'+abbr.toLowerCase()+'([^a-z]|$)','i');
+ if(codeToken.test(name)||codeToken.test(notes))return true;
  if(String(item.catalog||'')==='nps-national-park'&&padded.includes(' '+state.toLowerCase()+' '))return true;
  return false;
 }
