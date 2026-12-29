@@ -99,13 +99,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 <button class="back-to-top" id="backToTop" type="button" aria-label="Return to top" title="Return to top" hidden>↑</button>
 <script>
 const DB_NAME='full-bucket-local',DB_VERSION=1;
-// More menu: keep occasional tools out of the main toolbar.
-const moreMenu=$('moreMenu'),moreBackdrop=$('moreMenuBackdrop'),moreOpen=$('openMoreMenu');
-function closeMoreMenu(){moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreMenu.setAttribute('aria-hidden','true');moreOpen.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');moreOpen.focus()}
-function openMoreMenu(){moreMenu.classList.add('open');moreBackdrop.classList.add('open');moreMenu.setAttribute('aria-hidden','false');moreOpen.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');$('closeMoreMenu').focus()}
-moreOpen.addEventListener('click',openMoreMenu);$('closeMoreMenu').addEventListener('click',closeMoreMenu);moreBackdrop.addEventListener('click',closeMoreMenu);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moreMenu.classList.contains('open'))closeMoreMenu()});
-moreMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreMenu.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open')}));
+
 let db,collections=[],items=[],visits=[],selectedCollection=null,editingItem=null,editingVisit=null,editorMode='item',collectionView='all',collectionSort='az',collectionSearch='',collectionNavCollapsed=false;
 const COLLECTION_NAV_PREF_KEY='full-bucket-collection-nav-collapsed';
 try{collectionNavCollapsed=localStorage.getItem(COLLECTION_NAV_PREF_KEY)==='true'}catch{}
@@ -114,6 +108,13 @@ const DASHBOARD_KEY='full-bucket-dashboard-slots';let dashboardSlots=loadDashboa
 function loadDashboardSlots(){try{let v=JSON.parse(localStorage.getItem(DASHBOARD_KEY)||'[]');return Array.from({length:6},(_,i)=>typeof v[i]==='string'?v[i]:null)}catch{return Array(6).fill(null)}}
 function saveDashboardSlots(){try{localStorage.setItem(DASHBOARD_KEY,JSON.stringify(dashboardSlots))}catch{toast('Could not save dashboard choices in this browser')}}
 const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+// More menu: keep occasional tools out of the main toolbar.
+const moreMenu=$('moreMenu'),moreBackdrop=$('moreMenuBackdrop'),moreOpen=$('openMoreMenu');
+function closeMoreMenu(){moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreBackdrop.hidden=true;moreMenu.setAttribute('aria-hidden','true');moreOpen.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');moreOpen.focus()}
+function openMoreMenu(){moreBackdrop.hidden=false;moreMenu.classList.add('open');moreBackdrop.classList.add('open');moreMenu.setAttribute('aria-hidden','false');moreOpen.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');$('closeMoreMenu').focus()}
+moreOpen.addEventListener('click',openMoreMenu);$('closeMoreMenu').addEventListener('click',closeMoreMenu);moreBackdrop.addEventListener('click',closeMoreMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moreMenu.classList.contains('open'))closeMoreMenu()});
+moreMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreBackdrop.hidden=true;moreMenu.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open')}));
 // Normalize names so Unicode punctuation (such as the Hawaiian ʻokina), apostrophes, and accents do not create false duplicates.
 function normalizeCatalogName(value){return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^a-z0-9]/g,'')}
 function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2500)}
