@@ -79,7 +79,8 @@ function visitYear(v){const y=Number(String(v.date||'').slice(0,4));return Numbe
 function visitsForChosen(){const chosen=new Set(selected()),validItems=new Map(items.filter(i=>chosen.has(i.collectionId)).map(i=>[i.id,i]));return visits.filter(v=>validItems.has(v.itemId)&&visitYear(v)!==null&&(selectedYear===null||visitYear(v)===selectedYear)).map(v=>({...v,item:validItems.get(v.itemId)}))}
 function makeEvent(year,label){return '<div class="event"><b>'+year+'</b><span>'+label+'</span></div>'}
 function render(){
- const chosen=selected(),chosenSet=new Set(chosen),filteredItems=items.filter(i=>chosenSet.has(i.collectionId)),filteredVisits=visits.filter(v=>filteredItems.some(i=>i.id===v.itemId)&&visitYear(v)!==null);
+ const chosen=selected(),chosenSet=new Set(chosen),filteredItems=items.filter(i=>chosenSet.has(i.collectionId)),itemsById=new Map(filteredItems.map(i=>[i.id,i]));
+ const filteredVisits=visits.filter(v=>itemsById.has(v.itemId)&&visitYear(v)!==null).map(v=>({...v,item:itemsById.get(v.itemId)}));
  const counts=years.map(y=>filteredVisits.filter(v=>visitYear(v)===y).length);
  const currentVisits=selectedYear===null?filteredVisits:filteredVisits.filter(v=>visitYear(v)===selectedYear);
  const uniqueIds=new Set(currentVisits.map(v=>v.itemId));
