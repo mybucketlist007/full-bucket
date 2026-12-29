@@ -122,7 +122,10 @@ function drawChart(counts){
  counts.forEach((v,i)=>{const h=v/top*height,x=77+i*82,y=base-h;svg+='<rect class="bar '+(i===counts.length-1?'current':'')+'" x="'+x+'" y="'+y+'" width="44" height="'+h+'" rx="6"/><text class="value" x="'+(x+22)+'" y="'+(y-8)+'" text-anchor="middle">'+v+'</text><text x="'+(x+22)+'" y="248" text-anchor="middle">'+years[i]+'</text>'});
  document.getElementById('yearChart').innerHTML=svg;
 }
-const collectionGrid=document.getElementById('collectionChecks');\nconst toggleCollections=document.getElementById('toggleCollections');\ntoggleCollections.addEventListener('click',()=>{const willHide=!collectionGrid.hidden;collectionGrid.hidden=willHide;toggleCollections.textContent=willHide?'Show collections':'Hide collections';toggleCollections.setAttribute('aria-expanded',String(!willHide));});\ndocument.querySelectorAll('#collectionChecks input').forEach(x=>x.addEventListener('change',render));
+const collectionGrid=document.getElementById('collectionChecks');
+const toggleCollections=document.getElementById('toggleCollections');
+toggleCollections.addEventListener('click',()=>{const willHide=!collectionGrid.hidden;collectionGrid.hidden=willHide;toggleCollections.textContent=willHide?'Show collections':'Hide collections';toggleCollections.setAttribute('aria-expanded',String(!willHide));});
+document.querySelectorAll('#collectionChecks input').forEach(x=>x.addEventListener('change',render));
 document.getElementById('selectAll').addEventListener('click',()=>{document.querySelectorAll('#collectionChecks input').forEach(x=>x.checked=true);render()});
 document.getElementById('clearAll').addEventListener('click',()=>{document.querySelectorAll('#collectionChecks input').forEach(x=>x.checked=false);render()});
 render();
