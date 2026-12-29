@@ -18,7 +18,7 @@ main{max-width:1050px;margin:0 auto;padding:20px}.sample{display:inline-flex;ali
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress-row{margin:16px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}.progress-label strong{color:var(--green)}.progress-label span{color:var(--muted);font-size:11px;white-space:nowrap}.track{height:8px;background:#e1e8e1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--green)}.fill.gold{background:var(--gold)}
 .rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{background:#f1f4ef;border-radius:10px;text-align:center;padding:10px 4px}.rating-cell strong{display:block;font-size:21px;color:var(--green)}.rating-cell span{font-size:10px;color:var(--muted)}
 .places{display:grid;gap:8px}.place{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff}.place-name{font-size:13px;font-weight:650;color:var(--ink)}.place-meta{font-size:11px;color:var(--muted);margin-top:2px}.grade{flex:0 0 auto;min-width:34px;text-align:center;border-radius:8px;padding:6px 8px;background:#e4ebe5;color:var(--green);font-weight:800;font-size:13px}.grade.low{background:#f5e9e5;color:var(--red)}
-.milestones{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.mile{background:#f1f4ef;border-radius:12px;padding:12px}.mile .symbol{font-size:22px;line-height:1.2}.mile strong{display:block;font-size:21px;color:var(--green);margin:5px 0 1px}.mile span{font-size:10px;color:var(--muted)}
+.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.mile{min-width:0;min-height:112px}.mile span{font-size:10px;line-height:1.35;overflow-wrap:anywhere}.mile{background:#f1f4ef;border-radius:12px;padding:12px}.mile .symbol{font-size:22px;line-height:1.2}.mile strong{display:block;font-size:21px;color:var(--green);margin:5px 0 1px}.mile span{font-size:10px;color:var(--muted)}
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.event{border-left:3px solid var(--gold);padding:4px 8px 6px 11px}.event b{display:block;color:var(--green);font-size:16px}.event span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
 footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
 @media(max-width:720px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}main{padding:14px}.two-col{grid-template-columns:1fr}.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestones{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.stat{min-height:90px;padding:10px}.stat strong{font-size:23px}}
@@ -53,7 +53,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 </section>
 <div class="two-col">
 <section class="panel"><div class="eyebrow">Your collection progress</div><h2>Places Explored</h2><div class="hint">Progress updates as you change your collection selections.</div><div id="progressList"></div></section>
-<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Highlights based on the selected collections.</div><div class="milestones" id="milestones"></div></section>
+<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Destinations visited in your selected collections and year.</div><div class="milestones" id="milestones"></div></section>
 </div>
 <section class="panel">
 <div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected collections.</div>
@@ -107,18 +107,29 @@ function render(){
    return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill '+(c.name.toLowerCase().includes('national parks')?'gold':'')+'" style="width:'+pct+'%"></div></div></div>';
  }).join(''):'<div class="hint">Select at least one collection to see progress.</div>';
  $('progressList').innerHTML=progress;
- const parkCollection=collections.find(c=>/national parks/i.test(c.name));
- const stateCollection=collections.find(c=>/\bstates\b/i.test(c.name)&&/u\.s\.|us states/i.test(c.name));
- const uniqueForCollection=id=>new Set(currentVisits.filter(v=>v.item.collectionId===id).map(v=>v.itemId)).size;
- const parkCount=parkCollection&&chosenSet.has(parkCollection.id)?uniqueForCollection(parkCollection.id):0;
- const stateCount=stateCollection&&chosenSet.has(stateCollection.id)?uniqueForCollection(stateCollection.id):0;
- const milestones=[
-  ['🏔️',parkCount,'Parks visited'],
-  ['🗺️',stateCount,'States explored'],
-  ['▦',activeCollections,'Collections explored'],
-  ['📍',total,'Total visits']
+ const permanentCollections=[
+  ['U.S. National Parks','🏞️'],
+  ['Other NPS Sites','🏛️'],
+  ['U.S. States','🇺🇸'],
+  ['Canadian Provinces & Territories','🍁'],
+  ['U.S. State Capitals','🏙️'],
+  ['Countries','🌎'],
+  ['Global Monuments','🗽'],
+  ['Ballparks & Arenas','🏟️'],
+  ['Airports','✈️'],
+  ['Continents','🌍'],
+  ['U.S. Territories','🏝️'],
+  ['Zoos and Aquariums','🦁'],
+  ['U.S. Bucket List','🧭']
  ];
- $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>').join('');
+ const milestones=permanentCollections.map(([name,symbol])=>{
+  const collection=collections.find(c=>c.name===name);
+  const count=collection&&chosenSet.has(collection.id)
+   ?new Set(currentVisits.filter(v=>v.item.collectionId===collection.id).map(v=>v.itemId)).size
+   :0;
+  return [symbol,count,name];
+ });
+ $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+escapeHTML(x[2])+'</span></div>').join('');
  const distribution=['S','A','B','C','D'].map(g=>[g,currentVisits.filter(v=>v.grade===g).length]);
  $('ratingBreakdown').innerHTML=distribution.map(x=>'<div class="rating-cell"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></div>').join('');
  const rated=currentVisits.filter(v=>gradeOrder[v.grade]!==undefined).map(v=>({...v,item:items.find(i=>i.id===v.itemId)})).filter(v=>v.item).sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date)));
