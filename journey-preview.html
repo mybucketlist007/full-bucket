@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Journey — Full Bucket Preview</title>
+<style>
+:root{--forest:#183f35;--forest2:#245747;--cream:#f7f3e9;--paper:#fffdf7;--gold:#c99b43;--sand:#e9dfca;--ink:#26352f;--muted:#78847c;--teal:#719b91;--line:#e9e4d8}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(125deg,#173c33,#2b5c4b);color:#fff;padding:27px max(22px,calc((100% - 1080px)/2)) 30px}
+.brand{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#e6c77f;font-weight:800}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.back{color:#f5e7c5;text-decoration:none;border:1px solid #ffffff55;border-radius:30px;padding:9px 14px;font-size:12px}
+h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,49px);font-weight:500;margin:23px 0 5px}.sub{color:#d9e4dc;margin:0;font-size:14px}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 20px 48px}.sample{display:inline-flex;align-items:center;gap:8px;background:#f1e6ca;color:#755a24;padding:8px 12px;border-radius:30px;font-size:11px;font-weight:750;letter-spacing:.04em;margin-bottom:18px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:17px}.metric,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 4px 14px #30453608}
+.metric{padding:17px 18px}.metric .num{font:500 32px Georgia,serif;color:var(--forest)}.metric .cap{font-size:11px;color:var(--muted);margin-top:4px}
+.panel{padding:21px;margin-bottom:16px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a7b3d;font-weight:800}.panel h2{font:500 24px Georgia,serif;margin:4px 0 0;color:var(--forest)}.hint{font-size:11px;color:var(--muted);margin-top:5px}
+.legend{font-size:11px;color:var(--muted);white-space:nowrap}.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font-family:inherit;fill:#849087;font-size:11px}.chart .gridline{stroke:#e9e5dc;stroke-width:1}.chart .bar{fill:#71988b}.chart .bar.current{fill:#c99b43}.chart .bar:hover{fill:#315e4d}.chart .value{fill:#43574d;font-size:11px;font-weight:700}
+.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.progress-row{margin:19px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;margin-bottom:8px}.progress-label strong{font-size:13px;color:var(--forest)}.progress-label span{color:var(--muted);font-size:11px}.track{height:10px;background:#eee9dd;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#4e7969,#91b0a0)}.fill.gold{background:linear-gradient(90deg,#b68a37,#e0c37b)}
+.milestones{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mile{background:#f6f1e5;border-radius:13px;padding:14px}.mile .symbol{font-size:21px}.mile strong{display:block;font:500 21px Georgia,serif;color:var(--forest);margin:7px 0 2px}.mile span{font-size:10px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.event{border-left:3px solid var(--gold);padding:4px 8px 6px 11px}.event b{display:block;color:var(--forest);font:500 17px Georgia,serif}.event span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+footer{text-align:center;color:#8b948c;font-size:10px;padding:8px 0 0}
+@media(max-width:700px){.metrics{gap:8px}.metric{padding:13px}.metric .num{font-size:27px}.lower{grid-template-columns:1fr}.panel{padding:17px}.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.metric .num{font-size:23px}.metric .cap{font-size:10px}.panel h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Full Bucket</div><a class="back" href="./">← Back to Full Bucket</a></div><h1>My Journey</h1><p class="sub">A visual look at everywhere you've been.</p></header>
+<main class="wrap">
+<div class="sample">✦ DESIGN PREVIEW · SAMPLE DATA ONLY</div>
+<section class="metrics">
+<div class="metric"><div class="num">78</div><div class="cap">Total recorded visits</div></div>
+<div class="metric"><div class="num">64</div><div class="cap">Unique destinations</div></div>
+<div class="metric"><div class="num">2024</div><div class="cap">Biggest exploring year</div></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Every recorded visit, including return trips.</div></div><div class="legend">● Visits</div></div>
+<svg class="chart" viewBox="0 0 760 270" role="img" aria-label="Sample bar chart of visits by year from 2019 to 2026">
+<line class="gridline" x1="48" y1="35" x2="738" y2="35"/><line class="gridline" x1="48" y1="85" x2="738" y2="85"/><line class="gridline" x1="48" y1="135" x2="738" y2="135"/><line class="gridline" x1="48" y1="185" x2="738" y2="185"/><line class="gridline" x1="48" y1="225" x2="738" y2="225"/>
+<text x="27" y="39">20</text><text x="27" y="89">15</text><text x="27" y="139">10</text><text x="33" y="189">5</text><text x="36" y="229">0</text>
+<rect class="bar" x="78" y="195" width="43" height="30" rx="6"/><text class="value" x="99" y="187" text-anchor="middle">3</text><text x="99" y="247" text-anchor="middle">2019</text>
+<rect class="bar" x="160" y="175" width="43" height="50" rx="6"/><text class="value" x="181" y="167" text-anchor="middle">5</text><text x="181" y="247" text-anchor="middle">2020</text>
+<rect class="bar" x="242" y="145" width="43" height="80" rx="6"/><text class="value" x="263" y="137" text-anchor="middle">8</text><text x="263" y="247" text-anchor="middle">2021</text>
+<rect class="bar" x="324" y="165" width="43" height="60" rx="6"/><text class="value" x="345" y="157" text-anchor="middle">6</text><text x="345" y="247" text-anchor="middle">2022</text>
+<rect class="bar" x="406" y="105" width="43" height="120" rx="6"/><text class="value" x="427" y="97" text-anchor="middle">12</text><text x="427" y="247" text-anchor="middle">2023</text>
+<rect class="bar" x="488" y="75" width="43" height="150" rx="6"/><text class="value" x="509" y="67" text-anchor="middle">15</text><text x="509" y="247" text-anchor="middle">2024</text>
+<rect class="bar" x="570" y="45" width="43" height="180" rx="6"/><text class="value" x="591" y="37" text-anchor="middle">18</text><text x="591" y="247" text-anchor="middle">2025</text>
+<rect class="bar current" x="652" y="115" width="43" height="110" rx="6"/><text class="value" x="673" y="107" text-anchor="middle">11</text><text x="673" y="247" text-anchor="middle">2026*</text>
+</svg><div class="chart-note">*2026 is shown as a partial year in this sample.</div>
+</section>
+<div class="lower">
+<section class="panel"><div class="eyebrow">Your collection progress</div><h2>Places Explored</h2><div class="hint">A quick visual snapshot of each collection.</div>
+<div class="progress-row"><div class="progress-label"><strong>National Parks</strong><span>18 of 63 · 29%</span></div><div class="track"><div class="fill gold" style="width:29%"></div></div></div>
+<div class="progress-row"><div class="progress-label"><strong>U.S. States</strong><span>24 of 50 · 48%</span></div><div class="track"><div class="fill" style="width:48%"></div></div></div>
+<div class="progress-row"><div class="progress-label"><strong>Countries</strong><span>12 of 195 · 6%</span></div><div class="track"><div class="fill" style="width:6%"></div></div></div>
+<div class="progress-row"><div class="progress-label"><strong>Ballparks & Arenas</strong><span>10 of 30 · 33%</span></div><div class="track"><div class="fill" style="width:33%"></div></div></div>
+</section>
+<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Highlights from your exploring life.</div>
+<div class="milestones"><div class="mile"><div class="symbol">🏞️</div><strong>18</strong><span>National Parks visited</span></div><div class="mile"><div class="symbol">🧭</div><strong>24</strong><span>States explored</span></div><div class="mile"><div class="symbol">⭐</div><strong>2025</strong><span>Most visits in one year</span></div><div class="mile"><div class="symbol">↩️</div><strong>14</strong><span>Return visits recorded</span></div></div>
+</section>
+</div>
+<section class="panel"><div class="eyebrow">A few moments along the way</div><h2>Journey Highlights</h2><div class="hint">A visual timeline of memorable milestones.</div>
+<div class="timeline"><div class="event"><b>2019</b><span>First destination added</span></div><div class="event"><b>2022</b><span>First 25 destinations</span></div><div class="event"><b>2025</b><span>Most adventurous year</span></div></div>
+</section>
+<footer>Full Bucket · Never Empty. Always Exploring.</footer>
+</main>
+</body></html>
