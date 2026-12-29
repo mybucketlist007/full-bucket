@@ -40,7 +40,7 @@ function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open
 function getAll(store){return new Promise((resolve,reject)=>{const req=db.transaction(store).objectStore(store).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
 function collectionFor(name){return collections.find(c=>normalize(c.name)===normalize(name));}
 function visitsFor(item){return visits.filter(v=>v.itemId===item.id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));}
-function itemFor(collectionName,featureName){const c=collectionFor(collectionName);if(!c)return null;const wanted=normalize(featureName);return items.find(i=>i.collectionId===c.id&&(normalize(i.name)===wanted||normalize(i.name).replace(/nationalpark$/,'')===wanted.replace(/nationalpark$/,'')))||null;}
+function itemFor(collectionName,featureName){const c=collectionFor(collectionName);if(!c)return null;const clean=s=>normalize(String(s||'').replace(/\\s*\\([A-Z]{2}\\)\\s*$/,'')).replace(/nationalparkandpreserve$/,'').replace(/nationalpark$/,'');const wanted=clean(featureName);return items.find(i=>i.collectionId===c.id&&clean(i.name)===wanted)||null;}
 function hasVisit(item){return !!item&&(!!item.visited||visits.some(v=>v.itemId===item.id));}
 function showDetail(name,item){const records=item?visitsFor(item):[];const visited=hasVisit(item);$('detail').innerHTML='<strong>'+escapeHTML(name)+'</strong><p>'+(visited?'Visited':'Not yet visited')+(records.length?' · '+records.length+' recorded '+(records.length===1?'visit':'visits'):'')+'</p>'+(records.length?'<p>'+records.map(v=>formatDate(v.date)).join(' · ')+'</p>':'');}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
