@@ -1037,7 +1037,7 @@ async function refreshAppCache(){
   }catch(error){console.warn('Full Bucket cache refresh could not finish:',error);}
 }
 $('updateCatalogs').onclick=async()=>{
-  if(!confirm('Update all reference catalogs? This will also replace U.S. Bucket List with your approved 197-entry list. Matching items and their visit histories will be preserved; entries not on the new list will be removed. Other collections and their records will remain unchanged.'))return;
+  if(!confirm('Update catalogs?'))return;
   const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Updating catalogs…';
   let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
   let updateSucceeded=false;
