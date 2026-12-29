@@ -53,7 +53,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 #brandSplash img{display:block;width:100%;height:100%;object-fit:contain}
 #brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#brandSplash{transition:none}}
-</style>
+.more-menu{position:fixed;z-index:10001;right:0;top:0;height:100dvh;width:min(370px,88vw);padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:-14px 0 40px #10231d30;transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto}.more-menu.open{transform:translateX(0);visibility:visible}.menu-backdrop{position:fixed;inset:0;z-index:10000;background:#10231d80;opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}.menu-backdrop.open{opacity:1;visibility:visible}.more-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.more-menu-eyebrow{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:700}.more-menu-head h2{margin:3px 0 0;font-size:24px;color:var(--green)}.more-menu-close{width:40px;height:40px;padding:0;font-size:17px}.more-menu-group{padding:18px 0 14px;border-bottom:1px solid var(--line)}.more-menu-group h3{margin:0 0 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.more-menu-link{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left;text-decoration:none;cursor:pointer}.more-menu-link:hover,.more-menu-link:focus-visible{background:#edf2ed;color:var(--green);outline:none}.more-menu-link span{width:23px;text-align:center;color:var(--green);font-size:18px}.more-menu-note{margin:18px 2px;font-size:12px;color:var(--muted);line-height:1.5}body.menu-open{overflow:hidden}@media(prefers-reduced-motion:reduce){.more-menu,.menu-backdrop{transition:none}}</style>
 </head>
 <body>
 <div id="brandSplash" aria-label="Full Bucket loading screen" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease"><img src="splash-screen.png" alt="Full Bucket — A lifetime in the making" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:contain"></div>
@@ -65,14 +65,17 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 <main>
 <div class="toolbar">
 <button id="addCollection">+ New collection</button>
-<button class="secondary" id="csv">Export CSV</button>
-<button class="secondary" id="importCSV">Import CSV</button>
-<a class="secondary" id="journeyLink" href="my-journey.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:650;font-size:14px;background:#e4ebe5;color:var(--green)">My Journey</a>
-<button class="secondary" id="updateCatalogs">↻ Update catalogs</button>
-<a class="secondary" id="helpLink" href="help.html" style="display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border-radius:10px;padding:10px 14px;font-weight:650;font-size:14px;background:#e4ebe5;color:var(--green)">Help</a>
+<button class="secondary" id="openMoreMenu" type="button" aria-haspopup="dialog" aria-controls="moreMenu" aria-expanded="false"><span aria-hidden="true">☰</span> More</button>
 <input id="csvFile" type="file" accept=".csv,text/csv" hidden>
-
 </div>
+<div class="menu-backdrop" id="moreMenuBackdrop" hidden></div>
+<aside class="more-menu" id="moreMenu" role="dialog" aria-modal="true" aria-labelledby="moreMenuTitle" aria-hidden="true">
+ <div class="more-menu-head"><div><div class="more-menu-eyebrow">FULL BUCKET</div><h2 id="moreMenuTitle">More</h2></div><button type="button" class="secondary more-menu-close" id="closeMoreMenu" aria-label="Close menu">✕</button></div>
+ <section class="more-menu-group"><h3>Your pages</h3><a class="more-menu-link" id="journeyLink" href="my-journey.html"><span>▥</span> My Journey</a><a class="more-menu-link" id="helpLink" href="help.html"><span>ⓘ</span> Help & Instructions</a></section>
+ <section class="more-menu-group"><h3>Data & backup</h3><button class="more-menu-link" type="button" id="csv"><span>↓</span> Download CSV</button><button class="more-menu-link" type="button" id="importCSV"><span>↑</span> Upload CSV</button><button class="more-menu-link" type="button" id="backup"><span>↓</span> Download JSON backup</button><button class="more-menu-link" type="button" id="restore"><span>↑</span> Restore JSON backup</button></section>
+ <section class="more-menu-group"><h3>Maintenance</h3><button class="more-menu-link" type="button" id="updateCatalogs"><span>↻</span> Update catalogs</button></section>
+ <p class="more-menu-note">Your records stay on this device. Keep a JSON backup somewhere safe.</p>
+</aside>
 <section class="stats" id="dashboardStats" aria-label="Collection progress"></section>
 <section class="global-search" aria-label="Search all collections"><label for="globalSearch">Search all collections</label><input id="globalSearch" type="search" placeholder="Try a park, state, country, airport, or stadium…" autocomplete="off"><div id="globalSearchResults" class="global-results" aria-live="polite" hidden></div></section>
 <div class="layout" id="collectionsWorkspace">
@@ -84,8 +87,8 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 </div>
 </main>
 <footer>
-<div>Version 1.59 · AZA Zoos & Aquariums catalog · Expand or collapse all visit histories · Remembered My Collections panel preference · Removed Recent Visits section · Reliable Add item form · At-a-glance visit summaries · Collapsible item visit histories · Visit-date sorting · Duplicate protection · Find collections quickly · Custom collection management · Six customizable progress boxes · Editable visit history · Search all collections · Custom collections · U.S. Territories & Washington, DC · Continents · U.S. State Capitals · MLB, MLS, NHL, NBA & NFL venues · Global Monuments catalog · Airports catalog · Countries catalog · Canadian Provinces & Territories catalog · Expanded NPS catalog · Latest rating sort · Local storage only · No photo uploads · No cloud database</div>
-<div class="backup-tools"><span class="backup-label">Advanced · Full app backup</span><button id="backup" title="Download a complete JSON backup of your Full Bucket data">Download JSON backup</button><button id="restore" title="Restore Full Bucket data from a JSON backup">Restore JSON backup</button></div>
+<div>Version 1.60 · AZA Zoos & Aquariums catalog · Expand or collapse all visit histories · Remembered My Collections panel preference · Removed Recent Visits section · Reliable Add item form · At-a-glance visit summaries · Collapsible item visit histories · Visit-date sorting · Duplicate protection · Find collections quickly · Custom collection management · Six customizable progress boxes · Editable visit history · Search all collections · Custom collections · U.S. Territories & Washington, DC · Continents · U.S. State Capitals · MLB, MLS, NHL, NBA & NFL venues · Global Monuments catalog · Airports catalog · Countries catalog · Canadian Provinces & Territories catalog · Expanded NPS catalog · Latest rating sort · Local storage only · No photo uploads · No cloud database</div>
+
 <div class="note" id="catalogUpdateStatus" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)">Reference catalogs can be refreshed when you are online.</div>
  <div class="note" style="margin-top:6px">© 2027 Full Bucket. All rights reserved.</div>
 <input id="restoreFile" type="file" accept=".json,application/json" hidden>
@@ -95,7 +98,15 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 <div id="toast"></div>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Return to top" title="Return to top" hidden>↑</button>
 <script>
-const DB_NAME='full-bucket-local',DB_VERSION=1;let db,collections=[],items=[],visits=[],selectedCollection=null,editingItem=null,editingVisit=null,editorMode='item',collectionView='all',collectionSort='az',collectionSearch='',collectionNavCollapsed=false;
+const DB_NAME='full-bucket-local',DB_VERSION=1;
+// More menu: keep occasional tools out of the main toolbar.
+const moreMenu=$('moreMenu'),moreBackdrop=$('moreMenuBackdrop'),moreOpen=$('openMoreMenu');
+function closeMoreMenu(){moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreMenu.setAttribute('aria-hidden','true');moreOpen.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');moreOpen.focus()}
+function openMoreMenu(){moreMenu.classList.add('open');moreBackdrop.classList.add('open');moreMenu.setAttribute('aria-hidden','false');moreOpen.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');$('closeMoreMenu').focus()}
+moreOpen.addEventListener('click',openMoreMenu);$('closeMoreMenu').addEventListener('click',closeMoreMenu);moreBackdrop.addEventListener('click',closeMoreMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moreMenu.classList.contains('open'))closeMoreMenu()});
+moreMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreMenu.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open')}));
+let db,collections=[],items=[],visits=[],selectedCollection=null,editingItem=null,editingVisit=null,editorMode='item',collectionView='all',collectionSort='az',collectionSearch='',collectionNavCollapsed=false;
 const COLLECTION_NAV_PREF_KEY='full-bucket-collection-nav-collapsed';
 try{collectionNavCollapsed=localStorage.getItem(COLLECTION_NAV_PREF_KEY)==='true'}catch{}
 const CATALOG_UPDATED_KEY='full-bucket-catalog-updated-v1';
