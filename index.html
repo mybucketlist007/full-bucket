@@ -282,8 +282,14 @@ async function ensureAzaInstitutionCatalog(){
   return added;
 }
 async function ensureUSStateCatalog(){
-  const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. states');
-  if(!c)throw new Error('The U.S. States bucket could not be found.');
+  const keyName=s=>String(s||'').normalize('NFKC').toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
+  let c=collections.find(x=>keyName(x.name)==='usstates');
+  if(!c){
+    // Recover the built-in bucket independently of the general seed routine.
+    c={id:uid(),name:'U.S. States',createdAt:new Date().toISOString()};
+    await put('collections',c);
+    collections.push(c);
+  }
   const stateItems=items.filter(i=>i.collectionId===c.id);
   const existing=new Set(stateItems.map(i=>normalizeCatalogName(i.name)));
   let added=0;
