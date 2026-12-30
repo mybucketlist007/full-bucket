@@ -994,7 +994,7 @@ $('backup').onclick=()=>{
   }catch(error){console.error('Full Bucket backup failed:',error);alert('The backup could not be completed. Your existing records have not been changed. '+error.message)}
 };
 $('csv').onclick=()=>{let rows=[['Bucket','Item','Visited','Visit date','Grade','Visit notes','Item notes']];items.forEach(i=>{let c=collections.find(x=>x.id===i.collectionId),vs=visits.filter(v=>v.itemId===i.id);if(vs.length)vs.forEach(v=>rows.push([c?.name||'',i.name,i.visited?'Yes':'No',v.date,v.grade||'',v.notes||'',i.notes||'']));else rows.push([c?.name||'',i.name,i.visited?'Yes':'No','','','',i.notes||''])});let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('full-bucket-export.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}));toast('CSV exported')};
-$('restore').onclick=()=>$('restoreFile').click();
+$('restore').onclick=()=>{closeMoreMenu();$('restoreFile').click()};
 $('restoreFile').onchange=async e=>{
   let file=e.target.files[0];if(!file)return;
   try{
