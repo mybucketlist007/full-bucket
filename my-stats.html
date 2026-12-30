@@ -513,7 +513,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <main>
 
 <section class="panel">
-<div class="filter-head"><div><h2>Choose Which Buckets Count</h2><div class="hint">Choose the buckets and time period used throughout your stats and Journey Snapshot.</div></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button><select id="snapshotPeriod" class="period-select" aria-label="Stats time period"><option value="lifetime">All Years</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></div>
+<div class="filter-head"><div><h2>Choose Which Buckets Count</h2></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><span id="bucketActions" hidden><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></span><select id="snapshotPeriod" class="period-select" aria-label="Stats time period"><option value="lifetime">All Years</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></div>
 <div class="check-grid" id="collectionChecks" hidden>
 <label class="check-option"><input type="checkbox" value="parks" checked><span>U.S. National Parks</span></label>
 <label class="check-option"><input type="checkbox" value="states" checked><span>US States</span></label>
@@ -666,7 +666,7 @@ function buildCollectionFilters(){
  collections.forEach(c=>{const label=document.createElement('label');label.className='check-option';const input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=true;input.addEventListener('change',render);const span=document.createElement('span');span.textContent=c.name;label.append(input,span);grid.append(label)});
 }
 const grid=$('collectionChecks'),toggle=$('toggleCollections');
-toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show buckets':'Hide buckets';toggle.setAttribute('aria-expanded',String(!willHide))});
+toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;$('bucketActions').hidden=willHide;toggle.textContent=willHide?'Show buckets':'Hide buckets';toggle.setAttribute('aria-expanded',String(!willHide))});
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
 $('snapshotPeriod').addEventListener('change',()=>{selectedYear=$('snapshotPeriod').value==='lifetime'?null:Number($('snapshotPeriod').value);render()});
