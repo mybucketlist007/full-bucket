@@ -133,7 +133,7 @@ const totalLegs=records.reduce((n,r)=>n+r.legs.length,0),airports=new Map(),airl
 records.forEach(r=>{const visitedThisJourney=new Set();r.legs.forEach(l=>{[l.from,l.to].forEach(a=>visitedThisJourney.add(a));if(l.airline)airlines.set(l.airline,(airlines.get(l.airline)||0)+1);const route=l.from+' → '+l.to;routes.set(route,(routes.get(route)||0)+1)});visitedThisJourney.forEach(a=>airports.set(a,(airports.get(a)||0)+1))});
 $('airportCount').textContent=airports.size;$('airlineCount').textContent=airlines.size;
 const ls=allLegs(scoped),known=ls.filter(l=>l.miles!==null),sumMiles=known.reduce((n,l)=>n+l.miles,0),sumMinutes=known.reduce((n,l)=>n+l.minutes,0);
-$('totalMiles').textContent=sumMiles.toLocaleString();$('totalHours').textContent=(sumMinutes/60).toFixed(1);$('totalFlightLegs').textContent=scoped.reduce((n,r)=>n+r.legs.length,0).toLocaleString();$('totalFlights').textContent=scoped.length.toLocaleString();
+$('totalMiles').textContent=sumMiles.toLocaleString();$('totalHours').textContent=Math.round(sumMinutes/60).toLocaleString();$('totalFlightLegs').textContent=scoped.reduce((n,r)=>n+r.legs.length,0).toLocaleString();$('totalFlights').textContent=scoped.length.toLocaleString();
 const best=(arr,key,dir)=>arr.length?arr.reduce((a,b)=>dir?(b[key]>a[key]?b:a):(b[key]<a[key]?b:a)):null;
 const longest=best(known,'miles',true),shortest=best(known,'miles',false),longTime=best(known,'minutes',true),shortTime=best(known,'minutes',false);
 function recordLine(el,item,main,sub){$(el).textContent=item?main(item):'—';$(el+'Meta').textContent=item?sub(item):'Add recognized airports to your logbook'}
