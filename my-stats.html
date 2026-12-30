@@ -25,7 +25,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 @media(max-width:390px){.check-grid{grid-template-columns:1fr 1fr}.rating-grid{gap:4px}.rating-cell{padding:8px 2px}}
 * :focus-visible{outline:3px solid #c49a42;outline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-radius:7px}
 
-.snapshot-button{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 15px;font:700 13px system-ui;cursor:pointer}.pdf-sheet{display:none}
+.snapshot-button{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 15px;font:700 13px system-ui;cursor:pointer}.period-select{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--green);padding:7px 10px;font:600 12px system-ui;min-height:32px}.pdf-sheet{display:none}
 @media print{
 @page{size:letter portrait;margin:.18in}
 html,body{margin:0!important;padding:0!important;background:#fff!important}
@@ -290,7 +290,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 .snapshot-fields select:focus-visible{outline:3px solid #c49a42;outline-offset:2px;border-color:#173f35}
 .snapshot-button{min-height:46px;border-radius:13px;padding:0 17px;white-space:nowrap;box-shadow:0 2px 5px #173f3518;transition:background .15s,transform .15s}
 .snapshot-button:hover{background:#245747;transform:translateY(-1px)}
-@media(max-width:620px){.snapshot-fields{align-items:stretch}.snapshot-fields select,.snapshot-button{flex:1 1 100%;width:100%}}
+@media(max-width:720px){.filter-actions{width:100%;flex-wrap:wrap}.filter-actions .period-select{flex:1 1 130px}.filter-actions .snapshot-button{flex:1 1 100%}}
 
 
 /* Approved full-page Journey Snapshot artwork with live data overlays */
@@ -513,7 +513,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <main>
 
 <section class="panel">
-<div class="filter-head"><div><h2>Choose Which Buckets Count</h2><div class="hint">Check the buckets you want included in your journey statistics.</div></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></div></div>
+<div class="filter-head"><div><h2>Choose Which Buckets Count</h2><div class="hint">Choose the buckets and time period used throughout your stats and Journey Snapshot.</div></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button><select id="snapshotPeriod" class="period-select" aria-label="Stats time period"><option value="lifetime">All Years</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></div>
 <div class="check-grid" id="collectionChecks" hidden>
 <label class="check-option"><input type="checkbox" value="parks" checked><span>U.S. National Parks</span></label>
 <label class="check-option"><input type="checkbox" value="states" checked><span>US States</span></label>
@@ -524,13 +524,13 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <label class="check-option"><input type="checkbox" value="cities" checked><span>Cities</span></label>
 </div>
 </section>
-<section class="panel" id="snapshotControls"><h2>Create Your Journey Snapshot</h2><div class="snapshot-fields"><select id="snapshotPeriod" aria-label="Snapshot period"><option value="lifetime">Lifetime · All Years</option></select><select id="snapshotBucket" aria-label="A closer look"><option value="all">All selected buckets</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></section><section id="pdfSnapshot" class="pdf-sheet"></section><section class="stats">
+<section id="pdfSnapshot" class="pdf-sheet"></section><section class="stats">
 <div class="stat"><strong id="totalVisits">78</strong><span id="totalLabel">Total recorded visits</span></div>
 <div class="stat"><strong id="uniquePlaces">64</strong><span id="uniqueLabel">Unique destinations visited</span></div>
 <div class="stat"><strong id="topYear">2025</strong><span id="thirdLabel">Biggest exploring year</span></div>
 </section>
 <section class="panel">
-<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected buckets, including repeat visits.</div></div><div class="filter-actions"><button type="button" id="allYears" aria-pressed="true">All Years</button><span class="legend" id="yearSelection" style="align-self:center;padding:5px 4px">All Years</span></div></div>
+<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected buckets, including repeat visits. Choose a year here or above to filter the page.</div></div><div class="legend" id="yearSelection">All Years</div></div>
 <div class="chart-scroll" id="chartScroll"><svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Visits by year chart"></svg></div>
 </section>
 <div class="two-col">
@@ -579,7 +579,7 @@ function render(){
  $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
  $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Collections explored';
  $('yearSelection').textContent=selectedYear===null?'All Years':String(selectedYear);
- $('allYears').setAttribute('aria-pressed',String(selectedYear===null));
+ $('snapshotPeriod').value=selectedYear===null?'lifetime':String(selectedYear);
  drawChart(counts);
  const progress=chosen.length?chosen.map(id=>{
    const c=collections.find(x=>x.id===id);if(!c)return '';
@@ -669,23 +669,19 @@ const grid=$('collectionChecks'),toggle=$('toggleCollections');
 toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show collections':'Hide collections';toggle.setAttribute('aria-expanded',String(!willHide))});
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
-$('allYears').addEventListener('click',()=>{selectedYear=null;render()});
+$('snapshotPeriod').addEventListener('change',()=>{selectedYear=$('snapshotPeriod').value==='lifetime'?null:Number($('snapshotPeriod').value);render()});
 window.addEventListener('resize',()=>drawChart(years.map(y=>visits.filter(v=>visitYear(v)===y&&selected().includes(items.find(i=>i.id===v.itemId)?.collectionId)).length)));
 (async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));const recordedYears=visits.map(visitYear).filter(y=>Number.isInteger(y)&&y>=1900&&y<=new Date().getFullYear());years=recordedYears.length?Array.from({length:new Date().getFullYear()-Math.min(...recordedYears)+1},(_,i)=>Math.min(...recordedYears)+i):[];buildCollectionFilters();initSnapshotPDF();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
 
 
 function initSnapshotPDF(){
- const p=$("snapshotPeriod"),b=$("snapshotBucket");
+ const p=$("snapshotPeriod");
  p.querySelectorAll("option:not([value='lifetime'])").forEach(o=>o.remove());
- b.querySelectorAll("option:not([value='all'])").forEach(o=>o.remove());
- const availableYears=[...new Set(visits.map(v=>{const y=Number(String(v.date||"").slice(0,4));return Number.isInteger(y)&&y>=1900&&y<=2200?y:null}).filter(Boolean))].sort((a,z)=>z-a);
+ const availableYears=[...new Set(visits.map(visitYear).filter(y=>y!==null))].sort((a,z)=>z-a);
  availableYears.forEach(y=>{const o=document.createElement("option");o.value=String(y);o.textContent=String(y);p.append(o)});
- collections.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;b.append(o)});
  $("createSnapshot").textContent="✦ Create Journey Snapshot";
  $("createSnapshot").addEventListener("click",()=>{
-  const bucket=b.value;
-  const ids=bucket==="all"?selected():[bucket];
-  const query=new URLSearchParams({period:p.value,buckets:ids.join(",")});
+  const query=new URLSearchParams({period:p.value,buckets:selected().join(",")});
   window.location.href="./journey-snapshot.html?"+query.toString();
  });
 }
