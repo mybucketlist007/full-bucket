@@ -1,3 +1,25 @@
+FULL BUCKET V1.45 — BACKUP COVERAGE & SITE HEALTH
+
+The complete JSON backup now includes flight logs and the six customizable
+dashboard progress-box selections, in addition to collections, items, visits,
+and My Plans. Restoring a newer backup restores all included sections.
+Older V1 backups remain supported; sections that are not present in an older
+backup are left unchanged.
+
+The service worker now limits cache cleanup to Full Bucket caches, avoids
+intercepting third-party requests, and no longer substitutes the Home page
+when an offline image, script, or other resource is missing. Core app assets
+needed for the opening screen and installed app icons are included in the
+offline cache.
+
+Map library versions are pinned. Unused preview/test pages were removed.
+A GitHub Actions health check now checks production-page JavaScript syntax,
+duplicate HTML IDs, local asset references, backup coverage, and offline
+cache safety on updates to the main branch.
+
+No existing travel records or user-created collections are intentionally
+changed by this maintenance update.
+
 FULL BUCKET V1.44 — CLEANER COLLECTIONS VIEW
 
 This release removes the Recent Visits section from the main screen to create a cleaner, more focused layout. Visit records remain available within each item’s collapsible visit history, and all visit dates, ratings, and notes are preserved. No stored personal data or database structure is changed.
