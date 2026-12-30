@@ -33,7 +33,7 @@ function loadPlans(){try{const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||'
 function savePlans(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(plans));return true}catch{$('dataNotice').textContent='Your browser could not save the plan changes. Check available browser storage.';return false}}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onupgradeneeded=()=>{r.transaction.abort();reject(new Error('Open Full Bucket first so its collections are available.'))}})}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onupgradeneeded=()=>{r.transaction.abort();reject(new Error('Open Full Bucket first so its buckets are available.'))}})}
 function readAll(db,store){return new Promise((resolve,reject)=>{const r=db.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function collectionName(id){return collections.find(c=>c.id===id)?.name||'Collection'}
 function stateMatch(item,state,abbr){
