@@ -670,7 +670,7 @@ function initSnapshotPDF(){
  });
 }
 function buildJourneySnapshot(period,bucketId){
- const chosen=new Set(selected());
+ const chosen=new Set(bucketId&&bucketId!=="all"?[bucketId]:selected());
  const selectedItems=items.filter(i=>chosen.has(i.collectionId));
  const itemMap=new Map(selectedItems.map(i=>[i.id,i]));
  const scoped=visits.filter(v=>itemMap.has(v.itemId)&&visitYear(v)!==null&&(period==="lifetime"||visitYear(v)===Number(period))).map(v=>({...v,item:itemMap.get(v.itemId)}));
