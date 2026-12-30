@@ -1092,7 +1092,7 @@ async function refreshAppCache(){
 }
 $('updateCatalogs').onclick=async()=>{
   closeMoreMenu();
-  if(!(await confirmAppAction('Refresh Default Buckets?')))return;
+  if(!(await confirmAppAction('Refresh Default Buckets?',{description:'This refreshes the built-in reference lists and adds available new places. Your personal buckets, visited checkboxes, visit history, ratings, and notes are not erased or changed.'})))return;
   const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Refreshing default buckets…';
   let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
   let updateSucceeded=false;
