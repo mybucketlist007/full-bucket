@@ -335,6 +335,94 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
  .art-milestones>div{font:8px Arial,sans-serif;padding:7px 0;border-bottom:1px solid #d9e0c7;line-height:1.2}
  .art-milestones b{color:#24603f;margin-right:5px}
 }
+
+/* Final alignment pass: preserve the approved artwork's original proportions and use its blank data areas. */
+@media print{
+ @page{size:letter portrait;margin:.12in}
+ #pdfSnapshot{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:10.76in!important;min-height:10.76in!important;
+  overflow:hidden!important;padding:0!important;background:#fff!important;
+ }
+ .journey-artwork-sheet{
+  position:relative!important;display:block!important;flex:0 0 auto!important;
+  width:100%!important;height:9.067in!important;max-height:9.067in!important;
+  overflow:hidden!important;background:#fff4dc!important;
+ }
+ .journey-artwork-bg{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:fill!important;z-index:0!important;
+ }
+ .art-ribbon-label{
+  left:22%!important;top:14.1%!important;width:56%!important;height:5.0%!important;
+  font:italic bold 15px Georgia!important;padding:0 8px!important;
+ }
+ .art-metrics{
+  left:2%!important;top:27.1%!important;width:96%!important;height:2.8%!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.1%!important;
+ }
+ .art-metric{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;padding:0 3px!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;
+ }
+ .art-metric b{
+  display:block!important;font:bold 20px Georgia!important;line-height:1!important;
+  color:#173f35!important;text-shadow:0 1px 0 #fff8e8!important;
+ }
+ .art-metric span{display:none!important}
+ .art-buckets{
+  left:3.9%!important;top:40.1%!important;width:28.8%!important;height:20.0%!important;
+  padding:0!important;background:transparent!important;justify-content:space-around!important;
+ }
+ .art-buckets>div{
+  background:transparent!important;border:0!important;padding:1px 3px!important;
+  line-height:1.2!important;font:7.5px Arial,sans-serif!important;
+ }
+ .art-ratings{
+  left:35.0%!important;top:42.3%!important;width:29.3%!important;height:16.5%!important;
+  background:transparent!important;gap:4px!important;padding:0!important;
+ }
+ .art-donut{width:45%!important;max-height:100%!important;aspect-ratio:1!important}
+ .art-donut:after{background:#fff6df!important}
+ .art-donut span{font:bold 14px Georgia!important}
+ .art-donut small{font:6px Georgia!important}
+ .art-rating-legend{font:6.5px Arial,sans-serif!important}
+ .art-rating-legend>div{padding:3px 0!important;gap:3px!important}
+ .art-rating-legend i{width:7px!important;height:7px!important}
+ .art-highlights{
+  left:67.5%!important;top:40.1%!important;width:29.0%!important;height:20.0%!important;
+  padding:4px 6px!important;background:transparent!important;
+ }
+ .art-highlights>div{padding:5px 1px!important;background:transparent!important}
+ .art-highlights section b{font:bold 7.5px Georgia!important}
+ .art-highlights small{font:6px Arial,sans-serif!important}
+ .art-highlights strong{font:bold 10px Georgia!important}
+ .art-year-heading{display:none!important}
+ .art-years{
+  left:3.6%!important;top:70.0%!important;width:59.4%!important;height:7.8%!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:1.5%!important;
+  background:transparent!important;padding:0!important;
+ }
+ .art-years>div{
+  min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;padding:2px!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+ }
+ .art-years b{font:bold 12px Georgia!important;color:#173f35!important}
+ .art-years span{font:7px Arial,sans-serif!important;color:#385642!important;margin-top:2px!important}
+ .art-states{
+  left:3.8%!important;top:80.0%!important;width:58.5%!important;height:4.0%!important;
+  gap:3px!important;padding:1px 2px!important;overflow:hidden!important;
+ }
+ .art-states span{font:bold 6.5px Arial,sans-serif!important;padding:2px 5px!important}
+ .art-milestones{
+  left:68.0%!important;top:73.0%!important;width:27.7%!important;height:12.0%!important;
+  padding:3px 6px!important;background:transparent!important;justify-content:flex-start!important;
+ }
+ .art-milestones>div{font:7.5px Arial,sans-serif!important;padding:5px 0!important;line-height:1.15!important}
+}
+
 </style>
 </head>
 <body>
