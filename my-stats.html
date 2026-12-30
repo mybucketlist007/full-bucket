@@ -16,7 +16,7 @@ main{max-width:1050px;margin:0 auto;padding:20px}.sample{display:inline-flex;ali
 .check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.check-option{display:flex;align-items:center;gap:8px;background:#f0f3ef;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;min-width:0}.check-option input{width:17px;height:17px;margin:0;accent-color:var(--green);flex:0 0 auto}.check-option span{overflow-wrap:anywhere}.collection-icon{width:25px;height:25px;flex:0 0 25px;color:var(--green);display:block}.collection-icon svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9bad9f #edf0eb;padding-bottom:4px}.chart{height:270px;display:block;max-width:none}.chart text{font-family:inherit;fill:#68766f;font-size:11px}.chart .gridline{stroke:#dce3dc;stroke-width:1}.chart .bar{fill:#6f9283}.chart .bar{cursor:pointer;transition:opacity .15s,fill .15s}.chart .bar:hover{opacity:.78}.chart .bar.selected{fill:var(--gold);stroke:var(--green);stroke-width:2}.chart .year-bar:focus{outline:none}.chart .year-bar:focus .bar{stroke:var(--green);stroke-width:3}.chart .year-label{font-weight:650;cursor:pointer}.chart .value{fill:#20312c;font-size:11px;font-weight:700}.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress-row{margin:16px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}.progress-label strong{color:var(--green)}.progress-label span{color:var(--muted);font-size:11px;white-space:nowrap}.track{height:8px;background:#e1e8e1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--green)}.fill.gold{background:var(--gold)}
-.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{background:#f1f4ef;border-radius:10px;text-align:center;padding:10px 4px}.rating-cell strong{display:block;font-size:21px;color:var(--green)}.rating-cell span{font-size:10px;color:var(--muted)}
+.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{appearance:none;width:100%;border:1px solid transparent;background:#f1f4ef;border-radius:10px;text-align:center;padding:10px 4px;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .15s}.rating-cell:hover{background:#e8eee7;transform:translateY(-1px)}.rating-cell[aria-pressed="true"]{background:#e7eddf;border:1px solid var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.rating-cell strong{display:block;font-size:21px;color:var(--green)}.rating-cell span{font-size:10px;color:var(--muted)}.rating-results{margin:0 0 16px;padding:12px;background:#f8f8f2;border:1px solid var(--line);border-radius:12px}.rating-results h3{font-size:14px;color:var(--green);margin:0 0 9px}.rating-results[hidden]{display:none}.rating-cell:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .places{display:grid;gap:8px}.place{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff}.place-name{font-size:13px;font-weight:650;color:var(--ink)}.place-meta{font-size:11px;color:var(--muted);margin-top:2px}.grade{flex:0 0 auto;min-width:34px;text-align:center;border-radius:8px;padding:6px 8px;background:#e4ebe5;color:var(--green);font-weight:800;font-size:13px}.grade.low{background:#f5e9e5;color:var(--red)}
 .milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.mile{min-width:0;min-height:112px}.mile span{font-size:10px;line-height:1.35;overflow-wrap:anywhere}.mile{background:#f1f4ef;border-radius:12px;padding:12px}.mile .symbol{font-size:22px;line-height:1.2}.mile strong{display:block;font-size:21px;color:var(--green);margin:5px 0 1px}.mile span{font-size:10px;color:var(--muted)}
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.event{border-left:3px solid var(--gold);padding:4px 8px 6px 11px}.event b{display:block;color:var(--green);font-size:16px}.event span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
@@ -540,6 +540,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <section class="panel">
 <div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected buckets.</div>
 <div class="rating-grid" id="ratingBreakdown"></div>
+<div class="rating-results" id="ratingResults" hidden aria-live="polite"></div>
 <div class="two-col">
 <div><h2 style="font-size:15px">Highest rated</h2><div class="places" id="highestRated"></div></div>
 <div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
@@ -552,7 +553,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 
 
 const DB_NAME='full-bucket-local',DB_VERSION=1;
-let collections=[],items=[],visits=[],selectedYear=null,years=[];
+let collections=[],items=[],visits=[],selectedYear=null,selectedRating=null,years=[];
 const gradeOrder={S:5,A:4,B:3,C:2,D:1};
 const $=id=>document.getElementById(id);
 function openDB(){return new Promise((ok,no)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);req.onupgradeneeded=()=>{req.transaction.abort();no(new Error('Full Bucket data is not initialized on this device. Open the main app first.'))}})}
@@ -614,9 +615,16 @@ function render(){
  });
  $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+escapeHTML(x[2])+'</span></div>').join('');
  const distribution=['S','A','B','C','D'].map(g=>[g,currentVisits.filter(v=>v.grade===g).length]);
- $('ratingBreakdown').innerHTML=distribution.map(x=>'<div class="rating-cell"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></div>').join('');
+ $('ratingBreakdown').innerHTML=distribution.map(x=>'<button type="button" class="rating-cell" data-grade="'+x[0]+'" aria-pressed="'+(selectedRating===x[0])+'" aria-label="Show '+x[1]+' '+x[0]+' rated visits"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></button>').join('');
+ $('ratingBreakdown').querySelectorAll('.rating-cell').forEach(button=>button.addEventListener('click',()=>{const grade=button.dataset.grade;selectedRating=selectedRating===grade?null:grade;render()}));
  const rated=currentVisits.filter(v=>gradeOrder[v.grade]!==undefined).map(v=>({...v,item:items.find(i=>i.id===v.itemId)})).filter(v=>v.item).sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date)));
  const makePlace=(v,low)=>{const c=collections.find(x=>x.id===v.item.collectionId);return '<div class="place"><div><div class="place-name">'+escapeHTML(v.item.name)+'</div><div class="place-meta">'+escapeHTML(c?.name||'')+' · '+escapeHTML(v.date)+'</div></div><span class="grade '+(low?'low':'')+'">'+v.grade+'</span></div>'};
+ const ratingResults=$('ratingResults');
+ if(selectedRating!==null){
+  const matches=rated.filter(v=>v.grade===selectedRating);
+  ratingResults.hidden=false;
+  ratingResults.innerHTML='<h3>'+selectedRating+'-rated places ('+matches.length+')</h3>'+(matches.length?'<div class="places">'+matches.map(v=>makePlace(v,false)).join('')+'</div>':'<div class="hint">No '+selectedRating+'-rated visits for this selection.</div>');
+ }else{ratingResults.hidden=true;ratingResults.innerHTML=''}
  const high=rated.length?rated.filter(v=>v.grade===rated[0].grade):[];
  const low=rated.length?rated.filter(v=>v.grade===rated[rated.length-1].grade):[];
  $('highestRated').innerHTML=high.length?high.map(v=>makePlace(v,false)).join(''):'<div class="hint">No rated visits for this selection.</div>';
