@@ -139,7 +139,7 @@ function put(s,o){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite
 function del(s,id){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite');t.objectStore(s).delete(id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 async function refresh(){[collections,items,visits]=await Promise.all([all('collections'),all('items'),all('visits')]);collections.sort((a,b)=>a.name.localeCompare(b.name));render()}
 async function migrateAirportCollectionName(){for(const c of collections){if(c.name.trim().toLowerCase()==='global airports'){c.name='Airports';await put('collections',c)}}}
-async function seed(){if(collections.length)return;for(const name of ['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List'])await put('collections',{id:uid(),name,createdAt:new Date().toISOString()});await refresh()}
+async function seed(){if(collections.length)return;for(const name of ['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List','UNESCO World Heritage Sites'])await put('collections',{id:uid(),name,createdAt:new Date().toISOString()});await refresh()}
 // Fixed, user-curated list. This is intentionally bundled and never fetched or auto-updated.
 const US_BUCKET_LIST_CATALOG=["Acadia Sunrise (ME)","Adirondack Park (NY)","Albuquerque Balloon Fiesta (NM)","Alcatraz Island (CA)","Amtrak Ride","Antelope Canyon (AZ)","Arches National Park (UT)","Art Institute of Chicago (IL)","Assateague Island (MD/VA)","Augusta Masters (GA)","Badlands National Park (SD)","Baseball Hall of Fame (NY)","Beartooth Highway (MT/WY)","Big Bend National Park (TX)","Big Sur (CA)","Biltmore Estate (NC)","Black Canyon of the Gunnison (CO)","Blue Ridge Parkway (VA/NC)","Bonneville Salt Flats (UT)","Broadway Show (NY)","Brooklyn Bridge Walk (NY)","Bryce Canyon National Park (UT)","Cadillac Ranch (TX)","Cahokia Mounds (IL)","Cannon Beach & Haystack Rock (OR)","Canyon de Chelly NM (AZ)","Canyonlands National Park (UT)","Cape Cod & Martha’s Vineyard (MA)","Capitol Reef National Park (UT)","Carlsbad Caverns (NM)","Castillo de San Marcos (FL)","Central Park (NY)","Channel Islands (CA)","Charleston Historic District (SC)","Chicago River Architecture Cruise (IL)","Chihuly Garden (WA)","Churchill Downs (KY)","City Museum (MO)","College Football Game in the South","Colonial Williamsburg (VA)","Crater Lake National Park (OR)","Crater of Diamonds Park (AR)","Craters of the Moon NM (ID)","Crazy Horse Memorial (SD)","Custer State Park (SD)","Daytona 500 (FL)","Dead Horse Point State Park (UT)","Death Valley Badwater Basin (CA)","Delicate Arch (UT)","Denali National Park (AK)","Devils Tower NM (WY)","Dig for Fossils","Disney World (FL)","Disneyland (CA)","Drive Badlands Loop (SD)","Dry Tortugas (FL)","Duquesne Incline (PA)","Everglades Airboat (FL)","Fallingwater (PA)","Fenway Park (MA)","Field of Dreams (IA)","Flume Gorge (NH)","Football Hall of Fame (OH)","Ford’s Theater (DC)","Fort Sumter NM(SC)","Freedom Trail (MA)","French Quarter (LA)","Garden of the Gods (CO)","Gateway Arch (MO)","Georgia Aquarium (GA)","Gettysburg (PA)","Glacier - Going to Sun (MT)","Glacier Bay Cruise (AK)","Goblin Valley State Park (UT)","Golden Gate Bridge (CA)","Graceland (TN)","Grand Canyon (AZ)","Grand Ole Opry & Ryman (TN)","Grand Teton National Park (WY)","Great Sand Dunes National Park (CO)","Great Smoky Mountains (TN/NC)","Griffith Observatory (CA)","Grizzly in the wild","Haleakalā National Park (HI)","Havasu Falls (AZ)","Hawaiʻi Volcanoes Lava Flow (HI)","Hearst Castle (CA)","Henry Ford Museum (MI)","Hollywood Sign (CA)","Horseshoe Bend (AZ)","Independence Hall Liberty Bell (PA)","Indianapolis 500 (IN)","Jackson Hole (WY)","Kansas City BBQ (MO)","Katmai Brooks Falls (AK)","Kenai Fjords (AK)","Kenai Fjords National Park (AK)","Kennedy Space Center (FL)","Kentucky Bourbon Trail (KY)","Lake Tahoe (CA/NV)","Lambeau Field (WI)","Letchworth State Park (NY)","Lincoln Memorial (DC)","Lorraine Motel (TN)","Mackinac Island (MI)","Madison Square Garden (NY)","Maine Lobster (ME)","Mall of America (MN)","Mammoth Hot Springs (WY)","Mardi Gras (LA)","Mark Twain House (CT)","Mendenhall Glacier (AK)","Mesa Verde National Park (CO)","Metropolitan Museum of Art (NY)","Million Dollar Highway (CO)","Mono Lake (CA)","Monterey Bay Aquarium (CA)","Monticello (VA)","Monument Valley (AZ)","Mount Rainier National Park (WA)","Mount Rushmore (SD)","Mount Vernon (VA)","Mt Washington Cog Railway (NH)","Muir Woods (CA)","Multnomah Falls (OR)","Na Pali Coast (HI)","Napa & Sonoma Valleys (CA)","National Cowboy/Western Museum (OK)","Natural Bridge State Resort Park (KY)","Niagara Falls Boat Ride (NY)","Northern Lights (AK)","Old Faithful (WY)","Old Town Santa Fe (NM)","Olympic National Park (WA)","Outer Banks (NC)","Highway to Key West (FL)","Pacific Coast Highway (WA/OR/CA)","Pan for Gold","Pearl Harbor (HI)","Petrified Forest National Park (AZ)","Philly Cheesesteak (PA)","Pike Place Market (WA)","Pike’s Peak (CO)","Redwood National Park (CA)","Road to Hana (HI)","Rock & Roll Hall of Fame (OH)","Rocky Mountain National Park (CO)","Route 66 (IL to CA)","Ruby Falls & Rock City (TN/GA)","Saguaro National Park (AZ)","Salem Witch Trials Sites (MA)","San Antonio Riverwalk (TX)","San Diego Zoo & Balboa Park (CA)","San Juan Islands (WA)","Santa Monica Pier (CA)","Savannah Historic District (GA)","Sedona Red Rocks (AZ)","Sept 11 Memorial (NY)","Sequoia National Park (CA)","Serpent Mound (OH)","Shoshone Falls (ID)","Silver Falls State Park (OR)","Sleeping Bear Dunes (MI)","Smithsonian Museums (DC)","Space Needle (WA)","Springfield Lincoln Sites (IL)","Statue of Liberty (NY)","Sun Studio (TN)","Taliesin West (AZ)","Taos Pueblo (NM)","Texas BBQ (TX)","The Alamo (TX)","The Bean in Millennium Park (IL)","The Getty Center (CA)","The Las Vegas Strip (NV)","The Wave at Coyote Buttes (AZ/UT)","Top of the Rock (NY)","Tour a Frank Lloyd Wright Home","Tour the White House (DC)","USS Constitution & Charlestown Navy Yard (MA)","USS Midway Museum (CA)","Valley of Fire State Park (NV)","Vietnam Memorial (DC)","Waimea Canyon (HI)","Wall Drug (SD)","Washington Monument (DC)","Watkins Glen State Park (NY)","Whale Watching (AK)","White Pass & Yukon Railway (AK)","White Sands National Park (NM)","Winchester Mystery House (CA)","Wright Brothers NM (NC)","Wrigley Field (IL)","Wynwood Walls (FL)","Yellowstone (WY)","Yosemite (CA)","Zion National Park (UT)"];
 async function ensureUSBucketListCatalog(){
@@ -170,6 +170,54 @@ async function ensureUSBucketListCatalog(){
   }
   return added;
 }
+
+async function ensureUNESCOWorldHeritageCatalog(){
+  const response=await fetch(UNESCO_CATALOG_URL,{cache:'no-store'});
+  if(!response.ok)throw new Error('The UNESCO World Heritage List could not be downloaded.');
+  const payload=await response.json();
+  const rows=Array.isArray(payload)?payload:(payload.results||payload.records||[]);
+  const records=rows.map(row=>row.fields||row).map(row=>({
+    id:String(row.id_no??row.id??'').trim(),
+    name:String(row.name_en??row.name??'').trim()
+  })).filter(row=>row.name);
+  // Reject incomplete responses rather than accidentally treating a partial
+  // download as the full reference catalog.
+  if(records.length<1000)throw new Error('The UNESCO download was incomplete ('+records.length+' records received).');
+  const matching=collections.filter(x=>x.name.trim().toLocaleLowerCase()==='unesco world heritage sites');
+  let bucket=matching[0];
+  if(!bucket){
+    bucket={id:uid(),name:'UNESCO World Heritage Sites',createdAt:new Date().toISOString()};
+    await put('collections',bucket);collections.push(bucket);
+  }
+  // Merge duplicate bucket containers without deleting any items or visits.
+  for(const duplicate of matching.slice(1)){
+    for(const item of items.filter(i=>i.collectionId===duplicate.id)){
+      item.collectionId=bucket.id;
+      await put('items',item);
+    }
+    await del('collections',duplicate.id);
+    collections=collections.filter(x=>x.id!==duplicate.id);
+  }
+  const existingById=new Map(items.filter(i=>i.collectionId===bucket.id&&i.unescoId).map(i=>[String(i.unescoId),i]));
+  const existingByName=new Map(items.filter(i=>i.collectionId===bucket.id).map(i=>[normalizeCatalogName(i.name),i]));
+  let added=0;
+  for(const record of records){
+    if(record.id&&existingById.has(record.id))continue;
+    const named=existingByName.get(normalizeCatalogName(record.name));
+    if(named){
+      if(record.id&&!named.unescoId){named.unescoId=record.id;named.catalog='unesco-world-heritage';await put('items',named);existingById.set(record.id,named);}
+      continue;
+    }
+    const item={id:uid(),collectionId:bucket.id,name:record.name,visited:false,createdAt:new Date().toISOString(),catalog:'unesco-world-heritage'};
+    if(record.id)item.unescoId=record.id;
+    await put('items',item);items.push(item);
+    existingByName.set(normalizeCatalogName(record.name),item);
+    if(record.id)existingById.set(record.id,item);
+    added++;
+  }
+  return {added,total:records.length};
+}
+
 const NATIONAL_PARK_CATALOG = [["Acadia National Park","Maine"],["Arches National Park","Utah"],["Badlands National Park","South Dakota"],["Big Bend National Park","Texas"],["Biscayne National Park","Florida"],["Black Canyon of the Gunnison National Park","Colorado"],["Bryce Canyon National Park","Utah"],["Canyonlands National Park","Utah"],["Capitol Reef National Park","Utah"],["Carlsbad Caverns National Park","New Mexico"],["Channel Islands National Park","California"],["Chiricahua National Park","Arizona"],["Congaree National Park","South Carolina"],["Crater Lake National Park","Oregon"],["Cuyahoga Valley National Park","Ohio"],["Death Valley National Park","California and Nevada"],["Denali National Park","Alaska"],["Dry Tortugas National Park","Florida"],["Everglades National Park","Florida"],["Gates of the Arctic National Park","Alaska"],["Gateway Arch National Park","Missouri and Illinois"],["Glacier Bay National Park","Alaska"],["Glacier National Park","Montana"],["Grand Canyon National Park","Arizona"],["Grand Teton National Park","Wyoming"],["Great Basin National Park","Nevada"],["Great Sand Dunes National Park","Colorado"],["Great Smoky Mountains National Park","North Carolina and Tennessee"],["Guadalupe Mountains National Park","Texas"],["Haleakalā National Park","Hawaii"],["Hawai'i Volcanoes National Park","Hawaii"],["Hot Springs National Park","Arkansas"],["Indiana Dunes National Park","Indiana"],["Isle Royale National Park","Michigan"],["Joshua Tree National Park","California"],["Katmai National Park","Alaska"],["Kenai Fjords National Park","Alaska"],["Kings Canyon National Park","California"],["Kobuk Valley National Park","Alaska"],["Lake Clark National Park","Alaska"],["Lassen Volcanic National Park","California"],["Mammoth Cave National Park","Kentucky"],["Mesa Verde National Park","Colorado"],["Mount Rainier National Park","Washington"],["National Park of American Samoa","American Samoa"],["New River Gorge National Park and Preserve","West Virginia"],["North Cascades National Park","Washington"],["Olympic National Park","Washington"],["Petrified Forest National Park","Arizona"],["Pinnacles National Park","California"],["Redwood National Park","California"],["Rocky Mountain National Park","Colorado"],["Saguaro National Park","Arizona"],["Sequoia National Park","California"],["Shenandoah National Park","Virginia"],["Theodore Roosevelt National Park","North Dakota"],["Virgin Islands National Park","Virgin Islands"],["Voyageurs National Park","Minnesota"],["White Sands National Park","New Mexico"],["Wind Cave National Park","South Dakota"],["Wrangell-St. Elias National Park","Alaska"],["Yellowstone National Park","Idaho, Montana, and Wyoming"],["Yosemite National Park","California"],["Zion National Park","Utah"]];
 async function ensureNationalParkCatalog(){
   const c=collections.find(x=>x.name.trim().toLowerCase()==='u.s. national parks');
@@ -974,6 +1022,7 @@ function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.p
 // Other online-backed collections can be registered here as their sources are added.
 const NPS_CATALOG_URL='https://raw.githubusercontent.com/kirkwood-justin/park-atlas-data/main/parks.csv';
 const AIRPORT_CATALOG_URL='https://davidmegginson.github.io/ourairports-data/airports.csv';
+const UNESCO_CATALOG_URL='https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC';
 function catalogStamp(){try{return localStorage.getItem(CATALOG_UPDATED_KEY)||''}catch{return ''}}
 function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Default buckets last refreshed: ${new Date(v).toLocaleDateString()} - Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.`:'Default buckets have not been refreshed yet. Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.'}
 async function mergeDuplicateNationalParkItems(parksCollection){
@@ -1128,6 +1177,9 @@ $('updateCatalogs').onclick=async()=>{
     monumentsAdded=await ensureGlobalMonumentCatalog();
     continentsAdded=await ensureContinentCatalog();
     zoosAdded=await ensureAzaInstitutionCatalog();
+    let unescoAdded=0,unescoWarning='';
+    try{const unescoResult=await ensureUNESCOWorldHeritageCatalog();unescoAdded=unescoResult.added;}
+    catch(unescoErr){unescoWarning=' UNESCO sites could not be refreshed: '+unescoErr.message;}
     const stadiumResult=await ensureProStadiumCatalog();stadiumsAdded=stadiumResult.added;stadiumsUpdated=stadiumResult.updated;
     const response=await fetch(NPS_CATALOG_URL,{cache:'no-store'});
     if(!response.ok)throw new Error('The NPS catalog download could not be reached.');
@@ -1155,6 +1207,7 @@ $('updateCatalogs').onclick=async()=>{
   finally{
     btn.disabled=false;btn.textContent='↻ Refresh Default Buckets';
     if(updateSucceeded){
+      if(unescoWarning)alert('Other default buckets were refreshed, but'+unescoWarning+' Try again later.');
       await refreshAppCache();
       const refreshedUrl=new URL(location.href);
       refreshedUrl.searchParams.set('refresh',String(Date.now()));
