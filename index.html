@@ -140,7 +140,7 @@ function put(s,o){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite
 function del(s,id){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite');t.objectStore(s).delete(id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 async function refresh(){[collections,items,visits]=await Promise.all([all('collections'),all('items'),all('visits')]);collections.sort((a,b)=>a.name.localeCompare(b.name));render()}
 async function migrateAirportCollectionName(){for(const c of collections){if(c.name.trim().toLowerCase()==='global airports'){c.name='Airports';await put('collections',c)}}}
-async function seed(){const defaults=['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List','UNESCO World Heritage Sites'];const existing=new Set(collections.map(c=>c.name.trim().toLocaleLowerCase()));for(const name of defaults){const key=name.toLocaleLowerCase();if(existing.has(key))continue;await put('collections',{id:uid(),name,createdAt:new Date().toISOString()});existing.add(key)}await refresh()}
+async function seed(){const defaults=['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','U.S. State Parks','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List','UNESCO World Heritage Sites'];const existing=new Set(collections.map(c=>c.name.trim().toLocaleLowerCase()));for(const name of defaults){const key=name.toLocaleLowerCase();if(existing.has(key))continue;await put('collections',{id:uid(),name,createdAt:new Date().toISOString()});existing.add(key)}await refresh()}
 // Fixed, user-curated list. This is intentionally bundled and never fetched or auto-updated.
 const US_BUCKET_LIST_CATALOG=["Acadia Sunrise (ME)","Adirondack Park (NY)","Albuquerque Balloon Fiesta (NM)","Alcatraz Island (CA)","Amtrak Ride","Antelope Canyon (AZ)","Arches National Park (UT)","Art Institute of Chicago (IL)","Assateague Island (MD/VA)","Augusta Masters (GA)","Badlands National Park (SD)","Baseball Hall of Fame (NY)","Beartooth Highway (MT/WY)","Big Bend National Park (TX)","Big Sur (CA)","Biltmore Estate (NC)","Black Canyon of the Gunnison (CO)","Blue Ridge Parkway (VA/NC)","Bonneville Salt Flats (UT)","Broadway Show (NY)","Brooklyn Bridge Walk (NY)","Bryce Canyon National Park (UT)","Cadillac Ranch (TX)","Cahokia Mounds (IL)","Cannon Beach & Haystack Rock (OR)","Canyon de Chelly NM (AZ)","Canyonlands National Park (UT)","Cape Cod & Martha’s Vineyard (MA)","Capitol Reef National Park (UT)","Carlsbad Caverns (NM)","Castillo de San Marcos (FL)","Central Park (NY)","Channel Islands (CA)","Charleston Historic District (SC)","Chicago River Architecture Cruise (IL)","Chihuly Garden (WA)","Churchill Downs (KY)","City Museum (MO)","College Football Game in the South","Colonial Williamsburg (VA)","Crater Lake National Park (OR)","Crater of Diamonds Park (AR)","Craters of the Moon NM (ID)","Crazy Horse Memorial (SD)","Custer State Park (SD)","Daytona 500 (FL)","Dead Horse Point State Park (UT)","Death Valley Badwater Basin (CA)","Delicate Arch (UT)","Denali National Park (AK)","Devils Tower NM (WY)","Dig for Fossils","Disney World (FL)","Disneyland (CA)","Drive Badlands Loop (SD)","Dry Tortugas (FL)","Duquesne Incline (PA)","Everglades Airboat (FL)","Fallingwater (PA)","Fenway Park (MA)","Field of Dreams (IA)","Flume Gorge (NH)","Football Hall of Fame (OH)","Ford’s Theater (DC)","Fort Sumter NM(SC)","Freedom Trail (MA)","French Quarter (LA)","Garden of the Gods (CO)","Gateway Arch (MO)","Georgia Aquarium (GA)","Gettysburg (PA)","Glacier - Going to Sun (MT)","Glacier Bay Cruise (AK)","Goblin Valley State Park (UT)","Golden Gate Bridge (CA)","Graceland (TN)","Grand Canyon (AZ)","Grand Ole Opry & Ryman (TN)","Grand Teton National Park (WY)","Great Sand Dunes National Park (CO)","Great Smoky Mountains (TN/NC)","Griffith Observatory (CA)","Grizzly in the wild","Haleakalā National Park (HI)","Havasu Falls (AZ)","Hawaiʻi Volcanoes Lava Flow (HI)","Hearst Castle (CA)","Henry Ford Museum (MI)","Hollywood Sign (CA)","Horseshoe Bend (AZ)","Independence Hall Liberty Bell (PA)","Indianapolis 500 (IN)","Jackson Hole (WY)","Kansas City BBQ (MO)","Katmai Brooks Falls (AK)","Kenai Fjords (AK)","Kenai Fjords National Park (AK)","Kennedy Space Center (FL)","Kentucky Bourbon Trail (KY)","Lake Tahoe (CA/NV)","Lambeau Field (WI)","Letchworth State Park (NY)","Lincoln Memorial (DC)","Lorraine Motel (TN)","Mackinac Island (MI)","Madison Square Garden (NY)","Maine Lobster (ME)","Mall of America (MN)","Mammoth Hot Springs (WY)","Mardi Gras (LA)","Mark Twain House (CT)","Mendenhall Glacier (AK)","Mesa Verde National Park (CO)","Metropolitan Museum of Art (NY)","Million Dollar Highway (CO)","Mono Lake (CA)","Monterey Bay Aquarium (CA)","Monticello (VA)","Monument Valley (AZ)","Mount Rainier National Park (WA)","Mount Rushmore (SD)","Mount Vernon (VA)","Mt Washington Cog Railway (NH)","Muir Woods (CA)","Multnomah Falls (OR)","Na Pali Coast (HI)","Napa & Sonoma Valleys (CA)","National Cowboy/Western Museum (OK)","Natural Bridge State Resort Park (KY)","Niagara Falls Boat Ride (NY)","Northern Lights (AK)","Old Faithful (WY)","Old Town Santa Fe (NM)","Olympic National Park (WA)","Outer Banks (NC)","Highway to Key West (FL)","Pacific Coast Highway (WA/OR/CA)","Pan for Gold","Pearl Harbor (HI)","Petrified Forest National Park (AZ)","Philly Cheesesteak (PA)","Pike Place Market (WA)","Pike’s Peak (CO)","Redwood National Park (CA)","Road to Hana (HI)","Rock & Roll Hall of Fame (OH)","Rocky Mountain National Park (CO)","Route 66 (IL to CA)","Ruby Falls & Rock City (TN/GA)","Saguaro National Park (AZ)","Salem Witch Trials Sites (MA)","San Antonio Riverwalk (TX)","San Diego Zoo & Balboa Park (CA)","San Juan Islands (WA)","Santa Monica Pier (CA)","Savannah Historic District (GA)","Sedona Red Rocks (AZ)","Sept 11 Memorial (NY)","Sequoia National Park (CA)","Serpent Mound (OH)","Shoshone Falls (ID)","Silver Falls State Park (OR)","Sleeping Bear Dunes (MI)","Smithsonian Museums (DC)","Space Needle (WA)","Springfield Lincoln Sites (IL)","Statue of Liberty (NY)","Sun Studio (TN)","Taliesin West (AZ)","Taos Pueblo (NM)","Texas BBQ (TX)","The Alamo (TX)","The Bean in Millennium Park (IL)","The Getty Center (CA)","The Las Vegas Strip (NV)","The Wave at Coyote Buttes (AZ/UT)","Top of the Rock (NY)","Tour a Frank Lloyd Wright Home","Tour the White House (DC)","USS Constitution & Charlestown Navy Yard (MA)","USS Midway Museum (CA)","Valley of Fire State Park (NV)","Vietnam Memorial (DC)","Waimea Canyon (HI)","Wall Drug (SD)","Washington Monument (DC)","Watkins Glen State Park (NY)","Whale Watching (AK)","White Pass & Yukon Railway (AK)","White Sands National Park (NM)","Winchester Mystery House (CA)","Wright Brothers NM (NC)","Wrigley Field (IL)","Wynwood Walls (FL)","Yellowstone (WY)","Yosemite (CA)","Zion National Park (UT)"];
 async function ensureUSBucketListCatalog(){
@@ -320,6 +320,63 @@ async function ensureUSStateCatalog(){
   return added;
 }
 
+
+// Fixed Top 100 U.S. State Parks list from Bigroads. Bundled locally; not auto-updated.
+const US_STATE_PARK_CATALOG = [
+  ['Gulf State Park','Alabama'],
+  ['Chugach State Park','Alaska'],
+  ['Kartschner Caverns State Park','Arizona'],['Lost Dutchman State Park','Arizona'],['Slide Rock State Park','Arizona'],['Yuma Territorial Prison State Historic Park','Arizona'],
+  ['Mount Magazine State Park','Arkansas'],['Petit Jean State Park','Arkansas'],
+  ['Anza-Borrego Desert State Park','California'],['Bodie State Historic Park','California'],['Crystal Cove State Park','California'],['Emerald Bay State Park','California'],['Humboldt Redwoods State Park','California'],['Jedediah Smith Redwoods State Park','California'],['Julia Pfeiffer Burns State Park','California'],['McArthur-Burney Falls Memorial State Park','California'],['Montana de Oro State Park','California'],['Mount San Jacinto State Park','California'],['Point Lobos State Reserve','California'],['Prairie Creek Redwoods State Park','California'],
+  ['Cape Henlopen State Park','Delaware'],
+  ['Bill Baggs Cape Florida State Park','Florida'],['Blue Spring State Park','Florida'],['Edward Ball Wakulla Springs State Park','Florida'],['Ellie Schiller Homosassa Springs Wildlife State Park','Florida'],['Henderson Beach State Park','Florida'],['John Pennekamp Coral Reef State Park','Florida'],['Lovers Key State Park','Florida'],['Silver Springs State Park','Florida'],['St. Andrews State Park','Florida'],['Stump Pass Beach State Park','Florida'],
+  ['Amicalola Falls State Park','Georgia'],['Tallulah Gorge State Park','Georgia'],
+  ['Akaka Falls State Park','Hawaii'],['Nāpali Coast State Wilderness Park','Hawaii'],['Wai\'anapanapa State Park','Hawaii'],['Waimea Canyon State Park','Hawaii'],
+  ['Giant City State Park','Illinois'],['Matthiessen State Park','Illinois'],['Starved Rock State Park','Illinois'],
+  ['Brown County State Park','Indiana'],['Indiana Dunes State Park','Indiana'],
+  ['Carter Caves State Resort Park','Kentucky'],['Cumberland Falls State Resort Park','Kentucky'],['Natural Bridge State Resort Park','Kentucky'],
+  ['Baxter State Park','Maine'],
+  ['Mount Greylock State Reservation','Massachusetts'],
+  ['Ludington State Park','Michigan'],['Mackinac Island State Park','Michigan'],['Porcupine Mountains Wilderness State Park','Michigan'],['Tahquamenon Falls State Park','Michigan'],
+  ['Gooseberry Falls State Park','Minnesota'],
+  ['Elephant Rocks State Park','Missouri'],
+  ['Makoshika State Park','Montana'],
+  ['Fort Robinson State Park','Nebraska'],
+  ['Cathedral Gorge State Park','Nevada'],['Valley of Fire State Park','Nevada'],
+  ['Crawford Notch State Park','New Hampshire'],['Franconia Notch State Park','New Hampshire'],['Monadnock State Park','New Hampshire'],['Mount Washington State Park','New Hampshire'],
+  ['Liberty State Park','New Jersey'],
+  ['Adirondack Park','New York'],['Buttermilk Falls State Park','New York'],['Letchworth State Park','New York'],['Minnewaska State Park Preserve','New York'],['Niagara Falls State Park','New York'],['Robert Treman State Park','New York'],['Taughannock Falls State Park','New York'],['Watkins Glen State Park','New York'],
+  ['Chimney Rock State Park','North Carolina'],['DuPont State Recreational Forest','North Carolina'],['Fort Macon State Park','North Carolina'],['Grandfather Mountain State Park','North Carolina'],
+  ['Hocking Hills State Park','Ohio'],
+  ['Ecola State Park','Oregon'],['Samuel H. Boardman State Scenic Corridor','Oregon'],['Silver Falls State Park','Oregon'],['Smith Rock State Park','Oregon'],
+  ['Ohiopyle State Park','Pennsylvania'],['Ricketts Glen State Park','Pennsylvania'],
+  ['Huntington Beach State Park','South Carolina'],
+  ['Custer State Park','South Dakota'],
+  ['Burgess Falls','Tennessee'],['Cummins Falls State Park','Tennessee'],['Fall Creek Falls State Park','Tennessee'],
+  ['Big Bend Ranch State Park','Texas'],['Caddo Lake State Park','Texas'],['Palo Duro Canyon State Park','Texas'],
+  ['Dead Horse Point State Park','Utah'],['Goblin Valley State Park','Utah'],['Snow Canyon State Park','Utah'],
+  ['First Landing State Park','Virginia'],['Grayson Highlands State Park','Virginia'],['Natural Bridge State Park','Virginia'],
+  ['Cape Disappointment State Park','Washington'],['Deception Pass State Park','Washington'],['Fort Worden State Park','Washington'],['Palouse Falls State Park','Washington'],
+  ['Devil\'s Lake State Park','Wisconsin']
+];
+async function ensureUSStateParkCatalog(){
+  let c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. state parks');
+  if(!c){c={id:uid(),name:'U.S. State Parks',createdAt:new Date().toISOString()};await put('collections',c);collections.push(c);}
+  const parkItems=items.filter(i=>i.collectionId===c.id);
+  const existing=new Set(parkItems.map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const [name,state] of US_STATE_PARK_CATALOG){
+    const key=normalizeCatalogName(name);
+    const match=parkItems.find(i=>normalizeCatalogName(i.name)===key);
+    if(match){
+      if(match.catalog==='us-state-park'&&match.catalogLocation!==state){match.catalogLocation=state;await put('items',match);}
+      continue;
+    }
+    const item={id:uid(),collectionId:c.id,name,catalogLocation:state,visited:false,createdAt:new Date().toISOString(),catalog:'us-state-park'};
+    await put('items',item);items.push(item);parkItems.push(item);existing.add(key);added++;
+  }
+  return added;
+}
 
 // U.S. state capitals, with postal abbreviations in the optional notes field.
 const US_STATE_CAPITAL_CATALOG = [
@@ -1074,7 +1131,7 @@ const UNESCO_CATALOG_URL='https://data.unesco.org/api/explore/v2.1/catalog/datas
 function defaultBucketDataLooksIncomplete(){
   const minimums=[
     ['U.S. National Parks',60],['Other NPS Sites',200],['U.S. States',51],
-    ['Canadian Provinces & Territories',13],['U.S. State Capitals',50],
+    ['Canadian Provinces & Territories',13],['U.S. State Capitals',50],['U.S. State Parks',100],
     ['Countries',190],['Global Monuments',100],['Ballparks & Arenas',80],
     ['Airports',500],['Continents',7],['U.S. Territories',5],
     ['Zoos and Aquariums',100],['U.S. Bucket List',100],['UNESCO World Heritage Sites',100]
@@ -1241,7 +1298,7 @@ $('updateCatalogs').onclick=async()=>{
   closeMoreMenu();
   if(skipNextCatalogConfirm){skipNextCatalogConfirm=false;}else if(!(await confirmAppAction('Refresh Default Buckets?',{description:'This refreshes the built-in reference lists and adds available new places. Your personal buckets, visited checkboxes, visit history, ratings, and notes are not erased or changed.'})))return;
   const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Refreshing default buckets…';
-  let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
+  let statesAdded=0,territoriesAdded=0,capitalsAdded=0,stateParksAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
   let updateSucceeded=false,unescoWarning='';
   try{
     // Repair any missing built-in bucket containers before refreshing their catalogs.
@@ -1254,6 +1311,7 @@ $('updateCatalogs').onclick=async()=>{
     statesAdded=await ensureUSStateCatalog();
     territoriesAdded=await ensureUSTerritoryCatalog();
     capitalsAdded=await ensureStateCapitalCollection();
+     stateParksAdded=await ensureUSStateParkCatalog();
     canadaAdded=await ensureCanadaRegionCatalog();
     countriesAdded=await ensureCountryCatalog();
     monumentsAdded=await ensureGlobalMonumentCatalog();
@@ -1341,7 +1399,7 @@ $('csvFile').onchange=async e=>{
   }catch(err){alert('CSV import failed: '+err.message)}
   finally{e.target.value=''}
 };
-(async()=>{try{db=await openDB();await refresh();await seed();await refresh();await migrateAirportCollectionName();await refresh();await ensureNationalParkCatalog();await ensureUSBucketListCatalog();await refresh();setTimeout(offerDefaultBucketRecovery,500);selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
+(async()=>{try{db=await openDB();await refresh();await seed();await refresh();await migrateAirportCollectionName();await refresh();await ensureNationalParkCatalog();await ensureUSBucketListCatalog();await ensureUSStateParkCatalog();await refresh();setTimeout(offerDefaultBucketRecovery,500);selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
 
 </script>
 
