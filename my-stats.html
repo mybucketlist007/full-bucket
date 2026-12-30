@@ -30,7 +30,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 <main>
 
 <section class="panel">
-<div class="filter-head"><div><h2>Choose which collections count</h2><div class="hint">Check the collections you want included in your journey statistics.</div></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show collections</button><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></div></div>
+<div class="filter-head"><div><h2>Choose which buckets count</h2><div class="hint">Check the buckets you want included in your journey statistics.</div></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></div></div>
 <div class="check-grid" id="collectionChecks" hidden>
 <label class="check-option"><input type="checkbox" value="parks" checked><span>U.S. National Parks</span></label>
 <label class="check-option"><input type="checkbox" value="states" checked><span>US States</span></label>
@@ -47,16 +47,16 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 <div class="stat"><strong id="topYear">2025</strong><span id="thirdLabel">Biggest exploring year</span></div>
 </section>
 <section class="panel">
-<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected collections, including repeat visits.</div></div><div class="filter-actions"><button type="button" id="allYears" aria-pressed="true">All Years</button><span class="legend" id="yearSelection" style="align-self:center;padding:5px 4px">All Years</span></div></div>
+<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected buckets, including repeat visits.</div></div><div class="filter-actions"><button type="button" id="allYears" aria-pressed="true">All Years</button><span class="legend" id="yearSelection" style="align-self:center;padding:5px 4px">All Years</span></div></div>
 <svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Sample visits by year chart"></svg>
 <div class="chart-note">Select a year to filter every statistic on this page. Your records stay on this device.</div>
 </section>
 <div class="two-col">
-<section class="panel"><div class="eyebrow">Your collection progress</div><h2>Places Explored</h2><div class="hint">Progress updates as you change your collection selections.</div><div id="progressList"></div></section>
-<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Destinations visited in your selected collections and year.</div><div class="milestones" id="milestones"></div></section>
+<section class="panel"><div class="eyebrow">Your bucket progress</div><h2>Places Explored</h2><div class="hint">Progress updates as you change your bucket selections.</div><div id="progressList"></div></section>
+<section class="panel"><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2><div class="hint">Destinations visited in your selected buckets and year.</div><div class="milestones" id="milestones"></div></section>
 </div>
 <section class="panel">
-<div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected collections.</div>
+<div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected buckets.</div>
 <div class="rating-grid" id="ratingBreakdown"></div>
 <div class="two-col">
 <div><h2 style="font-size:15px">Highest rated</h2><div class="places" id="highestRated"></div></div>
@@ -93,7 +93,7 @@ function render(){
  $('topYear').textContent=selectedYear===null?peak.year:activeCollections;
  $('totalLabel').textContent=selectedYear===null?'Total recorded visits':'Visits in '+selectedYear;
  $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
- $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Collections explored';
+ $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Buckets explored';
  $('yearSelection').textContent=selectedYear===null?'All Years':String(selectedYear);
  $('allYears').setAttribute('aria-pressed',String(selectedYear===null));
  drawChart(counts);
@@ -105,7 +105,7 @@ function render(){
    const pct=ownItems.length?Math.round(uniqueVisited/ownItems.length*100):0;
    const value=selectedYear===null?uniqueVisited+' of '+ownItems.length+' · '+pct+'%':uniqueVisited+' destinations · '+ownVisits.length+' visits';
    return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill '+(c.name.toLowerCase().includes('national parks')?'gold':'')+'" style="width:'+pct+'%"></div></div></div>';
- }).join(''):'<div class="hint">Select at least one collection to see progress.</div>';
+ }).join(''):'<div class="hint">Select at least one bucket to see progress.</div>';
  $('progressList').innerHTML=progress;
  const permanentCollections=[
   ['U.S. National Parks','🏞️'],
@@ -140,8 +140,8 @@ function render(){
  $('lowestRated').innerHTML=low.length?low.map(v=>makePlace(v,true)).join(''):'<div class="hint">No rated visits for this selection.</div>';
  const sortedAll=[...filteredVisits].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const highlights=$('journeyHighlights');
- if(!sortedAll.length){highlights.innerHTML='<div class="hint">No dated visits yet for these collections.</div>'}
- else if(selectedYear!==null){highlights.innerHTML=makeEvent(selectedYear,total+' recorded visits across '+activeCollections+' collections')+makeEvent(unique,'Unique destinations visited')+makeEvent(rated.length,rated.length+' visits with ratings')}
+ if(!sortedAll.length){highlights.innerHTML='<div class="hint">No dated visits yet for these buckets.</div>'}
+ else if(selectedYear!==null){highlights.innerHTML=makeEvent(selectedYear,total+' recorded visits across '+activeCollections+' buckets')+makeEvent(unique,'Unique destinations visited')+makeEvent(rated.length,rated.length+' visits with ratings')}
  else{
    const first=sortedAll[0],firstItem=items.find(i=>i.id===first.itemId);
    const firstDate=first.date;
@@ -167,7 +167,7 @@ function buildCollectionFilters(){
  collections.forEach(c=>{const label=document.createElement('label');label.className='check-option';const input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=true;input.addEventListener('change',render);const span=document.createElement('span');span.textContent=c.name;label.append(input,span);grid.append(label)});
 }
 const grid=$('collectionChecks'),toggle=$('toggleCollections');
-toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show collections':'Hide collections';toggle.setAttribute('aria-expanded',String(!willHide))});
+toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show buckets':'Hide buckets';toggle.setAttribute('aria-expanded',String(!willHide))});
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
 $('allYears').addEventListener('click',()=>{selectedYear=null;render()});
