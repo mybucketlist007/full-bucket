@@ -292,6 +292,49 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 .snapshot-button:hover{background:#245747;transform:translateY(-1px)}
 @media(max-width:620px){.snapshot-fields{align-items:stretch}.snapshot-fields select,.snapshot-button{flex:1 1 100%;width:100%}}
 
+
+/* Approved full-page Journey Snapshot artwork with live data overlays */
+@media print{
+ @page{size:letter portrait;margin:.12in}
+ #pdfSnapshot{display:block!important;width:100%!important;height:10.76in!important;overflow:hidden!important;border:0!important;background:#fff4dc!important}
+ .journey-artwork-sheet{position:relative!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#fff4dc!important;font-family:Georgia,serif!important;color:#173f35!important}
+ .journey-artwork-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:0!important}
+ .art-ribbon-label{position:absolute;z-index:2;left:22%;top:14.0%;width:56%;height:5.1%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;background:linear-gradient(180deg,#1c6044,#123d2e);border:2px solid #d4ad52;border-radius:45% 45% 9px 9px / 35% 35% 9px 9px;color:#fff5dc;font:bold italic 15px Georgia;text-shadow:0 1px #102c22}
+ .art-metrics{position:absolute;z-index:2;left:2%;top:27.0%;width:96%;height:5.4%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1%}
+ .art-metric{background:linear-gradient(145deg,#fffaf0,#f3e3bd);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:7px;padding:2px 4px;overflow:hidden}
+ .art-metric b{font:bold 19px Georgia;color:#173f35;line-height:1.05}
+ .art-metric span{font:bold 8px Georgia;color:#26352e;margin-top:2px}
+ .art-buckets{position:absolute;z-index:2;left:3.9%;top:40.1%;width:28.8%;height:20.0%;display:flex;flex-direction:column;justify-content:space-around;font:8px Arial,sans-serif;color:#26352e}
+ .art-buckets>div{display:flex;justify-content:space-between;gap:5px;padding:2px 3px;background:#fff7e5e8;border-bottom:1px solid #d6b65e;line-height:1.25}
+ .art-buckets>div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .art-buckets>div b{color:#173f35;font-weight:700}
+ .art-ratings{position:absolute;z-index:2;left:35.0%;top:42.3%;width:29.3%;height:16.5%;display:flex;align-items:center;justify-content:space-around;gap:5px;background:#fff6df}
+ .art-donut{width:37%;aspect-ratio:1;border-radius:50%;position:relative;flex:0 0 auto}
+ .art-donut:after{content:"";position:absolute;inset:26%;border-radius:50%;background:#fff6df}
+ .art-donut span{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:bold 16px Georgia;color:#173f35}
+ .art-rating-legend{flex:1;min-width:0;font:7px Arial,sans-serif}
+ .art-rating-legend>div{display:flex;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid #e4d4ad}
+ .art-rating-legend i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+ .art-rating-legend span{flex:1}
+ .art-rating-legend b{color:#173f35}
+ .art-highlights{position:absolute;z-index:2;left:67.5%;top:40.0%;width:29.0%;height:20.3%;display:flex;flex-direction:column;justify-content:flex-start;padding:5px 7px;background:#fff8e8ef;overflow:hidden}
+ .art-highlights>div{display:flex;align-items:center;gap:5px;padding:7px 1px;border-bottom:1px solid #e5d7b8;min-height:0}
+ .art-highlights>div>span{font-size:14px;color:#c49a42}
+ .art-highlights section{min-width:0;flex:1}
+ .art-highlights section b{display:block;font:bold 8px Georgia;line-height:1.15;overflow-wrap:anywhere}
+ .art-highlights small{display:block;font:italic 6px Georgia;color:#68766f;margin-top:2px}
+ .art-highlights strong{font:bold 11px Georgia;color:#173f35}
+ .art-year-heading{position:absolute;z-index:2;left:72%;top:35.4%;width:23%;height:3.2%;display:flex;align-items:center;justify-content:center;background:#174a35;color:#fff8e8;font:bold italic 10px Georgia;text-align:center}
+ .art-years{position:absolute;z-index:2;left:3.6%;top:67.7%;width:59.4%;height:6.3%;display:grid;grid-template-columns:repeat(5,1fr);gap:1.5%}
+ .art-years>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#fff5d9,#e9d49a);border:1px solid #d5b35e;border-radius:7px;color:#173f35;padding:2px;overflow:hidden}
+ .art-years b{font:bold 12px Georgia}
+ .art-years span{font:7px Arial,sans-serif;margin-top:3px}
+ .art-states{position:absolute;z-index:2;left:3.8%;top:78.1%;width:58.5%;height:5.8%;display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:4px;padding:2px 3px;overflow:hidden}
+ .art-states span{background:#fff2d1;border:1px solid #d7b66b;color:#214c38;border-radius:20px;padding:3px 7px;font:bold 7px Arial;white-space:nowrap}
+ .art-milestones{position:absolute;z-index:2;left:68.0%;top:68.4%;width:27.7%;height:15.6%;display:flex;flex-direction:column;justify-content:flex-start;padding:5px 7px;background:#edf0d8ed;overflow:hidden}
+ .art-milestones>div{font:8px Arial,sans-serif;padding:7px 0;border-bottom:1px solid #d9e0c7;line-height:1.2}
+ .art-milestones b{color:#24603f;margin-right:5px}
+}
 </style>
 </head>
 <body>
@@ -476,13 +519,24 @@ function buildJourneySnapshot(period,bucketId){
  const yearsHtml=yearRows.slice(-7).map(([y,n])=>'<div class="art-year"><b>'+y+'</b><small>'+n+' '+(n===1?'visit':'visits')+'</small><i style="width:'+Math.max(8,100*n/maxYearVisits)+'%"></i></div>').join("")||'<p class="art-empty">Your yearly visits will appear here.</p>';
  const periodText=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your Journey Snapshot — "+period;
  const periodSmall=period==="lifetime"?"A lifetime of adventures, one bucket at a time!":"Exploring. Discovering. Checking off the bucket list!";
- $("pdfSnapshot").innerHTML=
- '<div class="journey-design"><div class="journey-hero"><img class="hero-photo" src="./journey-snapshot-artwork.png" alt="" aria-hidden="true" loading="eager"><div class="journey-brand">Full Bucket</div><div class="journey-tag">Never Empty. Always Exploring.</div><div class="journey-ribbon"><b>'+periodText+'</b><span>'+periodSmall+'</span></div></div>'+
- '<div class="journey-metrics"><div class="journey-metric"><div class="ico">📍</div><b>'+scoped.length+'</b><span>Total Visits</span><em>'+(period==="lifetime"?"across all years":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏔️</div><b>'+totalDest+'</b><span>Unique Destinations</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🌎</div><b>'+countries+'</b><span>Countries Visited</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏆</div><b>'+peakYear+'</b><span>Top Exploring Year</span><em>'+peakVisits+' visits</em></div></div>'+
- '<div class="journey-grid"><section class="journey-card"><h3>★ By Bucket</h3><div class="inside">'+bucketHtml+'<div class="journey-subhead">A Closer Look · '+escapeHTML(bucketName)+'</div>'+closerHtml+'</div></section>'+
- '<section class="journey-card"><h3>▥ Your Ratings</h3><div class="inside">'+(ratedTotal?'<div class="journey-donut-wrap"><div class="journey-donut" data-total="'+ratedTotal+'" style="background:conic-gradient('+stops+')"></div><div class="journey-rating-list">'+ratingCounts.map(([g,n])=>'<div class="journey-rating"><i class="journey-dot" style="background:'+gradeColors[g]+'"></i><span><b>'+g+'</b> — '+gradeNames[g]+'</span><strong>'+Math.round(n/ratedTotal*100)+'%</strong></div>').join('')+'</div></div>':'<p class="journey-muted">Your destination ratings will appear here.</p>')+'</div></section>'+
- '<section class="journey-card"><h3>★ '+(period==="lifetime"?"Journey Highlights":period+" Highlights")+'</h3><div class="inside">'+(highlightRows.length?highlightsHtml:'<p class="journey-muted">Your highlights will appear as you explore.</p>')+'</div></section></div>'+
- '<div class="journey-lower"><section class="journey-year-card"><h3>✦ Exploring by Year</h3><div class="journey-year-tiles">'+(yearRows.length?yearRows.slice(-5).map(([y,n])=>'<div class="journey-year-tile"><b>'+y+'</b><span>'+n+' '+(n===1?'visit':'visits')+'</span><i style="width:'+Math.max(8,100*n/maxYearVisits)+'%"></i></div>').join(''):'<div class="journey-year-tile"><b>—</b><span>No visits yet</span></div>')+'</div><div class="journey-states-label">States Visited</div><div class="journey-state-list">'+stateHtml+'</div></section><section class="journey-milestone"><h3>🏅 Your Milestones</h3>'+milestoneHtml+'</section></div><div class="journey-footer">Full Bucket - Never Empty. Always Exploring.</div></div>';
+ $("pdfSnapshot").innerHTML =
+ '<div class="journey-artwork-sheet">'+
+ '<img class="journey-artwork-bg" src="./journey-snapshot-artwork.png" alt="" aria-hidden="true">'+
+ '<div class="art-ribbon-label">'+(period==="lifetime"?"Your Lifetime Journey Snapshot":"Your Journey Snapshot — "+escapeHTML(period))+'</div>'+
+ '<div class="art-metrics">'+
+ '<div class="art-metric"><b>'+scoped.length+'</b><span>Total Visits</span></div>'+
+ '<div class="art-metric"><b>'+totalDest+'</b><span>Unique Destinations</span></div>'+
+ '<div class="art-metric"><b>'+countries+'</b><span>Countries Visited</span></div>'+
+ '<div class="art-metric"><b>'+peakYear+'</b><span>Top Exploring Year · '+peakVisits+' visits</span></div>'+
+ '</div>'+
+ '<div class="art-buckets">'+(bucketRows.length?bucketRows.slice(0,7).map(([n,v])=>'<div><span>'+escapeHTML(n)+'</span><b>'+v+'</b></div>').join(''):'<p>No visits recorded in this period yet.</p>')+'</div>'+
+ '<div class="art-ratings">'+(ratedTotal?'<div class="art-donut" style="background:conic-gradient('+stops+')"><span>'+ratedTotal+'</span></div><div class="art-rating-legend">'+ratingCounts.map(([g,n])=>'<div><i style="background:'+gradeColors[g]+'"></i><span>'+g+' · '+gradeNames[g]+'</span><b>'+n+'</b></div>').join('')+'</div>':'<p>Add ratings to see your breakdown.</p>')+'</div>'+
+ '<div class="art-highlights">'+(highlightRows.length?highlightRows.map(v=>'<div><span>★</span><section><b>'+escapeHTML(v.item.name)+'</b><small>'+escapeHTML(v.item.collectionName||collections.find(c=>c.id===v.item.collectionId)?.name||"")+'</small></section><strong>'+(v.grade||"✓")+'</strong></div>').join(''):'<p>Your highlights will appear as you explore.</p>')+'</div>'+
+ '<div class="art-year-heading">'+(period==="lifetime"?"Lifetime Highlights":period+" Highlights")+'</div>'+
+ '<div class="art-years">'+(yearRows.length?yearRows.slice(-5).map(([y,n])=>'<div><b>'+y+'</b><span>'+n+' '+(n===1?'visit':'visits')+'</span></div>').join(''):'<div><b>—</b><span>No visits yet</span></div>')+'</div>'+
+ '<div class="art-states">'+(states.length?states.map(n=>'<span>'+escapeHTML(n)+'</span>').join(''):'<span>No states recorded yet</span>')+'</div>'+
+ '<div class="art-milestones">'+milestones.slice(0,4).map(x=>'<div><b>✓</b>'+escapeHTML(x)+'</div>').join('')+'</div>'+
+ '</div>';
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function drawChart(counts){
