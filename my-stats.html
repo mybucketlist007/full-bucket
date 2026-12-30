@@ -542,7 +542,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <div class="panel-head"><div><h2>Ratings & Favorites</h2></div><div class="legend" id="ratingsSelection">All Years · Total visits</div></div>
 <div class="rating-grid" id="ratingBreakdown"></div>
 <div class="rating-results" id="ratingResults" hidden aria-live="polite"></div>
-<div class="two-col">
+<div class="two-col" id="ratingFavoritesLists">
 <div><h2 style="font-size:15px">Highest rated</h2><div class="places" id="highestRated"></div></div>
 <div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
 </div>
@@ -634,6 +634,7 @@ function render(){
   ratingResults.hidden=false;
   ratingResults.innerHTML='<h3>'+selectedRating+'-rated places ('+matches.length+')</h3>'+(matches.length?'<div class="places">'+matches.map(v=>makePlace(v,false)).join('')+'</div>':'<div class="hint">No '+selectedRating+'-rated visits for this selection.</div>');
  }else{ratingResults.hidden=true;ratingResults.innerHTML=''}
+ $('ratingFavoritesLists').hidden=selectedRating!==null;
  const high=rated.length?rated.filter(v=>v.grade===rated[0].grade):[];
  const low=rated.length?rated.filter(v=>v.grade===rated[rated.length-1].grade):[];
  $('highestRated').innerHTML=high.length?high.map(v=>makePlace(v,false)).join(''):'<div class="hint">No rated visits for this selection.</div>';
