@@ -1003,7 +1003,7 @@ $('restoreFile').onchange=async e=>{
     if(data.myPlans!==undefined&&!Array.isArray(data.myPlans))throw Error('The My Plans section of this backup is not valid.');
     if(data.flightLog!==undefined&&!Array.isArray(data.flightLog))throw Error('The flight log section of this backup is not valid.');
     if(data.dashboardSlots!==undefined&&(!Array.isArray(data.dashboardSlots)||data.dashboardSlots.length>6||data.dashboardSlots.some(x=>x!==null&&typeof x!=='string')))throw Error('The dashboard settings in this backup are not valid.');
-    if(!confirm('Restore this backup? Existing buckets, items, visit records, and any included My Plans, flight logs, and dashboard settings will be replaced. Sections missing from older backups will be left unchanged.'))return;
+    if(!(await confirmAppAction('Restore this backup?',{description:'Existing buckets, items, visit records, and any included My Plans, flight logs, and dashboard settings will be replaced. Sections missing from older backups will be left unchanged.',okLabel:'Restore Backup',cancelLabel:'Cancel'})))return;
     // Apply browser-storage sections first. If any write fails, restore their previous values
     // before touching IndexedDB so a partial restore cannot silently discard those records.
     const storageChanges=[];
