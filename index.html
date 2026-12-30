@@ -956,7 +956,7 @@ function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.p
 const NPS_CATALOG_URL='https://raw.githubusercontent.com/kirkwood-justin/park-atlas-data/main/parks.csv';
 const AIRPORT_CATALOG_URL='https://davidmegginson.github.io/ourairports-data/airports.csv';
 function catalogStamp(){try{return localStorage.getItem(CATALOG_UPDATED_KEY)||''}catch{return ''}}
-function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Catalogs last checked: ${new Date(v).toLocaleDateString()} - Data is stored locally. Back it up regularly by selecting <strong>Download Backup</strong> in the menu.`:'Catalogs have not been checked yet. Data is stored locally. Back it up regularly by selecting <strong>Download Backup</strong> in the menu.'}
+function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Catalogs last checked: ${new Date(v).toLocaleDateString()} - Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.`:'Catalogs have not been checked yet. Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.'}
 async function mergeDuplicateNationalParkItems(parksCollection){
   const parkItems=items.filter(i=>i.collectionId===parksCollection.id);
   const groups=new Map();
