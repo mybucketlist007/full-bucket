@@ -539,7 +539,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <section class="panel"><div class="panel-head"><div><div class="eyebrow">Little reasons to celebrate</div><h2>Journey Milestones</h2></div><div class="legend" id="milestonesSelection">All Years · Total visits</div></div><div class="hint">Destinations visited in your selected buckets and year.</div><div class="milestones" id="milestones"></div></section>
 </div>
 <section class="panel">
-<div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected buckets.</div>
+<div class="panel-head"><div><div class="eyebrow">Your ratings at a glance</div><h2>Ratings & Favorites</h2></div><div class="legend" id="ratingsSelection">All Years · Total visits</div></div><div class="hint">See how your ratings are distributed, plus the highest- and lowest-rated places in your selected buckets.</div>
 <div class="rating-grid" id="ratingBreakdown"></div>
 <div class="rating-results" id="ratingResults" hidden aria-live="polite"></div>
 <div class="two-col">
@@ -615,10 +615,11 @@ function render(){
   return [symbol,count,name];
  });
  $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+escapeHTML(x[2])+'</span></div>').join('');
- const distribution=['S','A','B','C','D'].map(g=>[g,currentVisits.filter(v=>v.grade===g).length]);
+ const ratingVisits=visitMode==='total'?currentVisits:[...new Map([...currentVisits].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(v=>[v.itemId,v])).values()];
+ const distribution=['S','A','B','C','D'].map(g=>[g,ratingVisits.filter(v=>v.grade===g).length]);
  $('ratingBreakdown').innerHTML=distribution.map(x=>'<button type="button" class="rating-cell" data-grade="'+x[0]+'" aria-pressed="'+(selectedRating===x[0])+'" aria-label="Show '+x[1]+' '+x[0]+' rated visits"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></button>').join('');
  $('ratingBreakdown').querySelectorAll('.rating-cell').forEach(button=>button.addEventListener('click',()=>{const grade=button.dataset.grade;selectedRating=selectedRating===grade?null:grade;render()}));
- const rated=currentVisits.filter(v=>gradeOrder[v.grade]!==undefined).map(v=>({...v,item:items.find(i=>i.id===v.itemId)})).filter(v=>v.item).sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date)));
+ const rated=ratingVisits.filter(v=>gradeOrder[v.grade]!==undefined).map(v=>({...v,item:items.find(i=>i.id===v.itemId)})).filter(v=>v.item).sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date)));
  const makePlace=(v,low)=>{const c=collections.find(x=>x.id===v.item.collectionId);return '<div class="place"><div><div class="place-name">'+escapeHTML(v.item.name)+'</div><div class="place-meta">'+escapeHTML(c?.name||'')+' · '+escapeHTML(v.date)+'</div></div><span class="grade '+(low?'low':'')+'">'+v.grade+'</span></div>'};
  const ratingResults=$('ratingResults');
  if(selectedRating!==null){
