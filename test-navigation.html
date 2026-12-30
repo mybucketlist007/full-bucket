@@ -16,37 +16,37 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);col
 
 .catalog-confirm{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:#10231dcc}.catalog-confirm.open{display:flex}.catalog-confirm-card{width:min(390px,100%);background:var(--paper);border:1px solid #dce3dc;border-radius:20px;padding:24px;box-shadow:0 22px 70px #0005;text-align:center}.catalog-confirm-card h2{margin:0 0 22px;color:var(--green);font-size:21px}.catalog-confirm-actions{display:flex;justify-content:center;gap:10px}.catalog-confirm-actions button{min-width:100px;min-height:44px}.catalog-confirm-actions .confirm-cancel{background:#e4ebe5;color:var(--green)}@media(max-width:520px){.catalog-confirm{align-items:center;padding:20px}.catalog-confirm-card{padding:22px 18px;border-radius:18px}}
 
-.more-menu{position:fixed;z-index:10001;right:0;top:0;height:100dvh;width:min(370px,88vw);padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:-14px 0 40px #10231d30;transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto}.more-menu.open{transform:translateX(0);visibility:visible}.menu-backdrop{position:fixed;inset:0;z-index:10000;background:#10231d80;opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}.menu-backdrop.open{opacity:1;visibility:visible}.more-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.more-menu-head h2{margin:0;font-size:30px;line-height:1.15;color:var(--green);letter-spacing:-.025em}.more-menu-close{width:40px;height:40px;padding:0;font-size:17px}.more-menu-group{padding:18px 0 14px;border-bottom:1px solid var(--line)}.more-menu-group h3{margin:0 0 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.more-menu-link{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left;text-decoration:none;cursor:pointer}.more-menu-link:hover,.more-menu-link:focus-visible{background:#edf2ed;color:var(--green);outline:none}.more-menu-link span{width:23px;text-align:center;color:var(--green);font-size:20px;font-weight:900;line-height:1}.more-menu-link:disabled{opacity:.48;cursor:not-allowed}.more-menu-note{margin:18px 2px;font-size:12px;color:var(--muted);line-height:1.5}body.menu-open{overflow:hidden}@media(prefers-reduced-motion:reduce){.more-menu,.menu-backdrop{transition:none}}
-.test-header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.test-header-actions .back{margin-top:0}@media(max-width:520px){.test-header-actions{gap:8px}}
+.menu-drawer{position:fixed;z-index:10001;right:0;top:0;height:100dvh;width:min(370px,88vw);padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:-14px 0 40px #10231d30;transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto}.menu-drawer.open{transform:translateX(0);visibility:visible}.menu-backdrop{position:fixed;inset:0;z-index:10000;background:#10231d80;opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}.menu-backdrop.open{opacity:1;visibility:visible}.menu-drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.menu-drawer-head h2{margin:0;font-size:30px;line-height:1.15;color:var(--green);letter-spacing:-.025em}.menu-drawer-close{width:40px;height:40px;padding:0;font-size:17px}.menu-drawer-group{padding:18px 0 14px;border-bottom:1px solid var(--line)}.menu-drawer-group h3{margin:0 0 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.menu-drawer-link{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left;text-decoration:none;cursor:pointer}.menu-drawer-link:hover,.menu-drawer-link:focus-visible{background:#edf2ed;color:var(--green);outline:none}.menu-drawer-link span{width:23px;text-align:center;color:var(--green);font-size:20px;font-weight:900;line-height:1}.menu-drawer-link:disabled{opacity:.48;cursor:not-allowed}.menu-drawer-note{margin:18px 2px;font-size:12px;color:var(--muted);line-height:1.5}body.menu-open{overflow:hidden}@media(prefers-reduced-motion:reduce){.menu-drawer,.menu-backdrop{transition:none}}
+.test-header-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.test-header-actions .back{margin-top:0}.test-menu-link{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:transparent;color:var(--green);font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;cursor:pointer}.test-menu-link:hover,.test-menu-link:focus-visible{color:var(--gold);text-decoration:underline;outline:none}.test-menu-link .menu-lines{font-size:16px;line-height:1;letter-spacing:-2px}@media(max-width:520px){.test-header-actions{gap:12px}}
 </style>
 </head>
 <body>
-<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Flights</h1><p>Never Empty. Always Exploring.</p><div class="test-header-actions"><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home">⌂ Home</a><button class="secondary" id="openMoreMenu" type="button" aria-haspopup="dialog" aria-controls="moreMenu" aria-expanded="false">☰ More</button></div></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Flights</h1><p>Never Empty. Always Exploring.</p><div class="test-header-actions"><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home">⌂ Home</a><button class="secondary" id="openMenuMenu" type="button" aria-haspopup="dialog" aria-controls="menuDrawer" aria-expanded="false">☰ Menu</button></div></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
 
-<div class="menu-backdrop" id="moreMenuBackdrop" hidden></div>
-<aside class="more-menu" id="moreMenu" role="dialog" aria-modal="true" aria-labelledby="moreMenuTitle" aria-hidden="true">
- <div class="more-menu-head"><h2 id="moreMenuTitle">Full Bucket</h2><button type="button" class="secondary more-menu-close" id="closeMoreMenu" aria-label="Close menu">✕</button></div>
- <section class="more-menu-group"><h3>Your pages</h3>
- <a class="more-menu-link" href="my-stats.html"><span>▥</span> My Stats</a>
- <a class="more-menu-link" href="travel-maps.html"><span>🗺️</span> My Travel Maps</a>
- <a class="more-menu-link" href="my-plans.html"><span>🧳</span> My Plans</a>
- <a class="more-menu-link" href="my-flights.html"><span>✈</span> My Flights</a>
- <a class="more-menu-link" href="./?skipSplash=1"><span>⌂</span> Home</a>
- <a class="more-menu-link" href="help.html"><span>ⓘ</span> Help & Instructions</a></section>
- <section class="more-menu-group"><h3>Travel Links</h3>
- <a class="more-menu-link" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><span>📍</span> Google Maps</a>
- <a class="more-menu-link" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer"><span>✈️</span> Google Flights</a>
- <a class="more-menu-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer"><span>🏨</span> Booking.com</a>
- <a class="more-menu-link" href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer"><span>🧭</span> Tripadvisor</a>
- <a class="more-menu-link" href="https://www.costcotravel.com/" target="_blank" rel="noopener noreferrer"><span>🌴</span> Costco Travel</a>
- <a class="more-menu-link" href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer"><span>🏡</span> Airbnb</a></section>
- <section class="more-menu-group"><h3>Data & backup</h3>
- <button class="more-menu-link" type="button" disabled><span>⇩</span> Download CSV</button>
- <button class="more-menu-link" type="button" disabled><span>⇧</span> Upload CSV</button>
- <button class="more-menu-link" type="button" disabled><span>⇩</span> Download Backup</button>
- <button class="more-menu-link" type="button" disabled><span>⇧</span> Upload Backup</button></section>
- <section class="more-menu-group"><h3>Maintenance</h3><button class="more-menu-link" type="button" disabled><span>↻</span> Refresh Default Buckets</button></section>
- <p class="more-menu-note">Preview only — navigation links work. Data, backup, and maintenance actions are disabled on this test page.</p>
+<div class="menu-backdrop" id="menuDrawerBackdrop" hidden></div>
+<aside class="menu-drawer" id="menuDrawer" role="dialog" aria-modal="true" aria-labelledby="menuDrawerTitle" aria-hidden="true">
+ <div class="menu-drawer-head"><h2 id="menuDrawerTitle">Full Bucket</h2><button type="button" class="secondary menu-drawer-close" id="closeMenuMenu" aria-label="Close menu">✕</button></div>
+ <section class="menu-drawer-group"><h3>Your pages</h3>
+ <a class="menu-drawer-link" href="my-stats.html"><span>▥</span> My Stats</a>
+ <a class="menu-drawer-link" href="travel-maps.html"><span>🗺️</span> My Travel Maps</a>
+ <a class="menu-drawer-link" href="my-plans.html"><span>🧳</span> My Plans</a>
+ <a class="menu-drawer-link" href="my-flights.html"><span>✈</span> My Flights</a>
+ <a class="menu-drawer-link" href="./?skipSplash=1"><span>⌂</span> Home</a>
+ <a class="menu-drawer-link" href="help.html"><span>ⓘ</span> Help & Instructions</a></section>
+ <section class="menu-drawer-group"><h3>Travel Links</h3>
+ <a class="menu-drawer-link" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><span>📍</span> Google Maps</a>
+ <a class="menu-drawer-link" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer"><span>✈️</span> Google Flights</a>
+ <a class="menu-drawer-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer"><span>🏨</span> Booking.com</a>
+ <a class="menu-drawer-link" href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer"><span>🧭</span> Tripadvisor</a>
+ <a class="menu-drawer-link" href="https://www.costcotravel.com/" target="_blank" rel="noopener noreferrer"><span>🌴</span> Costco Travel</a>
+ <a class="menu-drawer-link" href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer"><span>🏡</span> Airbnb</a></section>
+ <section class="menu-drawer-group"><h3>Data & backup</h3>
+ <button class="menu-drawer-link" type="button" disabled><span>⇩</span> Download CSV</button>
+ <button class="menu-drawer-link" type="button" disabled><span>⇧</span> Upload CSV</button>
+ <button class="menu-drawer-link" type="button" disabled><span>⇩</span> Download Backup</button>
+ <button class="menu-drawer-link" type="button" disabled><span>⇧</span> Upload Backup</button></section>
+ <section class="menu-drawer-group"><h3>Maintenance</h3><button class="menu-drawer-link" type="button" disabled><span>↻</span> Refresh Default Buckets</button></section>
+ <p class="menu-drawer-note">Preview only — navigation links work. Data, backup, and maintenance actions are disabled on this test page.</p>
 </aside>
 
 <main>
@@ -134,9 +134,9 @@ document.querySelectorAll('.edit-record').forEach(b=>b.addEventListener('click',
 $('flightPeriod').addEventListener('change',render);$('showFlightForm').addEventListener('click',()=>openForm());$('closeFlightForm').addEventListener('click',()=>$('flightFormPanel').hidden=true);$('addFlightLeg').addEventListener('click',()=>addLeg());
 $('flightForm').addEventListener('submit',e=>{e.preventDefault();const data=legs().map(el=>({from:resolveAirportCode(el.querySelector('.from').value),to:resolveAirportCode(el.querySelector('.to').value),airline:airlineValue(el)}));if(data.some(l=>!l.from||!l.to||l.from===l.to)){alert('Enter a valid departure and arrival airport for each leg.');return}for(let i=1;i<data.length;i++){if(data[i-1].to!==data[i].from){if(!confirm('The next leg does not depart from the previous leg’s arrival airport. Save this route anyway?'))return}}const r={id:editingId||('flight-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),date:$('flightDate').value,label:$('journeyLabel').value.trim(),legs:data};if(editingId)records=records.map(x=>x.id===editingId?r:x);else records.push(r);persist();render();$('flightFormPanel').hidden=true;resetForm()});
 
-const moreButton=document.getElementById('openMoreMenu'),moreMenu=document.getElementById('moreMenu'),moreBackdrop=document.getElementById('moreMenuBackdrop'),closeMore=document.getElementById('closeMoreMenu');
-function setMoreMenu(open){moreMenu.classList.toggle('open',open);moreBackdrop.classList.toggle('open',open);moreBackdrop.hidden=!open;moreMenu.setAttribute('aria-hidden',String(!open));moreButton.setAttribute('aria-expanded',String(open));document.body.classList.toggle('menu-open',open);if(open)closeMore.focus();else moreButton.focus();}
-moreButton.addEventListener('click',()=>setMoreMenu(true));closeMore.addEventListener('click',()=>setMoreMenu(false));moreBackdrop.addEventListener('click',()=>setMoreMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moreMenu.classList.contains('open'))setMoreMenu(false);});
+const menuButton=document.getElementById('openMenuMenu'),menuDrawer=document.getElementById('menuDrawer'),menuBackdrop=document.getElementById('menuDrawerBackdrop'),closeMenu=document.getElementById('closeMenuMenu');
+function setMenuMenu(open){menuDrawer.classList.toggle('open',open);menuBackdrop.classList.toggle('open',open);menuBackdrop.hidden=!open;menuDrawer.setAttribute('aria-hidden',String(!open));menuButton.setAttribute('aria-expanded',String(open));document.body.classList.toggle('menu-open',open);if(open)closeMenu.focus();else menuButton.focus();}
+menuButton.addEventListener('click',()=>setMenuMenu(true));closeMenu.addEventListener('click',()=>setMenuMenu(false));menuBackdrop.addEventListener('click',()=>setMenuMenu(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuDrawer.classList.contains('open'))setMenuMenu(false);});
 
 load();resetForm();render();
 </script>
