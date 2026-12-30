@@ -506,6 +506,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
  .fb-footer b{font:italic 9pt Georgia!important}
 }
 
+ .visit-mode{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:#f3eddf}.visit-mode button{border:0;border-radius:6px;padding:8px 10px;background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:700;cursor:pointer}.visit-mode button.mode-active{background:var(--green);color:#fff}.visit-mode button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}@media(max-width:720px){.visit-mode{order:3}.visit-mode button{padding:7px 8px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -513,7 +514,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <main>
 
 <section class="panel">
-<div class="filter-head"><div><h2>Choose Which Buckets Count</h2></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><span id="bucketActions" hidden><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></span><select id="snapshotPeriod" class="period-select" aria-label="Stats time period"><option value="lifetime">All Years</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></div>
+<div class="filter-head"><div><h2>Choose Which Buckets Count</h2></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><span id="bucketActions" hidden><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></span><select id="snapshotPeriod" class="period-select" aria-label="Stats time period"><option value="lifetime">All Years</option></select><div class="visit-mode" role="group" aria-label="Visit count"><button type="button" id="totalMode" class="mode-active" aria-pressed="true">Total visits</button><button type="button" id="uniqueMode" aria-pressed="false">Unique visits</button></div><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></div>
 <div class="check-grid" id="collectionChecks" hidden>
 <label class="check-option"><input type="checkbox" value="parks" checked><span>U.S. National Parks</span></label>
 <label class="check-option"><input type="checkbox" value="states" checked><span>US States</span></label>
@@ -530,7 +531,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <div class="stat"><strong id="topYear">2025</strong><span id="thirdLabel">Biggest exploring year</span></div>
 </section>
 <section class="panel">
-<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected buckets, including repeat visits. Choose a year here or above to filter the page.</div></div><div class="legend" id="yearSelection">All Years</div></div>
+<div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2></div><div class="legend" id="yearSelection">All Years · Total visits</div></div>
 <div class="chart-scroll" id="chartScroll"><svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Visits by year chart"></svg></div>
 </section>
 <div class="two-col">
@@ -553,7 +554,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 
 
 const DB_NAME='full-bucket-local',DB_VERSION=1;
-let collections=[],items=[],visits=[],selectedYear=null,selectedRating=null,years=[];
+let collections=[],items=[],visits=[],selectedYear=null,selectedRating=null,years=[],visitMode="total";
 const gradeOrder={S:5,A:4,B:3,C:2,D:1};
 const $=id=>document.getElementById(id);
 function openDB(){return new Promise((ok,no)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);req.onupgradeneeded=()=>{req.transaction.abort();no(new Error('Full Bucket data is not initialized on this device. Open the main app first.'))}})}
@@ -565,7 +566,7 @@ function makeEvent(year,label){return '<div class="event"><b>'+year+'</b><span>'
 function render(){
  const chosen=selected(),chosenSet=new Set(chosen),filteredItems=items.filter(i=>chosenSet.has(i.collectionId)),itemsById=new Map(filteredItems.map(i=>[i.id,i]));
  const filteredVisits=visits.filter(v=>itemsById.has(v.itemId)&&visitYear(v)!==null).map(v=>({...v,item:itemsById.get(v.itemId)}));
- const counts=years.map(y=>filteredVisits.filter(v=>visitYear(v)===y).length);
+ const counts=yearCounts(filteredVisits);
  const currentVisits=selectedYear===null?filteredVisits:filteredVisits.filter(v=>visitYear(v)===selectedYear);
  const uniqueIds=new Set(currentVisits.map(v=>v.itemId));
  const total=currentVisits.length,unique=uniqueIds.size;
@@ -578,7 +579,7 @@ function render(){
  $('totalLabel').textContent=selectedYear===null?'Total recorded visits':'Visits in '+selectedYear;
  $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
  $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Buckets explored';
- $('yearSelection').textContent=selectedYear===null?'All Years':String(selectedYear);
+ $('yearSelection').textContent=(selectedYear===null?'All Years':String(selectedYear))+' · '+(visitMode==='total'?'Total visits':'Unique visits');
  $('snapshotPeriod').value=selectedYear===null?'lifetime':String(selectedYear);
  drawChart(counts);
  const progress=chosen.length?chosen.map(id=>{
@@ -643,6 +644,7 @@ function render(){
  }
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function yearCounts(source){return years.map(y=>{const yearVisits=source.filter(v=>visitYear(v)===y);return visitMode==="total"?yearVisits.length:new Set(yearVisits.map(v=>v.itemId)).size})}
 function drawChart(counts){
  const scroll=$('chartScroll'),chart=$('yearChart');
  const visibleYears=window.matchMedia('(max-width: 720px)').matches?5:10;
@@ -670,7 +672,9 @@ toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=wil
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
 $('snapshotPeriod').addEventListener('change',()=>{selectedYear=$('snapshotPeriod').value==='lifetime'?null:Number($('snapshotPeriod').value);render()});
-window.addEventListener('resize',()=>drawChart(years.map(y=>visits.filter(v=>visitYear(v)===y&&selected().includes(items.find(i=>i.id===v.itemId)?.collectionId)).length)));
+function setVisitMode(mode){visitMode=mode;$('totalMode').classList.toggle('mode-active',mode==='total');$('uniqueMode').classList.toggle('mode-active',mode==='unique');$('totalMode').setAttribute('aria-pressed',String(mode==='total'));$('uniqueMode').setAttribute('aria-pressed',String(mode==='unique'));render()}
+$('totalMode').addEventListener('click',()=>setVisitMode('total'));$('uniqueMode').addEventListener('click',()=>setVisitMode('unique'));
+window.addEventListener('resize',()=>{const chosen=new Set(selected()),valid=new Map(items.filter(i=>chosen.has(i.collectionId)).map(i=>[i.id,i]));drawChart(yearCounts(visits.filter(v=>valid.has(v.itemId)&&visitYear(v)!==null)))});
 (async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));const recordedYears=visits.map(visitYear).filter(y=>Number.isInteger(y)&&y>=1900&&y<=new Date().getFullYear());years=recordedYears.length?Array.from({length:new Date().getFullYear()-Math.min(...recordedYears)+1},(_,i)=>Math.min(...recordedYears)+i):[];buildCollectionFilters();initSnapshotPDF();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
 
 
