@@ -38,7 +38,51 @@ body>main{display:block!important;width:100%!important;max-width:none!important;
 .journey-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0}.journey-metric{background:#fff1d0;border:1px solid #d7c49b;border-radius:11px;text-align:center;padding:5px 2px}.journey-metric .ico{font-size:19px;line-height:1.1}.journey-metric b{display:block;font:bold 24px Georgia;color:#173f35;line-height:1.05}.journey-metric span{display:block;font:bold 8px Georgia;color:#26352e}.journey-metric em{display:block;font:italic 7px Georgia;color:#68766f}
 .journey-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:6px}.journey-card{background:#fff9e9;border:1px solid #cdbf9e;border-radius:10px;overflow:hidden;min-width:0}.journey-card h3{margin:0;background:#174536;color:#fff8e8;padding:5px 7px;font:bold italic 12px Georgia}.journey-card .inside{padding:6px 7px;font:8px Arial,sans-serif;min-height:1.48in}.journey-row{display:flex;justify-content:space-between;gap:5px;padding:3px 0;border-bottom:1px solid #e5dcc7}.journey-row:last-child{border:0}.journey-row b{font-weight:700}.journey-muted{font:italic 7px Georgia;color:#69756b;margin-top:5px}.journey-rating{display:flex;align-items:center;gap:5px;margin:4px 0;font:8px Arial}.journey-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.journey-grade{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e6d8b2;color:#173f35;font:bold 9px Georgia}.journey-highlights{display:flex;gap:5px;align-items:center;padding:4px 0;border-bottom:1px solid #e5dcc7}.journey-highlights:last-child{border:0}.journey-highlights .star{font-size:14px;color:#c49a42}.journey-highlight-name{font:bold 8px Georgia}.journey-highlight-grade{margin-left:auto;font:bold 11px Georgia;color:#173f35}
 .journey-adventure{margin-top:7px;display:grid;grid-template-columns:1.2fr 1fr;gap:7px}.journey-year-card{background:linear-gradient(135deg,#315d49,#173f35);border-radius:10px;padding:8px 10px;color:#fff8e8;min-height:1.05in;position:relative;overflow:hidden}.journey-year-card:after{content:"✦  ✧  ✦";position:absolute;right:8px;bottom:3px;font-size:26px;color:#d5b35e;opacity:.45}.journey-year-card h3{font:bold italic 13px Georgia;margin:0 0 5px}.journey-year-card p{font:italic 11px Georgia;margin:5px 0 0}.journey-bars{display:flex;align-items:end;gap:5px;height:47px}.journey-bar-wrap{flex:1;text-align:center;font:7px Arial;color:#fff8e8}.journey-bar{background:#d7b65e;border-radius:4px 4px 0 0;margin:0 auto 3px;width:75%;min-height:3px}.journey-milestone{background:#edf0d8;border:1px solid #b9c79a;border-radius:10px;padding:7px 9px;color:#173f35}.journey-milestone h3{font:bold italic 13px Georgia;margin:0 0 5px}.journey-milestone div{font:8px Arial;padding:3px 0}.journey-milestone b{color:#24603f;margin-right:4px}.journey-footer{margin-top:7px;padding:6px 12px;background:#173f35;color:#fff8e8;border-top:3px solid #c49a42;text-align:center;font:bold italic 10px Georgia}
-}</style>
+}
+/* Approved illustrated journey-snapshot redesign */
+@media print{
+@page{size:letter portrait;margin:.12in}
+#pdfSnapshot{height:10.76in!important;min-height:10.76in!important;overflow:hidden!important;background:#fff3d7!important;border:1px solid #d3b879!important;position:relative!important}
+.journey-hero{height:1.72in!important;padding:12px 16px!important;background:linear-gradient(180deg,#9bc9df 0%,#dce8df 53%,#456f57 54%,#173f35 100%)!important;border-bottom:5px solid #c49a42!important}
+.journey-hero:before{background:none!important;opacity:1!important}
+.journey-hero:after{content:"";position:absolute;inset:0;background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'%3E%3Cpath fill='%23f5f0d9' d='M0 170L140 65 235 150 390 25 520 155 700 45 830 150 990 30 1120 145 1200 85V260H0Z'/%3E%3Cpath fill='%237c9d91' d='M0 190L140 110 245 178 390 78 520 180 700 88 830 180 990 78 1120 175 1200 120V260H0Z'/%3E%3Cpath fill='%232c614b' d='M0 210L80 150 160 210 260 145 350 210 450 140 540 210 650 145 750 210 860 145 950 210 1060 145 1150 210 1200 180V260H0Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;opacity:.9;pointer-events:none}
+.journey-brand{font:bold italic 39px Georgia!important;color:#123d2e!important;text-shadow:0 2px 0 #f8edcf!important}
+.journey-tag{font:bold italic 12px Georgia!important;color:#123d2e!important}
+.journey-ribbon{margin-top:12px!important;padding:7px 36px!important;border:2px solid #d4ad52!important;box-shadow:0 3px 8px #102c2255!important}
+.journey-ribbon b{font:bold italic 18px Georgia!important}.journey-ribbon span{font:italic 9px Georgia!important}
+.journey-metrics{gap:8px!important;margin:8px 0!important}
+.journey-metric{padding:8px 4px!important;border:1.5px solid #d1b777!important;border-radius:13px!important;background:linear-gradient(145deg,#fff9e9,#f4e5bf)!important;min-height:.91in!important}
+.journey-metric .ico{font-size:23px!important}.journey-metric b{font:bold 27px Georgia!important}.journey-metric span{font:bold 9px Georgia!important}.journey-metric em{font:italic 8px Georgia!important}
+.journey-grid{gap:8px!important;margin-top:8px!important}
+.journey-card{border:1.5px solid #c8b681!important;border-radius:12px!important;background:#fff8e8!important;box-shadow:0 2px 4px #715b2b12!important}
+.journey-card h3{padding:7px 9px!important;font:bold italic 15px Georgia!important;background:linear-gradient(90deg,#123f30,#246044)!important}
+.journey-card .inside{padding:8px 9px!important;min-height:1.62in!important;font:9px Arial,sans-serif!important}
+.journey-row{padding:4px 0!important;font-size:9px!important;border-color:#e6d8b7!important}
+.journey-rating{font:9px Arial!important;margin:6px 0!important}
+.journey-dot{width:10px!important;height:10px!important}
+.journey-donut-wrap{display:flex;align-items:center;gap:9px;justify-content:center;padding:6px 0}
+.journey-donut{width:100px;height:100px;border-radius:50%;background:conic-gradient(#245b3d 0 var(--s),#91ad36 var(--s) var(--a),#2796bd var(--a) var(--b),#e5ae20 var(--b) var(--c),#c95737 var(--c) 100%);position:relative;flex:0 0 auto}
+.journey-donut:after{content:attr(data-total);position:absolute;inset:24px;border-radius:50%;background:#fff6df;display:grid;place-items:center;font:bold 20px Georgia;color:#173f35}
+.journey-rating-list{flex:1}
+.journey-highlights{padding:6px 0!important;gap:7px!important}
+.journey-highlights .star{font-size:17px!important}
+.journey-highlight-name{font:bold 9px Georgia!important;line-height:1.2}
+.journey-highlight-grade{font:bold 15px Georgia!important;background:#e7dfbd;border-radius:50%;width:23px;height:23px;display:grid;place-items:center}
+.journey-adventure{margin-top:8px!important;grid-template-columns:1.2fr 1fr!important;gap:8px!important}
+.journey-year-card{min-height:1.2in!important;padding:10px 12px!important;background:linear-gradient(135deg,#38684d,#153d30)!important;border:1px solid #b79a4d!important}
+.journey-year-card h3{font:bold italic 15px Georgia!important}
+.journey-bars{height:57px!important;gap:7px!important}
+.journey-bar{background:linear-gradient(#f4d67d,#c49a42)!important;box-shadow:0 1px 2px #0004!important}
+.journey-year-card p{font:italic 12px Georgia!important}
+.journey-milestone{padding:9px 11px!important;background:linear-gradient(135deg,#f1f2dc,#dce8c9)!important;border:1px solid #b4c394!important}
+.journey-milestone h3{font:bold italic 15px Georgia!important}
+.journey-milestone div{font:9px Arial!important;padding:4px 0!important}
+.journey-lower{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.journey-lower .journey-card .inside{min-height:1.35in!important}
+.journey-footer{margin-top:8px!important;padding:8px 12px!important;background:#123f30!important;border-top:4px solid #c49a42!important;font:bold italic 12px Georgia!important;letter-spacing:.2px}
+}
+</style>
 </head>
 <body>
 <header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Stats</h1><p>Never Empty. Always Exploring.</p><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>Home</a></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
@@ -183,53 +227,53 @@ function buildJourneySnapshot(period,bucketId){
  const allVisits=visits.filter(v=>itemMap.has(v.itemId)&&visitYear(v)!==null);
  const scoped=period==="lifetime"?allVisits:allVisits.filter(v=>visitYear(v)===Number(period));
  const uniqueIds=new Set(scoped.map(v=>v.itemId));
- const yearCounts=new Map();
- scoped.forEach(v=>yearCounts.set(visitYear(v),(yearCounts.get(visitYear(v))||0)+1));
+ const yearCounts=new Map();scoped.forEach(v=>yearCounts.set(visitYear(v),(yearCounts.get(visitYear(v))||0)+1));
  const yearRows=[...yearCounts.entries()].sort((a,b)=>a[0]-b[0]);
  const peak=yearRows.reduce((a,x)=>x[1]>a[1]?x:a,[null,0]);
  const closerItems=bucketId==="all"?selectedItems:selectedItems.filter(i=>i.collectionId===bucketId);
  const closerIds=new Set(closerItems.map(i=>i.id));
  const closerVisits=scoped.filter(v=>closerIds.has(v.itemId));
  const latest=new Map();
- [...closerVisits].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{
-  if(gradeOrder[v.grade]&&!latest.has(v.itemId))latest.set(v.itemId,v);
- });
- const ratingCounts=["S","A","B","C","D"].map(g=>[g,[...latest.values()].filter(v=>v.grade===g).length]);
+ [...closerVisits].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{if(gradeOrder[v.grade]&&!latest.has(v.itemId))latest.set(v.itemId,v)});
+ const latestAll=new Map();
+ [...scoped].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{if(gradeOrder[v.grade]&&!latestAll.has(v.itemId))latestAll.set(v.itemId,v)});
+ const ratingCounts=["S","A","B","C","D"].map(g=>[g,[...latestAll.values()].filter(v=>v.grade===g).length]);
  const totalRatings=ratingCounts.reduce((n,x)=>n+x[1],0);
  const colors={S:"#245b3d",A:"#91ad36",B:"#2796bd",C:"#e5ae20",D:"#c95737"};
+ const pct=ratingCounts.map(x=>totalRatings?x[1]/totalRatings*100:0);
+ let acc=0;const stops=pct.map((v,i)=>{const a=acc;acc+=v;return a.toFixed(1)+"% "+acc.toFixed(1)+"%";});
+ const donut="conic-gradient("+ratingCounts.map((x,i)=>colors[x[0]]+" "+(i?pct.slice(0,i).reduce((a,b)=>a+b,0):0).toFixed(1)+"% "+pct.slice(0,i+1).reduce((a,b)=>a+b,0).toFixed(1)+"%").join(",")+")";
  const ratingsHtml=ratingCounts.map(([g,n])=>'<div class="journey-rating"><span class="journey-dot" style="background:'+colors[g]+'"></span><b>'+g+'</b><span>'+({S:"Excellent",A:"Great",B:"Good",C:"Average",D:"Below Average"}[g])+'</span><b style="margin-left:auto">'+n+(totalRatings?' · '+Math.round(n/totalRatings*100)+'%':'')+'</b></div>').join("");
- const bucketRows=collections.map(c=>{
-  const n=new Set(scoped.filter(v=>itemMap.get(v.itemId)?.collectionId===c.id).map(v=>v.itemId)).size;
-  return [c.name,n];
- }).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const bucketRows=collections.map(c=>[c.name,new Set(scoped.filter(v=>itemMap.get(v.itemId)?.collectionId===c.id).map(v=>v.itemId)).size]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
  const bucketHtml=bucketRows.slice(0,9).map(([n,v])=>'<div class="journey-row"><span>'+escapeHTML(n)+'</span><b>'+v+'</b></div>').join("")||'<div>No destinations recorded yet.</div>';
- const closeRows=bucketId==="all"?bucketRows.slice(0,9).map(([n,v])=>'<div class="journey-row"><span>'+escapeHTML(n)+'</span><b>'+v+'</b></div>').join(""):[...latest.values()].sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date))).map(v=>'<div class="journey-row"><span>'+escapeHTML(itemMap.get(v.itemId)?.name||"")+'</span><b>'+v.grade+'</b></div>').join("");
- const ratedPlaces=[...latest.values()].sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date))).slice(0,4);
+ const closerRows=[...latest.values()].sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date))).slice(0,7);
+ const closerHtml=bucketId==="all"?bucketRows.slice(0,8).map(([n,v])=>'<div class="journey-row"><span>'+escapeHTML(n)+'</span><b>'+v+'</b></div>').join(""):closerRows.map(v=>'<div class="journey-row"><span>'+escapeHTML(itemMap.get(v.itemId)?.name||"")+'</span><b>'+v.grade+'</b></div>').join("");
+ const ratedPlaces=[...latestAll.values()].sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date))).slice(0,3);
  const highlightsHtml=ratedPlaces.map(v=>'<div class="journey-highlights"><span class="star">★</span><span class="journey-highlight-name">'+escapeHTML(itemMap.get(v.itemId)?.name||"")+'</span><span class="journey-highlight-grade">'+v.grade+'</span></div>').join("")||'<div class="journey-muted">Add visit ratings to feature your favorites.</div>';
  const max=Math.max(1,...yearRows.map(x=>x[1]));
- const bars=yearRows.slice(-6).map(([y,n])=>'<div class="journey-bar-wrap"><div class="journey-bar" style="height:'+Math.max(4,39*n/max)+'px"></div>'+y+'<br>'+n+'</div>').join("")||'<div class="journey-muted">Your visits will appear here.</div>';
- const countryCollection=collections.find(c=>/^(countries)$/i.test(c.name));
+ const bars=yearRows.slice(-6).map(([y,n])=>'<div class="journey-bar-wrap"><div class="journey-bar" style="height:'+Math.max(4,49*n/max)+'px"></div>'+y+'<br>'+n+'</div>').join("")||'<div class="journey-muted">Your visits will appear here.</div>';
+ const countryCollection=collections.find(c=>/^countries$/i.test(c.name));
  const countries=countryCollection?new Set(scoped.filter(v=>itemMap.get(v.itemId)?.collectionId===countryCollection.id).map(v=>v.itemId)).size:0;
- const periodText=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your "+period+" Journey Snapshot";
+ const periodText=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your Journey Snapshot — "+period;
  const periodSmall=period==="lifetime"?"A lifetime of adventures, one bucket at a time!":"Exploring. Discovering. Checking off the bucket list!";
  const totalDest=uniqueIds.size;
- const activeBucketCount=bucketRows.length;
- const topLabel=period==="lifetime"?"Top Year":"Buckets Explored";
- const topValue=period==="lifetime"?(peak[0]||"—"):activeBucketCount;
+ const topLabel=period==="lifetime"?"Top Exploring Year":"Buckets Explored";
+ const topValue=period==="lifetime"?(peak[0]||"—"):new Set(scoped.map(v=>v.item.collectionId)).size;
  const milestones=[];
- if(period==="lifetime"&&scoped.length>=100)milestones.push("Reached 100 total visits");
  if(totalDest>=25)milestones.push("Visited 25+ unique destinations"+(period==="lifetime"?"":" this year"));
+ if(period==="lifetime"&&scoped.length>=100)milestones.push("Reached 100 total visits");
  if(countries>=10)milestones.push("Explored 10+ countries");
  const parks=collections.find(c=>c.name==="U.S. National Parks");
  if(parks){const pids=new Set(scoped.filter(v=>itemMap.get(v.itemId)?.collectionId===parks.id).map(v=>v.itemId));if(pids.size>=63)milestones.push("Visited 63+ U.S. National Parks")}
- if(!milestones.length)milestones.push(totalDest+" unique destinations explored",scoped.length+" recorded visits",totalRatings+" destinations with ratings");
+ if(!milestones.length)milestones.push(totalDest+" unique destinations explored",scoped.length+" recorded visits",totalRatings+" latest destination ratings");
  const milestoneHtml=milestones.slice(0,4).map(x=>'<div><b>✓</b>'+escapeHTML(x)+'</div>').join("");
  const bucketName=collections.find(c=>c.id===bucketId)?.name||"All Buckets";
+ const ratingSummary=totalRatings?'<div class="journey-donut-wrap"><div class="journey-donut" style="background:'+donut+'" data-total="'+totalRatings+'"></div><div class="journey-rating-list">'+ratingsHtml+'</div></div>':'<div class="journey-muted">Your latest destination ratings will appear here.</div>';
  $("pdfSnapshot").innerHTML='<div class="journey-hero"><div class="journey-brand">Full Bucket</div><div class="journey-tag">Never Empty. Always Exploring.</div><div class="journey-ribbon"><b>'+periodText+'</b><span>'+periodSmall+'</span></div></div>'+
- '<div class="journey-metrics"><div class="journey-metric"><div class="ico">📍</div><b>'+scoped.length+'</b><span>Total Visits</span><em>'+(period==="lifetime"?"across all years":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏔️</div><b>'+totalDest+'</b><span>Unique Destinations</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🌎</div><b>'+countries+'</b><span>Countries Visited</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏆</div><b>'+topValue+'</b><span>'+topLabel+'</span><em>'+(period==="lifetime"?(peak[1]||0)+" visits":"buckets explored")+'</em></div></div>'+
- '<div class="journey-grid"><section class="journey-card"><h3>★ By Bucket</h3><div class="inside">'+bucketHtml+'</div></section><section class="journey-card"><h3>▥ Your Ratings</h3><div class="inside"><div style="text-align:center;font:bold 20px Georgia;color:#173f35;margin:4px 0">'+totalRatings+'<div style="font:7px Arial;color:#68766f">Latest destination ratings</div></div>'+ratingsHtml+'</div></section><section class="journey-card"><h3>★ '+(period==="lifetime"?"Journey Highlights":period+" Highlights")+'</h3><div class="inside">'+highlightsHtml+'</div></section></div>'+
+ '<div class="journey-metrics"><div class="journey-metric"><div class="ico">📍</div><b>'+scoped.length+'</b><span>Total Visits</span><em>'+(period==="lifetime"?"across all years":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏔️</div><b>'+totalDest+'</b><span>Unique Destinations</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🌎</div><b>'+countries+'</b><span>Countries Visited</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏆</div><b>'+topValue+'</b><span>'+topLabel+'</span><em>'+(period==="lifetime"?(peak[1]||0)+" visits":"that year")+'</em></div></div>'+
+ '<div class="journey-grid"><section class="journey-card"><h3>★ By Bucket</h3><div class="inside">'+bucketHtml+'</div></section><section class="journey-card"><h3>▥ Your Ratings</h3><div class="inside">'+ratingSummary+'</div></section><section class="journey-card"><h3>★ '+(period==="lifetime"?"Journey Highlights":period+" Highlights")+'</h3><div class="inside">'+highlightsHtml+'<div class="journey-muted">Based on each destination’s latest rating.</div></div></section></div>'+
  '<div class="journey-adventure"><section class="journey-year-card"><h3>✦ Exploring by Year</h3><div class="journey-bars">'+bars+'</div><p>'+(peak[0]?"Your busiest year: "+peak[0]+" · "+peak[1]+" visits":"Every adventure starts somewhere.")+'</p></section><section class="journey-milestone"><h3>🏅 Your Milestones</h3>'+milestoneHtml+'</section></div>'+
- '<div class="journey-grid" style="grid-template-columns:1fr 1fr"><section class="journey-card"><h3>✦ A Closer Look · '+escapeHTML(bucketName)+'</h3><div class="inside">'+(closeRows||'<div>No rated destinations in this selection yet.</div>')+'</div></section><section class="journey-card"><h3>♥ Standout Destinations</h3><div class="inside">'+highlightsHtml+'<div class="journey-muted">Based on each destination’s latest rating in the selected period.</div></div></section></div>'+
+ '<div class="journey-lower"><section class="journey-card"><h3>✦ A Closer Look · '+escapeHTML(bucketName)+'</h3><div class="inside">'+(closerHtml||'<div class="journey-muted">No destinations in this selection yet.</div>')+'</div></section><section class="journey-card"><h3>♥ Standout Destinations</h3><div class="inside">'+highlightsHtml+'</div></section></div>'+
  '<div class="journey-footer">FULL BUCKET · NEVER EMPTY. ALWAYS EXPLORING.</div>';
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
