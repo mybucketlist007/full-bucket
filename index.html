@@ -178,7 +178,8 @@ async function ensureUNESCOWorldHeritageCatalog(){
   const rows=Array.isArray(payload)?payload:(payload.results||payload.records||[]);
   const records=rows.map(row=>row.fields||row).map(row=>({
     id:String(row.id_no??row.id??'').trim(),
-    name:String(row.name_en??row.name??'').trim()
+    name:String(row.name_en??row.name??'').trim(),
+    location:String(row.states_names??row.states_name??'').trim()
   })).filter(row=>row.name);
   // Reject incomplete responses rather than accidentally treating a partial
   // download as the full reference catalog.
@@ -205,10 +206,14 @@ async function ensureUNESCOWorldHeritageCatalog(){
     if(record.id&&existingById.has(record.id))continue;
     const named=existingByName.get(normalizeCatalogName(record.name));
     if(named){
-      if(record.id&&!named.unescoId){named.unescoId=record.id;named.catalog='unesco-world-heritage';await put('items',named);existingById.set(record.id,named);}
+      let changed=false;
+      if(record.id&&!named.unescoId){named.unescoId=record.id;changed=true;}
+      if(record.location&&named.catalogLocation!==record.location){named.catalogLocation=record.location;changed=true;}
+      if(changed){named.catalog='unesco-world-heritage';await put('items',named);}
+      if(record.id)existingById.set(record.id,named);
       continue;
     }
-    const item={id:uid(),collectionId:bucket.id,name:record.name,visited:false,createdAt:new Date().toISOString(),catalog:'unesco-world-heritage'};
+    const item={id:uid(),collectionId:bucket.id,name:record.name,visited:false,createdAt:new Date().toISOString(),catalog:'unesco-world-heritage',...(record.location?{catalogLocation:record.location}:{})};
     if(record.id)item.unescoId=record.id;
     await put('items',item);items.push(item);
     existingByName.set(normalizeCatalogName(record.name),item);
@@ -858,7 +863,7 @@ $('toggleCollectionNav').addEventListener('click',()=>{collectionNavCollapsed=!c
 $('globalSearch').addEventListener('input',renderGlobalSearch);
 
 $('globalSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){$('globalSearch').value='';renderGlobalSearch()}});
-const BUILT_IN_COLLECTIONS=new Set(['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List']);
+const BUILT_IN_COLLECTIONS=new Set(['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List','UNESCO World Heritage Sites']);
 function isCustomCollection(c){return !BUILT_IN_COLLECTIONS.has(c.name)}
 function renderCollectionActions(c){const host=$('collectionActions');host.innerHTML='';host.hidden=!c||!isCustomCollection(c);if(!c||!isCustomCollection(c))return;const rename=document.createElement('button');rename.type='button';rename.className='secondary';rename.textContent='Rename bucket';rename.onclick=()=>openCollectionRename(c);const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Delete bucket';remove.onclick=()=>deleteCustomCollection(c);host.append(rename,remove)}
 function openCollectionRename(c){editorMode='collection-rename';editingItem=null;showModal('Rename bucket',`<label>Bucket name</label><input name="collectionName" required maxlength="100" value="${esc(c.name)}"><input type="hidden" name="collectionId" value="${esc(c.id)}">`)}
