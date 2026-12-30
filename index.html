@@ -924,7 +924,7 @@ $('restoreFile').onchange=async e=>{
   try{
     let data=JSON.parse(await file.text());
     if(data.format!=='full-bucket-backup'||!Array.isArray(data.collections)||!Array.isArray(data.items)||!Array.isArray(data.visits))throw Error('This is not a Full Bucket JSON backup.');
-    if(!confirm('Restore this backup? Existing local records will be replaced.'))return;
+    if(!confirm('Restore this backup? Existing buckets, items, visit records, and My Plans will be replaced by the contents of this file.'))return;
     if(data.myPlans!==undefined&&!Array.isArray(data.myPlans))throw Error('The My Plans section of this backup is not valid.');
     let tx=db.transaction(['collections','items','visits'],'readwrite');
     for(let s of ['collections','items','visits'])tx.objectStore(s).clear();
