@@ -203,13 +203,23 @@ async function ensureUNESCOWorldHeritageCatalog(){
   const existingByName=new Map(items.filter(i=>i.collectionId===bucket.id).map(i=>[normalizeCatalogName(i.name),i]));
   let added=0;
   for(const record of records){
-    if(record.id&&existingById.has(record.id))continue;
+    // Existing entries must still receive refreshed location details. Earlier
+    // versions skipped by UNESCO ID before updating this field.
+    const identified=record.id?existingById.get(record.id):null;
+    if(identified){
+      let changed=false;
+      if(record.location&&identified.catalogLocation!==record.location){identified.catalogLocation=record.location;changed=true;}
+      if(!identified.catalog) {identified.catalog='unesco-world-heritage';changed=true;}
+      if(changed)await put('items',identified);
+      continue;
+    }
     const named=existingByName.get(normalizeCatalogName(record.name));
     if(named){
       let changed=false;
       if(record.id&&!named.unescoId){named.unescoId=record.id;changed=true;}
       if(record.location&&named.catalogLocation!==record.location){named.catalogLocation=record.location;changed=true;}
-      if(changed){named.catalog='unesco-world-heritage';await put('items',named);}
+      if(!named.catalog){named.catalog='unesco-world-heritage';changed=true;}
+      if(changed)await put('items',named);
       if(record.id)existingById.set(record.id,named);
       continue;
     }
@@ -895,7 +905,7 @@ renderItemsOnly(c,allItems);
 }
 function renderItemsOnly(c,allItems){
  const host=$('items');host.innerHTML='';let list=allItems.filter(i=>collectionView==='visited'?!!i.visited:collectionView==='remaining'?!i.visited:true);
- const q=collectionSearch.trim().toLocaleLowerCase();if(q)list=list.filter(i=>(i.name+' '+(i.notes||'')).toLocaleLowerCase().includes(q));
+ const q=collectionSearch.trim().toLocaleLowerCase();if(q)list=list.filter(i=>(i.name+' '+(i.catalogLocation||'')+' '+(i.notes||'')).toLocaleLowerCase().includes(q));
  if(collectionSort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));else if(collectionSort==='visited-first')list.sort((a,b)=>Number(!!b.visited)-Number(!!a.visited)||a.name.localeCompare(b.name));else if(collectionSort==='remaining-first')list.sort((a,b)=>Number(!!a.visited)-Number(!!b.visited)||a.name.localeCompare(b.name));else if(collectionSort==='rating'){const gradeRank={S:0,A:1,B:2,C:3,D:4};const latestRating=item=>visits.filter(v=>v.itemId===item.id&&gradeRank[v.grade]!==undefined).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]?.grade||null;list.sort((a,b)=>{const ga=latestRating(a),gb=latestRating(b);if(ga===null&&gb!==null)return 1;if(gb===null&&ga!==null)return -1;if(ga===null&&gb===null)return a.name.localeCompare(b.name);return gradeRank[ga]-gradeRank[gb]||a.name.localeCompare(b.name)})}else if(collectionSort==='recent-visit'||collectionSort==='old-visit'){const latestVisit=item=>visits.filter(v=>v.itemId===item.id&&v.date).reduce((latest,v)=>!latest||String(v.date)>latest?String(v.date):latest,'');list.sort((a,b)=>{const da=latestVisit(a),db=latestVisit(b);if(!da&&db)return 1;if(da&&!db)return -1;if(!da&&!db)return a.name.localeCompare(b.name);return (collectionSort==='recent-visit'?-1:1)*(da.localeCompare(db))||a.name.localeCompare(b.name)})}else list.sort((a,b)=>a.name.localeCompare(b.name));
  if(!list.length){host.innerHTML='<div class="empty">No items match this view.</div>';return}
  list.forEach(item=>{let row=document.createElement('div');row.className='item';let check=document.createElement('input');check.type='checkbox';check.checked=!!item.visited;check.title='Visited status';check.onchange=async()=>{
