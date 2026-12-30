@@ -155,8 +155,8 @@ async function ensureUSBucketListCatalog(){
       item.collectionId=c.id;
       await put('items',item);
     }
-    items=items.filter(i=>i.collectionId!==duplicate.id);
-    items.push(...duplicateItems);
+    // The item objects are already present in the in-memory array with their
+    // collectionId updated; do not append duplicate references.
     await del('collections',duplicate.id);
     collections=collections.filter(x=>x.id!==duplicate.id);
   }
