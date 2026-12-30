@@ -588,7 +588,7 @@ function render(){
    const uniqueVisited=new Set(ownVisits.map(v=>v.itemId)).size;
    const pct=ownItems.length?Math.round(uniqueVisited/ownItems.length*100):0;
    const value=selectedYear===null?uniqueVisited+' of '+ownItems.length+' · '+pct+'%':uniqueVisited+' destinations · '+ownVisits.length+' visits';
-   return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill '+(c.name.toLowerCase().includes('national parks')?'gold':'')+'" style="width:'+pct+'%"></div></div></div>';
+   return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
  }).join(''):'<div class="hint">Select at least one collection to see progress.</div>';
  $('progressList').innerHTML=progress;
  const permanentCollections=[
