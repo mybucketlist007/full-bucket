@@ -57,7 +57,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 </style>
 </head>
 <body>
-<div id="brandSplash" aria-label="Full Bucket loading screen" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease"><img src="splash-screen.png" alt="Full Bucket — A lifetime in the making" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:contain"></div>
+<div id="brandSplash" aria-label="Full Bucket loading screen" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease"><img src="splash-screen.png" alt="Full Bucket — A lifetime in the making" fetchpriority="high" decoding="async" style="display:block;width:100%;height:100%;object-fit:contain"></div>
 <script>
 (()=>{const splash=document.getElementById('brandSplash');if(!splash)return;const params=new URLSearchParams(window.location.search);if(params.get('skipSplash')==='1'){splash.remove();params.delete('skipSplash');const query=params.toString();history.replaceState(null,'',window.location.pathname+(query?'?'+query:'')+window.location.hash);return}window.setTimeout(()=>{splash.style.opacity='0';splash.style.visibility='hidden';splash.style.pointerEvents='none';window.setTimeout(()=>splash.remove(),700)},2000)})();
 </script>
