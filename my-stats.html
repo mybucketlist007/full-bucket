@@ -583,6 +583,7 @@ function render(){
  $('yearSelection').textContent=selectionLabel;
  $('milestonesSelection').textContent=selectionLabel;
  $('ratingsSelection').textContent=selectionLabel;
+ $('placesSelection').textContent=(selectedYear===null?'All Years':String(selectedYear))+' · Unique visits';
  $('snapshotPeriod').value=selectedYear===null?'lifetime':String(selectedYear);
  drawChart(counts);
  const progress=chosen.length?chosen.map(id=>{
