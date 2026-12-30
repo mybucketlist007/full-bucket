@@ -82,7 +82,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
  <a class="more-menu-link" href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer"><span>🏡</span> Airbnb</a>
  </section>
  <section class="more-menu-group"><h3>Data & backup</h3><button class="more-menu-link" type="button" id="csv"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg></span> Download CSV</button><button class="more-menu-link" type="button" id="importCSV"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V5M5 12l7-7 7 7"/></svg></span> Upload CSV</button><button class="more-menu-link" type="button" id="backup"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg></span> Download Backup</button><button class="more-menu-link" type="button" id="restore"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V5M5 12l7-7 7 7"/></svg></span> Upload Backup</button></section>
- <section class="more-menu-group"><h3>Maintenance</h3><button class="more-menu-link" type="button" id="updateCatalogs"><span>↻</span> Update catalogs</button></section>
+ <section class="more-menu-group"><h3>Maintenance</h3><button class="more-menu-link" type="button" id="updateCatalogs"><span>↻</span> Refresh Default Buckets</button></section>
  <p class="more-menu-note">Records stay on this device. Download a backup file to a safe place so you can restore them later.</p>
 </aside>
 <section class="stats" id="dashboardStats" aria-label="Bucket progress"></section>
@@ -98,12 +98,12 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 <footer>
 
 
-<div class="note" id="catalogUpdateStatus" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)">Reference catalogs can be refreshed when you are online.</div>
+<div class="note" id="catalogUpdateStatus" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)">Refresh the built-in reference buckets when you are online.</div>
  <div class="note" style="margin-top:6px">© 2027 Full Bucket. All rights reserved.</div>
 <input id="restoreFile" type="file" accept=".json,application/json" hidden>
 </footer>
 <div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Add</h2><button class="secondary" id="closeModal">Close</button></div><form id="editor"><div id="fields"></div><div class="form-actions"><button type="submit">Save</button><button type="button" class="secondary" id="cancel">Cancel</button></div></form></div></div>
-<div class="catalog-confirm" id="catalogConfirmModal" role="dialog" aria-modal="true" aria-labelledby="catalogConfirmTitle"><div class="catalog-confirm-card"><h2 id="catalogConfirmTitle">Update catalogs?</h2><p id="catalogConfirmMessage" hidden></p><div class="catalog-confirm-actions"><button type="button" id="catalogConfirmOk">OK</button><button type="button" class="confirm-cancel" id="catalogConfirmCancel">Cancel</button></div></div></div>
+<div class="catalog-confirm" id="catalogConfirmModal" role="dialog" aria-modal="true" aria-labelledby="catalogConfirmTitle"><div class="catalog-confirm-card"><h2 id="catalogConfirmTitle">Refresh Default Buckets?</h2><p id="catalogConfirmMessage" hidden></p><div class="catalog-confirm-actions"><button type="button" id="catalogConfirmOk">OK</button><button type="button" class="confirm-cancel" id="catalogConfirmCancel">Cancel</button></div></div></div>
 <div id="toast"></div>
 <button class="back-to-top" id="backToTop" type="button" aria-label="Return to top" title="Return to top" hidden>↑</button>
 <script>
@@ -908,7 +908,7 @@ function openDashboardPicker(index){
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function showModal(t,h){$('modalTitle').textContent=t;$('fields').innerHTML=h;$('modal').classList.add('open')}
 function hideModal(){$('modal').classList.remove('open')}
-function confirmAppAction(message,options={}){return new Promise(resolve=>{const modal=$('catalogConfirmModal'),title=$('catalogConfirmTitle'),description=$('catalogConfirmMessage'),ok=$('catalogConfirmOk'),cancel=$('catalogConfirmCancel');title.textContent=options.title||message;description.textContent=options.description||'';description.hidden=!options.description;ok.textContent=options.okLabel||'OK';cancel.textContent=options.cancelLabel||'Cancel';const finish=value=>{modal.classList.remove('open');ok.onclick=null;cancel.onclick=null;modal.onclick=null;document.removeEventListener('keydown',onKey);title.textContent='Update catalogs?';description.textContent='';description.hidden=true;ok.textContent='OK';cancel.textContent='Cancel';resolve(value)};const onKey=e=>{if(e.key==='Escape')finish(false)};ok.onclick=()=>finish(true);cancel.onclick=()=>finish(false);modal.onclick=e=>{if(e.target===modal)finish(false)};document.addEventListener('keydown',onKey);modal.classList.add('open');(options.cancelLabel?cancel:ok).focus()})}
+function confirmAppAction(message,options={}){return new Promise(resolve=>{const modal=$('catalogConfirmModal'),title=$('catalogConfirmTitle'),description=$('catalogConfirmMessage'),ok=$('catalogConfirmOk'),cancel=$('catalogConfirmCancel');title.textContent=options.title||message;description.textContent=options.description||'';description.hidden=!options.description;ok.textContent=options.okLabel||'OK';cancel.textContent=options.cancelLabel||'Cancel';const finish=value=>{modal.classList.remove('open');ok.onclick=null;cancel.onclick=null;modal.onclick=null;document.removeEventListener('keydown',onKey);title.textContent='Refresh Default Buckets?';description.textContent='';description.hidden=true;ok.textContent='OK';cancel.textContent='Cancel';resolve(value)};const onKey=e=>{if(e.key==='Escape')finish(false)};ok.onclick=()=>finish(true);cancel.onclick=()=>finish(false);modal.onclick=e=>{if(e.target===modal)finish(false)};document.addEventListener('keydown',onKey);modal.classList.add('open');(options.cancelLabel?cancel:ok).focus()})}
 $('closeModal').onclick=$('cancel').onclick=hideModal;
 function itemNameAlreadyExists(name,collectionId,excludeId=null){const key=String(name||'').trim().toLocaleLowerCase();return items.some(i=>i.collectionId===collectionId&&i.id!==excludeId&&String(i.name||'').trim().toLocaleLowerCase()===key)}
 function openItem(item=null){if(!item&&!selectedCollection){toast('Choose a bucket before adding an item');return}editorMode='item';editingItem=item;showModal(item?'Edit item':'Add item',`<input type="hidden" name="collectionId" value="${esc(item?.collectionId||selectedCollection||'')}"><label>Item name</label><input name="name" required maxlength="160" autocomplete="off" value="${esc(item?.name||'')}"><label>Notes (optional)</label><textarea name="notes" rows="3" maxlength="1000">${esc(item?.notes||'')}</textarea>`);const nameField=$('fields').querySelector('input[name="name"]');if(nameField)nameField.focus()}
@@ -967,7 +967,7 @@ function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.p
 const NPS_CATALOG_URL='https://raw.githubusercontent.com/kirkwood-justin/park-atlas-data/main/parks.csv';
 const AIRPORT_CATALOG_URL='https://davidmegginson.github.io/ourairports-data/airports.csv';
 function catalogStamp(){try{return localStorage.getItem(CATALOG_UPDATED_KEY)||''}catch{return ''}}
-function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Catalogs last checked: ${new Date(v).toLocaleDateString()} - Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.`:'Catalogs have not been checked yet. Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.'}
+function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Default buckets last refreshed: ${new Date(v).toLocaleDateString()} - Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.`:'Default buckets have not been refreshed yet. Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.'}
 async function mergeDuplicateNationalParkItems(parksCollection){
   const parkItems=items.filter(i=>i.collectionId===parksCollection.id);
   const groups=new Map();
@@ -1092,8 +1092,8 @@ async function refreshAppCache(){
 }
 $('updateCatalogs').onclick=async()=>{
   closeMoreMenu();
-  if(!(await confirmAppAction('Update catalogs?')))return;
-  const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Updating catalogs…';
+  if(!(await confirmAppAction('Refresh Default Buckets?')))return;
+  const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Refreshing default buckets…';
   let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
   let updateSucceeded=false;
   try{
@@ -1131,10 +1131,10 @@ $('updateCatalogs').onclick=async()=>{
     await refresh();
     const detail=[zoosAdded?`${zoosAdded} AZA-accredited zoos and aquariums added locally.`:'',territoriesAdded?`${territoriesAdded} U.S. Territories added locally.`:'',continentsAdded?`${continentsAdded} Continents added locally.`:'',statesAdded?`${statesAdded} missing U.S. States added locally.`:'',canadaAdded?`${canadaAdded} missing Canadian regions added locally.`:'',countriesAdded?`${countriesAdded} missing countries added locally.`:'',monumentsAdded?`${monumentsAdded} Global Monuments added locally.`:''].filter(Boolean).join(' ');
     const detailText=detail?' '+detail:'';
-    alert('The catalog update could not be completed: '+err.message+detailText+' Your existing personal records were preserved. Try again when online.');
+    alert('The default bucket refresh could not be completed: '+err.message+detailText+' Your existing personal records were preserved. Try again when online.');
   }
   finally{
-    btn.disabled=false;btn.textContent='↻ Update catalogs';
+    btn.disabled=false;btn.textContent='↻ Refresh Default Buckets';
     if(updateSucceeded){
       await refreshAppCache();
       const refreshedUrl=new URL(location.href);
