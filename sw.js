@@ -1,1 +1,67 @@
-const CACHE='full-bucket-v1-167-mobile-visit-form-width';const ASSETS=['./','./index.html','./help.html','./my-journey.html','./my-stats.html','./journey-snapshot.html','./journey-snapshot-artwork.png','./travel-maps.html','./my-plans.html','./my-flights.html','./airports-data.js','./manifest.json','./header-logo.webp','./icon-192.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const requestUrl=new URL(e.request.url);const isPage=e.request.mode==='navigate'||requestUrl.pathname.endsWith('/index.html');if(isPage){e.respondWith(fetch(e.request,{cache:'no-store'}).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match(e.request).then(hit=>hit||caches.match('./index.html'))));return;}e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));return res}).catch(()=>caches.match('./index.html'))))});
+const CACHE='full-bucket-v1-168-site-health';
+const CACHE_PREFIX='full-bucket-v1-';
+const ASSETS=[
+  './','./index.html','./help.html','./my-journey.html','./my-stats.html',
+  './journey-snapshot.html','./travel-maps.html','./my-plans.html','./my-flights.html',
+  './airports-data.js','./manifest.json','./header-logo.webp','./icon-192.svg',
+  './icon-maskable-512.png','./splash-screen.png'
+];
+
+self.addEventListener('install',event=>{
+  event.waitUntil((async()=>{
+    const cache=await caches.open(CACHE);
+    await cache.addAll(ASSETS);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate',event=>{
+  event.waitUntil((async()=>{
+    const keys=await caches.keys();
+    await Promise.all(keys.filter(key=>key.startsWith(CACHE_PREFIX)&&key!==CACHE).map(key=>caches.delete(key)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  // Leave third-party map, image-export, and catalog requests to the browser.
+  if(url.origin!==self.location.origin)return;
+
+  if(request.mode==='navigate'){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      try{
+        const response=await fetch(request,{cache:'no-store'});
+        if(response.ok)await cache.put(request,response.clone());
+        return response;
+      }catch(error){
+        const saved=await cache.match(request);
+        if(saved)return saved;
+        const home=await cache.match('./index.html');
+        if(home)return home;
+        return new Response('Full Bucket is offline and this page is not available in the saved offline copy.',{
+          status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}
+        });
+      }
+    })());
+    return;
+  }
+
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    const saved=await cache.match(request);
+    if(saved)return saved;
+    try{
+      const response=await fetch(request);
+      if(response.ok&&response.type!=='opaque')await cache.put(request,response.clone());
+      return response;
+    }catch(error){
+      return new Response('This Full Bucket resource is not available offline.',{
+        status:503,headers:{'Content-Type':'text/plain;charset=utf-8'}
+      });
+    }
+  })());
+});
