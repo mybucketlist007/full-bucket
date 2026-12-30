@@ -235,7 +235,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
  .art-highlight>strong{display:grid;place-items:center;width:2.5cqw;height:2.5cqw;border-radius:50%;border:1px solid #c8a95e;background:#f1e4be;color:#173f35;font:bold 1.25cqw Georgia}
  .art-years{left:2.1%;top:66.5%;width:60.0%;height:25.9%;border-radius:1.1cqw;background:linear-gradient(135deg,#35694d,#123c2e);color:#fff6df;padding:.8cqw 1.2cqw}
  .art-years h4,.art-milestones h4{font:bold italic 1.35cqw Georgia;margin:0 0 .55cqw;color:#fff6df}
- .art-year-bars{height:auto;min-height:6.6cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:.65cqw;padding:.35cqw 0}
+ .art-year-bars{height:auto;min-height:6.6cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:.65cqw;padding:.35cqw 0}.art-year-bars.single-year{grid-template-columns:minmax(0,30%);justify-content:center;min-height:7.4cqw}.art-year-bars.single-year .art-year{min-height:6.6cqw;align-items:center;text-align:center;justify-content:center;padding:.65cqw}.art-year-bars.single-year .art-year b{font-size:1.65cqw}.art-year-bars.single-year .art-year small{font-size:.9cqw}.art-year-bars.single-year .art-year i{width:75%!important;height:.65cqw}
  .art-year{min-width:0;min-height:5.7cqw;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.45cqw;padding:.55cqw .65cqw;border:1px solid #b99a54;border-radius:.65cqw;background:linear-gradient(145deg,#fff3d6,#e8d4a5);color:#173f35;font: .8cqw Georgia;box-shadow:0 .15cqw .35cqw #0c291c55}
  .art-year b{font:bold 1.15cqw Georgia;color:#174633}
  .art-year i{display:block;height:.42cqw;max-width:none;border-radius:1cqw;background:linear-gradient(90deg,#e5c46b,#b88b32);box-shadow:inset 0 0 0 1px #a57a2a55}
@@ -454,7 +454,7 @@ function buildJourneySnapshot(period,bucketId){
  '<div class="art-panel art-buckets">'+bucketHtml+'<h4>A Closer Look · '+escapeHTML(bucketName)+'</h4>'+closerHtml+'</div>'+
  '<div class="art-panel art-ratings">'+ratingsHtml+'</div>'+
  '<div class="art-panel art-highlights">'+highlightsHtml+'</div>'+
- '<div class="art-panel art-years"><h4>✦ Exploring by Year</h4><div class="art-year-bars">'+yearsHtml+'</div><p>'+(peak[0]?"Your busiest year: "+peak[0]+" · "+peak[1]+" visits":"Every adventure starts somewhere.")+'</p><h5>States Visited</h5><div class="art-state-list">'+stateHtml+'</div></div>'+
+ '<div class="art-panel art-years"><h4>✦ Exploring by Year</h4><div class="art-year-bars'+(yearRows.length===1?' single-year':'')+'">'+yearsHtml+'</div><p>'+(peak[0]?"Your busiest year: "+peak[0]+" · "+peak[1]+" visits":"Every adventure starts somewhere.")+'</p><h5>States Visited</h5><div class="art-state-list">'+stateHtml+'</div></div>'+
  '<div class="art-panel art-milestones"><h4>🏅 Your Milestones</h4>'+milestoneHtml+'</div>'+
  '</div>';
 }
