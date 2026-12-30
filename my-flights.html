@@ -15,10 +15,48 @@ button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);col
 * :focus-visible{outline:3px solid #c49a42;outline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{border-radius:7px}
 
 .catalog-confirm{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:#10231dcc}.catalog-confirm.open{display:flex}.catalog-confirm-card{width:min(390px,100%);background:var(--paper);border:1px solid #dce3dc;border-radius:20px;padding:24px;box-shadow:0 22px 70px #0005;text-align:center}.catalog-confirm-card h2{margin:0 0 22px;color:var(--green);font-size:21px}.catalog-confirm-actions{display:flex;justify-content:center;gap:10px}.catalog-confirm-actions button{min-width:100px;min-height:44px}.catalog-confirm-actions .confirm-cancel{background:#e4ebe5;color:var(--green)}@media(max-width:520px){.catalog-confirm{align-items:center;padding:20px}.catalog-confirm-card{padding:22px 18px;border-radius:18px}}
+
+/* Full Bucket shared page menu */
+.fb-menu-launch{display:inline-flex;align-items:center;justify-content:center;margin:12px 0 0;padding:0 0 2px;border:0;border-bottom:1px solid #ffffff55;border-radius:0;background:transparent;color:#d6e2dc;font:400 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;cursor:pointer}
+.fb-menu-launch:hover,.fb-menu-launch:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+.fb-menu-backdrop{position:fixed;inset:0;z-index:10000;background:#10231d80;opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}
+.fb-menu-backdrop.open{opacity:1;visibility:visible}
+.fb-menu-drawer{position:fixed;z-index:10001;right:0;top:0;height:100dvh;width:min(350px,88vw);padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:#fffefa;color:#20312c;box-shadow:-14px 0 40px #10231d30;transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto}
+.fb-menu-drawer.open{transform:translateX(0);visibility:visible}
+.fb-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #dce3dc}
+.fb-menu-head h2{margin:0;color:#173f35;font-size:25px;line-height:1.15;letter-spacing:-.025em}
+.fb-menu-close{width:38px;height:38px;padding:0;border:0;border-radius:10px;background:#e4ebe5;color:#173f35;font-size:17px;cursor:pointer}
+.fb-menu-group{padding:16px 0 12px;border-bottom:1px solid #dce3dc}
+.fb-menu-group h3{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#68766f}
+.fb-menu-link{width:100%;display:flex;align-items:center;gap:12px;padding:10px;border:0;border-radius:10px;background:transparent;color:#20312c;text-align:left;text-decoration:none;font:600 14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}
+.fb-menu-link:hover,.fb-menu-link:focus-visible{background:#f0f3ef;color:#173f35;outline:none}
+.fb-menu-link span{width:22px;text-align:center;font-size:17px}
+body.fb-menu-open{overflow:hidden}
+
 </style>
 </head>
 <body>
-<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Flights</h1><p>Never Empty. Always Exploring.</p><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home">⌂ Home</a></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Flights</h1><p>Never Empty. Always Exploring.</p><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home">⌂ Home</a>
+<button class="fb-menu-launch" id="fbMenuOpen" type="button" aria-haspopup="dialog" aria-controls="fbMenuDrawer" aria-expanded="false">Menu</button></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<div class="fb-menu-backdrop" id="fbMenuBackdrop" hidden></div>
+<aside class="fb-menu-drawer" id="fbMenuDrawer" role="dialog" aria-modal="true" aria-labelledby="fbMenuTitle" aria-hidden="true">
+ <div class="fb-menu-head"><h2 id="fbMenuTitle">Full Bucket</h2><button type="button" class="fb-menu-close" id="fbMenuClose" aria-label="Close menu">✕</button></div>
+ <section class="fb-menu-group"><h3>Your pages</h3>
+ <a class="fb-menu-link" href="my-stats.html"><span>▥</span> My Stats</a>
+ <a class="fb-menu-link" href="travel-maps.html"><span>🗺️</span> My Travel Maps</a>
+ <a class="fb-menu-link" href="my-plans.html"><span>🧳</span> My Plans</a>
+ <a class="fb-menu-link" href="my-flights.html"><span>✈</span> My Flights</a>
+ <a class="fb-menu-link" href="./?skipSplash=1"><span>⌂</span> Home</a>
+ <a class="fb-menu-link" href="help.html"><span>ⓘ</span> Help &amp; Instructions</a></section>
+ <section class="fb-menu-group"><h3>Travel Links</h3>
+ <a class="fb-menu-link" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><span>📍</span> Google Maps</a>
+ <a class="fb-menu-link" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer"><span>✈️</span> Google Flights</a>
+ <a class="fb-menu-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer"><span>🏨</span> Booking.com</a>
+ <a class="fb-menu-link" href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer"><span>🧭</span> Tripadvisor</a>
+ <a class="fb-menu-link" href="https://www.costcotravel.com/" target="_blank" rel="noopener noreferrer"><span>🌴</span> Costco Travel</a>
+ <a class="fb-menu-link" href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer"><span>🏡</span> Airbnb</a></section>
+</aside>
+
 <main>
 <section class="panel"><div class="panel-head"><div><h2>Flight Totals & Records</h2><div class="hint">Estimated airport-to-airport distance and typical flight time.</div></div><label style="margin:0;min-width:145px">Statistics period<select id="flightPeriod"><option value="all">Lifetime</option></select></label></div><div class="stats flight-stats"><div class="stat"><strong id="totalMiles">0</strong><span>Total Miles</span></div><div class="stat"><strong id="totalHours">0</strong><span>Total Hours</span></div><div class="stat"><strong id="totalFlightLegs">0</strong><span>Total Flight Legs</span></div><div class="stat"><strong id="totalFlights">0</strong><span>Total Journeys</span></div></div><div class="stats flight-stats" aria-label="Airport and airline totals" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px"><div class="stat"><strong id="airportCount">0</strong><span>Airports Visited</span></div><div class="stat"><strong id="airlineCount">0</strong><span>Airlines Flown</span></div></div><div class="records-grid"><div class="record-stat"><span>Longest flight leg</span><b id="longestLeg">—</b><small id="longestLegMeta">Add flight records to see this</small></div><div class="record-stat"><span>Shortest flight leg</span><b id="shortestLeg">—</b><small id="shortestLegMeta">Add flight records to see this</small></div><div class="record-stat"><span>Longest journey</span><b id="longestJourney">—</b><small id="longestJourneyMeta">Add flight records to see this</small></div><div class="record-stat"><span>Longest flight time</span><b id="longestTime">—</b><small id="longestTimeMeta">Add flight records to see this</small></div><div class="record-stat"><span>Shortest flight time</span><b id="shortestTime">—</b><small id="shortestTimeMeta">Add flight records to see this</small></div><div class="record-stat"><span>Longest journey time</span><b id="longestJourneyTime">—</b><small id="longestJourneyTimeMeta">Add flight records to see this</small></div></div></section>
 <section class="panel">
@@ -104,5 +142,11 @@ document.querySelectorAll('.edit-record').forEach(b=>b.addEventListener('click',
 $('flightPeriod').addEventListener('change',render);$('showFlightForm').addEventListener('click',()=>openForm());$('closeFlightForm').addEventListener('click',()=>$('flightFormPanel').hidden=true);$('addFlightLeg').addEventListener('click',()=>addLeg());
 $('flightForm').addEventListener('submit',e=>{e.preventDefault();const data=legs().map(el=>({from:resolveAirportCode(el.querySelector('.from').value),to:resolveAirportCode(el.querySelector('.to').value),airline:airlineValue(el)}));if(data.some(l=>!l.from||!l.to||l.from===l.to)){alert('Enter a valid departure and arrival airport for each leg.');return}for(let i=1;i<data.length;i++){if(data[i-1].to!==data[i].from){if(!confirm('The next leg does not depart from the previous leg’s arrival airport. Save this route anyway?'))return}}const r={id:editingId||('flight-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),date:$('flightDate').value,label:$('journeyLabel').value.trim(),legs:data};if(editingId)records=records.map(x=>x.id===editingId?r:x);else records.push(r);persist();render();$('flightFormPanel').hidden=true;resetForm()});
 load();resetForm();render();
+</script>
+<script>
+(()=>{const trigger=document.getElementById('fbMenuOpen'),drawer=document.getElementById('fbMenuDrawer'),backdrop=document.getElementById('fbMenuBackdrop'),close=document.getElementById('fbMenuClose');if(!trigger||!drawer||!backdrop||!close)return;
+function setOpen(open){drawer.classList.toggle('open',open);backdrop.classList.toggle('open',open);backdrop.hidden=!open;drawer.setAttribute('aria-hidden',String(!open));trigger.setAttribute('aria-expanded',String(open));document.body.classList.toggle('fb-menu-open',open);if(open)close.focus();else trigger.focus()}
+trigger.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))setOpen(false)});
+})();
 </script>
 </body></html>
