@@ -130,7 +130,15 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
  .journey-footer{margin:7px 0 0!important;padding:8px 10px!important;background:#123f30!important;border-top:4px solid #c49a42!important;color:#fff2d0!important;text-align:center!important;font:bold italic 11px Georgia!important;letter-spacing:.3px!important}
  .journey-muted{font:italic 8px Georgia!important;color:#75684e!important;margin-top:4px!important}
 }
-</style>
+@media print{
+ .journey-photo-strip{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:5px!important;margin:7px 0 2px!important}
+ .journey-polaroid{background:#fff9e8!important;padding:3px 3px 5px!important;box-shadow:0 2px 4px #0005!important;transform:rotate(-1deg)}
+ .journey-polaroid:nth-child(even){transform:rotate(1.2deg)}
+ .journey-polaroid img{display:block!important;width:100%!important;height:35px!important;object-fit:cover!important}
+ .journey-polaroid span{display:block!important;color:#26372a!important;font:7px Georgia!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important;margin-top:2px!important}
+ .journey-year-card{min-height:1.58in!important}
+ .journey-adventure{grid-template-columns:1.25fr .9fr!important}
+}</style>
 </head>
 <body>
 <header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Stats</h1><p>Never Empty. Always Exploring.</p><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>Home</a></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
@@ -319,7 +327,7 @@ function buildJourneySnapshot(period,bucketId){
  $("pdfSnapshot").innerHTML='<div class="journey-hero"><img class="hero-photo" src="https://images.unsplash.com/photo-1731390546590-4ffc63067c78?auto=format&fit=crop&w=1800&q=85" alt=""><div class="journey-brand">Full Bucket</div><div class="journey-tag">Never Empty. Always Exploring.</div><div class="journey-ribbon"><b>'+periodText+'</b><span>'+periodSmall+'</span></div></div>'+
  '<div class="journey-metrics"><div class="journey-metric"><div class="ico">📍</div><b>'+scoped.length+'</b><span>Total Visits</span><em>'+(period==="lifetime"?"across all years":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏔️</div><b>'+totalDest+'</b><span>Unique Destinations</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🌎</div><b>'+countries+'</b><span>Countries Visited</span><em>'+(period==="lifetime"?"in your lifetime":"in "+period)+'</em></div><div class="journey-metric"><div class="ico">🏆</div><b>'+topValue+'</b><span>'+topLabel+'</span><em>'+(period==="lifetime"?(peak[1]||0)+" visits":"that year")+'</em></div></div>'+
  '<div class="journey-grid"><section class="journey-card"><h3>★ By Bucket</h3><div class="inside">'+bucketHtml+'</div></section><section class="journey-card"><h3>▥ Your Ratings</h3><div class="inside">'+ratingSummary+'</div></section><section class="journey-card"><h3>★ '+(period==="lifetime"?"Journey Highlights":period+" Highlights")+'</h3><div class="inside">'+highlightsHtml+'<div class="journey-muted">Based on each destination’s latest rating.</div></div></section></div>'+
- '<div class="journey-adventure"><section class="journey-year-card"><h3>✦ Exploring by Year</h3><div class="journey-bars">'+bars+'</div><p>'+(peak[0]?"Your busiest year: "+peak[0]+" · "+peak[1]+" visits":"Every adventure starts somewhere.")+'</p></section><section class="journey-milestone"><h3>🏅 Your Milestones</h3>'+milestoneHtml+'</section></div>'+
+ '<div class="journey-adventure"><section class="journey-year-card"><h3>✦ Exploring by Year</h3><div class="journey-bars">'+bars+'</div><div class="journey-photo-strip">'+ranked.slice(0,4).map((v,i)=>'<div class="journey-polaroid"><img src="'+photoFor(v.item.name)+'" alt=""><span>'+escapeHTML(v.item.name)+'</span></div>').join("")+'</div><p>'+(peak[0]?"Your busiest year: "+peak[0]+" · "+peak[1]+" visits":"Every adventure starts somewhere.")+'</p></section><section class="journey-milestone"><h3>🏅 Your Milestones</h3>'+milestoneHtml+'</section></div>'+
  '<div class="journey-lower"><section class="journey-card"><h3>✦ A Closer Look · '+escapeHTML(bucketName)+'</h3><div class="inside">'+(closerHtml||'<div class="journey-muted">No destinations in this selection yet.</div>')+'</div></section><section class="journey-card"><h3>♥ Standout Destinations</h3><div class="inside">'+highlightsHtml+'</div></section></div>'+
  '<div class="journey-footer">FULL BUCKET · NEVER EMPTY. ALWAYS EXPLORING.</div>';
 }
