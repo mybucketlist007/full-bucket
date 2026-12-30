@@ -41,7 +41,7 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function progressCard(name,count,total,image,caption){const pct=total?Math.min(100,Math.round(count/total*100)):0;return '<article class="progress-card"><div class="photo"><img crossorigin="anonymous" src="'+image+'" alt=""></div><div class="progress-body"><div class="progress-label">'+name+'</div><div class="progress-count">'+count+' <small>/ '+(total?total:'—')+'</small></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><div class="progress-foot"><span>'+caption+'</span><strong>'+(total?pct+'%':'—')+'</strong></div></div></article>'}
 (async()=>{try{
 const db=await openDB();const [collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>read(db,s)));db.close();
-const requested=params.get('buckets');const allowed=requested&&requested!=='all'?new Set(requested.split(',')):null;
+const requested=params.get('buckets');const allowed=requested!==null&&requested!=='all'?new Set(requested?requested.split(','):[]):null;
 const period=params.get('period')||'lifetime';const yearOf=v=>{const n=Number(String(v.date||'').slice(0,4));return Number.isInteger(n)&&n>=1900&&n<=2200?n:null};
 const chosenItems=items.filter(i=>!allowed||allowed.has(String(i.collectionId)));const itemMap=new Map(chosenItems.map(i=>[i.id,i]));
 const records=visits.filter(v=>itemMap.has(v.itemId)&&yearOf(v)!==null&&(period==='lifetime'||yearOf(v)===Number(period)));
