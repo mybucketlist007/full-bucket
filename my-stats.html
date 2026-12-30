@@ -254,6 +254,8 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 .snapshot-fields select{display:block;min-width:190px;padding:9px 30px 9px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:400 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
 .snapshot-button{font:700 13px/1.4 system-ui,-apple-system,Segoe UI,sans-serif}
 @media(max-width:560px){.snapshot-fields{align-items:stretch}.snapshot-fields label,.snapshot-fields select,.snapshot-button{width:100%}}
+
+#snapshotControls .snapshot-fields{align-items:center}
 </style>
 </head>
 <body>
@@ -272,7 +274,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <label class="check-option"><input type="checkbox" value="cities" checked><span>Cities</span></label>
 </div>
 </section>
-<section class="panel" id="snapshotControls"><h2>Create Your Journey Snapshot</h2><div class="snapshot-fields"><label for="snapshotPeriod">Snapshot period<select id="snapshotPeriod"><option value="lifetime">Lifetime · All Years</option></select></label><label for="snapshotBucket">A closer look<select id="snapshotBucket"><option value="all">All selected buckets</option></select></label><button type="button" id="createSnapshot" class="snapshot-button">✦ Create PDF Snapshot</button></div></section><section id="pdfSnapshot" class="pdf-sheet"></section><section class="stats">
+<section class="panel" id="snapshotControls"><h2>Create Your Journey Snapshot</h2><div class="snapshot-fields"><select id="snapshotPeriod" aria-label="Snapshot period"><option value="lifetime">Lifetime · All Years</option></select><select id="snapshotBucket" aria-label="A closer look"><option value="all">All selected buckets</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create PDF Snapshot</button></div></section><section id="pdfSnapshot" class="pdf-sheet"></section><section class="stats">
 <div class="stat"><strong id="totalVisits">78</strong><span id="totalLabel">Total recorded visits</span></div>
 <div class="stat"><strong id="uniquePlaces">64</strong><span id="uniqueLabel">Unique destinations visited</span></div>
 <div class="stat"><strong id="topYear">2025</strong><span id="thirdLabel">Biggest exploring year</span></div>
