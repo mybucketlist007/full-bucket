@@ -140,7 +140,7 @@ function put(s,o){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite
 function del(s,id){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite');t.objectStore(s).delete(id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
 async function refresh(){[collections,items,visits]=await Promise.all([all('collections'),all('items'),all('visits')]);collections.sort((a,b)=>a.name.localeCompare(b.name));render()}
 async function migrateAirportCollectionName(){for(const c of collections){if(c.name.trim().toLowerCase()==='global airports'){c.name='Airports';await put('collections',c)}}}
-async function seed(){const defaults=['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','U.S. State Parks','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List','UNESCO World Heritage Sites'];const existing=new Set(collections.map(c=>c.name.trim().toLocaleLowerCase()));for(const name of defaults){const key=name.toLocaleLowerCase();if(existing.has(key))continue;await put('collections',{id:uid(),name,createdAt:new Date().toISOString()});existing.add(key)}await refresh()}
+async function seed(){const defaults=['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','U.S. State Parks','U.S. Hikes','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List','UNESCO World Heritage Sites'];const existing=new Set(collections.map(c=>c.name.trim().toLocaleLowerCase()));for(const name of defaults){const key=name.toLocaleLowerCase();if(existing.has(key))continue;await put('collections',{id:uid(),name,createdAt:new Date().toISOString()});existing.add(key)}await refresh()}
 // Fixed, user-curated list. This is intentionally bundled and never fetched or auto-updated.
 const US_BUCKET_LIST_CATALOG=["Acadia Sunrise (ME)","Adirondack Park (NY)","Albuquerque Balloon Fiesta (NM)","Alcatraz Island (CA)","Amtrak Ride","Antelope Canyon (AZ)","Arches National Park (UT)","Art Institute of Chicago (IL)","Assateague Island (MD/VA)","Augusta Masters (GA)","Badlands National Park (SD)","Baseball Hall of Fame (NY)","Beartooth Highway (MT/WY)","Big Bend National Park (TX)","Big Sur (CA)","Biltmore Estate (NC)","Black Canyon of the Gunnison (CO)","Blue Ridge Parkway (VA/NC)","Bonneville Salt Flats (UT)","Broadway Show (NY)","Brooklyn Bridge Walk (NY)","Bryce Canyon National Park (UT)","Cadillac Ranch (TX)","Cahokia Mounds (IL)","Cannon Beach & Haystack Rock (OR)","Canyon de Chelly NM (AZ)","Canyonlands National Park (UT)","Cape Cod & Martha’s Vineyard (MA)","Capitol Reef National Park (UT)","Carlsbad Caverns (NM)","Castillo de San Marcos (FL)","Central Park (NY)","Channel Islands (CA)","Charleston Historic District (SC)","Chicago River Architecture Cruise (IL)","Chihuly Garden (WA)","Churchill Downs (KY)","City Museum (MO)","College Football Game in the South","Colonial Williamsburg (VA)","Crater Lake National Park (OR)","Crater of Diamonds Park (AR)","Craters of the Moon NM (ID)","Crazy Horse Memorial (SD)","Custer State Park (SD)","Daytona 500 (FL)","Dead Horse Point State Park (UT)","Death Valley Badwater Basin (CA)","Delicate Arch (UT)","Denali National Park (AK)","Devils Tower NM (WY)","Dig for Fossils","Disney World (FL)","Disneyland (CA)","Drive Badlands Loop (SD)","Dry Tortugas (FL)","Duquesne Incline (PA)","Everglades Airboat (FL)","Fallingwater (PA)","Fenway Park (MA)","Field of Dreams (IA)","Flume Gorge (NH)","Football Hall of Fame (OH)","Ford’s Theater (DC)","Fort Sumter NM(SC)","Freedom Trail (MA)","French Quarter (LA)","Garden of the Gods (CO)","Gateway Arch (MO)","Georgia Aquarium (GA)","Gettysburg (PA)","Glacier - Going to Sun (MT)","Glacier Bay Cruise (AK)","Goblin Valley State Park (UT)","Golden Gate Bridge (CA)","Graceland (TN)","Grand Canyon (AZ)","Grand Ole Opry & Ryman (TN)","Grand Teton National Park (WY)","Great Sand Dunes National Park (CO)","Great Smoky Mountains (TN/NC)","Griffith Observatory (CA)","Grizzly in the wild","Haleakalā National Park (HI)","Havasu Falls (AZ)","Hawaiʻi Volcanoes Lava Flow (HI)","Hearst Castle (CA)","Henry Ford Museum (MI)","Hollywood Sign (CA)","Horseshoe Bend (AZ)","Independence Hall Liberty Bell (PA)","Indianapolis 500 (IN)","Jackson Hole (WY)","Kansas City BBQ (MO)","Katmai Brooks Falls (AK)","Kenai Fjords (AK)","Kenai Fjords National Park (AK)","Kennedy Space Center (FL)","Kentucky Bourbon Trail (KY)","Lake Tahoe (CA/NV)","Lambeau Field (WI)","Letchworth State Park (NY)","Lincoln Memorial (DC)","Lorraine Motel (TN)","Mackinac Island (MI)","Madison Square Garden (NY)","Maine Lobster (ME)","Mall of America (MN)","Mammoth Hot Springs (WY)","Mardi Gras (LA)","Mark Twain House (CT)","Mendenhall Glacier (AK)","Mesa Verde National Park (CO)","Metropolitan Museum of Art (NY)","Million Dollar Highway (CO)","Mono Lake (CA)","Monterey Bay Aquarium (CA)","Monticello (VA)","Monument Valley (AZ)","Mount Rainier National Park (WA)","Mount Rushmore (SD)","Mount Vernon (VA)","Mt Washington Cog Railway (NH)","Muir Woods (CA)","Multnomah Falls (OR)","Na Pali Coast (HI)","Napa & Sonoma Valleys (CA)","National Cowboy/Western Museum (OK)","Natural Bridge State Resort Park (KY)","Niagara Falls Boat Ride (NY)","Northern Lights (AK)","Old Faithful (WY)","Old Town Santa Fe (NM)","Olympic National Park (WA)","Outer Banks (NC)","Highway to Key West (FL)","Pacific Coast Highway (WA/OR/CA)","Pan for Gold","Pearl Harbor (HI)","Petrified Forest National Park (AZ)","Philly Cheesesteak (PA)","Pike Place Market (WA)","Pike’s Peak (CO)","Redwood National Park (CA)","Road to Hana (HI)","Rock & Roll Hall of Fame (OH)","Rocky Mountain National Park (CO)","Route 66 (IL to CA)","Ruby Falls & Rock City (TN/GA)","Saguaro National Park (AZ)","Salem Witch Trials Sites (MA)","San Antonio Riverwalk (TX)","San Diego Zoo & Balboa Park (CA)","San Juan Islands (WA)","Santa Monica Pier (CA)","Savannah Historic District (GA)","Sedona Red Rocks (AZ)","Sept 11 Memorial (NY)","Sequoia National Park (CA)","Serpent Mound (OH)","Shoshone Falls (ID)","Silver Falls State Park (OR)","Sleeping Bear Dunes (MI)","Smithsonian Museums (DC)","Space Needle (WA)","Springfield Lincoln Sites (IL)","Statue of Liberty (NY)","Sun Studio (TN)","Taliesin West (AZ)","Taos Pueblo (NM)","Texas BBQ (TX)","The Alamo (TX)","The Bean in Millennium Park (IL)","The Getty Center (CA)","The Las Vegas Strip (NV)","The Wave at Coyote Buttes (AZ/UT)","Top of the Rock (NY)","Tour a Frank Lloyd Wright Home","Tour the White House (DC)","USS Constitution & Charlestown Navy Yard (MA)","USS Midway Museum (CA)","Valley of Fire State Park (NV)","Vietnam Memorial (DC)","Waimea Canyon (HI)","Wall Drug (SD)","Washington Monument (DC)","Watkins Glen State Park (NY)","Whale Watching (AK)","White Pass & Yukon Railway (AK)","White Sands National Park (NM)","Winchester Mystery House (CA)","Wright Brothers NM (NC)","Wrigley Field (IL)","Wynwood Walls (FL)","Yellowstone (WY)","Yosemite (CA)","Zion National Park (UT)"];
 async function ensureUSBucketListCatalog(){
@@ -376,6 +376,49 @@ async function ensureUSStateParkCatalog(){
     await put('items',item);items.push(item);parkItems.push(item);existing.add(key);added++;
   }
   return added;
+}
+
+
+// Fixed Top 100 U.S. day hikes list from Bigroads. Bundled locally; not auto-updated.
+const US_HIKES_CATALOG = [
+  ['Exit Glacier / Harding Icefield Trail','Alaska'],['Portage Pass','Alaska'],
+  ['Bright Angel Trail (down to the 3 mile Resthouse)','Arizona'],['Coyote Buttes North / The Wave','Arizona'],['Horseshoe Bend','Arizona'],["Humphrey's Peak / Humphrey's Trail",'Arizona'],['South Kaibab Trail (down to Cedar Ridge)','Arizona'],['White Pocket','Arizona'],
+  ['Hawksbill Crag / Whitaker Point Trail','Arkansas'],
+  ['Alta Peak','California'],['Badwater Basin','California'],['Burney Falls Loop Trail','California'],['Clouds Rest','California'],['Congress Trail','California'],['Devils Postpile Trail & Rainbow Falls','California'],['Ediza Lake & Shadow Lake','California'],['Glen Alpine Trail','California'],['Half Dome','California'],['Little Lakes Valley','California'],['Mount Dana','California'],['Nevada Fall / Vernal Fall / John Muir Trail Loop','California'],['Tall Trees Grove','California'],['Telescope Peak','California'],['White Mountain Peak','California'],
+  ['Blue Lakes / Blue Lakes Trail','Colorado'],['Democrat-Cameron-Lincoln Loop','Colorado'],['Ice Lakes Trail / Ice Lakes Basin','Colorado'],['Mount of the Holy Cross','Colorado'],['Mt. Elbert','Colorado'],['Mt. Sneffels','Colorado'],['Rattlesnake Arches','Colorado'],['Redcloud Peak & Sunshine Peak','Colorado'],['Hike amongst the sand dunes','Colorado'],
+  ['Kilauea Iki','Hawaii'],['Pipiwai Trail','Hawaii'],['Waihee Ridge Trail','Hawaii'],
+  ['Castle Peak','Idaho'],['Sawtooth Lake','Idaho'],['Thompson Peak','Idaho'],
+  ['Bigelow Range','Maine'],["Katahdin (via Knife's Edge)",'Maine'],['Precipice Trail','Maine'],
+  ['Highline Trail to Grinnell Glacier Overlook','Montana'],['Iceberg Lake','Montana'],['Ptarmigan Tunnel Trail','Montana'],['Sacajawea Peak','Montana'],['Siyeh Pass','Montana'],
+  ['Fire Wave','Nevada'],['Wheeler Peak','Nevada'],
+  ['Baldface Loop / South Baldface / North Baldface','New Hampshire'],['Franconia Ridge / Mt. Lafayette / Mt. Lincoln loop','New Hampshire'],['Mt. Adams (via Airline Trail)','New Hampshire'],['Mt. Monadnock (via White Cross / White Dot Trails)','New Hampshire'],["Mt. Washington (via Tuckerman's Ravine)",'New Hampshire'],
+  ['Alcove House / Main Loop Trail','New Mexico'],['Alkali Flats Trail','New Mexico'],['Cave Loop Trail / Slot Canyon Trail','New Mexico'],['Kitchen Mesa','New Mexico'],['Natural Entrance Tour & Big Room Tour','New Mexico'],['Wheeler Peak','New Mexico'],
+  ['Haystack Mountain','New York'],['Mt. Marcy','New York'],
+  ['Max Patch loop','North Carolina'],['Mt. Cammerer','North Carolina'],['Mt. Mitchell','North Carolina'],['Mt. Pisgah / Mt. Pisgah Trail','North Carolina'],
+  ['Eagle Creek Trail','Oregon'],['Garfield Peak Trail','Oregon'],['Green Lakes via Fall Creek','Oregon'],['Trail of Ten Falls','Oregon'],
+  ['Castle Trail','South Dakota'],['Black Elk Peak / Little Devil\'s Tower loop','South Dakota'],
+  ['Alum Cave Bluffs / Mount LeConte','Tennessee'],
+  ['Emory Peak','Texas'],['Guadalupe Peak','Texas'],['Lighthouse Trail / The Lighthouse','Texas'],['McKittrick Canyon Trail','Texas'],
+  ['Angels Landing','Utah'],['Corona Arch','Utah'],['Buckskin Gulch (via Wire Pass)','Utah'],['Delicate Arch','Utah'],["Devil's Garden Loop",'Utah'],['Druid Arch','Utah'],['Fairyland Loop','Utah'],['Lofty Lake Loop Trail','Utah'],['Lower Calf Creek Falls','Utah'],['Mount Timpanogos','Utah'],['Observation Point via East Mesa Trail','Utah'],['Queens Garden / Navajo Loop Trail','Utah'],['Wahweap Hoodoos','Utah'],['Zion Narrows / Virgin River Narrows','Utah'],
+  ['Camels Hump (Forest City / Burrows Trails Loop)','Vermont'],['Mt. Mansfield (Sunset Ridge & Laura Cowles loop)','Vermont'],
+  ['McAfee Knob','Virginia'],['Mt. Rogers','Virginia'],['Old Rag','Virginia'],
+  ['Cascade Pass','Washington'],['Crystal Peak','Washington'],['Skyline Loop / High Skyline Trail','Washington'],
+  ['Old Faithful / Upper Geyser Basin','Wyoming']
+];
+async function ensureUSHikesCatalog(){
+  let c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. hikes');
+  if(!c){c={id:uid(),name:'U.S. Hikes',createdAt:new Date().toISOString()};await put('collections',c);collections.push(c);}
+  const hikeItems=items.filter(i=>i.collectionId===c.id);
+  for(const [name,state] of US_HIKES_CATALOG){
+    const key=normalizeCatalogName(name);
+    const match=hikeItems.find(i=>normalizeCatalogName(i.name)===key);
+    if(match){
+      if(match.catalog==='us-hike'&&match.catalogLocation!==state){match.catalogLocation=state;await put('items',match);}
+      continue;
+    }
+    const item={id:uid(),collectionId:c.id,name,catalogLocation:state,visited:false,createdAt:new Date().toISOString(),catalog:'us-hike'};
+    await put('items',item);items.push(item);hikeItems.push(item);
+  }
 }
 
 // U.S. state capitals, with postal abbreviations in the optional notes field.
@@ -1131,7 +1174,7 @@ const UNESCO_CATALOG_URL='https://data.unesco.org/api/explore/v2.1/catalog/datas
 function defaultBucketDataLooksIncomplete(){
   const minimums=[
     ['U.S. National Parks',60],['Other NPS Sites',200],['U.S. States',51],
-    ['Canadian Provinces & Territories',13],['U.S. State Capitals',50],['U.S. State Parks',100],
+    ['Canadian Provinces & Territories',13],['U.S. State Capitals',50],['U.S. State Parks',100],['U.S. Hikes',100],
     ['Countries',190],['Global Monuments',100],['Ballparks & Arenas',80],
     ['Airports',500],['Continents',7],['U.S. Territories',5],
     ['Zoos and Aquariums',100],['U.S. Bucket List',100],['UNESCO World Heritage Sites',100]
@@ -1312,6 +1355,7 @@ $('updateCatalogs').onclick=async()=>{
     territoriesAdded=await ensureUSTerritoryCatalog();
     capitalsAdded=await ensureStateCapitalCollection();
      stateParksAdded=await ensureUSStateParkCatalog();
+    await ensureUSHikesCatalog();
     canadaAdded=await ensureCanadaRegionCatalog();
     countriesAdded=await ensureCountryCatalog();
     monumentsAdded=await ensureGlobalMonumentCatalog();
@@ -1399,7 +1443,7 @@ $('csvFile').onchange=async e=>{
   }catch(err){alert('CSV import failed: '+err.message)}
   finally{e.target.value=''}
 };
-(async()=>{try{db=await openDB();await refresh();await seed();await refresh();await migrateAirportCollectionName();await refresh();await ensureNationalParkCatalog();await ensureUSBucketListCatalog();await ensureUSStateParkCatalog();await refresh();setTimeout(offerDefaultBucketRecovery,500);selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
+(async()=>{try{db=await openDB();await refresh();await seed();await refresh();await migrateAirportCollectionName();await refresh();await ensureNationalParkCatalog();await ensureUSBucketListCatalog();await ensureUSStateParkCatalog();await ensureUSHikesCatalog();await refresh();setTimeout(offerDefaultBucketRecovery,500);selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
 
 </script>
 
