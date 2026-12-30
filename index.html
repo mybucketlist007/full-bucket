@@ -889,7 +889,7 @@ function renderCollectionList(){
  const shown=collections.map((c,index)=>{const collectionItems=items.filter(x=>x.collectionId===c.id);const visitedCount=collectionItems.filter(x=>x.visited).length;const total=collectionItems.length;return {c,index,visitedCount,total,pct:total?visitedCount/total:0}});
  shown.sort((a,b)=>a.c.name.localeCompare(b.c.name));
  shown.forEach(entry=>{const c=entry.c;let b=document.createElement('button');b.className='collection-choice'+(c.id===selectedCollection?' active':'');const visitedCount=entry.visitedCount;const pct=Math.round(entry.pct*100);let main=document.createElement('span');main.className='collection-choice-main';let n=document.createElement('span');n.className='collection-choice-name';n.textContent=c.name;let track=document.createElement('span');track.className='collection-mini-track';track.setAttribute('aria-hidden','true');let fill=document.createElement('span');fill.style.width=pct+'%';track.append(fill);main.append(n,track);let count=document.createElement('span');count.className='pill';count.textContent=`${visitedCount}/${entry.total}`;count.title=`${visitedCount} of ${entry.total} items marked visited`;b.setAttribute('aria-label',`${c.name}: ${visitedCount} of ${entry.total} visited, ${pct}% complete`);b.append(main,count);b.onclick=()=>{selectedCollection=c.id;collectionView='all';collectionSearch='';render()};host.append(b)});
- if(!shown.length){const empty=document.createElement('div');empty.className='note';empty.textContent=q?'No buckets match your search.':'No buckets yet.';host.append(empty)}
+ if(!shown.length){const empty=document.createElement('div');empty.className='note';empty.textContent='No buckets yet.';host.append(empty)}
 }
 function render(){
 renderGlobalSearch();
