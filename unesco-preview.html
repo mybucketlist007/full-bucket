@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>UNESCO World Heritage Sites · Full Bucket Preview</title>
+<style>
+:root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:#fff;padding:18px 20px}.head{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:96px}.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{font-size:30px;margin:3px 0;letter-spacing:-.02em}header p{margin:0;color:#d6e2dc;font-size:13px}.home{display:inline-block;margin-top:8px;color:#fff;font-size:12px;text-decoration:none;border:1px solid #ffffff55;border-radius:8px;padding:5px 9px}.logo{width:92px;height:92px;object-fit:contain}
+main{max-width:1050px;margin:0 auto;padding:18px 20px 28px}.intro,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}.intro h2{margin:0 0 5px;color:var(--green);font-size:19px}.intro p{margin:0;color:var(--muted);font-size:13px}.preview-tag{display:inline-block;margin-bottom:9px;background:#f2ead7;color:#70551f;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:12px;text-align:center}.stat strong{display:block;color:var(--green);font-size:24px}.stat span{font-size:11px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:9px;align-items:end}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 5px}.field input,.field select{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}
+.list-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.list-head h2{font-size:17px;color:var(--green);margin:0}.muted{font-size:11px;color:var(--muted)}
+.items{display:grid;gap:8px}.item{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:11px 12px}.check{width:19px;height:19px;border:1.5px solid #9aaba0;border-radius:5px;flex:0 0 19px;margin-top:2px;background:#fff}.item-main{min-width:0;flex:1}.name{font-weight:700;overflow-wrap:anywhere}.meta{font-size:11px;color:var(--muted);margin-top:3px}.type{display:inline-block;margin-left:6px;border-radius:99px;padding:2px 7px;font-size:10px;font-weight:700;background:#e9eee9;color:var(--green);vertical-align:1px}.type.natural{background:#e4eee6;color:#24583b}.type.mixed{background:#f2ead7;color:#765b22}
+.empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;font-size:13px}.status{font-size:12px;color:var(--muted);margin-top:10px}.source{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}.source a{color:var(--green)}footer{max-width:1050px;margin:auto;padding:0 20px 24px;color:var(--muted);font-size:11px}
+@media(max-width:620px){header{padding:12px 15px}.head{min-height:78px}.logo{width:70px;height:70px}h1{font-size:24px}main{padding:13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.filters{grid-template-columns:1fr}.intro,.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="eyebrow">Full Bucket · New Bucket Preview</div><h1>UNESCO World Heritage Sites</h1><p>Never Empty. Always Exploring.</p><a class="home" href="./?skipSplash=1">⌂ Home</a></div><img class="logo" src="header-logo.webp" alt="Full Bucket logo"></div></header>
+<main>
+<section class="intro"><span class="preview-tag">Design preview · Does not change your saved data</span><h2>A world of places worth exploring.</h2><p>This proposed permanent bucket includes every UNESCO World Heritage property. Each official property stays as one item, including sites shared by multiple countries.</p></section>
+<section class="stats" aria-label="UNESCO site totals">
+<div class="stat"><strong id="total">—</strong><span>World Heritage properties</span></div>
+<div class="stat"><strong id="cultural">—</strong><span>Cultural</span></div>
+<div class="stat"><strong id="natural">—</strong><span>Natural</span></div>
+<div class="stat"><strong id="mixed">—</strong><span>Mixed</span></div>
+</section>
+<section class="panel">
+<div class="filters">
+<div class="field"><label for="search">Find a World Heritage site</label><input id="search" type="search" placeholder="Search by site or country…" autocomplete="off"></div>
+<div class="field"><label for="category">Designation</label><select id="category"><option value="">All designations</option><option>Cultural</option><option>Natural</option><option>Mixed</option></select></div>
+</div>
+</section>
+<section class="panel">
+<div class="list-head"><h2>Bucket items</h2><span class="muted" id="shown">Loading official list…</span></div>
+<div class="items" id="items"><div class="empty">Loading the UNESCO World Heritage List…</div></div>
+<div class="status" id="status" role="status" aria-live="polite">Connecting to the official UNESCO dataset…</div>
+<div class="source">Reference data: <a href="https://whc.unesco.org/en/list/" target="_blank" rel="noopener noreferrer">UNESCO World Heritage List</a> · Dataset: <a href="https://data.unesco.org/explore/dataset/whc001/" target="_blank" rel="noopener noreferrer">UNESCO DataHub</a> · Licensed CC BY-SA 4.0. Names and metadata are presented for personal travel tracking with attribution.</div>
+</section>
+</main>
+<footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
+<script>
+const API='https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC';
+let sites=[];
+const $=id=>document.getElementById(id);
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const field=(o,...keys)=>{for(const k of keys){if(o&&o[k]!=null&&o[k]!=='')return o[k]}return ''};
+function normalizedSite(o){return {name:field(o,'name_en','name'),country:field(o,'states_names','states_name','country'),category:field(o,'category'),year:field(o,'date_inscribed','year_inscription','year'),id:field(o,'id_no','id'),danger:String(field(o,'danger')).toLowerCase()==='true'};}
+function updateStats(){const counts={Cultural:0,Natural:0,Mixed:0};sites.forEach(s=>{if(counts[s.category]!==undefined)counts[s.category]++});$('total').textContent=sites.length.toLocaleString();$('cultural').textContent=counts.Cultural.toLocaleString();$('natural').textContent=counts.Natural.toLocaleString();$('mixed').textContent=counts.Mixed.toLocaleString();}
+function render(){const q=$('search').value.trim().toLocaleLowerCase(),cat=$('category').value;const filtered=sites.filter(s=>(!cat||s.category===cat)&&(!q||(s.name+' '+s.country).toLocaleLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name));$('shown').textContent=filtered.length.toLocaleString()+' shown';const shown=filtered.slice(0,100);$('items').innerHTML=shown.length?shown.map(s=>'<article class="item"><span class="check" aria-hidden="true"></span><div class="item-main"><div class="name">'+safe(s.name)+'<span class="type '+s.category.toLowerCase()+'">'+safe(s.category)+'</span></div><div class="meta">'+safe(s.country)+(s.year?' · Inscribed '+safe(s.year):'')+(s.danger?' · In Danger':'')+'</div></div></article>').join(''):'<div class="empty">No sites match that search.</div>';if(filtered.length>100)$('items').insertAdjacentHTML('beforeend','<div class="muted">Showing the first 100 matches. Narrow your search to see more.</div>');}
+async function load(){try{const response=await fetch(API,{cache:'no-store'});if(!response.ok)throw new Error('UNESCO data request returned '+response.status);const data=await response.json();const records=Array.isArray(data)?data:(data.results||data.records||[]);sites=records.map(normalizedSite).filter(s=>s.name).sort((a,b)=>a.name.localeCompare(b.name));if(!sites.length)throw new Error('The UNESCO export did not contain readable site records.');updateStats();render();$('status').textContent='Loaded '+sites.length.toLocaleString()+' official UNESCO properties. Search and filter the list to explore it.';}catch(error){$('items').innerHTML='<div class="empty">The official list could not be loaded right now. Please try again later, or open the UNESCO World Heritage List directly.</div>';$('shown').textContent='List unavailable';$('status').textContent=error.message;}}
+$('search').addEventListener('input',render);$('category').addEventListener('change',render);load();
+</script>
+</body>
+</html>
