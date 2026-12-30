@@ -53,7 +53,7 @@ const pctCard=(x,total)=>x?x.count:0;
 const progress=[];
 if(parks)progress.push(progressCard('U.S. National Parks',parks.count,63,'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=85','Designated parks visited'));
 if(states)progress.push(progressCard('U.S. States',states.count,50,'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=85','States explored'));
-if(countries)progress.push(progressCard('Countries',countries.count,195,'https://images.unsplash.com/photo-148864天?auto=format&fit=crop&w=700&q=85','Countries visited'));
+if(countries)progress.push(progressCard('Countries',countries.count,195,'https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=700&q=85','Countries visited'));
 if(nps)progress.push(progressCard('Other NPS Sites',nps.count,0,'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=700&q=85','Beyond the 63 National Parks'));
 if(canada)progress.push(progressCard('Canadian Provinces & Territories',canada.count,13,'https://images.unsplash.com/photo-1503614472-8c93d56cd5b7?auto=format&fit=crop&w=700&q=85','Provinces & territories visited'));
 document.getElementById('progress').innerHTML=progress.join('')||'<p>No major-group collections were found in the selected buckets yet.</p>';
