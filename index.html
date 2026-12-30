@@ -1163,7 +1163,7 @@ $('updateCatalogs').onclick=async()=>{
   if(!(await confirmAppAction('Refresh Default Buckets?',{description:'This refreshes the built-in reference lists and adds available new places. Your personal buckets, visited checkboxes, visit history, ratings, and notes are not erased or changed.'})))return;
   const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Refreshing default buckets…';
   let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
-  let updateSucceeded=false;
+  let updateSucceeded=false,unescoWarning='';
   try{
     // Always reconcile the fixed U.S. Bucket List when the user requests a catalog update.
     await ensureUSBucketListCatalog();
@@ -1177,7 +1177,7 @@ $('updateCatalogs').onclick=async()=>{
     monumentsAdded=await ensureGlobalMonumentCatalog();
     continentsAdded=await ensureContinentCatalog();
     zoosAdded=await ensureAzaInstitutionCatalog();
-    let unescoAdded=0,unescoWarning='';
+    let unescoAdded=0;
     try{const unescoResult=await ensureUNESCOWorldHeritageCatalog();unescoAdded=unescoResult.added;}
     catch(unescoErr){unescoWarning=' UNESCO sites could not be refreshed: '+unescoErr.message;}
     const stadiumResult=await ensureProStadiumCatalog();stadiumsAdded=stadiumResult.added;stadiumsUpdated=stadiumResult.updated;
