@@ -66,7 +66,7 @@ async function loadParks(){$('map').classList.remove('states-view');let features
     const code=codeOf(value),airport=airportDB[code];if(!airport)return;
     const coordinates=[Number(airport[1]),Number(airport[0])];if(!states.some(state=>d3.geoContains(state,coordinates)))return;
     if(!used.has(code))used.set(code,{code,name:airport[2]||code,journeys:new Set(),departures:0,arrivals:0});
-    const entry=used.get(code);entry.journeys.add(record.id||record.date||'journey-'+ri);if(index===0)entry.departures++;else entry.arrivals++;
+    const entry=used.get(code);entry.journeys.add(record.id||'journey-'+ri);if(index===0)entry.departures++;else entry.arrivals++;
   })));
   const points=[...used.values()].map(a=>({...a,xy:projection([Number(airportDB[a.code][1]),Number(airportDB[a.code][0])])})).filter(a=>a.xy);
   points.forEach(a=>{
@@ -76,8 +76,8 @@ async function loadParks(){$('map').classList.remove('states-view');let features
     dot.on('click',detail).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detail();}});
   });
   const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));svg.call(zoom).on('dblclick.zoom',null);
-  $('visitedCount').textContent=points.length;$('totalCount').textContent=records.length;$('percentCount').textContent='—';
-  $('visitedLabel').textContent='U.S. airports visited';$('totalLabel').textContent='Saved flight journeys';
+  $('visitedCount').textContent=points.length;$('totalCount').textContent=records.length;$('percentCount').textContent=records.reduce((n,r)=>n+(Array.isArray(r.legs)?r.legs.length:0),0);
+  $('visitedLabel').textContent='U.S. airports visited';$('totalLabel').textContent='Saved flight journeys';$('percentCount').parentElement.querySelector('span').textContent='Flight legs';
   $('mapLegend').innerHTML='<span class="key"><i class="swatch visited" style="border-radius:50%"></i>Airport visited</span><span class="key"><i class="swatch unvisited"></i>U.S. state</span>';
   $('sourceNote').textContent='Airport locations use the built-in airport reference. Only airports recorded in your flight log are shown; each airport appears once.';
 }
