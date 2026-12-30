@@ -232,7 +232,7 @@ async function ensureAzaInstitutionCatalog(){
 }
 async function ensureUSStateCatalog(){
   const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. states');
-  if(!c)throw new Error('The U.S. States collection could not be found.');
+  if(!c)throw new Error('The U.S. States bucket could not be found.');
   const stateItems=items.filter(i=>i.collectionId===c.id);
   const existing=new Set(stateItems.map(i=>normalizeCatalogName(i.name)));
   let added=0;
@@ -280,7 +280,7 @@ async function ensureStateCapitalCollection(){
   let c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. state capitals');
   const old=collections.find(x=>x.name.trim().toLocaleLowerCase()==='cities');
   if(!c && old){old.name='U.S. State Capitals';await put('collections',old);c=old;}
-  if(!c)throw new Error('The U.S. State Capitals collection could not be found.');
+  if(!c)throw new Error('The U.S. State Capitals bucket could not be found.');
   const capitalItems=items.filter(i=>i.collectionId===c.id);
   let added=0;
   for(const [name,abbreviation] of US_STATE_CAPITAL_CATALOG){
@@ -690,7 +690,7 @@ const COUNTRY_ALIASES = {
 function countryKey(value){const key=normalizeCatalogName(value);return COUNTRY_ALIASES[key]||key}
 async function ensureCountryCatalog(){
   const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='countries');
-  if(!c)throw new Error('The Countries collection could not be found.');
+  if(!c)throw new Error('The Countries bucket could not be found.');
   const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>countryKey(i.name)));
   let added=0;
   for(const name of COUNTRY_CATALOG){
@@ -735,7 +735,7 @@ async function ensureContinentCatalog(){
 
 async function ensureGlobalMonumentCatalog(){
   const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='global monuments');
-  if(!c)throw new Error('The Global Monuments collection could not be found.');
+  if(!c)throw new Error('The Global Monuments bucket could not be found.');
   const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
   let added=0;
   for(const entry of GLOBAL_MONUMENT_CATALOG){
@@ -749,7 +749,7 @@ async function ensureGlobalMonumentCatalog(){
 
 async function ensureProStadiumCatalog(){
   const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='ballparks & arenas');
-  if(!c)throw new Error('The Ballparks & Arenas collection could not be found.');
+  if(!c)throw new Error('The Ballparks & Arenas bucket could not be found.');
   const existing=items.filter(i=>i.collectionId===c.id);
   const keys=new Set(existing.map(i=>normalizeCatalogName(i.stadiumKey||i.name)));
   let added=0,updated=0;
@@ -775,7 +775,7 @@ async function ensureProStadiumCatalog(){
 
 async function ensureCanadaRegionCatalog(){
   const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='canadian provinces & territories');
-  if(!c)throw new Error('The Canadian Provinces & Territories collection could not be found.');
+  if(!c)throw new Error('The Canadian Provinces & Territories bucket could not be found.');
   const regionItems=items.filter(i=>i.collectionId===c.id);
   let added=0;
   for(const [name,abbreviation] of CANADA_REGION_CATALOG){
