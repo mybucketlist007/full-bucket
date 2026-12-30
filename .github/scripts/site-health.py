@@ -79,6 +79,30 @@ def main():
                         f"{(result.stderr or result.stdout).strip()}"
                     )
 
+    index_source = (ROOT / "index.html").read_text(encoding="utf-8")
+    for required in (
+        "flightLog", "dashboardSlots", "data.flightLog!==undefined",
+        "data.dashboardSlots!==undefined", "version:2",
+    ):
+        if required not in index_source:
+            failures.append(f"index.html: backup protection is missing {required!r}")
+
+    worker_source = (ROOT / "sw.js").read_text(encoding="utf-8")
+    for required in (
+        "url.origin!==self.location.origin",
+        "key.startsWith(CACHE_PREFIX)",
+        "This Full Bucket resource is not available offline.",
+    ):
+        if required not in worker_source:
+            failures.append(f"sw.js: expected offline-safety rule is missing {required!r}")
+    if ".catch(()=>caches.match('./index.html'))" in worker_source:
+        failures.append("sw.js: old catch-all Home-page fallback is still present")
+
+    for relative in PAGES:
+        source = (ROOT / relative).read_text(encoding="utf-8")
+        if "eval(" in source or "new Function(" in source:
+            failures.append(f"{relative}: dynamic code execution pattern detected")
+
     if failures:
         print("SITE HEALTH CHECK FAILED")
         for failure in failures:
