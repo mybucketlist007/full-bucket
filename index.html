@@ -147,31 +147,18 @@ async function ensureUSBucketListCatalog(){
   let c=matchingCollections[0];
   if(!c){c={id:uid(),name:'U.S. Bucket List',createdAt:new Date().toISOString()};await put('collections',c);collections.push(c);}
   const desired=new Set(US_BUCKET_LIST_CATALOG.map(normalizeCatalogName));
+  // Merge duplicate bucket containers without deleting any item or visit record.
+  // Keep custom entries alongside the built-in reference list.
   for(const duplicate of matchingCollections.slice(1)){
     const duplicateItems=items.filter(i=>i.collectionId===duplicate.id);
     for(const item of duplicateItems){
-      const key=normalizeCatalogName(item.name);
-      const existing=items.find(i=>i.collectionId===c.id&&normalizeCatalogName(i.name)===key);
-      if(desired.has(key)&&!existing){
-        item.collectionId=c.id;await put('items',item);items.push(item);
-      }else{
-        const target=desired.has(key)?existing:null;
-        for(const visit of visits.filter(v=>v.itemId===item.id)){
-          if(target){const copy={...visit,itemId:target.id};await put('visits',copy);visits.push(copy);}
-          await del('visits',visit.id);visits=visits.filter(v=>v.id!==visit.id);
-        }
-        await del('items',item.id);
-      }
-      items=items.filter(i=>i.id!==item.id);
+      item.collectionId=c.id;
+      await put('items',item);
     }
+    items=items.filter(i=>i.collectionId!==duplicate.id);
+    items.push(...duplicateItems);
     await del('collections',duplicate.id);
     collections=collections.filter(x=>x.id!==duplicate.id);
-  }
-  const current=items.filter(i=>i.collectionId===c.id);
-  for(const item of current){
-    if(desired.has(normalizeCatalogName(item.name)))continue;
-    for(const visit of visits.filter(v=>v.itemId===item.id)){await del('visits',visit.id);visits=visits.filter(v=>v.id!==visit.id);}
-    await del('items',item.id);items=items.filter(i=>i.id!==item.id);
   }
   const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
   let added=0;
@@ -922,7 +909,14 @@ $('addItem').onclick=()=>openItem();
 $('addCollection').onclick=()=>{editorMode='collection';editingItem=null;showModal('New bucket','<label>Bucket name</label><input name="collectionName" required maxlength="100">')};
 
 function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-$('backup').onclick=()=>{let payload={format:'full-bucket-backup',version:1,createdAt:new Date().toISOString(),collections,items,visits};download('full-bucket-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));toast('Full backup downloaded')};
+const MY_PLANS_STORAGE_KEY='full-bucket-my-plans-preview-v1';
+$('backup').onclick=()=>{
+  let myPlans=[];
+  try{const saved=JSON.parse(localStorage.getItem(MY_PLANS_STORAGE_KEY)||'[]');if(Array.isArray(saved))myPlans=saved}catch(error){console.warn('My Plans could not be read for backup:',error)}
+  let payload={format:'full-bucket-backup',version:1,createdAt:new Date().toISOString(),collections,items,visits,myPlans};
+  download('full-bucket-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  toast('Full backup downloaded');
+};
 $('csv').onclick=()=>{let rows=[['Bucket','Item','Visited','Visit date','Grade','Visit notes','Item notes']];items.forEach(i=>{let c=collections.find(x=>x.id===i.collectionId),vs=visits.filter(v=>v.itemId===i.id);if(vs.length)vs.forEach(v=>rows.push([c?.name||'',i.name,i.visited?'Yes':'No',v.date,v.grade||'',v.notes||'',i.notes||'']));else rows.push([c?.name||'',i.name,i.visited?'Yes':'No','','','',i.notes||''])});let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('full-bucket-export.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}));toast('CSV exported')};
 $('restore').onclick=()=>$('restoreFile').click();
 $('restoreFile').onchange=async e=>{
@@ -931,13 +925,26 @@ $('restoreFile').onchange=async e=>{
     let data=JSON.parse(await file.text());
     if(data.format!=='full-bucket-backup'||!Array.isArray(data.collections)||!Array.isArray(data.items)||!Array.isArray(data.visits))throw Error('This is not a Full Bucket JSON backup.');
     if(!confirm('Restore this backup? Existing local records will be replaced.'))return;
+    if(data.myPlans!==undefined&&!Array.isArray(data.myPlans))throw Error('The My Plans section of this backup is not valid.');
     let tx=db.transaction(['collections','items','visits'],'readwrite');
     for(let s of ['collections','items','visits'])tx.objectStore(s).clear();
     data.collections.forEach(x=>tx.objectStore('collections').put(x));
     data.items.forEach(x=>tx.objectStore('items').put(x));
     data.visits.forEach(x=>tx.objectStore('visits').put(x));
-    tx.oncomplete=async()=>{selectedCollection=data.collections[0]?.id||null;await refresh();toast('Backup restored')};
+    tx.oncomplete=async()=>{
+      let plansRestored=true;
+      // Older backups do not contain My Plans; leave current plans untouched.
+      if(Array.isArray(data.myPlans)){
+        try{localStorage.setItem(MY_PLANS_STORAGE_KEY,JSON.stringify(data.myPlans))}
+        catch(error){plansRestored=false;console.error('My Plans restore failed:',error)}
+      }
+      selectedCollection=data.collections[0]?.id||null;
+      await refresh();
+      toast(plansRestored?'Backup restored':'Buckets restored; My Plans could not be saved in browser storage');
+      if(!plansRestored)alert('Your buckets and visit history were restored, but My Plans could not be restored because browser storage is unavailable.');
+    };
     tx.onerror=()=>alert('Restore failed. Your existing data may not have been changed.');
+    tx.onabort=()=>alert('Restore was cancelled. Your existing data may not have been changed.');
   }catch(err){alert(err.message)}
   finally{e.target.value=''}
 };
@@ -989,8 +996,19 @@ async function mergeDuplicateNationalParkItems(parksCollection){
     for(const {item:duplicate} of ranked.slice(1)){
       const duplicateVisits=visits.filter(v=>v.itemId===duplicate.id);
       for(const visit of duplicateVisits){
-        await put('visits',{...visit,itemId:primary.id});
-        visit.itemId=primary.id;
+        const sameVisit=visits.find(v=>v.itemId===primary.id&&
+          String(v.date||'')===String(visit.date||'')&&
+          String(v.grade||'')===String(visit.grade||'')&&
+          String(v.notes||'')===String(visit.notes||''));
+        if(sameVisit){
+          // The same visit was already recorded on the retained item.
+          await del('visits',visit.id);
+          visits=visits.filter(v=>v.id!==visit.id);
+        }else{
+          const movedVisit={...visit,itemId:primary.id};
+          await put('visits',movedVisit);
+          visit.itemId=primary.id;
+        }
       }
       primary.visited=!!(primary.visited||duplicate.visited||duplicateVisits.length);
       const noteParts=[primary.notes,duplicate.notes].map(x=>String(x||'').trim()).filter(Boolean);
