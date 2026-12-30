@@ -577,7 +577,7 @@ function render(){
  $('topYear').textContent=selectedYear===null?peak.year:activeCollections;
  $('totalLabel').textContent=selectedYear===null?'Total recorded visits':'Visits in '+selectedYear;
  $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
- $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Collections explored';
+ $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Buckets explored';
  $('yearSelection').textContent=selectedYear===null?'All Years':String(selectedYear);
  $('snapshotPeriod').value=selectedYear===null?'lifetime':String(selectedYear);
  drawChart(counts);
@@ -589,7 +589,7 @@ function render(){
    const pct=ownItems.length?Math.round(uniqueVisited/ownItems.length*100):0;
    const value=selectedYear===null?uniqueVisited+' of '+ownItems.length+' · '+pct+'%':uniqueVisited+' destinations · '+ownVisits.length+' visits';
    return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
- }).join(''):'<div class="hint">Select at least one collection to see progress.</div>';
+ }).join(''):'<div class="hint">Select at least one bucket to see progress.</div>';
  $('progressList').innerHTML=progress;
  const permanentCollections=[
   ['U.S. National Parks','🏞️'],
@@ -631,8 +631,8 @@ function render(){
  $('lowestRated').innerHTML=low.length?low.map(v=>makePlace(v,true)).join(''):'<div class="hint">No rated visits for this selection.</div>';
  const sortedAll=[...filteredVisits].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const highlights=$('journeyHighlights');
- if(!sortedAll.length){highlights.innerHTML='<div class="hint">No dated visits yet for these collections.</div>'}
- else if(selectedYear!==null){highlights.innerHTML=makeEvent(selectedYear,total+' recorded visits across '+activeCollections+' collections')+makeEvent(unique,'Unique destinations visited')+makeEvent(rated.length,rated.length+' visits with ratings')}
+ if(!sortedAll.length){highlights.innerHTML='<div class="hint">No dated visits yet for these buckets.</div>'}
+ else if(selectedYear!==null){highlights.innerHTML=makeEvent(selectedYear,total+' recorded visits across '+activeCollections+' buckets')+makeEvent(unique,'Unique destinations visited')+makeEvent(rated.length,rated.length+' visits with ratings')}
  else{
    const first=sortedAll[0],firstItem=items.find(i=>i.id===first.itemId);
    const firstDate=first.date;
@@ -666,7 +666,7 @@ function buildCollectionFilters(){
  collections.forEach(c=>{const label=document.createElement('label');label.className='check-option';const input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=true;input.addEventListener('change',render);const span=document.createElement('span');span.textContent=c.name;label.append(input,span);grid.append(label)});
 }
 const grid=$('collectionChecks'),toggle=$('toggleCollections');
-toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show collections':'Hide collections';toggle.setAttribute('aria-expanded',String(!willHide))});
+toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show buckets':'Hide buckets';toggle.setAttribute('aria-expanded',String(!willHide))});
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
 $('snapshotPeriod').addEventListener('change',()=>{selectedYear=$('snapshotPeriod').value==='lifetime'?null:Number($('snapshotPeriod').value);render()});
