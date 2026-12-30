@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>My Flights — Full Bucket</title>
+<style>
+:root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42;--pale:#f1f4ef;--red:#a64c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px 20px}.header-inner{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:116px}.header-copy{min-width:0}.header-logo{display:block;width:116px;height:116px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 3px 5px #061b1655)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{margin:4px 0;font-size:34px;letter-spacing:-.03em}header p{margin:0;color:#d6e2dc}.back{display:inline-flex;margin-top:12px;color:#d6e2dc;text-decoration:none;font-size:12px;border-bottom:1px solid #ffffff55;padding-bottom:2px}
+main{max-width:1050px;margin:0 auto;padding:20px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 8px;color:var(--green)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}.hint,.note{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;min-height:100px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px}.stat strong{font-size:27px;line-height:1.15;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white;font-weight:650;cursor:pointer;font-size:14px}button.secondary{background:#e4ebe5;color:var(--green)}button:disabled{opacity:.5;cursor:not-allowed}.primary-action{display:inline-flex;align-items:center;gap:7px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}input,select{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}.leg{border:1px solid var(--line);background:#f7f8f4;border-radius:12px;padding:12px;margin-top:12px}.leg-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.leg-title{font-size:13px;font-weight:750;color:var(--green)}.leg-fields{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:9px}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.empty{color:var(--muted);padding:24px;text-align:center;border:1px dashed var(--line);border-radius:12px}.record{border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:9px;background:#fff}.record-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.route{font-size:17px;font-weight:800;color:var(--green);letter-spacing:.02em}.record-date{font-size:11px;color:var(--muted)}.record-legs{display:grid;gap:6px;margin-top:9px}.record-leg{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding-top:7px;border-top:1px solid #edf0eb}.record-leg span:last-child{color:var(--muted);text-align:right}.record-actions{display:flex;justify-content:flex-end;margin-top:9px}.record-actions button{font-size:11px;padding:5px 9px}.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mini-list{display:grid;gap:7px}.mini-row{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:9px;background:#f1f4ef;font-size:12px}.mini-row strong{color:var(--green)}footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
+@media(max-width:720px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}main{padding:14px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{min-height:90px;padding:10px}.stat strong{font-size:23px}.form-grid,.summary-grid{grid-template-columns:1fr}.leg-fields{grid-template-columns:1fr 1fr}.leg-fields label:last-child{grid-column:1/-1}.panel{padding:14px}}
+* :focus-visible{outline:3px solid #c49a42;outline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{border-radius:7px}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Flights</h1><p>Never Empty. Always Exploring.</p><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home">⌂ Home</a></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<main>
+<section class="stats" aria-label="Flight statistics">
+<div class="stat"><strong id="journeyCount">0</strong><span>Journeys logged</span></div>
+<div class="stat"><strong id="legCount">0</strong><span>Flight legs</span></div>
+<div class="stat"><strong id="airportCount">0</strong><span>Airports visited</span></div>
+<div class="stat"><strong id="airlineCount">0</strong><span>Airlines flown</span></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Flight Logbook</h2><div class="hint">Record each journey and its individual flight legs.</div></div><button type="button" class="primary-action" id="showFlightForm">＋ Log a Flight</button></div>
+<div id="flightRecords" class="empty">Your flight logbook is ready. Add your first journey to get started.</div>
+</section>
+<section class="panel" id="flightFormPanel" hidden>
+<div class="panel-head"><div><h2 id="formTitle">New Flight Record</h2><div class="hint">One journey can contain multiple flight legs and airlines.</div></div><button type="button" class="secondary" id="closeFlightForm">Close</button></div>
+<form id="flightForm">
+<div class="form-grid"><div><label for="flightDate">Date of travel</label><input id="flightDate" name="date" type="date" required></div><div><label for="journeyLabel">Journey label (optional)</label><input id="journeyLabel" name="label" placeholder="e.g. Holiday in San Francisco"></div></div>
+<div id="flightLegs"></div>
+<div class="form-actions"><button type="button" class="secondary" id="addFlightLeg">＋ Add connection / leg</button><button type="submit" id="saveFlight">Save Flight Record</button></div>
+<p class="note">Airport codes use the familiar three-letter format (for example, STL, DEN, SFO). Distance estimates will be added in a later step once the airport reference and calculation method are connected.</p>
+</form>
+</section>
+<div class="summary-grid">
+<section class="panel"><h2>Airports Visited</h2><div class="hint">Departures, connections, and arrivals from your logbook.</div><div class="mini-list" id="airportList"><div class="empty">Airports will appear here as you log flights.</div></div></section>
+<section class="panel"><h2>Airlines Flown</h2><div class="hint">Airlines recorded on your individual flight legs.</div><div class="mini-list" id="airlineList"><div class="empty">Airlines will appear here as you log flights.</div></div></section>
+</div>
+</main>
+<footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
+<script>
+const KEY='full-bucket-flight-log-v1';
+const $=id=>document.getElementById(id);
+let records=[],editingId=null,legSequence=0;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');records=Array.isArray(x)?x:[]}catch{records=[]}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(records))}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function legs(){return [...$('flightLegs').querySelectorAll('.leg')]}
+function addLeg(data={}){const n=legs().length+1,el=document.createElement('div');el.className='leg';el.innerHTML='<div class="leg-head"><span class="leg-title">Flight leg '+n+'</span>'+(n>1?'<button type="button" class="secondary remove-leg">Remove</button>':'')+'</div><div class="leg-fields"><div><label>From airport</label><input class="from" maxlength="3" placeholder="STL" autocomplete="off" required value="'+esc(data.from||'')+'"></div><div><label>To airport</label><input class="to" maxlength="3" placeholder="DEN" autocomplete="off" required value="'+esc(data.to||'')+'"></div><div><label>Airline</label><input class="airline" placeholder="United Airlines" value="'+esc(data.airline||'')+'"></div></div>';el.querySelectorAll('.from,.to').forEach(x=>x.addEventListener('input',()=>{x.value=x.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3)}));el.querySelector('.remove-leg')?.addEventListener('click',()=>{el.remove();renumber()});$('flightLegs').append(el)}
+function renumber(){legs().forEach((el,i)=>{el.querySelector('.leg-title').textContent='Flight leg '+(i+1);const b=el.querySelector('.remove-leg');if(b)b.hidden=i===0})}
+function resetForm(){editingId=null;$('flightForm').reset();$('flightDate').value=new Date().toISOString().slice(0,10);$('journeyLabel').value='';$('flightLegs').innerHTML='';addLeg();$('formTitle').textContent='New Flight Record';$('saveFlight').textContent='Save Flight Record'}
+function openForm(record){resetForm();if(record){editingId=record.id;$('flightDate').value=record.date;$('journeyLabel').value=record.label||'';$('flightLegs').innerHTML='';record.legs.forEach(addLeg);$('formTitle').textContent='Edit Flight Record';$('saveFlight').textContent='Save Changes'}$('flightFormPanel').hidden=false;$('flightFormPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function journeyRoute(r){return r.legs.length?[r.legs[0].from+' → '+r.legs[r.legs.length-1].to] : ['Flight journey']}
+function render(){const totalLegs=records.reduce((n,r)=>n+r.legs.length,0),airports=new Set(),airlines=new Map();records.forEach(r=>r.legs.forEach(l=>{airports.add(l.from);airports.add(l.to);if(l.airline)airlines.set(l.airline,(airlines.get(l.airline)||0)+1)}));$('journeyCount').textContent=records.length;$('legCount').textContent=totalLegs;$('airportCount').textContent=airports.size;$('airlineCount').textContent=airlines.size;
+const sorted=[...records].sort((a,b)=>b.date.localeCompare(a.date));$('flightRecords').className=sorted.length?'':'empty';$('flightRecords').innerHTML=sorted.length?sorted.map(r=>'<article class="record"><div class="record-top"><div><div class="route">'+esc(journeyRoute(r)[0])+'</div><div class="record-date">'+esc(r.date)+(r.label?' · '+esc(r.label):'')+'</div></div><span class="hint">'+r.legs.length+' '+(r.legs.length===1?'leg':'legs')+'</span></div><div class="record-legs">'+r.legs.map((l,i)=>'<div class="record-leg"><span><b>Leg '+(i+1)+': '+esc(l.from)+' → '+esc(l.to)+'</b></span><span>'+esc(l.airline||'Airline not entered')+'</span></div>').join('')+'</div><div class="record-actions"><button type="button" class="secondary edit-record" data-id="'+esc(r.id)+'">Edit record</button> <button type="button" class="secondary delete-record" data-id="'+esc(r.id)+'">Delete</button></div></article>').join(''):'Your flight logbook is ready. Add your first journey to get started.';
+$('airportList').innerHTML=airports.size?[...airports].sort().map(a=>'<div class="mini-row"><strong>'+esc(a)+'</strong><span>Airport code recorded</span></div>').join(''):'<div class="empty">Airports will appear here as you log flights.</div>';
+$('airlineList').innerHTML=airlines.size?[...airlines].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([name,count])=>'<div class="mini-row"><strong>'+esc(name)+'</strong><span>'+count+' '+(count===1?'leg':'legs')+'</span></div>').join(''):'<div class="empty">Airlines will appear here as you log flights.</div>';
+document.querySelectorAll('.edit-record').forEach(b=>b.addEventListener('click',()=>openForm(records.find(r=>r.id===b.dataset.id))));document.querySelectorAll('.delete-record').forEach(b=>b.addEventListener('click',()=>{const r=records.find(x=>x.id===b.dataset.id);if(r&&confirm('Delete this flight record?')){records=records.filter(x=>x.id!==r.id);persist();render()}}))}
+$('showFlightForm').addEventListener('click',()=>openForm());$('closeFlightForm').addEventListener('click',()=>$('flightFormPanel').hidden=true);$('addFlightLeg').addEventListener('click',()=>addLeg());
+$('flightForm').addEventListener('submit',e=>{e.preventDefault();const data=legs().map(el=>({from:el.querySelector('.from').value.trim().toUpperCase(),to:el.querySelector('.to').value.trim().toUpperCase(),airline:el.querySelector('.airline').value.trim()}));if(data.some(l=>!l.from||!l.to||l.from===l.to)){alert('Enter a valid departure and arrival airport for each leg.');return}for(let i=1;i<data.length;i++){if(data[i-1].to!==data[i].from){if(!confirm('The next leg does not depart from the previous leg’s arrival airport. Save this route anyway?'))return}}const r={id:editingId||('flight-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)),date:$('flightDate').value,label:$('journeyLabel').value.trim(),legs:data};if(editingId)records=records.map(x=>x.id===editingId?r:x);else records.push(r);persist();render();$('flightFormPanel').hidden=true;resetForm()});
+load();resetForm();render();
+</script>
+</body></html>
