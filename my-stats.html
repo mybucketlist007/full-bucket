@@ -639,15 +639,20 @@ function initSnapshotPDF(){
  const p=$("snapshotPeriod"),b=$("snapshotBucket");
  [...years].reverse().forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;p.append(o)});
  collections.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;b.append(o)});
- $("createSnapshot").addEventListener("click",async()=>{
-  buildJourneySnapshot(p.value,b.value);
-  const imgs=[...$("pdfSnapshot").querySelectorAll("img")];
-  await Promise.race([Promise.all(imgs.map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve}))),new Promise(resolve=>setTimeout(resolve,4500))]);
-  window.print();
+ $("createSnapshot").addEventListener("click",()=>{
+  const button=$("createSnapshot");
+  try{
+   buildJourneySnapshot(p.value,b.value);
+   if(!$("pdfSnapshot").innerHTML.trim()) throw new Error("The snapshot could not be created.");
+   window.print();
+  }catch(error){
+   console.error("Full Bucket PDF snapshot error:",error);
+   alert("The PDF snapshot could not be created. Please reload My Stats and try again.\n\n"+(error&&error.message?error.message:"Unknown error"));
+  }
  });
 }
 function buildJourneySnapshot(period,bucketId){
- const chosen=new Set(selected());
+ const chosen=new Set(selected()); if(bucketId&&bucketId!=="all") chosen.clear(),chosen.add(bucketId);
  const selectedItems=items.filter(i=>chosen.has(i.collectionId));
  const itemMap=new Map(selectedItems.map(i=>[i.id,i]));
  const scoped=visits.filter(v=>itemMap.has(v.itemId)&&visitYear(v)!==null&&(period==="lifetime"||visitYear(v)===Number(period))).map(v=>({...v,item:itemMap.get(v.itemId)}));
