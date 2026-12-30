@@ -250,6 +250,13 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
  .art-empty{font:italic .8cqw Georgia;color:#778077;margin:.5cqw}
 }
 
+
+/* Use a real image layer so print waits for and includes the approved artwork. */
+@media print{
+ .art-sheet{background:none!important;position:relative!important}
+ .art-background{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;display:block!important;z-index:0!important}
+ .art-sheet>:not(.art-background){position:relative;z-index:1}
+}
 </style>
 </head>
 <body>
@@ -436,6 +443,7 @@ function buildJourneySnapshot(period,bucketId){
  const periodSmall=period==="lifetime"?"A lifetime of adventures, one bucket at a time!":"Exploring. Discovering. Checking off the bucket list!";
  $("pdfSnapshot").innerHTML=
  '<div class="art-sheet">'+
+ '<img class="art-background" src="./full-bucket-journey-template.jpg" alt="" decoding="sync">'+
  '<div class="art-tagline">Never Empty. Always Exploring.</div>'+
  '<div class="art-ribbon"><b>'+periodText+'</b><small>'+periodSmall+'</small></div>'+
  '<div class="art-metric art-m1"><b>'+scoped.length+'</b><strong>Total Visits</strong><small>'+(period==="lifetime"?"across all years":"in "+period)+'</small></div>'+
