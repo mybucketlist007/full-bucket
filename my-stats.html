@@ -636,20 +636,27 @@ function render(){
  }
 }
 function initSnapshotPDF(){
- const p=$("snapshotPeriod"),b=$("snapshotBucket");
- [...years].reverse().forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;p.append(o)});
- collections.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;b.append(o)});
- $("createSnapshot").addEventListener("click",()=>{
-  const button=$("createSnapshot");
+ const p=$("snapshotPeriod"),b=$("snapshotBucket"),button=$("createSnapshot");
+ if(!button||button.dataset.bound==="1")return;
+ button.dataset.bound="1";
+ button.addEventListener("click",()=>{
   try{
+   if(!items.length&&!visits.length)throw new Error("Full Bucket data has not loaded on this device. Open the main app first, then return to My Stats.");
    buildJourneySnapshot(p.value,b.value);
-   if(!$("pdfSnapshot").innerHTML.trim()) throw new Error("The snapshot could not be created.");
+   if(!$("pdfSnapshot").innerHTML.trim())throw new Error("The snapshot could not be created.");
    window.print();
   }catch(error){
    console.error("Full Bucket PDF snapshot error:",error);
-   alert("The PDF snapshot could not be created. Please reload My Stats and try again.\n\n"+(error&&error.message?error.message:"Unknown error"));
+   alert("PDF snapshot error: "+(error&&error.message?error.message:"Unknown error"));
   }
  });
+}
+function populateSnapshotOptions(){
+ const p=$("snapshotPeriod"),b=$("snapshotBucket");
+ p.querySelectorAll("option:not(:first-child)").forEach(o=>o.remove());
+ b.querySelectorAll("option:not(:first-child)").forEach(o=>o.remove());
+ [...years].reverse().forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;p.append(o)});
+ collections.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;b.append(o)});
 }
 function buildJourneySnapshot(period,bucketId){
  const chosen=new Set(selected()); if(bucketId&&bucketId!=="all") chosen.clear(),chosen.add(bucketId);
@@ -721,12 +728,13 @@ function buildCollectionFilters(){
  const grid=$('collectionChecks');grid.innerHTML='';
  collections.forEach(c=>{const label=document.createElement('label');label.className='check-option';const input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=true;input.addEventListener('change',render);const span=document.createElement('span');span.textContent=c.name;label.append(input,span);grid.append(label)});
 }
+initSnapshotPDF();
 const grid=$('collectionChecks'),toggle=$('toggleCollections');
 toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show buckets':'Hide buckets';toggle.setAttribute('aria-expanded',String(!willHide))});
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
 $('allYears').addEventListener('click',()=>{selectedYear=null;render()});
-(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));years=[...new Set(visits.map(visitYear).filter(Boolean))].sort((a,b)=>a-b);buildCollectionFilters();initSnapshotPDF();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
+(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));years=[...new Set(visits.map(visitYear).filter(Boolean))].sort((a,b)=>a-b);buildCollectionFilters();populateSnapshotOptions();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
 
 </script>
 </body></html>
