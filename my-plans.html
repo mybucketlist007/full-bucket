@@ -82,6 +82,7 @@ function uid(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onupgradeneeded=()=>{r.transaction.abort();reject(new Error('Open Full Bucket first so its buckets are available.'))}})}
 function readAll(db,store){return new Promise((resolve,reject)=>{const r=db.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function collectionName(id){return collections.find(c=>c.id===id)?.name||'Collection'}
+function itemSearchText(item){return Object.entries(item||{}).filter(([key])=>!['id','collectionId','visited','createdAt','updatedAt'].includes(key)).map(([,value])=>typeof value==='string'||typeof value==='number'?String(value):JSON.stringify(value??'')).join(' ')}
 function stateMatch(item,state,abbr){
  const name=String(item.name||''),notes=String(item.notes||''),fields=[name,item.stateAbbreviation,item.state,item.region,item.location,item.catalogLocation,item.address,notes].filter(Boolean).join(' ');
  if(String(item.stateAbbreviation||'').toUpperCase()===abbr)return true;
@@ -115,9 +116,9 @@ function render(){
  card.querySelector('.complete-trip').addEventListener('click',()=>{p.completed=!p.completed;savePlans();render()});
  card.querySelectorAll('.place').forEach((el,i)=>{const x=p.places[i];el.querySelector('.place-check').addEventListener('change',e=>togglePlace(id,x.id,e.target.checked));el.querySelector('.remove').addEventListener('click',()=>removePlace(id,x.id))});
  const sel=card.querySelector('.state-select'),filter=card.querySelector('.find-search'),sr=card.querySelector('.state-results');
- function stateResults(){const st=STATES.find(s=>s[1]===sel.value);if(!st){sr.innerHTML='<div class="empty">Choose a state to find places.</div>';return}const q=normalize(filter.value),m=items.filter(x=>normalize(collectionName(x.collectionId))!=='usstates'&&stateMatch(x,st[0],st[1])&&(!q||normalize(x.name).includes(q)||normalize(collectionName(x.collectionId)).includes(q))).sort((x,y)=>collectionName(x.collectionId).localeCompare(collectionName(y.collectionId))||x.name.localeCompare(y.name));showResults(sr,m,p,id)}
+ function stateResults(){const st=STATES.find(s=>s[1]===sel.value);if(!st){sr.innerHTML='<div class="empty">Choose a state to find places.</div>';return}const q=normalize(filter.value),m=items.filter(x=>normalize(collectionName(x.collectionId))!=='usstates'&&stateMatch(x,st[0],st[1])&&(!q||normalize(itemSearchText(x)+' '+collectionName(x.collectionId)).includes(q))).sort((x,y)=>collectionName(x.collectionId).localeCompare(collectionName(y.collectionId))||x.name.localeCompare(y.name));showResults(sr,m,p,id)}
  sel.addEventListener('change',stateResults);filter.addEventListener('input',stateResults);
- const all=card.querySelector('.all-search'),ar=card.querySelector('.all-results');all.addEventListener('input',()=>{const q=normalize(all.value);if(!q){ar.innerHTML='<div class="empty">Start typing to search your buckets.</div>';return}showResults(ar,items.filter(x=>normalize(x.name).includes(q)||normalize(collectionName(x.collectionId)).includes(q)).slice(0,80),p,id)});
+ const all=card.querySelector('.all-search'),ar=card.querySelector('.all-results');all.addEventListener('input',()=>{const q=normalize(all.value);if(!q){ar.innerHTML='<div class="empty">Start typing to search your buckets.</div>';return}showResults(ar,items.filter(x=>normalize(itemSearchText(x)+' '+collectionName(x.collectionId)).includes(q)).slice(0,80),p,id)});
  const mi=card.querySelector('.manual-input');card.querySelector('.manual-add').addEventListener('click',()=>addManual(id,mi));mi.addEventListener('keydown',e=>{if(e.key==='Enter')addManual(id,mi)});
  });
 }
