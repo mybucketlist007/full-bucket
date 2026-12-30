@@ -235,10 +235,11 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
  .art-highlight>strong{display:grid;place-items:center;width:2.5cqw;height:2.5cqw;border-radius:50%;border:1px solid #c8a95e;background:#f1e4be;color:#173f35;font:bold 1.25cqw Georgia}
  .art-years{left:2.1%;top:66.5%;width:60.0%;height:25.9%;border-radius:1.1cqw;background:linear-gradient(135deg,#35694d,#123c2e);color:#fff6df;padding:.8cqw 1.2cqw}
  .art-years h4,.art-milestones h4{font:bold italic 1.35cqw Georgia;margin:0 0 .55cqw;color:#fff6df}
- .art-year-bars{height:6.6cqw;display:flex;align-items:end;gap:1.2cqw;padding:0 .5cqw}
- .art-year{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:.2cqw;font: .72cqw Georgia;color:#fff6df}
- .art-year i{display:block;width:52%;max-width:3.2cqw;border-radius:.35cqw .35cqw 0 0;background:linear-gradient(#f4d77f,#c49a42);box-shadow:0 .15cqw .3cqw #0c291c}
- .art-year small{font: .68cqw Arial;color:#e6e1c8}
+ .art-year-bars{height:auto;min-height:6.6cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:.65cqw;padding:.35cqw 0}
+ .art-year{min-width:0;min-height:5.7cqw;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.45cqw;padding:.55cqw .65cqw;border:1px solid #b99a54;border-radius:.65cqw;background:linear-gradient(145deg,#fff3d6,#e8d4a5);color:#173f35;font: .8cqw Georgia;box-shadow:0 .15cqw .35cqw #0c291c55}
+ .art-year b{font:bold 1.15cqw Georgia;color:#174633}
+ .art-year i{display:block;height:.42cqw;max-width:none;border-radius:1cqw;background:linear-gradient(90deg,#e5c46b,#b88b32);box-shadow:inset 0 0 0 1px #a57a2a55}
+ .art-year small{font:bold .72cqw Arial;color:#385a42}
  .art-years p{font:italic .78cqw Georgia;margin:.35cqw 0 .45cqw}
  .art-years h5{font:bold italic .85cqw Georgia;margin:.2cqw 0 .35cqw;color:#f4d77f}
  .art-state-list{display:flex;flex-wrap:wrap;gap:.28cqw;max-height:3.4cqw;overflow:hidden}
@@ -438,7 +439,7 @@ function buildJourneySnapshot(period,bucketId){
  if(!milestones.length){milestones.push(totalDest+" unique destinations explored");milestones.push(scoped.length+" recorded visits");}
  const milestoneHtml=milestones.slice(0,4).map(x=>'<div><b>✓</b>'+escapeHTML(x)+'</div>').join("");
  const maxYearVisits=Math.max(1,...yearRows.map(x=>x[1]));
- const yearsHtml=yearRows.slice(-7).map(([y,n])=>'<div class="art-year"><b>'+y+'</b><i style="height:'+Math.max(5,38*n/maxYearVisits)+'px"></i><small>'+n+'</small></div>').join("")||'<p class="art-empty">Your yearly visits will appear here.</p>';
+ const yearsHtml=yearRows.slice(-7).map(([y,n])=>'<div class="art-year"><b>'+y+'</b><small>'+n+' '+(n===1?'visit':'visits')+'</small><i style="width:'+Math.max(8,100*n/maxYearVisits)+'%"></i></div>').join("")||'<p class="art-empty">Your yearly visits will appear here.</p>';
  const periodText=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your Journey Snapshot — "+period;
  const periodSmall=period==="lifetime"?"A lifetime of adventures, one bucket at a time!":"Exploring. Discovering. Checking off the bucket list!";
  $("pdfSnapshot").innerHTML=
