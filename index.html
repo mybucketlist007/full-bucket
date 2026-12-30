@@ -980,12 +980,17 @@ $('addCollectionInBuckets').onclick=()=>{editorMode='collection';editingItem=nul
 
 function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const MY_PLANS_STORAGE_KEY='full-bucket-my-plans-preview-v1';
+const FLIGHT_LOG_STORAGE_KEY='full-bucket-flight-log-v1';
 $('backup').onclick=()=>{
-  let myPlans=[];
-  try{const saved=JSON.parse(localStorage.getItem(MY_PLANS_STORAGE_KEY)||'[]');if(Array.isArray(saved))myPlans=saved}catch(error){console.warn('My Plans could not be read for backup:',error)}
-  let payload={format:'full-bucket-backup',version:1,createdAt:new Date().toISOString(),collections,items,visits,myPlans};
-  download('full-bucket-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
-  toast('Full backup downloaded');
+  try{
+    const myPlans=JSON.parse(localStorage.getItem(MY_PLANS_STORAGE_KEY)||'[]');
+    const flightLog=JSON.parse(localStorage.getItem(FLIGHT_LOG_STORAGE_KEY)||'[]');
+    const dashboardSlots=JSON.parse(localStorage.getItem(DASHBOARD_KEY)||'[]');
+    if(!Array.isArray(myPlans)||!Array.isArray(flightLog)||!Array.isArray(dashboardSlots))throw new Error('One or more saved sections could not be read safely.');
+    const payload={format:'full-bucket-backup',version:2,createdAt:new Date().toISOString(),collections,items,visits,myPlans,flightLog,dashboardSlots};
+    download('full-bucket-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+    toast('Complete backup downloaded');
+  }catch(error){console.error('Full Bucket backup failed:',error);alert('The backup could not be completed. Your existing records have not been changed. '+error.message)}
 };
 $('csv').onclick=()=>{let rows=[['Bucket','Item','Visited','Visit date','Grade','Visit notes','Item notes']];items.forEach(i=>{let c=collections.find(x=>x.id===i.collectionId),vs=visits.filter(v=>v.itemId===i.id);if(vs.length)vs.forEach(v=>rows.push([c?.name||'',i.name,i.visited?'Yes':'No',v.date,v.grade||'',v.notes||'',i.notes||'']));else rows.push([c?.name||'',i.name,i.visited?'Yes':'No','','','',i.notes||''])});let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('full-bucket-export.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}));toast('CSV exported')};
 $('restore').onclick=()=>$('restoreFile').click();
@@ -994,27 +999,47 @@ $('restoreFile').onchange=async e=>{
   try{
     let data=JSON.parse(await file.text());
     if(data.format!=='full-bucket-backup'||!Array.isArray(data.collections)||!Array.isArray(data.items)||!Array.isArray(data.visits))throw Error('This is not a Full Bucket JSON backup.');
-    if(!confirm('Restore this backup? Existing buckets, items, visit records, and My Plans will be replaced by the contents of this file.'))return;
     if(data.myPlans!==undefined&&!Array.isArray(data.myPlans))throw Error('The My Plans section of this backup is not valid.');
-    let tx=db.transaction(['collections','items','visits'],'readwrite');
-    for(let s of ['collections','items','visits'])tx.objectStore(s).clear();
+    if(data.flightLog!==undefined&&!Array.isArray(data.flightLog))throw Error('The flight log section of this backup is not valid.');
+    if(data.dashboardSlots!==undefined&&(!Array.isArray(data.dashboardSlots)||data.dashboardSlots.length>6||data.dashboardSlots.some(x=>x!==null&&typeof x!=='string')))throw Error('The dashboard settings in this backup are not valid.');
+    if(!confirm('Restore this backup? Existing buckets, items, visit records, and any included My Plans, flight logs, and dashboard settings will be replaced. Sections missing from older backups will be left unchanged.'))return;
+    // Apply browser-storage sections first. If any write fails, restore their previous values
+    // before touching IndexedDB so a partial restore cannot silently discard those records.
+    const storageChanges=[];
+    try{
+      for(const [key,value] of [[MY_PLANS_STORAGE_KEY,data.myPlans],[FLIGHT_LOG_STORAGE_KEY,data.flightLog],[DASHBOARD_KEY,data.dashboardSlots]]){
+        if(value===undefined)continue;
+        const previous=localStorage.getItem(key);
+        storageChanges.push({key,previous});
+        localStorage.setItem(key,JSON.stringify(value));
+      }
+    }catch(storageError){
+      for(const change of storageChanges){try{if(change.previous===null)localStorage.removeItem(change.key);else localStorage.setItem(change.key,change.previous)}catch{}}
+      throw Error('Browser storage could not accept the backup. Your existing buckets and records were not changed. '+storageError.message);
+    }
+    let tx;
+    try{tx=db.transaction(['collections','items','visits'],'readwrite')}
+    catch(transactionError){
+      for(const change of storageChanges){try{if(change.previous===null)localStorage.removeItem(change.key);else localStorage.setItem(change.key,change.previous)}catch{}}
+      throw transactionError;
+    }
+    for(let store of ['collections','items','visits'])tx.objectStore(store).clear();
     data.collections.forEach(x=>tx.objectStore('collections').put(x));
     data.items.forEach(x=>tx.objectStore('items').put(x));
     data.visits.forEach(x=>tx.objectStore('visits').put(x));
+    let restoreRolledBack=false;
+    const rollbackStorage=()=>{if(restoreRolledBack)return;restoreRolledBack=true;for(const change of storageChanges){try{if(change.previous===null)localStorage.removeItem(change.key);else localStorage.setItem(change.key,change.previous)}catch(error){console.error('Could not roll back browser storage after restore failure:',error)}}};
     tx.oncomplete=async()=>{
-      let plansRestored=true;
-      // Older backups do not contain My Plans; leave current plans untouched.
-      if(Array.isArray(data.myPlans)){
-        try{localStorage.setItem(MY_PLANS_STORAGE_KEY,JSON.stringify(data.myPlans))}
-        catch(error){plansRestored=false;console.error('My Plans restore failed:',error)}
-      }
       selectedCollection=data.collections[0]?.id||null;
       await refresh();
-      toast(plansRestored?'Backup restored':'Buckets restored; My Plans could not be saved in browser storage');
-      if(!plansRestored)alert('Your buckets and visit history were restored, but My Plans could not be restored because browser storage is unavailable.');
+      const restoredSections=['buckets and visits'];
+      if(data.myPlans!==undefined)restoredSections.push('My Plans');
+      if(data.flightLog!==undefined)restoredSections.push('flight logs');
+      if(data.dashboardSlots!==undefined)restoredSections.push('dashboard settings');
+      toast('Backup restored: '+restoredSections.join(', '));
     };
-    tx.onerror=()=>alert('Restore failed. Your existing data may not have been changed.');
-    tx.onabort=()=>alert('Restore was cancelled. Your existing data may not have been changed.');
+    tx.onerror=()=>{rollbackStorage();alert('Restore failed. Your previous browser-stored records were restored where possible. Your existing bucket data may not have changed.')};
+    tx.onabort=()=>{rollbackStorage();alert('Restore was cancelled. Your previous browser-stored records were restored where possible. Your existing bucket data may not have changed.')};
   }catch(err){alert(err.message)}
   finally{e.target.value=''}
 };
