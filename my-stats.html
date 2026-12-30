@@ -427,7 +427,7 @@ function buildJourneySnapshot(period,bucketId){
  const highlightsHtml=highlightRows.map(v=>'<div class="journey-highlights"><span class="star">★</span><div><div class="journey-highlight-name">'+escapeHTML(v.item.name)+'</div><div class="journey-highlight-meta">'+escapeHTML(v.item.collectionName||collections.find(c=>c.id===v.item.collectionId)?.name||"")+'</div></div>'+(v.grade?'<strong class="journey-highlight-grade">'+v.grade+'</strong>':'')+'</div>').join("")||'<p class="art-empty">Your highlights will appear as you explore.</p>';
  const bucketName=collections.find(c=>c.id===bucketId)?.name||"All Buckets";
  const closerSource=(bucketId==="all"?latest:latest.filter(v=>v.item.collectionId===bucketId)).sort((a,b)=>(gradeOrder[b.grade]??-1)-(gradeOrder[a.grade]??-1)||String(b.date).localeCompare(String(a.date))).slice(0,5);
- const closerHtml=closerSource.map(v=>'<div class="art-line"><span>'+escapeHTML(v.item.name)+'</span><b class="art-grade">'+(v.grade||"Visited")+'</b></div>').join("")||'<p class="art-empty">No destinations in this selection.</p>';
+ const closerHtml=closerSource.map(v=>'<div class="journey-row"><span>'+escapeHTML(v.item.name)+'</span><b>'+(v.grade||"Visited")+'</b></div>').join("")||'<p class="art-empty">No destinations in this selection.</p>';
  const stateBucket=collections.find(c=>/^(u\.s\. )?states$/i.test(c.name));
  const states=stateBucket?items.filter(i=>i.collectionId===stateBucket.id&&uniqueIds.has(i.id)).map(i=>i.name).sort((a,b)=>a.localeCompare(b)):[];
  const stateHtml=states.length?states.map(n=>'<span class="journey-state">'+escapeHTML(n)+'</span>').join(""):'<span class="art-empty">No U.S. states recorded in this period.</span>';
