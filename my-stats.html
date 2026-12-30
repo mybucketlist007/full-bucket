@@ -548,7 +548,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
 </div>
 </section>
-<section class="panel"><h2>Your Milestones</h2><div class="timeline" id="journeyHighlights"></div></section>
+<section class="panel"><div class="panel-head"><h2>Your Milestones</h2><div class="legend" id="journeyHighlightsSelection">All Years · Unique visits</div></div><div class="timeline" id="journeyHighlights"></div></section>
 </main>
 <footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
 <script>
@@ -641,10 +641,12 @@ function render(){
  $('highestRated').innerHTML=high.length?high.map(v=>makePlace(v,false)).join(''):'<div class="hint">No rated visits for this selection.</div>';
  $('lowestRated').innerHTML=low.length?low.map(v=>makePlace(v,true)).join(''):'<div class="hint">No rated visits for this selection.</div>';
  const highlights=$('journeyHighlights');
- const stateCollection=collections.find(c=>/^(u\\.s\\.|us)\\s*states$/i.test(c.name));
- const countryCollection=collections.find(c=>/^countries$/i.test(c.name));
+ const normalizedName=name=>String(name||'').toLowerCase().replace(/[^a-z]/g,'');
+ const stateCollection=collections.find(c=>['usstates','unitedstates'].includes(normalizedName(c.name)));
+ const countryCollection=collections.find(c=>normalizedName(c.name)==='countries');
  const stateCount=stateCollection&&chosenSet.has(stateCollection.id)?new Set(currentVisits.filter(v=>v.item.collectionId===stateCollection.id).map(v=>v.itemId)).size:0;
  const countryCount=countryCollection&&chosenSet.has(countryCollection.id)?new Set(currentVisits.filter(v=>v.item.collectionId===countryCollection.id).map(v=>v.itemId)).size:0;
+ $('journeyHighlightsSelection').textContent=(selectedYear===null?'All Years':String(selectedYear))+' · Unique visits';
  highlights.innerHTML=makeEvent(stateCount,'U.S. States')+makeEvent(countryCount,'Countries');
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
