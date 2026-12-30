@@ -65,14 +65,24 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   records.forEach((record,ri)=>(Array.isArray(record.legs)?record.legs:[]).forEach(leg=>[leg.from,leg.to].forEach((value,index)=>{
     const code=codeOf(value),airport=airportDB[code];if(!airport)return;
     const coordinates=[Number(airport[1]),Number(airport[0])];if(!states.some(state=>d3.geoContains(state,coordinates)))return;
-    if(!used.has(code))used.set(code,{code,name:airport[2]||code,journeys:new Set(),departures:0,arrivals:0});
-    const entry=used.get(code);entry.journeys.add(record.id||'journey-'+ri);if(index===0)entry.departures++;else entry.arrivals++;
+    if(!used.has(code))used.set(code,{code,name:airport[2]||code,journeys:new Set(),departures:0,arrivals:0,dates:[]});
+    const entry=used.get(code),journeyId=record.id||'journey-'+ri;
+    entry.journeys.add(journeyId);if(index===0)entry.departures++;else entry.arrivals++;
+    const route=codeOf(leg.from)+' → '+codeOf(leg.to);
+    entry.dates.push({date:record.date||'',type:index===0?'Departure':'Arrival',route});
   })));
   const points=[...used.values()].map(a=>({...a,xy:projection([Number(airportDB[a.code][1]),Number(airportDB[a.code][0])])})).filter(a=>a.xy);
   points.forEach(a=>{
     const dot=layer.append('circle').attr('cx',a.xy[0]).attr('cy',a.xy[1]).attr('r',5.5).attr('class','airport').attr('tabindex',0).attr('role','button').attr('aria-label',a.name+' ('+a.code+'), '+a.journeys.size+' flight journeys');
     dot.append('title').text(a.name+' ('+a.code+')');
-    const detail=()=>{$('detail').innerHTML='<strong>'+escapeHTML(a.name)+' ('+escapeHTML(a.code)+')</strong><p>Visited airport · Appears in '+a.journeys.size+' saved '+(a.journeys.size===1?'journey':'journeys')+'</p><p>'+a.departures+' departure '+(a.departures===1?'leg':'legs')+' · '+a.arrivals+' arrival '+(a.arrivals===1?'leg':'legs')+'</p>';};
+    const detail=()=>{
+      const dateRows=[...a.dates].sort((x,y)=>y.date.localeCompare(x.date)).map(v=>{
+        let displayDate='Date not recorded';
+        if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v.date)){const [year,month,day]=v.date.split('-').map(Number);displayDate=new Date(year,month-1,day).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
+        return '<li><strong>'+escapeHTML(displayDate)+'</strong> · '+v.type+' · '+escapeHTML(v.route)+'</li>';
+      }).join('');
+      $('detail').innerHTML='<strong>'+escapeHTML(a.name)+' ('+escapeHTML(a.code)+')</strong><p>Visited airport · Appears in '+a.journeys.size+' saved '+(a.journeys.size===1?'journey':'journeys')+'</p><p>'+a.departures+' departure '+(a.departures===1?'leg':'legs')+' · '+a.arrivals+' arrival '+(a.arrivals===1?'leg':'legs')+'</p><p><strong>Dates in your flight logbook</strong></p>'+(dateRows?'<ul>'+dateRows+'</ul>':'<p>No visit dates recorded.</p>');
+    };
     dot.on('click',detail).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detail();}});
   });
   const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));svg.call(zoom).on('dblclick.zoom',null);
