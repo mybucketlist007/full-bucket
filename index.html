@@ -956,7 +956,7 @@ function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.p
 const NPS_CATALOG_URL='https://raw.githubusercontent.com/kirkwood-justin/park-atlas-data/main/parks.csv';
 const AIRPORT_CATALOG_URL='https://davidmegginson.github.io/ourairports-data/airports.csv';
 function catalogStamp(){try{return localStorage.getItem(CATALOG_UPDATED_KEY)||''}catch{return ''}}
-function renderCatalogStamp(){const v=catalogStamp();$('catalogUpdateStatus').textContent=v?`Catalogs last checked: ${new Date(v).toLocaleString()} · U.S. States and Washington, DC, U.S. Territories, U.S. State Capitals, Canadian regions, Countries, Global Monuments, Airports, pro stadiums, Continents, and 241 AZA-accredited institutions are included.`:'Use Update catalogs to check the NPS and Airports catalogs and fill in the U.S. State Capitals, U.S. States and Territories, Canadian, country, Global Monuments, Ballparks & Arenas, Continents, and AZA-accredited Zoos and Aquariums lists.'}
+function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Catalogs last checked: ${new Date(v).toLocaleDateString()} - Data is stored locally. Back it up regularly by selecting <strong>Download Backup</strong> in the menu.`:'Catalogs have not been checked yet. Data is stored locally. Back it up regularly by selecting <strong>Download Backup</strong> in the menu.'}
 async function mergeDuplicateNationalParkItems(parksCollection){
   const parkItems=items.filter(i=>i.collectionId===parksCollection.id);
   const groups=new Map();
