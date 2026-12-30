@@ -1403,4 +1403,6 @@ $('csvFile').onchange=async e=>{
 
 </script>
 
+
+<script>(()=>{const p=new URLSearchParams(location.search);if(p.get('openMenu')==='1'){p.delete('openMenu');history.replaceState(null,'',location.pathname+(p.toString()?'?'+p.toString():'')+location.hash);window.addEventListener('load',()=>document.getElementById('openMoreMenu')?.click(),{once:true});}})();</script>
 </body></html>
