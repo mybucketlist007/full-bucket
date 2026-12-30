@@ -551,6 +551,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 <footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
 <script>
 
+
 const DB_NAME='full-bucket-local',DB_VERSION=1;
 let collections=[],items=[],visits=[],selectedYear=null,years=[];
 const gradeOrder={S:5,A:4,B:3,C:2,D:1};
@@ -576,7 +577,7 @@ function render(){
  $('topYear').textContent=selectedYear===null?peak.year:activeCollections;
  $('totalLabel').textContent=selectedYear===null?'Total recorded visits':'Visits in '+selectedYear;
  $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
- $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Buckets explored';
+ $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Collections explored';
  $('yearSelection').textContent=selectedYear===null?'All Years':String(selectedYear);
  $('allYears').setAttribute('aria-pressed',String(selectedYear===null));
  drawChart(counts);
@@ -588,7 +589,7 @@ function render(){
    const pct=ownItems.length?Math.round(uniqueVisited/ownItems.length*100):0;
    const value=selectedYear===null?uniqueVisited+' of '+ownItems.length+' · '+pct+'%':uniqueVisited+' destinations · '+ownVisits.length+' visits';
    return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill '+(c.name.toLowerCase().includes('national parks')?'gold':'')+'" style="width:'+pct+'%"></div></div></div>';
- }).join(''):'<div class="hint">Select at least one bucket to see progress.</div>';
+ }).join(''):'<div class="hint">Select at least one collection to see progress.</div>';
  $('progressList').innerHTML=progress;
  const permanentCollections=[
   ['U.S. National Parks','🏞️'],
@@ -603,8 +604,7 @@ function render(){
   ['Continents','🌍'],
   ['U.S. Territories','🏝️'],
   ['Zoos and Aquariums','🦁'],
-  ['U.S. Bucket List','🧭'],
-  ['UNESCO World Heritage Sites','🏛️']
+  ['U.S. Bucket List','🧭']
  ];
  const milestones=permanentCollections.map(([name,symbol])=>{
   const collection=collections.find(c=>c.name===name);
@@ -624,8 +624,8 @@ function render(){
  $('lowestRated').innerHTML=low.length?low.map(v=>makePlace(v,true)).join(''):'<div class="hint">No rated visits for this selection.</div>';
  const sortedAll=[...filteredVisits].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
  const highlights=$('journeyHighlights');
- if(!sortedAll.length){highlights.innerHTML='<div class="hint">No dated visits yet for these buckets.</div>'}
- else if(selectedYear!==null){highlights.innerHTML=makeEvent(selectedYear,total+' recorded visits across '+activeCollections+' buckets')+makeEvent(unique,'Unique destinations visited')+makeEvent(rated.length,rated.length+' visits with ratings')}
+ if(!sortedAll.length){highlights.innerHTML='<div class="hint">No dated visits yet for these collections.</div>'}
+ else if(selectedYear!==null){highlights.innerHTML=makeEvent(selectedYear,total+' recorded visits across '+activeCollections+' collections')+makeEvent(unique,'Unique destinations visited')+makeEvent(rated.length,rated.length+' visits with ratings')}
  else{
    const first=sortedAll[0],firstItem=items.find(i=>i.id===first.itemId);
    const firstDate=first.date;
@@ -634,84 +634,6 @@ function render(){
    const milestone=uniqueByYear.find(x=>x.count>=25);
    highlights.innerHTML=makeEvent(firstDate,'First recorded visit'+(firstItem?' · '+escapeHTML(firstItem.name):''))+(milestone?makeEvent(milestone.year,'Reached 25 unique destinations'):'')+makeEvent(peak.year,peak.count+' visits · busiest year');
  }
-}
-function initSnapshotPDF(){
- const p=$("snapshotPeriod"),b=$("snapshotBucket"),button=$("createSnapshot");
- if(!button||button.dataset.bound==="1")return;
- button.dataset.bound="1";
- button.addEventListener("click",()=>{
-  try{
-   if(!items.length&&!visits.length)throw new Error("Full Bucket data has not loaded on this device. Open the main app first, then return to My Stats.");
-   buildJourneySnapshot(p.value,b.value);
-   if(!$("pdfSnapshot").innerHTML.trim())throw new Error("The snapshot could not be created.");
-   window.print();
-  }catch(error){
-   console.error("Full Bucket PDF snapshot error:",error);
-   alert("PDF snapshot error: "+(error&&error.message?error.message:"Unknown error"));
-  }
- });
-}
-function populateSnapshotOptions(){
- const p=$("snapshotPeriod"),b=$("snapshotBucket");
- p.querySelectorAll("option:not(:first-child)").forEach(o=>o.remove());
- b.querySelectorAll("option:not(:first-child)").forEach(o=>o.remove());
- [...years].reverse().forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;p.append(o)});
- collections.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;b.append(o)});
-}
-function buildJourneySnapshot(period,bucketId){
- const chosen=new Set(selected()); if(bucketId&&bucketId!=="all") chosen.clear(),chosen.add(bucketId);
- const selectedItems=items.filter(i=>chosen.has(i.collectionId));
- const itemMap=new Map(selectedItems.map(i=>[i.id,i]));
- const scoped=visits.filter(v=>itemMap.has(v.itemId)&&visitYear(v)!==null&&(period==="lifetime"||visitYear(v)===Number(period))).map(v=>({...v,item:itemMap.get(v.itemId)}));
- const uniqueIds=new Set(scoped.map(v=>v.itemId));
- const yearsMap=new Map();scoped.forEach(v=>yearsMap.set(visitYear(v),(yearsMap.get(visitYear(v))||0)+1));
- const yearRows=[...yearsMap.entries()].sort((a,b)=>a[0]-b[0]);
- const latestByItem=new Map();[...scoped].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{if(!latestByItem.has(v.itemId))latestByItem.set(v.itemId,v)});
- const latest=[...latestByItem.values()];
- const order={S:5,A:4,B:3,C:2,D:1};
- const colors={S:"#1d5638",A:"#83a93b",B:"#3195b7",C:"#e4b13e",D:"#cf633f"};
- const labels={S:"Excellent",A:"Great",B:"Good",C:"Average",D:"Below Average"};
- const counts=["S","A","B","C","D"].map(g=>[g,latest.filter(v=>v.grade===g).length]);
- const rated=counts.reduce((n,x)=>n+x[1],0);
- const avgPoints=latest.filter(v=>order[v.grade]).map(v=>order[v.grade]);
- const avg=avgPoints.length?avgPoints.reduce((a,b)=>a+b,0)/avgPoints.length:0;
- const avgGrade=avg?["D","C","B","A","S"][Math.max(0,Math.min(4,Math.round(avg)-1))]:"—";
- const countryCollection=collections.find(c=>/^countries$/i.test(c.name));
- const stateCollection=collections.find(c=>/^(u\.s\. )?states$/i.test(c.name));
- const countries=countryCollection?new Set(scoped.filter(v=>v.item.collectionId===countryCollection.id).map(v=>v.itemId)).size:0;
- const states=stateCollection?new Set(scoped.filter(v=>v.item.collectionId===stateCollection.id).map(v=>v.itemId)).size:0;
- const activeBuckets=new Set(scoped.map(v=>v.item.collectionId)).size;
- const repeatVisits=Math.max(0,scoped.length-uniqueIds.size);
- const topYear=yearRows.reduce((a,x)=>x[1]>a[1]?x:a,[null,0]);
- const avgFor=(arr)=>{const a=arr.filter(v=>order[v.grade]).map(v=>order[v.grade]);return a.length?["D","C","B","A","S"][Math.max(0,Math.min(4,Math.round(a.reduce((x,y)=>x+y,0)/a.length)-1))]:"—"};
- const card=(icon,value,label,sub)=>'<div class="fb-metric"><div class="fb-metric-icon">' + icon + '</div><b>'+value+'</b><span>'+label+'</span><small>'+(sub||"")+'</small></div>';
- const highlights=[...latest].filter(v=>order[v.grade]).sort((a,b)=>order[b.grade]-order[a.grade]||String(b.date).localeCompare(String(a.date))).slice(0,5);
- const highlightsHtml=highlights.length?highlights.map(v=>'<div class="fb-highlight"><span class="fb-star">★</span><div><b>'+escapeHTML(v.item.name)+'</b><small>'+escapeHTML(collections.find(c=>c.id===v.item.collectionId)?.name||"")+'</small></div><strong>'+v.grade+'</strong></div>').join(""):'<div class="fb-empty">Your top-rated destinations will appear here as you add visits and ratings.</div>';
- const circumference=2*Math.PI*43;let offset=0;
- const donutParts=counts.map(([g,n])=>{const len=rated?circumference*n/rated:0;const p='<circle cx="55" cy="55" r="43" fill="none" stroke="'+colors[g]+'" stroke-width="18" stroke-dasharray="'+len.toFixed(2)+' '+(circumference-len).toFixed(2)+'" stroke-dashoffset="-'+offset.toFixed(2)+'" transform="rotate(-90 55 55)"/>';offset+=len;return p}).join("");
- const donut='<svg class="fb-donut" viewBox="0 0 110 110" role="img" aria-label="'+rated+' ratings by grade"><circle cx="55" cy="55" r="43" fill="none" stroke="#e9dfc8" stroke-width="18"/>'+donutParts+'<circle cx="55" cy="55" r="31" fill="#fff5df"/><text x="55" y="52" text-anchor="middle" class="fb-donut-grade">'+avgGrade+'</text><text x="55" y="66" text-anchor="middle" class="fb-donut-caption">OVERALL</text></svg>';
- const legend=counts.map(([g,n])=>'<div class="fb-legend-row"><i style="background:'+colors[g]+'"></i><span><b>'+g+'</b> · '+labels[g]+'</span><strong>'+(rated?Math.round(n/rated*100):0)+'%</strong></div>').join("");
- const byNumbers=[[yearRows.length,"Years Tracked"],[states,"U.S. States"],[countries,"Countries"],[activeBuckets,"Buckets Explored"]];
- const numbersHtml=byNumbers.map(x=>'<div class="fb-number"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
- const recentYears=yearRows.slice(-5);const maxYear=Math.max(1,...recentYears.map(x=>x[1]));
- const yearsHtml=recentYears.length?recentYears.map(([y,n])=>{const yrVisits=scoped.filter(v=>visitYear(v)===y);return '<div class="fb-year"><div class="fb-year-dot"></div><b>'+y+'</b><strong>'+n+'</strong><span>'+(n===1?"visit":"visits")+'</span><em>'+avgFor(yrVisits)+'</em><i style="height:'+Math.max(8,Math.round(n/maxYear*48))+'px"></i></div>'}).join(""):'<div class="fb-empty">Your year-by-year journey will appear here.</div>';
- const goal=(value,steps)=>{const target=steps.find(x=>x>value)||steps[steps.length-1];return {target:target,pct:Math.min(100,Math.round(value/target*100))}};
- const milestoneData=[{icon:"✦",value:scoped.length,label:"Total Visits",goal:goal(scoped.length,[25,50,100,250,500,1000])},{icon:"⌖",value:uniqueIds.size,label:"Destinations",goal:goal(uniqueIds.size,[10,25,50,100,250,500])},{icon:"◎",value:countries,label:"Countries",goal:goal(countries,[5,10,25,50,100])},{icon:"⚑",value:states,label:"U.S. States",goal:goal(states,[10,25,40,50])}];
- const milestoneHtml=milestoneData.map(x=>'<div class="fb-milestone"><div class="fb-milestone-icon">'+x.icon+'</div><b>'+x.value+'</b><span>'+x.label+'</span><div class="fb-progress"><i style="width:'+x.goal.pct+'%"></i></div><small>'+(x.value>=x.goal.target?"Milestone reached":x.goal.target+" next")+'</small></div>').join("");
- const periodTitle=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your "+escapeHTML(period)+" Journey Snapshot";
- const topSub=period==="lifetime"?"A lifetime of adventures, one bucket at a time":"A year of exploring, discovering, and checking off the list";
- const html=[
- '<div class="fb-sheet">',
- '<div class="fb-hero"><svg class="fb-landscape" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fbsky" x2="0" y2="1"><stop stop-color="#74b6d6"/><stop offset="1" stop-color="#f8dca2"/></linearGradient><linearGradient id="fblake" x2="0" y2="1"><stop stop-color="#548b91"/><stop offset="1" stop-color="#143e39"/></linearGradient></defs><rect width="1200" height="260" fill="url(#fbsky)"/><circle cx="145" cy="62" r="35" fill="#ffe8a3" opacity=".95"/><path d="M0 190L125 92 208 165 350 35 475 172 610 60 745 177 885 36 1015 158 1120 76 1200 145V260H0Z" fill="#f1f0dc"/><path d="M0 205L125 124 208 183 350 78 475 191 610 103 745 194 885 77 1015 178 1120 116 1200 168V260H0Z" fill="#789a91"/><path d="M0 218L120 163 220 210 360 120 500 216 630 145 760 215 900 120 1040 208 1150 150 1200 186V260H0Z" fill="#244e43"/><path d="M0 222Q260 202 470 225T900 218T1200 220V260H0Z" fill="url(#fblake)"/><path d="M0 238Q260 222 480 240T900 235T1200 237" fill="none" stroke="#b9d6c9" stroke-width="3" opacity=".5"/><g fill="#123a2d"><path d="M35 245l18-52 18 52h-9l15 15H29l15-15zM1060 248l22-68 22 68h-11l17 16h-56l17-16zM1130 247l17-54 17 54h-8l14 14h-46l14-14z"/></g></svg><div class="fb-brand">Full Bucket</div><div class="fb-tagline">Never Empty. Always Exploring.</div></div>',
- '<div class="fb-ribbon"><span></span><b>'+periodTitle+'</b><span></span><small>'+topSub+'</small></div>',
- '<div class="fb-metrics">'+card("⌖",scoped.length,"Total Visits",period==="lifetime"?"Lifetime total":"During "+period)+card("▲",uniqueIds.size,"Destinations","Unique places visited")+card("◎",countries,"Countries","Visited")+card("★",avgGrade,"Avg Rating",rated+" rated destinations")+'</div>',
- '<div class="fb-main-grid"><section class="fb-panel"><h3><i>★</i> Top Highlights</h3><div class="fb-panel-body">'+highlightsHtml+'</div></section><section class="fb-panel"><h3><i>◉</i> Your Ratings</h3><div class="fb-panel-body fb-rating-body">'+(rated?'<div class="fb-rating-chart">'+donut+'<div class="fb-legend">'+legend+'</div></div>':'<div class="fb-empty">Your ratings will appear here after you rate visited destinations.</div>')+'</div></section><section class="fb-panel"><h3><i>✧</i> By the Numbers</h3><div class="fb-panel-body fb-numbers">'+numbersHtml+'<div class="fb-repeat">Repeat visits <b>'+repeatVisits+'</b></div>'+(topYear[0]?'<div class="fb-busiest">Busiest year <b>'+topYear[0]+' · '+topYear[1]+' visits</b></div>':'')+'</div></section></div>',
- '<section class="fb-years-panel"><h3>✦ Your Journey Through the Years</h3><div class="fb-timeline">'+yearsHtml+'</div></section>',
- '<section class="fb-milestones-panel"><h3>★ Major Milestones</h3><div class="fb-milestones">'+milestoneHtml+'</div></section>',
- '<footer class="fb-footer"><svg viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="110" fill="#173f35"/><path d="M0 68L140 20 260 63 390 12 520 67 650 24 790 65 930 16 1060 66 1200 20V110H0Z" fill="#355f49"/><g fill="#0b2e24"><path d="M0 110V55l18-38 18 38v55M48 110V40l20-35 20 35v70M1040 110V43l22-38 22 38v67M1100 110V30l26-44 26 44v80M1160 110V51l18-34 18 34v59"/></g></svg><span>Full Bucket</span><b>Never Empty. Always Exploring.</b></footer>
- '</div>'
- ].join("");
- $("pdfSnapshot").innerHTML=html;
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function drawChart(counts){
@@ -728,13 +650,36 @@ function buildCollectionFilters(){
  const grid=$('collectionChecks');grid.innerHTML='';
  collections.forEach(c=>{const label=document.createElement('label');label.className='check-option';const input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=true;input.addEventListener('change',render);const span=document.createElement('span');span.textContent=c.name;label.append(input,span);grid.append(label)});
 }
-initSnapshotPDF();
 const grid=$('collectionChecks'),toggle=$('toggleCollections');
-toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show buckets':'Hide buckets';toggle.setAttribute('aria-expanded',String(!willHide))});
+toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;toggle.textContent=willHide?'Show collections':'Hide collections';toggle.setAttribute('aria-expanded',String(!willHide))});
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
 $('allYears').addEventListener('click',()=>{selectedYear=null;render()});
-(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));years=[...new Set(visits.map(visitYear).filter(Boolean))].sort((a,b)=>a-b);buildCollectionFilters();populateSnapshotOptions();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
+(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));years=[...new Set(visits.map(visitYear).filter(Boolean))].sort((a,b)=>a-b);buildCollectionFilters();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
 
+
+</script>
+
+<script>
+(function(){
+ const button=document.getElementById('createSnapshot');
+ if(!button)return;
+ button.addEventListener('click',function(){
+  try{
+   const chosen=new Set([...document.querySelectorAll('#collectionChecks input:checked')].map(x=>x.value));
+   const bucket=document.getElementById('snapshotBucket').value;
+   if(bucket&&bucket!=='all'){chosen.clear();chosen.add(bucket);}
+   const period=document.getElementById('snapshotPeriod').value;
+   const chosenItems=items.filter(x=>chosen.has(x.collectionId));
+   const ids=new Set(chosenItems.map(x=>x.id));
+   const records=visits.filter(v=>ids.has(v.itemId)&&visitYear(v)!==null&&(period==='lifetime'||visitYear(v)===Number(period)));
+   const unique=new Set(records.map(v=>v.itemId)).size;
+   const rated=records.filter(v=>gradeOrder[v.grade]!==undefined);
+   const avg=rated.length?['D','C','B','A','S'][Math.max(0,Math.min(4,Math.round(rated.reduce((n,v)=>n+gradeOrder[v.grade],0)/rated.length)-1))]:'—';
+   document.getElementById('pdfSnapshot').innerHTML='<div style="padding:28px;font-family:Georgia,serif;color:#173f35"><h1 style="font-size:34px">Full Bucket</h1><h2>Your '+(period==='lifetime'?'Lifetime':period)+' Journey Snapshot</h2><p>Never Empty. Always Exploring.</p><hr><h2>'+records.length+' Total Visits</h2><h2>'+unique+' Destinations</h2><h2>'+rated.length+' Rated Visits · '+avg+' Average Rating</h2><h3>Your Highlights</h3><ul>'+records.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,20).map(v=>{const item=chosenItems.find(x=>x.id===v.itemId);return item?'<li>'+String(v.date)+' — '+String(item.name).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+(v.grade?' · '+v.grade:'')+'</li>':''}).join('')+'</ul></div>';
+   window.print();
+  }catch(e){console.error(e);alert('PDF snapshot error: '+e.message);}
+ });
+})();
 </script>
 </body></html>
