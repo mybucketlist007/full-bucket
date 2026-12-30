@@ -953,6 +953,7 @@ async function ensureCanadaRegionCatalog(){
   return added;
 }
 
+function itemSearchText(item){return Object.entries(item||{}).filter(([key])=>!['id','collectionId','visited','createdAt','updatedAt'].includes(key)).map(([,value])=>typeof value==='string'||typeof value==='number'?String(value):JSON.stringify(value??'')).join(' ').toLocaleLowerCase()}
 function renderGlobalSearch(){
  const input=$('globalSearch'),host=$('globalSearchResults');
  if(!input||!host)return;
@@ -960,7 +961,7 @@ function renderGlobalSearch(){
  if(!q){host.hidden=true;return}
  const matches=items.filter(item=>{
   const collection=collections.find(c=>c.id===item.collectionId);
-  return (item.name+' '+(item.notes||'')+' '+(collection?.name||'')).toLocaleLowerCase().includes(q);
+  return (itemSearchText(item)+' '+(collection?.name||'')).includes(q);
  }).slice(0,30);
  host.hidden=false;
  if(!matches.length){const empty=document.createElement('div');empty.className='global-empty';empty.textContent='No matching items found across your buckets.';host.append(empty);return}
@@ -1012,7 +1013,7 @@ renderItemsOnly(c,allItems);
 }
 function renderItemsOnly(c,allItems){
  const host=$('items');host.innerHTML='';let list=allItems.filter(i=>collectionView==='visited'?!!i.visited:collectionView==='remaining'?!i.visited:true);
- const q=collectionSearch.trim().toLocaleLowerCase();if(q)list=list.filter(i=>(i.name+' '+(i.catalogLocation||'')+' '+(i.notes||'')).toLocaleLowerCase().includes(q));
+ const q=collectionSearch.trim().toLocaleLowerCase();if(q)list=list.filter(i=>itemSearchText(i).includes(q));
  if(collectionSort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));else if(collectionSort==='visited-first')list.sort((a,b)=>Number(!!b.visited)-Number(!!a.visited)||a.name.localeCompare(b.name));else if(collectionSort==='remaining-first')list.sort((a,b)=>Number(!!a.visited)-Number(!!b.visited)||a.name.localeCompare(b.name));else if(collectionSort==='rating'){const gradeRank={S:0,A:1,B:2,C:3,D:4};const latestRating=item=>visits.filter(v=>v.itemId===item.id&&gradeRank[v.grade]!==undefined).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]?.grade||null;list.sort((a,b)=>{const ga=latestRating(a),gb=latestRating(b);if(ga===null&&gb!==null)return 1;if(gb===null&&ga!==null)return -1;if(ga===null&&gb===null)return a.name.localeCompare(b.name);return gradeRank[ga]-gradeRank[gb]||a.name.localeCompare(b.name)})}else if(collectionSort==='recent-visit'||collectionSort==='old-visit'){const latestVisit=item=>visits.filter(v=>v.itemId===item.id&&v.date).reduce((latest,v)=>!latest||String(v.date)>latest?String(v.date):latest,'');list.sort((a,b)=>{const da=latestVisit(a),db=latestVisit(b);if(!da&&db)return 1;if(da&&!db)return -1;if(!da&&!db)return a.name.localeCompare(b.name);return (collectionSort==='recent-visit'?-1:1)*(da.localeCompare(db))||a.name.localeCompare(b.name)})}else list.sort((a,b)=>a.name.localeCompare(b.name));
  if(!list.length){host.innerHTML='<div class="empty">No items match this view.</div>';return}
  list.forEach(item=>{let row=document.createElement('div');row.className='item';let check=document.createElement('input');check.type='checkbox';check.checked=!!item.visited;check.title='Visited status';check.onchange=async()=>{
