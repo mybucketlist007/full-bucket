@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<link rel="manifest" href="manifest.json">
+<link rel="preload" as="image" href="splash-screen.png">
+
+<title>Full Bucket — Header Preview</title>
+<style>
+:root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--red:#a64c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px 20px}.header-inner{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:116px}.header-copy{min-width:0}.header-logo{display:block;width:116px;height:116px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 3px 5px #061b1655)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{margin:4px 0;font-size:34px;letter-spacing:-.03em}header p{margin:0;color:#d6e2dc}@media(max-width:520px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}}
+main{max-width:1050px;margin:0 auto;padding:20px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.toolbar-primary-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:0;border-radius:10px;background:var(--green);color:#fff;text-decoration:none;font-family:inherit;font-weight:650;font-size:14px;line-height:normal}.toolbar-primary-link:hover{filter:brightness(1.08)}
+button{border:0;border-radius:10px;padding:10px 14px;background:var(--green);color:white;font-weight:650;cursor:pointer;font-size:14px}button.secondary{background:#e4ebe5;color:var(--green)}button.danger{background:#f6e7e3;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.backup-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.backup-tools .backup-label{font-size:11px;color:var(--muted);margin-right:2px}
+.backup-tools button{font-size:11px;font-weight:550;padding:5px 9px;border-radius:7px;background:transparent;color:var(--muted);border:1px solid var(--line)}
+.backup-tools button:hover{background:#e9eee9;color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}.stat{min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;position:relative}.stat strong{display:block;font-size:27px;line-height:1.15;color:var(--green)}.stat span{font-size:12px;color:var(--muted)}.stat.add-stat{padding:0;border:1px dashed #b9c8bd;background:#fbfcf9;color:var(--green)}.stat.add-stat button{width:100%;height:100%;min-height:102px;border:0;background:transparent;color:var(--green);font-size:30px;font-weight:400;border-radius:16px}.stat.add-stat button:hover{background:#edf2ed}.stat.selected-stat{cursor:pointer}.stat.selected-stat:hover{border-color:#9aafa0}.stat .stat-change{position:absolute;top:6px;right:8px;font-size:10px;color:var(--muted)}
+.year-review{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 18px}
+.year-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.year-head h2{margin:0}.year-head select{width:auto;min-width:112px;padding:7px 10px}
+.year-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.year-stat{background:#f1f4ef;border-radius:12px;padding:12px}
+.year-stat strong{display:block;color:var(--green);font-size:23px}
+.year-stat span{font-size:11px;color:var(--muted)}
+.year-details{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.year-detail{border-top:1px solid var(--line);padding-top:12px;min-width:0}
+.year-detail h3{font-size:13px;margin:0 0 8px}
+.year-line{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:12px;border-bottom:1px solid #edf0eb}
+.year-line span:first-child{min-width:0;overflow-wrap:anywhere}
+.year-muted{font-size:12px;color:var(--muted)}
+.year-bar{height:6px;background:#e7ece7;border-radius:99px;overflow:hidden;margin-top:4px}
+.year-bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.global-search{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 16px}.recent-visits h2{margin:0}.global-search label{margin:0 0 6px}.global-search input{font-size:15px}.global-results{display:grid;gap:6px;margin-top:9px}.global-result{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-align:left;background:#f0f3ef;color:var(--ink);padding:9px 12px}.global-result small{display:block;color:var(--muted);font-weight:400}.global-result:hover{background:#e4ebe5}.global-empty{font-size:12px;color:var(--muted);padding:8px 2px}.layout{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px}.collection-nav-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.collection-nav-heading h2{margin:0}.collection-nav-toggle{font-size:12px;padding:6px 10px;white-space:nowrap}h2{font-size:18px;margin:0 0 12px}.collection-list{display:grid;gap:8px}.collection-choice{width:100%;text-align:left;background:#f0f3ef;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:10px}.collection-choice.active{background:var(--green);color:white}.collection-choice-main{display:grid;gap:6px;min-width:0;flex:1}.collection-choice-name{font-weight:650;overflow-wrap:anywhere}.collection-mini-track{height:5px;background:#dce5dc;border-radius:99px;overflow:hidden}.collection-mini-track span{display:block;height:100%;background:#668b70;border-radius:99px}.collection-choice.active .collection-mini-track{background:#ffffff35}.collection-choice.active .collection-mini-track span{background:#d8c39a}
+.collection-actions{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}.collection-actions button{font-size:11px;padding:5px 8px}.collection-overview{background:#f4f7f2;border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}.overview-top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}.overview-count{font-size:28px;font-weight:750;line-height:1.1;color:var(--green)}.overview-label{font-size:12px;color:var(--muted)}.progress-track{height:7px;background:#e1e8e1;border-radius:99px;overflow:hidden;margin:10px 0 12px}.progress-track span{display:block;height:100%;background:var(--green);border-radius:99px}.collection-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.view-tabs{display:flex;gap:6px;flex-wrap:wrap}.view-tab{background:#e4ebe5;color:var(--green);padding:7px 10px;font-size:12px}.view-tab.active{background:var(--green);color:white}.collection-controls input{max-width:210px;padding:7px 9px;font-size:13px}.collection-controls select{width:auto;padding:7px 9px;font-size:13px}item-list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:flex-start;background:white}.item input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:var(--green)}.item-main{flex:1;min-width:0}.item-name{font-weight:700}.meta{font-size:12px;color:var(--muted);margin-top:3px}.item-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.item-actions button{font-size:12px;padding:6px 9px}.visit-list{font-size:12px;color:var(--muted);margin-top:7px}.visit{padding:5px 0;border-top:1px dashed var(--line)}.visit-entry{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.visit-detail{min-width:0;overflow-wrap:anywhere}.visit-tools{display:flex;gap:4px;flex-shrink:0}.visit-tools button{font-size:10px;padding:3px 7px;border-radius:7px}.visit-tools button.secondary{background:#edf1ed}.visit-tools button.danger{background:#f8ece9}
+input,select,textarea{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:white;color:var(--ink);font:inherit}label{display:block;font-size:13px;font-weight:650;margin:10px 0 5px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.empty{color:var(--muted);padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px}.note{font-size:12px;color:var(--muted);margin-top:10px}.pill{display:inline-block;border-radius:99px;background:#e8eee9;color:var(--green);padding:3px 8px;font-size:11px;font-weight:700}
+.modal{position:fixed;inset:0;background:#10231dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.dialog{width:min(520px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:18px;padding:20px;box-shadow:0 20px 70px #0004}.dialog-head{display:flex;justify-content:space-between;align-items:center}
+.catalog-confirm{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;padding:18px;background:#10231dcc}.catalog-confirm.open{display:flex}.catalog-confirm-card{width:min(390px,100%);background:var(--paper);border:1px solid #dce3dc;border-radius:20px;padding:24px;box-shadow:0 22px 70px #0005;text-align:center}.catalog-confirm-card h2{margin:0 0 12px;color:var(--green);font-size:21px}.catalog-confirm-card p{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.5}.catalog-confirm-actions{display:flex;justify-content:center;gap:10px}.catalog-confirm-actions button{min-width:100px;min-height:44px}.catalog-confirm-actions .confirm-cancel{background:#e4ebe5;color:var(--green)}@media(max-width:520px){.catalog-confirm{align-items:center;padding:20px}.catalog-confirm-card{padding:22px 18px;border-radius:18px}}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#203c32;color:white;padding:10px 16px;border-radius:99px;display:none;z-index:20;max-width:90vw}
+footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
+@media(max-width:720px){.modal{align-items:flex-end;padding:0}.dialog{width:100%;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;padding:18px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px #0003}.dialog-head{position:sticky;top:-18px;background:var(--paper);padding:4px 0 10px;z-index:1}.form-actions{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--paper);padding:10px 0 calc(2px + env(safe-area-inset-bottom));margin-top:14px;border-top:1px solid var(--line)}.form-actions button{flex:1;min-height:44px}.layout{grid-template-columns:minmax(0,1fr);gap:14px}.layout>.panel{min-width:0}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}main{padding:14px}.stat{padding:10px;min-height:92px}.stat.add-stat button{min-height:90px}.stat strong{font-size:23px}.form-grid{grid-template-columns:1fr}}
+
+.back-to-top{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;width:50px;height:50px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--green);color:#fff;font-size:25px;line-height:1;box-shadow:0 3px 14px #10231d55;border:1px solid #ffffff55;opacity:.96;transition:opacity .18s,transform .18s}
+.back-to-top:hover{transform:translateY(-2px);background:#245646}
+.back-to-top:focus-visible{outline:3px solid #c49a42;outline-offset:3px}
+.back-to-top[hidden]{display:none}
+@media(max-width:720px){.back-to-top{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;height:48px}}
+
+/* Full Bucket branded opening screen */
+#brandSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease}
+#brandSplash img{display:block;width:100%;height:100%;object-fit:contain}
+#brandSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#brandSplash{transition:none}}
+.more-menu{position:fixed;z-index:10001;right:0;top:0;height:100dvh;width:min(370px,88vw);padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:var(--paper);box-shadow:-14px 0 40px #10231d30;transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto}.more-menu.open{transform:translateX(0);visibility:visible}.menu-backdrop{position:fixed;inset:0;z-index:10000;background:#10231d80;opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}.menu-backdrop.open{opacity:1;visibility:visible}.more-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}.more-menu-eyebrow{font-size:10px;letter-spacing:.16em;color:var(--muted);font-weight:700}.more-menu-head h2{margin:0;font-size:30px;line-height:1.15;color:var(--green);letter-spacing:-.025em}.more-menu-close{width:40px;height:40px;padding:0;font-size:17px}.more-menu-group{padding:18px 0 14px;border-bottom:1px solid var(--line)}.more-menu-group h3{margin:0 0 9px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.more-menu-link{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 14px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;text-align:left;text-decoration:none;cursor:pointer}.more-menu-link:hover,.more-menu-link:focus-visible{background:#edf2ed;color:var(--green);outline:none}.more-menu-link span{width:23px;text-align:center;color:var(--green);font-size:20px;font-weight:900;line-height:1}.more-menu-link span.menu-transfer-icon{width:25px;height:25px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px}.more-menu-link span.menu-transfer-icon svg{display:block;width:25px;height:25px;fill:none;stroke:var(--green);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.more-menu-note{margin:18px 2px;font-size:12px;color:var(--muted);line-height:1.5}body.menu-open{overflow:hidden}@media(prefers-reduced-motion:reduce){.more-menu,.menu-backdrop{transition:none}}
+/* Isolated brand-header preview styling */
+.brand-preview-header{background:#173f35}
+.brand-preview-header .header-inner{justify-content:flex-start;gap:26px;min-height:142px}
+.brand-preview-header .header-logo{width:132px;height:132px}
+.brand-preview-header .header-copy{flex:1;text-align:center}
+.brand-preview-header h1{margin:0;color:#fff3d5;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5.2vw,58px);font-weight:700;letter-spacing:.015em;text-transform:uppercase;line-height:1.05;text-shadow:1px 2px 0 #9d671c,-1px -1px 0 #c58d32}
+.brand-preview-header p{display:flex;align-items:center;justify-content:center;gap:13px;margin:10px 0 0;color:#e8b94f;font-size:clamp(12px,1.7vw,17px);font-weight:750;letter-spacing:.17em;text-transform:uppercase}
+.brand-preview-header p:before,.brand-preview-header p:after{content:"✦";display:inline-block;color:#e8b94f;font-size:19px;line-height:1;text-shadow:0 1px 2px #7e4e10}
+.preview-notice{padding:8px 14px;background:#f4ead0;color:#66502a;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em}
+@media(max-width:520px){.brand-preview-header{padding:10px 12px}.brand-preview-header .header-inner{min-height:82px;gap:9px}.brand-preview-header .header-logo{width:76px;height:76px}.brand-preview-header h1{font-size:clamp(23px,6.5vw,31px);letter-spacing:0}.brand-preview-header p{gap:5px;margin-top:6px;font-size:9px;letter-spacing:.07em}.brand-preview-header p:before,.brand-preview-header p:after{font-size:12px}.preview-notice{font-size:9px}}
+</style>
+</head>
+<body>
+<div id="brandSplash" aria-label="Full Bucket loading screen" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#F5F3EC;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease"><img src="splash-screen.png" alt="Full Bucket — A lifetime in the making" fetchpriority="high" style="display:block;width:100%;height:100%;object-fit:contain"></div>
+<script>
+(()=>{const splash=document.getElementById('brandSplash');if(!splash)return;const params=new URLSearchParams(window.location.search);if(params.get('skipSplash')==='1'){splash.remove();params.delete('skipSplash');const query=params.toString();history.replaceState(null,'',window.location.pathname+(query?'?'+query:'')+window.location.hash);return}window.setTimeout(()=>{splash.style.opacity='0';splash.style.visibility='hidden';splash.style.pointerEvents='none';window.setTimeout(()=>splash.remove(),700)},2000)})();
+</script>
+
+<header class="brand-preview-header"><div class="header-inner"><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"><div class="header-copy"><h1>Full Bucket</h1><p>Never Empty. Always Exploring.</p></div></div></header><div class="preview-notice">DESIGN PREVIEW · This is a separate copy of the homepage. It uses the same on-device records as the main app, so please avoid making or deleting entries here.</div>
+<main>
+<div class="toolbar">
+<a class="toolbar-primary-link" href="my-stats.html">My Stats</a><a class="toolbar-primary-link" href="travel-maps.html">My Maps</a><a class="toolbar-primary-link" href="my-plans.html">My Plans</a>
+<button class="toolbar-primary-link" id="addCollection">Add New Collection</button>
+<button class="secondary" id="openMoreMenu" type="button" aria-haspopup="dialog" aria-controls="moreMenu" aria-expanded="false"><span aria-hidden="true">☰</span> More</button>
+<input id="csvFile" type="file" accept=".csv,text/csv" hidden>
+</div>
+<div class="menu-backdrop" id="moreMenuBackdrop" hidden></div>
+<aside class="more-menu" id="moreMenu" role="dialog" aria-modal="true" aria-labelledby="moreMenuTitle" aria-hidden="true">
+ <div class="more-menu-head"><div><h2 id="moreMenuTitle">Full Bucket</h2></div><button type="button" class="secondary more-menu-close" id="closeMoreMenu" aria-label="Close menu">✕</button></div>
+ <section class="more-menu-group"><h3>Your pages</h3><a class="more-menu-link" id="journeyLink" href="my-stats.html"><span>▥</span> My Stats</a><a class="more-menu-link" id="travelMapsLink" href="travel-maps.html"><span>🗺️</span> My Travel Maps</a><a class="more-menu-link" id="myPlansLink" href="my-plans.html"><span>🧳</span> My Plans</a><button class="more-menu-link" type="button" id="menuAddCollection"><span>＋</span> Add New Collection</button><a class="more-menu-link" id="helpLink" href="help.html"><span>ⓘ</span> Help & Instructions</a></section>
+ <section class="more-menu-group"><h3>Travel Links</h3>
+ <a class="more-menu-link" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><span>📍</span> Google Maps</a>
+ <a class="more-menu-link" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer"><span>✈️</span> Google Flights</a>
+ <a class="more-menu-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer"><span>🏨</span> Booking.com</a>
+ <a class="more-menu-link" href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer"><span>🧭</span> Tripadvisor</a>
+ <a class="more-menu-link" href="https://www.costcotravel.com/" target="_blank" rel="noopener noreferrer"><span>🌴</span> Costco Travel</a>
+ <a class="more-menu-link" href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer"><span>🏡</span> Airbnb</a>
+ </section>
+ <section class="more-menu-group"><h3>Data & backup</h3><button class="more-menu-link" type="button" id="csv"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg></span> Download CSV</button><button class="more-menu-link" type="button" id="importCSV"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V5M5 12l7-7 7 7"/></svg></span> Upload CSV</button><button class="more-menu-link" type="button" id="backup"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg></span> Download Backup</button><button class="more-menu-link" type="button" id="restore"><span class="menu-transfer-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21V5M5 12l7-7 7 7"/></svg></span> Upload Backup</button></section>
+ <section class="more-menu-group"><h3>Maintenance</h3><button class="more-menu-link" type="button" id="updateCatalogs"><span>↻</span> Update catalogs</button></section>
+ <p class="more-menu-note">Records stay on this device. Download a backup file to a safe place so you can restore them later.</p>
+</aside>
+<section class="stats" id="dashboardStats" aria-label="Collection progress"></section>
+<section class="global-search" aria-label="Search all collections"><label for="globalSearch">Search all collections</label><input id="globalSearch" type="search" placeholder="Try a park, state, country, airport, or stadium…" autocomplete="off"><div id="globalSearchResults" class="global-results" aria-live="polite" hidden></div></section>
+<div class="layout" id="collectionsWorkspace">
+<aside class="panel collection-nav-panel"><div class="collection-nav-heading"><h2>My collections</h2><button id="toggleCollectionNav" type="button" class="secondary collection-nav-toggle" aria-expanded="true" aria-controls="collectionNavContent">Hide list</button></div><div id="collectionNavContent"><div id="collections" class="collection-list"></div><p class="note"></p></div></aside>
+<section class="panel">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px"><div><h2 id="currentTitle">Choose a collection</h2><div class="meta" id="currentMeta"></div><div id="collectionActions" class="collection-actions" hidden></div></div><button id="addItem" type="button">+ Add item</button></div>
+<div id="collectionOverview"></div><div id="items" class="item-list"><div class="empty">Choose a collection to see its items.</div></div>
+</section>
+</div>
+</main>
+<footer>
+
+
+<div class="note" id="catalogUpdateStatus" style="margin-top:12px;padding-top:8px;border-top:1px solid var(--line)">Reference catalogs can be refreshed when you are online.</div>
+ <div class="note" style="margin-top:6px">© 2027 Full Bucket. All rights reserved.</div>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden>
+</footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialog-head"><h2 id="modalTitle">Add</h2><button class="secondary" id="closeModal">Close</button></div><form id="editor"><div id="fields"></div><div class="form-actions"><button type="submit">Save</button><button type="button" class="secondary" id="cancel">Cancel</button></div></form></div></div>
+<div class="catalog-confirm" id="catalogConfirmModal" role="dialog" aria-modal="true" aria-labelledby="catalogConfirmTitle"><div class="catalog-confirm-card"><h2 id="catalogConfirmTitle">Update catalogs?</h2><p id="catalogConfirmMessage" hidden></p><div class="catalog-confirm-actions"><button type="button" id="catalogConfirmOk">OK</button><button type="button" class="confirm-cancel" id="catalogConfirmCancel">Cancel</button></div></div></div>
+<div id="toast"></div>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Return to top" title="Return to top" hidden>↑</button>
+<script>
+const DB_NAME='full-bucket-local',DB_VERSION=1;
+
+let db,collections=[],items=[],visits=[],selectedCollection=null,editingItem=null,editingVisit=null,editorMode='item',collectionView='all',collectionSort='az',collectionSearch='',collectionNavCollapsed=false;
+const COLLECTION_NAV_PREF_KEY='full-bucket-collection-nav-collapsed';
+try{collectionNavCollapsed=localStorage.getItem(COLLECTION_NAV_PREF_KEY)==='true'}catch{}
+const CATALOG_UPDATED_KEY='full-bucket-catalog-updated-v1';
+const DASHBOARD_KEY='full-bucket-dashboard-slots';let dashboardSlots=loadDashboardSlots();
+function loadDashboardSlots(){try{let v=JSON.parse(localStorage.getItem(DASHBOARD_KEY)||'[]');return Array.from({length:6},(_,i)=>typeof v[i]==='string'?v[i]:null)}catch{return Array(6).fill(null)}}
+function saveDashboardSlots(){try{localStorage.setItem(DASHBOARD_KEY,JSON.stringify(dashboardSlots))}catch{toast('Could not save dashboard choices in this browser')}}
+const $=id=>document.getElementById(id),uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
+// More menu: keep occasional tools out of the main toolbar.
+const moreMenu=$('moreMenu'),moreBackdrop=$('moreMenuBackdrop'),moreOpen=$('openMoreMenu');
+function closeMoreMenu(){moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreBackdrop.hidden=true;moreMenu.setAttribute('aria-hidden','true');moreOpen.setAttribute('aria-expanded','false');document.body.classList.remove('menu-open');moreOpen.focus()}
+function openMoreMenu(){moreBackdrop.hidden=false;moreMenu.classList.add('open');moreBackdrop.classList.add('open');moreMenu.setAttribute('aria-hidden','false');moreOpen.setAttribute('aria-expanded','true');document.body.classList.add('menu-open');$('closeMoreMenu').focus()}
+moreOpen.addEventListener('click',openMoreMenu);$('closeMoreMenu').addEventListener('click',closeMoreMenu);moreBackdrop.addEventListener('click',closeMoreMenu);
+$('menuAddCollection').addEventListener('click',()=>{closeMoreMenu();$('addCollection').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&moreMenu.classList.contains('open'))closeMoreMenu()});
+moreMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{moreMenu.classList.remove('open');moreBackdrop.classList.remove('open');moreBackdrop.hidden=true;moreMenu.setAttribute('aria-hidden','true');document.body.classList.remove('menu-open')}));
+// Normalize names so Unicode punctuation (such as the Hawaiian ʻokina), apostrophes, and accents do not create false duplicates.
+function normalizeCatalogName(value){return String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^a-z0-9]/g,'')}
+function toast(m){$('toast').textContent=m;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2500)}
+function updateBackToTop(){$('backToTop').hidden=window.scrollY<320}
+window.addEventListener('scroll',updateBackToTop,{passive:true});
+$('backToTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+updateBackToTop();
+function openDB(){return new Promise((ok,no)=>{let r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{let d=r.result;if(!d.objectStoreNames.contains('collections'))d.createObjectStore('collections',{keyPath:'id'});if(!d.objectStoreNames.contains('items'))d.createObjectStore('items',{keyPath:'id'});if(!d.objectStoreNames.contains('visits'))d.createObjectStore('visits',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function all(s){return new Promise((ok,no)=>{let r=db.transaction(s).objectStore(s).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function put(s,o){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite');t.objectStore(s).put(o);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+function del(s,id){return new Promise((ok,no)=>{let t=db.transaction(s,'readwrite');t.objectStore(s).delete(id);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function refresh(){[collections,items,visits]=await Promise.all([all('collections'),all('items'),all('visits')]);collections.sort((a,b)=>a.name.localeCompare(b.name));render()}
+async function migrateAirportCollectionName(){for(const c of collections){if(c.name.trim().toLowerCase()==='global airports'){c.name='Airports';await put('collections',c)}}}
+async function seed(){if(collections.length)return;for(const name of ['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List'])await put('collections',{id:uid(),name,createdAt:new Date().toISOString()});await refresh()}
+// Fixed, user-curated list. This is intentionally bundled and never fetched or auto-updated.
+const US_BUCKET_LIST_CATALOG=["Acadia Sunrise (ME)","Adirondack Park (NY)","Albuquerque Balloon Fiesta (NM)","Alcatraz Island (CA)","Amtrak Ride","Antelope Canyon (AZ)","Arches National Park (UT)","Art Institute of Chicago (IL)","Assateague Island (MD/VA)","Augusta Masters (GA)","Badlands National Park (SD)","Baseball Hall of Fame (NY)","Beartooth Highway (MT/WY)","Big Bend National Park (TX)","Big Sur (CA)","Biltmore Estate (NC)","Black Canyon of the Gunnison (CO)","Blue Ridge Parkway (VA/NC)","Bonneville Salt Flats (UT)","Broadway Show (NY)","Brooklyn Bridge Walk (NY)","Bryce Canyon National Park (UT)","Cadillac Ranch (TX)","Cahokia Mounds (IL)","Cannon Beach & Haystack Rock (OR)","Canyon de Chelly NM (AZ)","Canyonlands National Park (UT)","Cape Cod & Martha’s Vineyard (MA)","Capitol Reef National Park (UT)","Carlsbad Caverns (NM)","Castillo de San Marcos (FL)","Central Park (NY)","Channel Islands (CA)","Charleston Historic District (SC)","Chicago River Architecture Cruise (IL)","Chihuly Garden (WA)","Churchill Downs (KY)","City Museum (MO)","College Football Game in the South","Colonial Williamsburg (VA)","Crater Lake National Park (OR)","Crater of Diamonds Park (AR)","Craters of the Moon NM (ID)","Crazy Horse Memorial (SD)","Custer State Park (SD)","Daytona 500 (FL)","Dead Horse Point State Park (UT)","Death Valley Badwater Basin (CA)","Delicate Arch (UT)","Denali National Park (AK)","Devils Tower NM (WY)","Dig for Fossils","Disney World (FL)","Disneyland (CA)","Drive Badlands Loop (SD)","Dry Tortugas (FL)","Duquesne Incline (PA)","Everglades Airboat (FL)","Fallingwater (PA)","Fenway Park (MA)","Field of Dreams (IA)","Flume Gorge (NH)","Football Hall of Fame (OH)","Ford’s Theater (DC)","Fort Sumter NM(SC)","Freedom Trail (MA)","French Quarter (LA)","Garden of the Gods (CO)","Gateway Arch (MO)","Georgia Aquarium (GA)","Gettysburg (PA)","Glacier - Going to Sun (MT)","Glacier Bay Cruise (AK)","Goblin Valley State Park (UT)","Golden Gate Bridge (CA)","Graceland (TN)","Grand Canyon (AZ)","Grand Ole Opry & Ryman (TN)","Grand Teton National Park (WY)","Great Sand Dunes National Park (CO)","Great Smoky Mountains (TN/NC)","Griffith Observatory (CA)","Grizzly in the wild","Haleakalā National Park (HI)","Havasu Falls (AZ)","Hawaiʻi Volcanoes Lava Flow (HI)","Hearst Castle (CA)","Henry Ford Museum (MI)","Hollywood Sign (CA)","Horseshoe Bend (AZ)","Independence Hall Liberty Bell (PA)","Indianapolis 500 (IN)","Jackson Hole (WY)","Kansas City BBQ (MO)","Katmai Brooks Falls (AK)","Kenai Fjords (AK)","Kenai Fjords National Park (AK)","Kennedy Space Center (FL)","Kentucky Bourbon Trail (KY)","Lake Tahoe (CA/NV)","Lambeau Field (WI)","Letchworth State Park (NY)","Lincoln Memorial (DC)","Lorraine Motel (TN)","Mackinac Island (MI)","Madison Square Garden (NY)","Maine Lobster (ME)","Mall of America (MN)","Mammoth Hot Springs (WY)","Mardi Gras (LA)","Mark Twain House (CT)","Mendenhall Glacier (AK)","Mesa Verde National Park (CO)","Metropolitan Museum of Art (NY)","Million Dollar Highway (CO)","Mono Lake (CA)","Monterey Bay Aquarium (CA)","Monticello (VA)","Monument Valley (AZ)","Mount Rainier National Park (WA)","Mount Rushmore (SD)","Mount Vernon (VA)","Mt Washington Cog Railway (NH)","Muir Woods (CA)","Multnomah Falls (OR)","Na Pali Coast (HI)","Napa & Sonoma Valleys (CA)","National Cowboy/Western Museum (OK)","Natural Bridge State Resort Park (KY)","Niagara Falls Boat Ride (NY)","Northern Lights (AK)","Old Faithful (WY)","Old Town Santa Fe (NM)","Olympic National Park (WA)","Outer Banks (NC)","Highway to Key West (FL)","Pacific Coast Highway (WA/OR/CA)","Pan for Gold","Pearl Harbor (HI)","Petrified Forest National Park (AZ)","Philly Cheesesteak (PA)","Pike Place Market (WA)","Pike’s Peak (CO)","Redwood National Park (CA)","Road to Hana (HI)","Rock & Roll Hall of Fame (OH)","Rocky Mountain National Park (CO)","Route 66 (IL to CA)","Ruby Falls & Rock City (TN/GA)","Saguaro National Park (AZ)","Salem Witch Trials Sites (MA)","San Antonio Riverwalk (TX)","San Diego Zoo & Balboa Park (CA)","San Juan Islands (WA)","Santa Monica Pier (CA)","Savannah Historic District (GA)","Sedona Red Rocks (AZ)","Sept 11 Memorial (NY)","Sequoia National Park (CA)","Serpent Mound (OH)","Shoshone Falls (ID)","Silver Falls State Park (OR)","Sleeping Bear Dunes (MI)","Smithsonian Museums (DC)","Space Needle (WA)","Springfield Lincoln Sites (IL)","Statue of Liberty (NY)","Sun Studio (TN)","Taliesin West (AZ)","Taos Pueblo (NM)","Texas BBQ (TX)","The Alamo (TX)","The Bean in Millennium Park (IL)","The Getty Center (CA)","The Las Vegas Strip (NV)","The Wave at Coyote Buttes (AZ/UT)","Top of the Rock (NY)","Tour a Frank Lloyd Wright Home","Tour the White House (DC)","USS Constitution & Charlestown Navy Yard (MA)","USS Midway Museum (CA)","Valley of Fire State Park (NV)","Vietnam Memorial (DC)","Waimea Canyon (HI)","Wall Drug (SD)","Washington Monument (DC)","Watkins Glen State Park (NY)","Whale Watching (AK)","White Pass & Yukon Railway (AK)","White Sands National Park (NM)","Winchester Mystery House (CA)","Wright Brothers NM (NC)","Wrigley Field (IL)","Wynwood Walls (FL)","Yellowstone (WY)","Yosemite (CA)","Zion National Park (UT)"];
+async function ensureUSBucketListCatalog(){
+  const matchingCollections=collections.filter(x=>x.name.trim().toLocaleLowerCase()==='u.s. bucket list');
+  let c=matchingCollections[0];
+  if(!c){c={id:uid(),name:'U.S. Bucket List',createdAt:new Date().toISOString()};await put('collections',c);collections.push(c);}
+  const desired=new Set(US_BUCKET_LIST_CATALOG.map(normalizeCatalogName));
+  for(const duplicate of matchingCollections.slice(1)){
+    const duplicateItems=items.filter(i=>i.collectionId===duplicate.id);
+    for(const item of duplicateItems){
+      const key=normalizeCatalogName(item.name);
+      const existing=items.find(i=>i.collectionId===c.id&&normalizeCatalogName(i.name)===key);
+      if(desired.has(key)&&!existing){
+        item.collectionId=c.id;await put('items',item);items.push(item);
+      }else{
+        const target=desired.has(key)?existing:null;
+        for(const visit of visits.filter(v=>v.itemId===item.id)){
+          if(target){const copy={...visit,itemId:target.id};await put('visits',copy);visits.push(copy);}
+          await del('visits',visit.id);visits=visits.filter(v=>v.id!==visit.id);
+        }
+        await del('items',item.id);
+      }
+      items=items.filter(i=>i.id!==item.id);
+    }
+    await del('collections',duplicate.id);
+    collections=collections.filter(x=>x.id!==duplicate.id);
+  }
+  const current=items.filter(i=>i.collectionId===c.id);
+  for(const item of current){
+    if(desired.has(normalizeCatalogName(item.name)))continue;
+    for(const visit of visits.filter(v=>v.itemId===item.id)){await del('visits',visit.id);visits=visits.filter(v=>v.id!==visit.id);}
+    await del('items',item.id);items=items.filter(i=>i.id!==item.id);
+  }
+  const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const name of US_BUCKET_LIST_CATALOG){
+    const key=normalizeCatalogName(name);
+    if(existing.has(key))continue;
+    const item={id:uid(),collectionId:c.id,name,visited:false,createdAt:new Date().toISOString(),catalog:'us-bucket-list'};
+    await put('items',item);items.push(item);existing.add(key);added++;
+  }
+  return added;
+}
+const NATIONAL_PARK_CATALOG = [["Acadia National Park","Maine"],["Arches National Park","Utah"],["Badlands National Park","South Dakota"],["Big Bend National Park","Texas"],["Biscayne National Park","Florida"],["Black Canyon of the Gunnison National Park","Colorado"],["Bryce Canyon National Park","Utah"],["Canyonlands National Park","Utah"],["Capitol Reef National Park","Utah"],["Carlsbad Caverns National Park","New Mexico"],["Channel Islands National Park","California"],["Chiricahua National Park","Arizona"],["Congaree National Park","South Carolina"],["Crater Lake National Park","Oregon"],["Cuyahoga Valley National Park","Ohio"],["Death Valley National Park","California and Nevada"],["Denali National Park","Alaska"],["Dry Tortugas National Park","Florida"],["Everglades National Park","Florida"],["Gates of the Arctic National Park","Alaska"],["Gateway Arch National Park","Missouri and Illinois"],["Glacier Bay National Park","Alaska"],["Glacier National Park","Montana"],["Grand Canyon National Park","Arizona"],["Grand Teton National Park","Wyoming"],["Great Basin National Park","Nevada"],["Great Sand Dunes National Park","Colorado"],["Great Smoky Mountains National Park","North Carolina and Tennessee"],["Guadalupe Mountains National Park","Texas"],["Haleakalā National Park","Hawaii"],["Hawai'i Volcanoes National Park","Hawaii"],["Hot Springs National Park","Arkansas"],["Indiana Dunes National Park","Indiana"],["Isle Royale National Park","Michigan"],["Joshua Tree National Park","California"],["Katmai National Park","Alaska"],["Kenai Fjords National Park","Alaska"],["Kings Canyon National Park","California"],["Kobuk Valley National Park","Alaska"],["Lake Clark National Park","Alaska"],["Lassen Volcanic National Park","California"],["Mammoth Cave National Park","Kentucky"],["Mesa Verde National Park","Colorado"],["Mount Rainier National Park","Washington"],["National Park of American Samoa","American Samoa"],["New River Gorge National Park and Preserve","West Virginia"],["North Cascades National Park","Washington"],["Olympic National Park","Washington"],["Petrified Forest National Park","Arizona"],["Pinnacles National Park","California"],["Redwood National Park","California"],["Rocky Mountain National Park","Colorado"],["Saguaro National Park","Arizona"],["Sequoia National Park","California"],["Shenandoah National Park","Virginia"],["Theodore Roosevelt National Park","North Dakota"],["Virgin Islands National Park","Virgin Islands"],["Voyageurs National Park","Minnesota"],["White Sands National Park","New Mexico"],["Wind Cave National Park","South Dakota"],["Wrangell-St. Elias National Park","Alaska"],["Yellowstone National Park","Idaho, Montana, and Wyoming"],["Yosemite National Park","California"],["Zion National Park","Utah"]];
+async function ensureNationalParkCatalog(){
+  const c=collections.find(x=>x.name.trim().toLowerCase()==='u.s. national parks');
+  if(!c)return;
+  const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const [name,region] of NATIONAL_PARK_CATALOG){
+    if(existing.has(normalizeCatalogName(name)))continue;
+    await put('items',{id:uid(),collectionId:c.id,name,notes:'National Park · '+region,visited:false,createdAt:new Date().toISOString(),catalog:'nps-national-park'});
+    existing.add(normalizeCatalogName(name));added++;
+  }
+  if(added)await refresh();
+}
+
+
+// Canonical 50-state reference list. This catalog is bundled with the app, so
+// checking it does not require a network connection or an external service.
+const US_STATE_CATALOG = [
+  ['Alabama','AL'],['Alaska','AK'],['Arizona','AZ'],['Arkansas','AR'],['California','CA'],
+  ['Colorado','CO'],['Connecticut','CT'],['Delaware','DE'],['Florida','FL'],['Georgia','GA'],
+  ['Hawaii','HI'],['Idaho','ID'],['Illinois','IL'],['Indiana','IN'],['Iowa','IA'],
+  ['Kansas','KS'],['Kentucky','KY'],['Louisiana','LA'],['Maine','ME'],['Maryland','MD'],
+  ['Massachusetts','MA'],['Michigan','MI'],['Minnesota','MN'],['Mississippi','MS'],['Missouri','MO'],
+  ['Montana','MT'],['Nebraska','NE'],['Nevada','NV'],['New Hampshire','NH'],['New Jersey','NJ'],
+  ['New Mexico','NM'],['New York','NY'],['North Carolina','NC'],['North Dakota','ND'],['Ohio','OH'],
+  ['Oklahoma','OK'],['Oregon','OR'],['Pennsylvania','PA'],['Rhode Island','RI'],['South Carolina','SC'],
+  ['South Dakota','SD'],['Tennessee','TN'],['Texas','TX'],['Utah','UT'],['Vermont','VT'],
+  ['Virginia','VA'],['Washington','WA'],['West Virginia','WV'],['Wisconsin','WI'],['Wyoming','WY']
+];
+// AZA's 241 accredited institutions (September 2026). The 14 accredited related facilities are intentionally excluded.
+const AZA_INSTITUTION_CATALOG=["Abilene Zoological Gardens","Adventure Aquarium","Africam Safari Park","Akron Zoological Park","Al Ain Zoo","Alaska SeaLife Center","Albuquerque Biological Park","Aquarium du Québec","Aquarium of Niagara","Aquarium of the Pacific","Arizona-Sonora Desert Museum","Assiniboine Park Zoo","Atlantis Dubai","Atlantis Paradise Island","Audubon Aquarium & Insectarium","Audubon Zoo","Bailey-Matthews National Shell Museum & Aquarium","Bermuda Aquarium, Museum and Zoo","Binder Park Zoo","Birch Aquarium at Scripps","Birmingham Zoo","Blank Park Zoo","Boonshoft Museum of Discovery","Brandywine Zoo","BREC's Baton Rouge Zoo","Brevard Zoo","Bronx Zoo/WCS","Brookfield Zoo Chicago","Brookgreen Gardens","Buffalo Zoo","Busch Gardens Tampa Bay","Butterfly House","Butterfly Pavilion","Buttonwood Park Zoo","Cabrillo Marine Aquarium","Caldwell Zoo","California Science Center","Cameron Park Zoo","Cape May County Park Zoo","Capron Park Zoo","Central Coast Zoo","Central Florida Zoo & Botanical Gardens","Central Park Zoo","Chattanooga Zoo at Warner Park","Cheyenne Mountain Zoo","Cincinnati Zoo & Botanical Garden","Cleveland Metroparks Zoo","Clyde Peeling's Reptiland","Columbus Zoo and Aquarium","Como Park Zoo and Conservatory","Connecticut's Beardsley Zoo","Cosley Zoo","CuriOdyssey","Dakota Zoo","Dallas World Aquarium","Dallas Zoo","David Traylor Zoo of Emporia","Denver Zoo Conservation Alliance","Detroit Zoo","Dickerson Park Zoo","Discovery Cove","Disney's Animal Kingdom","Dolphin Discovery Cozumel","Dolphin Discovery Isla Mujeres","Ellen Trout Zoo","Elmwood Park Zoo","Emirates Park Zoo","Everland Zoo","Fort Wayne Zoo","Fort Worth Zoo","Fossil Rim Wildlife Center","Franklin Park Zoo","Fresno Chaffee Zoo","Fundación Temaikèn","Georgia Aquarium","Gladys Porter Zoo","Great Plains Zoo","Greensboro Science Center","Greenville Zoo","Grizzly & Wolf Discovery Center","Happy Hollow Park & Zoo","Hattiesburg Zoo","Henry Vilas Zoo","High Desert Museum","Honolulu Zoo","Houston Zoo","Hutchinson Zoo","Idaho Falls Zoo at Tautphaus Park","International Crane Foundation","Jacksonville Zoo and Botanical Gardens","Jenkinson's Aquarium","John Ball Zoo","John G. Shedd Aquarium","Johnny Morris' Wonders of Wildlife National Museum & Aquarium","Kansas City Zoo & Aquarium","Lake Superior Zoo","Landry's Downtown Aquarium - Denver","Landry's Houston Aquarium, Inc.","Lee G. Simmons Wildlife Safari Park","Lee Richardson Zoo","Lehigh Valley Zoo","Lincoln Children's Zoo","Lincoln Park Zoo","Lion Country Safari","Little Rock Zoo","Longneck Manor","Los Angeles Zoo and Botanical Gardens","Louisville Zoological Garden","Loveland Living Planet Aquarium","Marineland","Maritime Aquarium","Maryland Zoo in Baltimore","Memphis Zoo","Mesker Park Zoo & Botanic Garden","Miller Park Zoo","Milwaukee County Zoo","Minnesota Zoo","Monterey Bay Aquarium","Montréal Biodôme","Moody Gardens Rainforest and Aquarium","Mote Science Education Aquarium (SEA)","Museum of Life and Science","Museum of Science","Mystic Aquarium","Naples Zoo","Nashville Zoo","National Aquarium","National Aviary","National Mississippi River Museum & Aquarium","New England Aquarium","New York Aquarium","Newport Aquarium","North Carolina Aquarium at Fort Fisher","North Carolina Aquarium at Pine Knoll Shores","North Carolina Aquarium on Roanoke Island","North Carolina Zoo","Northeastern Wisconsin (NEW) Zoo","Northwest Trek Wildlife Park","Oakland Zoo","Ocean Park Corporation","Oceanogràfic Valencia","OdySea Aquarium","Oglebay's Good Zoo","Oklahoma City Zoo and Botanical Garden","Omaha's Henry Doorly Zoo & Aquarium","Oregon Coast Aquarium","Oregon Zoo","Orlando Science Center","Palm Beach Zoo & Conservation Society","Palo Alto Junior Museum & Zoo","Parc Omega","Peoria Zoo","Philadelphia Zoo","Phoenix Zoo","Pittsburgh Zoo & Aquarium","Point Defiance Zoo & Aquarium","Potawatomi Zoo","Potter Park Zoo","Prospect Park Zoo","Pueblo Zoo","Queens Zoo","Racine Zoo","Red River Zoo","Reid Park Zoo","Ripley's Aquarium in Myrtle Beach","Ripley's Aquarium of Canada","Ripley's Aquarium of the Smokies","Riverbanks Zoo & Garden","Roger Williams Park Zoo","Rolling Hills Zoo","Roosevelt Park Zoo","Rosamond Gifford Zoo","Sacramento Zoo","Saginaw Children's Zoo","Saint Louis Zoo","San Antonio Zoo","San Diego Zoo","San Diego Zoo Safari Park","San Francisco Zoo & Gardens","Santa Ana Zoo","Santa Barbara Zoo","Santa Fe College Teaching Zoo","Scovill Zoo","SEA LIFE Aquarium at LEGOLAND California Resort","SEA LIFE Arizona Aquarium","SEA LIFE Charlotte-Concord Aquarium","SEA LIFE Grapevine Aquarium","SEA LIFE Kansas City Aquarium","SEA LIFE Michigan Aquarium","SEA LIFE Orlando Aquarium","Seattle Aquarium","SeaWorld Orlando","SeaWorld San Antonio","SeaWorld San Diego","SeaWorld Yas Island, Abu Dhabi","Sedgwick County Zoo","Seneca Park Zoo","Seoul Zoo","Sequoia Park Zoo","Shark Reef Aquarium at Mandalay Bay","Singapore Oceanarium","Smithsonian's National Zoo and Conservation Biology Institute","South Carolina Aquarium","Squam Lakes Natural Science Center","St. Augustine Alligator Farm","Staten Island Zoo","Steinhart Aquarium","Sunset Zoological Park","Tennessee Aquarium","Texas State Aquarium","The Florida Aquarium","The Living Desert Zoo and Gardens","The Seas","The Wilds","Toledo Zoo & Aquarium","Topeka Zoo & Conservation Center","Toronto Zoo","Tracy Aviary","Trevor-Lovejoy Zoo","Tulsa Zoo","Turtle Back Zoo","Utah's Hogle Zoo","Utica Zoo","Vancouver Aquarium","Virginia Aquarium & Marine Science Center","Virginia Living Museum","Virginia Zoological Park","Walter D. Stone Memorial Zoo","Western North Carolina Nature Center","Wilder Institute's Calgary Zoo","Woodland Park Zoo","Zoo Atlanta","Zoo Boise","Zoo de Granby","Zoo Knoxville","Zoo Miami","ZooAmerica North American Wildlife Park","Zoológico de Cali","Zoológico Guadalajara","ZooMontana","ZooTampa at Lowry Park"];
+// City/state or city/country labels for the AZA collection. Kept separate from personal notes.
+const AZA_LOCATION_BY_NAME={"Abilene Zoological Gardens":"Abilene, TX","Adventure Aquarium":"Camden, NJ","Africam Safari Park":"Puebla, Mexico","Akron Zoological Park":"Akron, OH","Al Ain Zoo":"Al Ain, United Arab Emirates","Alaska SeaLife Center":"Seward, AK","Albuquerque Biological Park":"Albuquerque, NM","Aquarium du Québec":"Quebec City, QC, Canada","Aquarium of Niagara":"Niagara Falls, NY","Aquarium of the Pacific":"Long Beach, CA","Arizona-Sonora Desert Museum":"Tucson, AZ","Assiniboine Park Zoo":"Winnipeg, MB, Canada","Atlantis Dubai":"Dubai, United Arab Emirates","Atlantis Paradise Island":"Paradise Island, Bahamas","Audubon Aquarium & Insectarium":"New Orleans, LA","Audubon Zoo":"New Orleans, LA","Bailey-Matthews National Shell Museum & Aquarium":"Sanibel, FL","Bermuda Aquarium, Museum and Zoo":"Flatts Village, Bermuda","Binder Park Zoo":"Battle Creek, MI","Birch Aquarium at Scripps":"La Jolla, CA","Birmingham Zoo":"Birmingham, AL","Blank Park Zoo":"Des Moines, IA","Boonshoft Museum of Discovery":"Dayton, OH","Brandywine Zoo":"Wilmington, DE","BREC's Baton Rouge Zoo":"Baton Rouge, LA","Brevard Zoo":"Melbourne, FL","Bronx Zoo/WCS":"Bronx, NY","Brookfield Zoo Chicago":"Brookfield, IL","Brookgreen Gardens":"Murrells Inlet, SC","Buffalo Zoo":"Buffalo, NY","Busch Gardens Tampa Bay":"Tampa, FL","Butterfly House":"Chesterfield, MO","Butterfly Pavilion":"Westminster, CO","Buttonwood Park Zoo":"New Bedford, MA","Cabrillo Marine Aquarium":"San Pedro, CA","Caldwell Zoo":"Tyler, TX","California Science Center":"Los Angeles, CA","Cameron Park Zoo":"Waco, TX","Cape May County Park Zoo":"Cape May Court House, NJ","Capron Park Zoo":"Attleboro, MA","Central Coast Zoo":"Atascadero, CA","Central Florida Zoo & Botanical Gardens":"Sanford, FL","Central Park Zoo":"New York, NY","Chattanooga Zoo at Warner Park":"Chattanooga, TN","Cheyenne Mountain Zoo":"Colorado Springs, CO","Cincinnati Zoo & Botanical Garden":"Cincinnati, OH","Cleveland Metroparks Zoo":"Cleveland, OH","Clyde Peeling's Reptiland":"Allenwood, PA","Columbus Zoo and Aquarium":"Powell, OH","Como Park Zoo and Conservatory":"Saint Paul, MN","Connecticut's Beardsley Zoo":"Bridgeport, CT","Cosley Zoo":"Wheaton, IL","CuriOdyssey":"San Mateo, CA","Dakota Zoo":"Bismarck, ND","Dallas World Aquarium":"Dallas, TX","Dallas Zoo":"Dallas, TX","David Traylor Zoo of Emporia":"Emporia, KS","Denver Zoo Conservation Alliance":"Denver, CO","Detroit Zoo":"Royal Oak, MI","Dickerson Park Zoo":"Springfield, MO","Discovery Cove":"Orlando, FL","Disney's Animal Kingdom":"Lake Buena Vista, FL","Dolphin Discovery Cozumel":"Cozumel, Mexico","Dolphin Discovery Isla Mujeres":"Isla Mujeres, Mexico","Ellen Trout Zoo":"Lufkin, TX","Elmwood Park Zoo":"Norristown, PA","Emirates Park Zoo":"Abu Dhabi, United Arab Emirates","Everland Zoo":"Yongin, South Korea","Fort Wayne Zoo":"Fort Wayne, IN","Fort Worth Zoo":"Fort Worth, TX","Fossil Rim Wildlife Center":"Glen Rose, TX","Franklin Park Zoo":"Boston, MA","Fresno Chaffee Zoo":"Fresno, CA","Fundación Temaikèn":"Escobar, Argentina","Georgia Aquarium":"Atlanta, GA","Gladys Porter Zoo":"Brownsville, TX","Great Plains Zoo":"Sioux Falls, SD","Greensboro Science Center":"Greensboro, NC","Greenville Zoo":"Greenville, SC","Grizzly & Wolf Discovery Center":"West Yellowstone, MT","Happy Hollow Park & Zoo":"San Jose, CA","Hattiesburg Zoo":"Hattiesburg, MS","Henry Vilas Zoo":"Madison, WI","High Desert Museum":"Bend, OR","Honolulu Zoo":"Honolulu, HI","Houston Zoo":"Houston, TX","Hutchinson Zoo":"Hutchinson, KS","Idaho Falls Zoo at Tautphaus Park":"Idaho Falls, ID","International Crane Foundation":"Baraboo, WI","Jacksonville Zoo and Botanical Gardens":"Jacksonville, FL","Jenkinson's Aquarium":"Point Pleasant Beach, NJ","John Ball Zoo":"Grand Rapids, MI","John G. Shedd Aquarium":"Chicago, IL","Johnny Morris' Wonders of Wildlife National Museum & Aquarium":"Springfield, MO","Kansas City Zoo & Aquarium":"Kansas City, MO","Lake Superior Zoo":"Duluth, MN","Landry's Downtown Aquarium - Denver":"Denver, CO","Landry's Houston Aquarium, Inc.":"Houston, TX","Lee G. Simmons Wildlife Safari Park":"Ashland, NE","Lee Richardson Zoo":"Garden City, KS","Lehigh Valley Zoo":"Schnecksville, PA","Lincoln Children's Zoo":"Lincoln, NE","Lincoln Park Zoo":"Chicago, IL","Lion Country Safari":"Loxahatchee, FL","Little Rock Zoo":"Little Rock, AR","Longneck Manor":"Fredericksburg, TX","Los Angeles Zoo and Botanical Gardens":"Los Angeles, CA","Louisville Zoological Garden":"Louisville, KY","Loveland Living Planet Aquarium":"Draper, UT","Marineland":"St. Augustine, FL","Maritime Aquarium":"Norwalk, CT","Maryland Zoo in Baltimore":"Baltimore, MD","Memphis Zoo":"Memphis, TN","Mesker Park Zoo & Botanic Garden":"Evansville, IN","Miller Park Zoo":"Bloomington, IL","Milwaukee County Zoo":"Milwaukee, WI","Minnesota Zoo":"Apple Valley, MN","Monterey Bay Aquarium":"Monterey, CA","Montréal Biodôme":"Montreal, QC, Canada","Moody Gardens Rainforest and Aquarium":"Galveston, TX","Mote Science Education Aquarium (SEA)":"Sarasota, FL","Museum of Life and Science":"Durham, NC","Museum of Science":"Boston, MA","Mystic Aquarium":"Mystic, CT","Naples Zoo":"Naples, FL","Nashville Zoo":"Nashville, TN","National Aquarium":"Baltimore, MD","National Aviary":"Pittsburgh, PA","National Mississippi River Museum & Aquarium":"Dubuque, IA","New England Aquarium":"Boston, MA","New York Aquarium":"Brooklyn, NY","Newport Aquarium":"Newport, KY","North Carolina Aquarium at Fort Fisher":"Kure Beach, NC","North Carolina Aquarium at Pine Knoll Shores":"Pine Knoll Shores, NC","North Carolina Aquarium on Roanoke Island":"Manteo, NC","North Carolina Zoo":"Asheboro, NC","Northeastern Wisconsin (NEW) Zoo":"Green Bay, WI","Northwest Trek Wildlife Park":"Eatonville, WA","Oakland Zoo":"Oakland, CA","Ocean Park Corporation":"Aberdeen, Hong Kong","Oceanogràfic Valencia":"Valencia, Spain","OdySea Aquarium":"Scottsdale, AZ","Oglebay's Good Zoo":"Wheeling, WV","Oklahoma City Zoo and Botanical Garden":"Oklahoma City, OK","Omaha's Henry Doorly Zoo & Aquarium":"Omaha, NE","Oregon Coast Aquarium":"Newport, OR","Oregon Zoo":"Portland, OR","Orlando Science Center":"Orlando, FL","Palm Beach Zoo & Conservation Society":"West Palm Beach, FL","Palo Alto Junior Museum & Zoo":"Palo Alto, CA","Parc Omega":"Montebello, QC, Canada","Peoria Zoo":"Peoria, IL","Philadelphia Zoo":"Philadelphia, PA","Phoenix Zoo":"Phoenix, AZ","Pittsburgh Zoo & Aquarium":"Pittsburgh, PA","Point Defiance Zoo & Aquarium":"Tacoma, WA","Potawatomi Zoo":"South Bend, IN","Potter Park Zoo":"Lansing, MI","Prospect Park Zoo":"Brooklyn, NY","Pueblo Zoo":"Pueblo, CO","Queens Zoo":"Corona, NY","Racine Zoo":"Racine, WI","Red River Zoo":"Fargo, ND","Reid Park Zoo":"Tucson, AZ","Ripley's Aquarium in Myrtle Beach":"Myrtle Beach, SC","Ripley's Aquarium of Canada":"Toronto, ON, Canada","Ripley's Aquarium of the Smokies":"Gatlinburg, TN","Riverbanks Zoo & Garden":"Columbia, SC","Roger Williams Park Zoo":"Providence, RI","Rolling Hills Zoo":"Salina, KS","Roosevelt Park Zoo":"Minot, ND","Rosamond Gifford Zoo":"Syracuse, NY","Sacramento Zoo":"Sacramento, CA","Saginaw Children's Zoo":"Saginaw, MI","Saint Louis Zoo":"St. Louis, MO","San Antonio Zoo":"San Antonio, TX","San Diego Zoo":"San Diego, CA","San Diego Zoo Safari Park":"Escondido, CA","San Francisco Zoo & Gardens":"San Francisco, CA","Santa Ana Zoo":"Santa Ana, CA","Santa Barbara Zoo":"Santa Barbara, CA","Santa Fe College Teaching Zoo":"Gainesville, FL","Scovill Zoo":"Decatur, IL","SEA LIFE Aquarium at LEGOLAND California Resort":"Carlsbad, CA","SEA LIFE Arizona Aquarium":"Tempe, AZ","SEA LIFE Charlotte-Concord Aquarium":"Concord, NC","SEA LIFE Grapevine Aquarium":"Grapevine, TX","SEA LIFE Kansas City Aquarium":"Kansas City, MO","SEA LIFE Michigan Aquarium":"Auburn Hills, MI","SEA LIFE Orlando Aquarium":"Orlando, FL","Seattle Aquarium":"Seattle, WA","SeaWorld Orlando":"Orlando, FL","SeaWorld San Antonio":"San Antonio, TX","SeaWorld San Diego":"San Diego, CA","SeaWorld Yas Island, Abu Dhabi":"Abu Dhabi, United Arab Emirates","Sedgwick County Zoo":"Wichita, KS","Seneca Park Zoo":"Rochester, NY","Seoul Zoo":"Gwacheon, South Korea","Sequoia Park Zoo":"Eureka, CA","Shark Reef Aquarium at Mandalay Bay":"Las Vegas, NV","Singapore Oceanarium":"Sentosa Island, Singapore","Smithsonian's National Zoo and Conservation Biology Institute":"Washington, DC","South Carolina Aquarium":"Charleston, SC","Squam Lakes Natural Science Center":"Holderness, NH","St. Augustine Alligator Farm":"St. Augustine, FL","Staten Island Zoo":"Staten Island, NY","Steinhart Aquarium":"San Francisco, CA","Sunset Zoological Park":"Manhattan, KS","Tennessee Aquarium":"Chattanooga, TN","Texas State Aquarium":"Corpus Christi, TX","The Florida Aquarium":"Tampa, FL","The Living Desert Zoo and Gardens":"Palm Desert, CA","The Seas":"Lake Buena Vista, FL","The Wilds":"Cumberland, OH","Toledo Zoo & Aquarium":"Toledo, OH","Topeka Zoo & Conservation Center":"Topeka, KS","Toronto Zoo":"Toronto, ON, Canada","Tracy Aviary":"Salt Lake City, UT","Trevor-Lovejoy Zoo":"Millbrook, NY","Tulsa Zoo":"Tulsa, OK","Turtle Back Zoo":"West Orange, NJ","Utah's Hogle Zoo":"Salt Lake City, UT","Utica Zoo":"Utica, NY","Vancouver Aquarium":"Vancouver, BC, Canada","Virginia Aquarium & Marine Science Center":"Virginia Beach, VA","Virginia Living Museum":"Newport News, VA","Virginia Zoological Park":"Norfolk, VA","Walter D. Stone Memorial Zoo":"Stoneham, MA","Western North Carolina Nature Center":"Asheville, NC","Wilder Institute's Calgary Zoo":"Calgary, AB, Canada","Woodland Park Zoo":"Seattle, WA","Zoo Atlanta":"Atlanta, GA","Zoo Boise":"Boise, ID","Zoo de Granby":"Granby, QC, Canada","Zoo Knoxville":"Knoxville, TN","Zoo Miami":"Miami, FL","ZooAmerica North American Wildlife Park":"Hershey, PA","Zoológico de Cali":"Cali, Colombia","Zoológico Guadalajara":"Guadalajara, Mexico","ZooMontana":"Billings, MT","ZooTampa at Lowry Park":"Tampa, FL"};
+async function ensureAzaInstitutionCatalog(){
+  let c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='zoos and aquariums');
+  if(!c){c={id:uid(),name:'Zoos and Aquariums',createdAt:new Date().toISOString()};await put('collections',c);collections.push(c);}
+  const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const name of AZA_INSTITUTION_CATALOG){
+    const key=normalizeCatalogName(name);
+    const location=AZA_LOCATION_BY_NAME[name]||'';
+    const match=items.find(i=>i.collectionId===c.id&&normalizeCatalogName(i.name)===key);
+    if(match){if(location&&match.catalogLocation!==location){match.catalogLocation=location;await put('items',match);}continue;}
+    const item={id:uid(),collectionId:c.id,name,visited:false,createdAt:new Date().toISOString(),catalog:'aza-institution',...(location?{catalogLocation:location}:{})};
+    await put('items',item);items.push(item);existing.add(key);added++;
+  }
+  return added;
+}
+async function ensureUSStateCatalog(){
+  const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. states');
+  if(!c)throw new Error('The U.S. States collection could not be found.');
+  const stateItems=items.filter(i=>i.collectionId===c.id);
+  const existing=new Set(stateItems.map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const [name,abbreviation] of US_STATE_CATALOG){
+    const key=normalizeCatalogName(name);
+    const match=stateItems.find(i=>normalizeCatalogName(i.name)===key);
+    if(match){
+      // Clean up the catalog-generated note from earlier versions without
+      // overwriting any notes the user has subsequently written themselves.
+      if(typeof match.notes==='string' && /^State abbreviation:\s*[A-Z]{2}$/i.test(match.notes.trim())){
+        match.notes=abbreviation;
+        match.stateAbbreviation=abbreviation;
+        match.catalog=match.catalog||'us-state';
+        await put('items',match);
+      }
+      continue;
+    }
+    const item={id:uid(),collectionId:c.id,name,notes:abbreviation,visited:false,createdAt:new Date().toISOString(),catalog:'us-state',stateAbbreviation:abbreviation};
+    await put('items',item);items.push(item);stateItems.push(item);existing.add(key);added++;
+  }
+  // Washington, DC is a federal district, not a state or territory. It is
+  // grouped with the states at the user's request and labeled accurately.
+  if(!stateItems.some(i=>normalizeCatalogName(i.name)==='washingtondc')){
+    const dc={id:uid(),collectionId:c.id,name:'Washington, DC',notes:'Federal District',visited:false,createdAt:new Date().toISOString(),catalog:'us-federal-district'};
+    await put('items',dc);items.push(dc);stateItems.push(dc);added++;
+  }
+  return added;
+}
+
+
+// U.S. state capitals, with postal abbreviations in the optional notes field.
+const US_STATE_CAPITAL_CATALOG = [
+  ['Montgomery','AL'],['Juneau','AK'],['Phoenix','AZ'],['Little Rock','AR'],['Sacramento','CA'],
+  ['Denver','CO'],['Hartford','CT'],['Dover','DE'],['Tallahassee','FL'],['Atlanta','GA'],
+  ['Honolulu','HI'],['Boise','ID'],['Springfield','IL'],['Indianapolis','IN'],['Des Moines','IA'],
+  ['Topeka','KS'],['Frankfort','KY'],['Baton Rouge','LA'],['Augusta','ME'],['Annapolis','MD'],
+  ['Boston','MA'],['Lansing','MI'],['Saint Paul','MN'],['Jackson','MS'],['Jefferson City','MO'],
+  ['Helena','MT'],['Lincoln','NE'],['Carson City','NV'],['Concord','NH'],['Trenton','NJ'],
+  ['Santa Fe','NM'],['Albany','NY'],['Raleigh','NC'],['Bismarck','ND'],['Columbus','OH'],
+  ['Oklahoma City','OK'],['Salem','OR'],['Harrisburg','PA'],['Providence','RI'],['Columbia','SC'],
+  ['Pierre','SD'],['Nashville','TN'],['Austin','TX'],['Salt Lake City','UT'],['Montpelier','VT'],
+  ['Richmond','VA'],['Olympia','WA'],['Charleston','WV'],['Madison','WI'],['Cheyenne','WY']
+];
+async function ensureStateCapitalCollection(){
+  let c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. state capitals');
+  const old=collections.find(x=>x.name.trim().toLocaleLowerCase()==='cities');
+  if(!c && old){old.name='U.S. State Capitals';await put('collections',old);c=old;}
+  if(!c)throw new Error('The U.S. State Capitals collection could not be found.');
+  const capitalItems=items.filter(i=>i.collectionId===c.id);
+  let added=0;
+  for(const [name,abbreviation] of US_STATE_CAPITAL_CATALOG){
+    if(capitalItems.some(i=>normalizeCatalogName(i.name)===normalizeCatalogName(name)))continue;
+    const item={id:uid(),collectionId:c.id,name,notes:abbreviation,visited:false,createdAt:new Date().toISOString(),catalog:'us-state-capital',stateAbbreviation:abbreviation};
+    await put('items',item);items.push(item);capitalItems.push(item);added++;
+  }
+  return added;
+}
+
+// Canadian provinces and territories, using official Canada Post abbreviations.
+// This catalog is bundled locally and does not require an online lookup.
+const CANADA_REGION_CATALOG = [
+  ['Alberta','AB'],['British Columbia','BC'],['Manitoba','MB'],
+  ['New Brunswick','NB'],['Newfoundland and Labrador','NL'],
+  ['Northwest Territories','NT'],['Nova Scotia','NS'],['Nunavut','NU'],
+  ['Ontario','ON'],['Prince Edward Island','PE'],['Quebec','QC'],
+  ['Saskatchewan','SK'],['Yukon','YT']
+];
+
+// Standard 195-country reference: 193 UN member states plus the Holy See
+// (Vatican City) and the State of Palestine. Territories and dependencies
+// are intentionally not included in this Countries collection.
+const PRO_STADIUM_CATALOG = [{"league":"MLB","team":"Arizona Diamondbacks","venue":"Chase Field","city":"Phoenix","region":"AZ","country":"USA","opened":"1998","last":"2026","leagues":["MLB"],"teams":["Arizona Diamondbacks"],"years":[[1998,2026]],"status":"Current","notes":"Phoenix, AZ, USA · Leagues: MLB · Teams: Arizona Diamondbacks · Opened: 1998 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Athletics","venue":"Sutter Health Park","city":"West Sacramento","region":"CA","country":"USA","opened":"2025","last":"2026","leagues":["MLB"],"teams":["Athletics"],"years":[[2025,2026]],"status":"Current","notes":"West Sacramento, CA, USA · Leagues: MLB · Teams: Athletics · Opened: 2025 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Atlanta Braves","venue":"Truist Park","city":"Atlanta","region":"GA","country":"USA","opened":"2017","last":"2026","leagues":["MLB"],"teams":["Atlanta Braves"],"years":[[2017,2026]],"status":"Current","notes":"Atlanta, GA, USA · Leagues: MLB · Teams: Atlanta Braves · Opened: 2017 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Baltimore Orioles","venue":"Oriole Park at Camden Yards","city":"Baltimore","region":"MD","country":"USA","opened":"1992","last":"2026","leagues":["MLB"],"teams":["Baltimore Orioles"],"years":[[1992,2026]],"status":"Current","notes":"Baltimore, MD, USA · Leagues: MLB · Teams: Baltimore Orioles · Opened: 1992 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Boston Red Sox","venue":"Fenway Park","city":"Boston","region":"MA","country":"USA","opened":"1912","last":"2026","leagues":["MLB"],"teams":["Boston Red Sox"],"years":[[1912,2026]],"status":"Current","notes":"Boston, MA, USA · Leagues: MLB · Teams: Boston Red Sox · Opened: 1912 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Chicago Cubs","venue":"Wrigley Field","city":"Chicago","region":"IL","country":"USA","opened":"1914","last":"2026","leagues":["MLB"],"teams":["Chicago Cubs"],"years":[[1914,2026]],"status":"Current","notes":"Chicago, IL, USA · Leagues: MLB · Teams: Chicago Cubs · Opened: 1914 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Chicago White Sox","venue":"Rate Field","city":"Chicago","region":"IL","country":"USA","opened":"1991","last":"2026","leagues":["MLB"],"teams":["Chicago White Sox"],"years":[[1991,2026]],"status":"Current","notes":"Chicago, IL, USA · Leagues: MLB · Teams: Chicago White Sox · Opened: 1991 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Cincinnati Reds","venue":"Great American Ball Park","city":"Cincinnati","region":"OH","country":"USA","opened":"2003","last":"2026","leagues":["MLB"],"teams":["Cincinnati Reds"],"years":[[2003,2026]],"status":"Current","notes":"Cincinnati, OH, USA · Leagues: MLB · Teams: Cincinnati Reds · Opened: 2003 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Cleveland Guardians","venue":"Progressive Field","city":"Cleveland","region":"OH","country":"USA","opened":"1994","last":"2026","leagues":["MLB"],"teams":["Cleveland Guardians"],"years":[[1994,2026]],"status":"Current","notes":"Cleveland, OH, USA · Leagues: MLB · Teams: Cleveland Guardians · Opened: 1994 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Colorado Rockies","venue":"Coors Field","city":"Denver","region":"CO","country":"USA","opened":"1995","last":"2026","leagues":["MLB"],"teams":["Colorado Rockies"],"years":[[1995,2026]],"status":"Current","notes":"Denver, CO, USA · Leagues: MLB · Teams: Colorado Rockies · Opened: 1995 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Detroit Tigers","venue":"Comerica Park","city":"Detroit","region":"MI","country":"USA","opened":"2000","last":"2026","leagues":["MLB"],"teams":["Detroit Tigers"],"years":[[2000,2026]],"status":"Current","notes":"Detroit, MI, USA · Leagues: MLB · Teams: Detroit Tigers · Opened: 2000 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Houston Astros","venue":"Daikin Park","city":"Houston","region":"TX","country":"USA","opened":"2000","last":"2026","leagues":["MLB"],"teams":["Houston Astros"],"years":[[2000,2026]],"status":"Current","notes":"Houston, TX, USA · Leagues: MLB · Teams: Houston Astros · Opened: 2000 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Kansas City Royals","venue":"Kauffman Stadium","city":"Kansas City","region":"MO","country":"USA","opened":"1973","last":"2026","leagues":["MLB"],"teams":["Kansas City Royals"],"years":[[1973,2026]],"status":"Current","notes":"Kansas City, MO, USA · Leagues: MLB · Teams: Kansas City Royals · Opened: 1973 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Los Angeles Angels","venue":"Angel Stadium","city":"Anaheim","region":"CA","country":"USA","opened":"1966","last":"2026","leagues":["MLB"],"teams":["Los Angeles Angels"],"years":[[1966,2026]],"status":"Current","notes":"Anaheim, CA, USA · Leagues: MLB · Teams: Los Angeles Angels · Opened: 1966 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Los Angeles Dodgers","venue":"Dodger Stadium","city":"Los Angeles","region":"CA","country":"USA","opened":"1962","last":"2026","leagues":["MLB"],"teams":["Los Angeles Dodgers"],"years":[[1962,2026]],"status":"Current","notes":"Los Angeles, CA, USA · Leagues: MLB · Teams: Los Angeles Dodgers · Opened: 1962 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Miami Marlins","venue":"loanDepot park","city":"Miami","region":"FL","country":"USA","opened":"2012","last":"2026","leagues":["MLB"],"teams":["Miami Marlins"],"years":[[2012,2026]],"status":"Current","notes":"Miami, FL, USA · Leagues: MLB · Teams: Miami Marlins · Opened: 2012 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Milwaukee Brewers","venue":"American Family Field","city":"Milwaukee","region":"WI","country":"USA","opened":"2001","last":"2026","leagues":["MLB"],"teams":["Milwaukee Brewers"],"years":[[2001,2026]],"status":"Current","notes":"Milwaukee, WI, USA · Leagues: MLB · Teams: Milwaukee Brewers · Opened: 2001 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Minnesota Twins","venue":"Target Field","city":"Minneapolis","region":"MN","country":"USA","opened":"2010","last":"2026","leagues":["MLB"],"teams":["Minnesota Twins"],"years":[[2010,2026]],"status":"Current","notes":"Minneapolis, MN, USA · Leagues: MLB · Teams: Minnesota Twins · Opened: 2010 · League use through: 2026 · Current venue"},{"league":"MLB","team":"New York Mets","venue":"Citi Field","city":"Queens","region":"NY","country":"USA","opened":"2009","last":"2026","leagues":["MLB"],"teams":["New York Mets"],"years":[[2009,2026]],"status":"Current","notes":"Queens, NY, USA · Leagues: MLB · Teams: New York Mets · Opened: 2009 · League use through: 2026 · Current venue"},{"league":"MLB","team":"New York Yankees","venue":"Yankee Stadium","city":"Bronx","region":"NY","country":"USA","opened":"2009","last":"2026","leagues":["MLB","MLS"],"teams":["New York Yankees","New York City FC"],"years":[[2009,2026],[2009,2026]],"status":"Current","notes":"Bronx, NY, USA · Leagues: MLB, MLS · Teams: New York Yankees; New York City FC · Opened: 2009 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Philadelphia Phillies","venue":"Citizens Bank Park","city":"Philadelphia","region":"PA","country":"USA","opened":"2004","last":"2026","leagues":["MLB"],"teams":["Philadelphia Phillies"],"years":[[2004,2026]],"status":"Current","notes":"Philadelphia, PA, USA · Leagues: MLB · Teams: Philadelphia Phillies · Opened: 2004 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Pittsburgh Pirates","venue":"PNC Park","city":"Pittsburgh","region":"PA","country":"USA","opened":"2001","last":"2026","leagues":["MLB"],"teams":["Pittsburgh Pirates"],"years":[[2001,2026]],"status":"Current","notes":"Pittsburgh, PA, USA · Leagues: MLB · Teams: Pittsburgh Pirates · Opened: 2001 · League use through: 2026 · Current venue"},{"league":"MLB","team":"San Diego Padres","venue":"Petco Park","city":"San Diego","region":"CA","country":"USA","opened":"2004","last":"2026","leagues":["MLB"],"teams":["San Diego Padres"],"years":[[2004,2026]],"status":"Current","notes":"San Diego, CA, USA · Leagues: MLB · Teams: San Diego Padres · Opened: 2004 · League use through: 2026 · Current venue"},{"league":"MLB","team":"San Francisco Giants","venue":"Oracle Park","city":"San Francisco","region":"CA","country":"USA","opened":"2000","last":"2026","leagues":["MLB"],"teams":["San Francisco Giants"],"years":[[2000,2026]],"status":"Current","notes":"San Francisco, CA, USA · Leagues: MLB · Teams: San Francisco Giants · Opened: 2000 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Seattle Mariners","venue":"T-Mobile Park","city":"Seattle","region":"WA","country":"USA","opened":"1999","last":"2026","leagues":["MLB"],"teams":["Seattle Mariners"],"years":[[1999,2026]],"status":"Current","notes":"Seattle, WA, USA · Leagues: MLB · Teams: Seattle Mariners · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"MLB","team":"St. Louis Cardinals","venue":"Busch Stadium","city":"St. Louis","region":"MO","country":"USA","opened":"2006","last":"2026","leagues":["MLB"],"teams":["St. Louis Cardinals"],"years":[[2006,2026]],"status":"Current","notes":"St. Louis, MO, USA · Leagues: MLB · Teams: St. Louis Cardinals · Opened: 2006 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Tampa Bay Rays","venue":"Tropicana Field","city":"St. Petersburg","region":"FL","country":"USA","opened":"1998","last":"2026","leagues":["MLB"],"teams":["Tampa Bay Rays"],"years":[[1998,2026],[1998,2024]],"status":"Current","notes":"St. Petersburg, FL, USA · Leagues: MLB · Teams: Tampa Bay Rays · Opened: 1998 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Texas Rangers","venue":"Globe Life Field","city":"Arlington","region":"TX","country":"USA","opened":"2020","last":"2026","leagues":["MLB"],"teams":["Texas Rangers"],"years":[[2020,2026]],"status":"Current","notes":"Arlington, TX, USA · Leagues: MLB · Teams: Texas Rangers · Opened: 2020 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Toronto Blue Jays","venue":"Rogers Centre","city":"Toronto","region":"ON","country":"Canada","opened":"1989","last":"2026","leagues":["MLB"],"teams":["Toronto Blue Jays"],"years":[[1989,2026]],"status":"Current","notes":"Toronto, ON, Canada · Leagues: MLB · Teams: Toronto Blue Jays · Opened: 1989 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Washington Nationals","venue":"Nationals Park","city":"Washington","region":"DC","country":"USA","opened":"2008","last":"2026","leagues":["MLB"],"teams":["Washington Nationals"],"years":[[2008,2026]],"status":"Current","notes":"Washington, DC, USA · Leagues: MLB · Teams: Washington Nationals · Opened: 2008 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Atlanta Hawks","venue":"State Farm Arena","city":"Atlanta","region":"GA","country":"USA","opened":"1999","last":"2026","leagues":["NBA"],"teams":["Atlanta Hawks"],"years":[[1999,2026]],"status":"Current","notes":"Atlanta, GA, USA · Leagues: NBA · Teams: Atlanta Hawks · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Boston Celtics","venue":"TD Garden","city":"Boston","region":"MA","country":"USA","opened":"1995","last":"2026","leagues":["NBA","NHL"],"teams":["Boston Celtics","Boston Bruins"],"years":[[1995,2026],[1995,2026]],"status":"Current","notes":"Boston, MA, USA · Leagues: NBA, NHL · Teams: Boston Celtics; Boston Bruins · Opened: 1995 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Brooklyn Nets","venue":"Barclays Center","city":"Brooklyn","region":"NY","country":"USA","opened":"2012","last":"2026","leagues":["NBA"],"teams":["Brooklyn Nets"],"years":[[2012,2026]],"status":"Current","notes":"Brooklyn, NY, USA · Leagues: NBA · Teams: Brooklyn Nets · Opened: 2012 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Charlotte Hornets","venue":"Spectrum Center","city":"Charlotte","region":"NC","country":"USA","opened":"2005","last":"2026","leagues":["NBA"],"teams":["Charlotte Hornets"],"years":[[2005,2026]],"status":"Current","notes":"Charlotte, NC, USA · Leagues: NBA · Teams: Charlotte Hornets · Opened: 2005 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Chicago Bulls","venue":"United Center","city":"Chicago","region":"IL","country":"USA","opened":"1994","last":"2026","leagues":["NBA","NHL"],"teams":["Chicago Bulls","Chicago Blackhawks"],"years":[[1994,2026],[1994,2026]],"status":"Current","notes":"Chicago, IL, USA · Leagues: NBA, NHL · Teams: Chicago Bulls; Chicago Blackhawks · Opened: 1994 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Cleveland Cavaliers","venue":"Rocket Arena","city":"Cleveland","region":"OH","country":"USA","opened":"1994","last":"2026","leagues":["NBA"],"teams":["Cleveland Cavaliers"],"years":[[1994,2026]],"status":"Current","notes":"Cleveland, OH, USA · Leagues: NBA · Teams: Cleveland Cavaliers · Opened: 1994 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Dallas Mavericks","venue":"American Airlines Center","city":"Dallas","region":"TX","country":"USA","opened":"2001","last":"2026","leagues":["NBA","NHL"],"teams":["Dallas Mavericks","Dallas Stars"],"years":[[2001,2026],[2001,2026]],"status":"Current","notes":"Dallas, TX, USA · Leagues: NBA, NHL · Teams: Dallas Mavericks; Dallas Stars · Opened: 2001 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Denver Nuggets","venue":"Ball Arena","city":"Denver","region":"CO","country":"USA","opened":"1999","last":"2026","leagues":["NBA","NHL"],"teams":["Denver Nuggets","Colorado Avalanche"],"years":[[1999,2026],[1999,2026]],"status":"Current","notes":"Denver, CO, USA · Leagues: NBA, NHL · Teams: Denver Nuggets; Colorado Avalanche · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Detroit Pistons","venue":"Little Caesars Arena","city":"Detroit","region":"MI","country":"USA","opened":"2017","last":"2026","leagues":["NBA","NHL"],"teams":["Detroit Pistons","Detroit Red Wings"],"years":[[2017,2026],[2017,2026]],"status":"Current","notes":"Detroit, MI, USA · Leagues: NBA, NHL · Teams: Detroit Pistons; Detroit Red Wings · Opened: 2017 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Golden State Warriors","venue":"Chase Center","city":"San Francisco","region":"CA","country":"USA","opened":"2019","last":"2026","leagues":["NBA"],"teams":["Golden State Warriors"],"years":[[2019,2026]],"status":"Current","notes":"San Francisco, CA, USA · Leagues: NBA · Teams: Golden State Warriors · Opened: 2019 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Houston Rockets","venue":"Toyota Center","city":"Houston","region":"TX","country":"USA","opened":"2003","last":"2026","leagues":["NBA"],"teams":["Houston Rockets"],"years":[[2003,2026]],"status":"Current","notes":"Houston, TX, USA · Leagues: NBA · Teams: Houston Rockets · Opened: 2003 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Indiana Pacers","venue":"Gainbridge Fieldhouse","city":"Indianapolis","region":"IN","country":"USA","opened":"1999","last":"2026","leagues":["NBA"],"teams":["Indiana Pacers"],"years":[[1999,2026]],"status":"Current","notes":"Indianapolis, IN, USA · Leagues: NBA · Teams: Indiana Pacers · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Los Angeles Clippers","venue":"Intuit Dome","city":"Inglewood","region":"CA","country":"USA","opened":"2024","last":"2026","leagues":["NBA"],"teams":["Los Angeles Clippers"],"years":[[2024,2026]],"status":"Current","notes":"Inglewood, CA, USA · Leagues: NBA · Teams: Los Angeles Clippers · Opened: 2024 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Los Angeles Lakers","venue":"Crypto.com Arena","city":"Los Angeles","region":"CA","country":"USA","opened":"1999","last":"2026","leagues":["NBA","NHL"],"teams":["Los Angeles Lakers","Los Angeles Kings"],"years":[[1999,2026],[1999,2026]],"status":"Current","notes":"Los Angeles, CA, USA · Leagues: NBA, NHL · Teams: Los Angeles Lakers; Los Angeles Kings · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Memphis Grizzlies","venue":"FedExForum","city":"Memphis","region":"TN","country":"USA","opened":"2004","last":"2026","leagues":["NBA"],"teams":["Memphis Grizzlies"],"years":[[2004,2026]],"status":"Current","notes":"Memphis, TN, USA · Leagues: NBA · Teams: Memphis Grizzlies · Opened: 2004 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Miami Heat","venue":"Kaseya Center","city":"Miami","region":"FL","country":"USA","opened":"1999","last":"2026","leagues":["NBA"],"teams":["Miami Heat"],"years":[[1999,2026]],"status":"Current","notes":"Miami, FL, USA · Leagues: NBA · Teams: Miami Heat · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Milwaukee Bucks","venue":"Fiserv Forum","city":"Milwaukee","region":"WI","country":"USA","opened":"2018","last":"2026","leagues":["NBA"],"teams":["Milwaukee Bucks"],"years":[[2018,2026]],"status":"Current","notes":"Milwaukee, WI, USA · Leagues: NBA · Teams: Milwaukee Bucks · Opened: 2018 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Minnesota Timberwolves","venue":"Target Center","city":"Minneapolis","region":"MN","country":"USA","opened":"1990","last":"2026","leagues":["NBA"],"teams":["Minnesota Timberwolves"],"years":[[1990,2026]],"status":"Current","notes":"Minneapolis, MN, USA · Leagues: NBA · Teams: Minnesota Timberwolves · Opened: 1990 · League use through: 2026 · Current venue"},{"league":"NBA","team":"New Orleans Pelicans","venue":"Smoothie King Center","city":"New Orleans","region":"LA","country":"USA","opened":"1999","last":"2026","leagues":["NBA"],"teams":["New Orleans Pelicans"],"years":[[1999,2026]],"status":"Current","notes":"New Orleans, LA, USA · Leagues: NBA · Teams: New Orleans Pelicans · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NBA","team":"New York Knicks","venue":"Madison Square Garden","city":"New York","region":"NY","country":"USA","opened":"1968","last":"2026","leagues":["NBA","NHL"],"teams":["New York Knicks","New York Rangers"],"years":[[1968,2026],[1968,2026]],"status":"Current","notes":"New York, NY, USA · Leagues: NBA, NHL · Teams: New York Knicks; New York Rangers · Opened: 1968 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Oklahoma City Thunder","venue":"Paycom Center","city":"Oklahoma City","region":"OK","country":"USA","opened":"2002","last":"2026","leagues":["NBA"],"teams":["Oklahoma City Thunder"],"years":[[2002,2026]],"status":"Current","notes":"Oklahoma City, OK, USA · Leagues: NBA · Teams: Oklahoma City Thunder · Opened: 2002 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Orlando Magic","venue":"Kia Center","city":"Orlando","region":"FL","country":"USA","opened":"1989","last":"2026","leagues":["NBA"],"teams":["Orlando Magic"],"years":[[1989,2026]],"status":"Current","notes":"Orlando, FL, USA · Leagues: NBA · Teams: Orlando Magic · Opened: 1989 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Philadelphia 76ers","venue":"Xfinity Mobile Arena","city":"Philadelphia","region":"PA","country":"USA","opened":"1996","last":"2026","leagues":["NBA","NHL"],"teams":["Philadelphia 76ers","Philadelphia Flyers"],"years":[[1996,2026],[1996,2026]],"status":"Current","notes":"Philadelphia, PA, USA · Leagues: NBA, NHL · Teams: Philadelphia 76ers; Philadelphia Flyers · Opened: 1996 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Phoenix Suns","venue":"Footprint Center","city":"Phoenix","region":"AZ","country":"USA","opened":"1992","last":"2026","leagues":["NBA"],"teams":["Phoenix Suns"],"years":[[1992,2026]],"status":"Current","notes":"Phoenix, AZ, USA · Leagues: NBA · Teams: Phoenix Suns · Opened: 1992 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Portland Trail Blazers","venue":"Moda Center","city":"Portland","region":"OR","country":"USA","opened":"1995","last":"2026","leagues":["NBA"],"teams":["Portland Trail Blazers"],"years":[[1995,2026]],"status":"Current","notes":"Portland, OR, USA · Leagues: NBA · Teams: Portland Trail Blazers · Opened: 1995 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Sacramento Kings","venue":"Golden 1 Center","city":"Sacramento","region":"CA","country":"USA","opened":"2016","last":"2026","leagues":["NBA"],"teams":["Sacramento Kings"],"years":[[2016,2026]],"status":"Current","notes":"Sacramento, CA, USA · Leagues: NBA · Teams: Sacramento Kings · Opened: 2016 · League use through: 2026 · Current venue"},{"league":"NBA","team":"San Antonio Spurs","venue":"Frost Bank Center","city":"San Antonio","region":"TX","country":"USA","opened":"2002","last":"2026","leagues":["NBA"],"teams":["San Antonio Spurs"],"years":[[2002,2026]],"status":"Current","notes":"San Antonio, TX, USA · Leagues: NBA · Teams: San Antonio Spurs · Opened: 2002 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Toronto Raptors","venue":"Scotiabank Arena","city":"Toronto","region":"ON","country":"Canada","opened":"1999","last":"2026","leagues":["NBA","NHL"],"teams":["Toronto Raptors","Toronto Maple Leafs"],"years":[[1999,2026],[1999,2026]],"status":"Current","notes":"Toronto, ON, Canada · Leagues: NBA, NHL · Teams: Toronto Raptors; Toronto Maple Leafs · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Utah Jazz","venue":"Delta Center","city":"Salt Lake City","region":"UT","country":"USA","opened":"1991","last":"2026","leagues":["NBA","NHL"],"teams":["Utah Jazz","Utah Mammoth"],"years":[[1991,2026],[1991,2026]],"status":"Current","notes":"Salt Lake City, UT, USA · Leagues: NBA, NHL · Teams: Utah Jazz; Utah Mammoth · Opened: 1991 · League use through: 2026 · Current venue"},{"league":"NBA","team":"Washington Wizards","venue":"Capital One Arena","city":"Washington","region":"DC","country":"USA","opened":"1997","last":"2026","leagues":["NBA","NHL"],"teams":["Washington Wizards","Washington Capitals"],"years":[[1997,2026],[1997,2026]],"status":"Current","notes":"Washington, DC, USA · Leagues: NBA, NHL · Teams: Washington Wizards; Washington Capitals · Opened: 1997 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Anaheim Ducks","venue":"Honda Center","city":"Anaheim","region":"CA","country":"USA","opened":"1993","last":"2026","leagues":["NHL"],"teams":["Anaheim Ducks"],"years":[[1993,2026]],"status":"Current","notes":"Anaheim, CA, USA · Leagues: NHL · Teams: Anaheim Ducks · Opened: 1993 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Buffalo Sabres","venue":"KeyBank Center","city":"Buffalo","region":"NY","country":"USA","opened":"1996","last":"2026","leagues":["NHL"],"teams":["Buffalo Sabres"],"years":[[1996,2026]],"status":"Current","notes":"Buffalo, NY, USA · Leagues: NHL · Teams: Buffalo Sabres · Opened: 1996 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Calgary Flames","venue":"Scotiabank Saddledome","city":"Calgary","region":"AB","country":"Canada","opened":"1983","last":"2026","leagues":["NHL"],"teams":["Calgary Flames"],"years":[[1983,2026]],"status":"Current","notes":"Calgary, AB, Canada · Leagues: NHL · Teams: Calgary Flames · Opened: 1983 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Carolina Hurricanes","venue":"Lenovo Center","city":"Raleigh","region":"NC","country":"USA","opened":"1999","last":"2026","leagues":["NHL"],"teams":["Carolina Hurricanes"],"years":[[1999,2026]],"status":"Current","notes":"Raleigh, NC, USA · Leagues: NHL · Teams: Carolina Hurricanes · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Columbus Blue Jackets","venue":"Nationwide Arena","city":"Columbus","region":"OH","country":"USA","opened":"2000","last":"2026","leagues":["NHL"],"teams":["Columbus Blue Jackets"],"years":[[2000,2026]],"status":"Current","notes":"Columbus, OH, USA · Leagues: NHL · Teams: Columbus Blue Jackets · Opened: 2000 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Edmonton Oilers","venue":"Rogers Place","city":"Edmonton","region":"AB","country":"Canada","opened":"2016","last":"2026","leagues":["NHL"],"teams":["Edmonton Oilers"],"years":[[2016,2026]],"status":"Current","notes":"Edmonton, AB, Canada · Leagues: NHL · Teams: Edmonton Oilers · Opened: 2016 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Florida Panthers","venue":"Amerant Bank Arena","city":"Sunrise","region":"FL","country":"USA","opened":"1998","last":"2026","leagues":["NHL"],"teams":["Florida Panthers"],"years":[[1998,2026]],"status":"Current","notes":"Sunrise, FL, USA · Leagues: NHL · Teams: Florida Panthers · Opened: 1998 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Minnesota Wild","venue":"Grand Casino Arena","city":"St. Paul","region":"MN","country":"USA","opened":"2000","last":"2026","leagues":["NHL"],"teams":["Minnesota Wild"],"years":[[2000,2026]],"status":"Current","notes":"St. Paul, MN, USA · Leagues: NHL · Teams: Minnesota Wild · Opened: 2000 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Montreal Canadiens","venue":"Bell Centre","city":"Montreal","region":"QC","country":"Canada","opened":"1996","last":"2026","leagues":["NHL"],"teams":["Montreal Canadiens"],"years":[[1996,2026]],"status":"Current","notes":"Montreal, QC, Canada · Leagues: NHL · Teams: Montreal Canadiens · Opened: 1996 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Nashville Predators","venue":"Bridgestone Arena","city":"Nashville","region":"TN","country":"USA","opened":"1996","last":"2026","leagues":["NHL"],"teams":["Nashville Predators"],"years":[[1996,2026]],"status":"Current","notes":"Nashville, TN, USA · Leagues: NHL · Teams: Nashville Predators · Opened: 1996 · League use through: 2026 · Current venue"},{"league":"NHL","team":"New Jersey Devils","venue":"Prudential Center","city":"Newark","region":"NJ","country":"USA","opened":"2007","last":"2026","leagues":["NHL"],"teams":["New Jersey Devils"],"years":[[2007,2026]],"status":"Current","notes":"Newark, NJ, USA · Leagues: NHL · Teams: New Jersey Devils · Opened: 2007 · League use through: 2026 · Current venue"},{"league":"NHL","team":"New York Islanders","venue":"UBS Arena","city":"Elmont","region":"NY","country":"USA","opened":"2021","last":"2026","leagues":["NHL"],"teams":["New York Islanders"],"years":[[2021,2026]],"status":"Current","notes":"Elmont, NY, USA · Leagues: NHL · Teams: New York Islanders · Opened: 2021 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Ottawa Senators","venue":"Canadian Tire Centre","city":"Ottawa","region":"ON","country":"Canada","opened":"1996","last":"2026","leagues":["NHL"],"teams":["Ottawa Senators"],"years":[[1996,2026]],"status":"Current","notes":"Ottawa, ON, Canada · Leagues: NHL · Teams: Ottawa Senators · Opened: 1996 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Pittsburgh Penguins","venue":"PPG Paints Arena","city":"Pittsburgh","region":"PA","country":"USA","opened":"2010","last":"2026","leagues":["NHL"],"teams":["Pittsburgh Penguins"],"years":[[2010,2026]],"status":"Current","notes":"Pittsburgh, PA, USA · Leagues: NHL · Teams: Pittsburgh Penguins · Opened: 2010 · League use through: 2026 · Current venue"},{"league":"NHL","team":"San Jose Sharks","venue":"SAP Center","city":"San Jose","region":"CA","country":"USA","opened":"1993","last":"2026","leagues":["NHL"],"teams":["San Jose Sharks"],"years":[[1993,2026]],"status":"Current","notes":"San Jose, CA, USA · Leagues: NHL · Teams: San Jose Sharks · Opened: 1993 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Seattle Kraken","venue":"Climate Pledge Arena","city":"Seattle","region":"WA","country":"USA","opened":"1962","last":"2026","leagues":["NHL"],"teams":["Seattle Kraken"],"years":[[1962,2026]],"status":"Current","notes":"Seattle, WA, USA · Leagues: NHL · Teams: Seattle Kraken · Opened: 1962 · League use through: 2026 · Current venue"},{"league":"NHL","team":"St. Louis Blues","venue":"Enterprise Center","city":"St. Louis","region":"MO","country":"USA","opened":"1994","last":"2026","leagues":["NHL"],"teams":["St. Louis Blues"],"years":[[1994,2026]],"status":"Current","notes":"St. Louis, MO, USA · Leagues: NHL · Teams: St. Louis Blues · Opened: 1994 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Tampa Bay Lightning","venue":"Benchmark International Arena","city":"Tampa","region":"FL","country":"USA","opened":"1996","last":"2026","leagues":["NHL"],"teams":["Tampa Bay Lightning"],"years":[[1996,2026]],"status":"Current","notes":"Tampa, FL, USA · Leagues: NHL · Teams: Tampa Bay Lightning · Opened: 1996 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Vancouver Canucks","venue":"Rogers Arena","city":"Vancouver","region":"BC","country":"Canada","opened":"1995","last":"2026","leagues":["NHL"],"teams":["Vancouver Canucks"],"years":[[1995,2026]],"status":"Current","notes":"Vancouver, BC, Canada · Leagues: NHL · Teams: Vancouver Canucks · Opened: 1995 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Vegas Golden Knights","venue":"T-Mobile Arena","city":"Paradise","region":"NV","country":"USA","opened":"2016","last":"2026","leagues":["NHL"],"teams":["Vegas Golden Knights"],"years":[[2016,2026]],"status":"Current","notes":"Paradise, NV, USA · Leagues: NHL · Teams: Vegas Golden Knights · Opened: 2016 · League use through: 2026 · Current venue"},{"league":"NHL","team":"Winnipeg Jets","venue":"Canada Life Centre","city":"Winnipeg","region":"MB","country":"Canada","opened":"2004","last":"2026","leagues":["NHL"],"teams":["Winnipeg Jets"],"years":[[2004,2026]],"status":"Current","notes":"Winnipeg, MB, Canada · Leagues: NHL · Teams: Winnipeg Jets · Opened: 2004 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Arizona Cardinals","venue":"State Farm Stadium","city":"Glendale","region":"AZ","country":"USA","opened":"2006","last":"2026","leagues":["NFL"],"teams":["Arizona Cardinals"],"years":[[2006,2026]],"status":"Current","notes":"Glendale, AZ, USA · Leagues: NFL · Teams: Arizona Cardinals · Opened: 2006 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Atlanta Falcons","venue":"Mercedes-Benz Stadium","city":"Atlanta","region":"GA","country":"USA","opened":"2017","last":"2026","leagues":["NFL","MLS"],"teams":["Atlanta Falcons","Atlanta United FC"],"years":[[2017,2026],[2017,2026]],"status":"Current","notes":"Atlanta, GA, USA · Leagues: NFL, MLS · Teams: Atlanta Falcons; Atlanta United FC · Opened: 2017 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Baltimore Ravens","venue":"M&T Bank Stadium","city":"Baltimore","region":"MD","country":"USA","opened":"1998","last":"2026","leagues":["NFL"],"teams":["Baltimore Ravens"],"years":[[1998,2026]],"status":"Current","notes":"Baltimore, MD, USA · Leagues: NFL · Teams: Baltimore Ravens · Opened: 1998 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Buffalo Bills","venue":"Highmark Stadium","city":"Orchard Park","region":"NY","country":"USA","opened":"2026","last":"2026","leagues":["NFL"],"teams":["Buffalo Bills"],"years":[[2026,2026]],"status":"Current","notes":"Orchard Park, NY, USA · Leagues: NFL · Teams: Buffalo Bills · Opened: 2026 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Carolina Panthers","venue":"Bank of America Stadium","city":"Charlotte","region":"NC","country":"USA","opened":"1996","last":"2026","leagues":["NFL","MLS"],"teams":["Carolina Panthers","Charlotte FC"],"years":[[1996,2026],[1996,2026]],"status":"Current","notes":"Charlotte, NC, USA · Leagues: NFL, MLS · Teams: Carolina Panthers; Charlotte FC · Opened: 1996 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Chicago Bears","venue":"Soldier Field","city":"Chicago","region":"IL","country":"USA","opened":"1924","last":"2026","leagues":["NFL","MLS"],"teams":["Chicago Bears","Chicago Fire FC"],"years":[[1924,2026],[1924,2026]],"status":"Current","notes":"Chicago, IL, USA · Leagues: NFL, MLS · Teams: Chicago Bears; Chicago Fire FC · Opened: 1924 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Cincinnati Bengals","venue":"Paycor Stadium","city":"Cincinnati","region":"OH","country":"USA","opened":"2000","last":"2026","leagues":["NFL"],"teams":["Cincinnati Bengals"],"years":[[2000,2026]],"status":"Current","notes":"Cincinnati, OH, USA · Leagues: NFL · Teams: Cincinnati Bengals · Opened: 2000 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Cleveland Browns","venue":"Huntington Bank Field","city":"Cleveland","region":"OH","country":"USA","opened":"1999","last":"2026","leagues":["NFL"],"teams":["Cleveland Browns"],"years":[[1999,2026]],"status":"Current","notes":"Cleveland, OH, USA · Leagues: NFL · Teams: Cleveland Browns · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Dallas Cowboys","venue":"AT&T Stadium","city":"Arlington","region":"TX","country":"USA","opened":"2009","last":"2026","leagues":["NFL"],"teams":["Dallas Cowboys"],"years":[[2009,2026]],"status":"Current","notes":"Arlington, TX, USA · Leagues: NFL · Teams: Dallas Cowboys · Opened: 2009 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Denver Broncos","venue":"Empower Field at Mile High","city":"Denver","region":"CO","country":"USA","opened":"2001","last":"2026","leagues":["NFL"],"teams":["Denver Broncos"],"years":[[2001,2026]],"status":"Current","notes":"Denver, CO, USA · Leagues: NFL · Teams: Denver Broncos · Opened: 2001 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Detroit Lions","venue":"Ford Field","city":"Detroit","region":"MI","country":"USA","opened":"2002","last":"2026","leagues":["NFL"],"teams":["Detroit Lions"],"years":[[2002,2026]],"status":"Current","notes":"Detroit, MI, USA · Leagues: NFL · Teams: Detroit Lions · Opened: 2002 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Green Bay Packers","venue":"Lambeau Field","city":"Green Bay","region":"WI","country":"USA","opened":"1957","last":"2026","leagues":["NFL"],"teams":["Green Bay Packers"],"years":[[1957,2026]],"status":"Current","notes":"Green Bay, WI, USA · Leagues: NFL · Teams: Green Bay Packers · Opened: 1957 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Houston Texans","venue":"NRG Stadium","city":"Houston","region":"TX","country":"USA","opened":"2002","last":"2026","leagues":["NFL"],"teams":["Houston Texans"],"years":[[2002,2026]],"status":"Current","notes":"Houston, TX, USA · Leagues: NFL · Teams: Houston Texans · Opened: 2002 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Indianapolis Colts","venue":"Lucas Oil Stadium","city":"Indianapolis","region":"IN","country":"USA","opened":"2008","last":"2026","leagues":["NFL"],"teams":["Indianapolis Colts"],"years":[[2008,2026]],"status":"Current","notes":"Indianapolis, IN, USA · Leagues: NFL · Teams: Indianapolis Colts · Opened: 2008 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Jacksonville Jaguars","venue":"EverBank Stadium","city":"Jacksonville","region":"FL","country":"USA","opened":"1995","last":"2026","leagues":["NFL"],"teams":["Jacksonville Jaguars"],"years":[[1995,2026]],"status":"Current","notes":"Jacksonville, FL, USA · Leagues: NFL · Teams: Jacksonville Jaguars · Opened: 1995 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Kansas City Chiefs","venue":"Arrowhead Stadium","city":"Kansas City","region":"MO","country":"USA","opened":"1972","last":"2026","leagues":["NFL"],"teams":["Kansas City Chiefs"],"years":[[1972,2026]],"status":"Current","notes":"Kansas City, MO, USA · Leagues: NFL · Teams: Kansas City Chiefs · Opened: 1972 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Las Vegas Raiders","venue":"Allegiant Stadium","city":"Las Vegas","region":"NV","country":"USA","opened":"2020","last":"2026","leagues":["NFL"],"teams":["Las Vegas Raiders"],"years":[[2020,2026]],"status":"Current","notes":"Las Vegas, NV, USA · Leagues: NFL · Teams: Las Vegas Raiders · Opened: 2020 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Los Angeles Chargers","venue":"SoFi Stadium","city":"Inglewood","region":"CA","country":"USA","opened":"2020","last":"2026","leagues":["NFL"],"teams":["Los Angeles Chargers","Los Angeles Rams"],"years":[[2020,2026],[2020,2026]],"status":"Current","notes":"Inglewood, CA, USA · Leagues: NFL · Teams: Los Angeles Chargers; Los Angeles Rams · Opened: 2020 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Miami Dolphins","venue":"Hard Rock Stadium","city":"Miami Gardens","region":"FL","country":"USA","opened":"1987","last":"2026","leagues":["NFL"],"teams":["Miami Dolphins"],"years":[[1987,2026]],"status":"Current","notes":"Miami Gardens, FL, USA · Leagues: NFL · Teams: Miami Dolphins · Opened: 1987 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Minnesota Vikings","venue":"U.S. Bank Stadium","city":"Minneapolis","region":"MN","country":"USA","opened":"2016","last":"2026","leagues":["NFL"],"teams":["Minnesota Vikings"],"years":[[2016,2026]],"status":"Current","notes":"Minneapolis, MN, USA · Leagues: NFL · Teams: Minnesota Vikings · Opened: 2016 · League use through: 2026 · Current venue"},{"league":"NFL","team":"New England Patriots","venue":"Gillette Stadium","city":"Foxborough","region":"MA","country":"USA","opened":"2002","last":"2026","leagues":["NFL","MLS"],"teams":["New England Patriots","New England Revolution"],"years":[[2002,2026],[2002,2026]],"status":"Current","notes":"Foxborough, MA, USA · Leagues: NFL, MLS · Teams: New England Patriots; New England Revolution · Opened: 2002 · League use through: 2026 · Current venue"},{"league":"NFL","team":"New Orleans Saints","venue":"Caesars Superdome","city":"New Orleans","region":"LA","country":"USA","opened":"1975","last":"2026","leagues":["NFL"],"teams":["New Orleans Saints"],"years":[[1975,2026]],"status":"Current","notes":"New Orleans, LA, USA · Leagues: NFL · Teams: New Orleans Saints · Opened: 1975 · League use through: 2026 · Current venue"},{"league":"NFL","team":"New York Giants","venue":"MetLife Stadium","city":"East Rutherford","region":"NJ","country":"USA","opened":"2010","last":"2026","leagues":["NFL"],"teams":["New York Giants","New York Jets"],"years":[[2010,2026],[2010,2026]],"status":"Current","notes":"East Rutherford, NJ, USA · Leagues: NFL · Teams: New York Giants; New York Jets · Opened: 2010 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Philadelphia Eagles","venue":"Lincoln Financial Field","city":"Philadelphia","region":"PA","country":"USA","opened":"2003","last":"2026","leagues":["NFL"],"teams":["Philadelphia Eagles"],"years":[[2003,2026]],"status":"Current","notes":"Philadelphia, PA, USA · Leagues: NFL · Teams: Philadelphia Eagles · Opened: 2003 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Pittsburgh Steelers","venue":"Acrisure Stadium","city":"Pittsburgh","region":"PA","country":"USA","opened":"2001","last":"2026","leagues":["NFL"],"teams":["Pittsburgh Steelers"],"years":[[2001,2026]],"status":"Current","notes":"Pittsburgh, PA, USA · Leagues: NFL · Teams: Pittsburgh Steelers · Opened: 2001 · League use through: 2026 · Current venue"},{"league":"NFL","team":"San Francisco 49ers","venue":"Levi's Stadium","city":"Santa Clara","region":"CA","country":"USA","opened":"2014","last":"2026","leagues":["NFL"],"teams":["San Francisco 49ers"],"years":[[2014,2026]],"status":"Current","notes":"Santa Clara, CA, USA · Leagues: NFL · Teams: San Francisco 49ers · Opened: 2014 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Seattle Seahawks","venue":"Lumen Field","city":"Seattle","region":"WA","country":"USA","opened":"2002","last":"2026","leagues":["NFL","MLS"],"teams":["Seattle Seahawks","Seattle Sounders FC"],"years":[[2002,2026],[2002,2026]],"status":"Current","notes":"Seattle, WA, USA · Leagues: NFL, MLS · Teams: Seattle Seahawks; Seattle Sounders FC · Opened: 2002 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Tampa Bay Buccaneers","venue":"Raymond James Stadium","city":"Tampa","region":"FL","country":"USA","opened":"1998","last":"2026","leagues":["NFL"],"teams":["Tampa Bay Buccaneers"],"years":[[1998,2026]],"status":"Current","notes":"Tampa, FL, USA · Leagues: NFL · Teams: Tampa Bay Buccaneers · Opened: 1998 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Tennessee Titans","venue":"Nissan Stadium","city":"Nashville","region":"TN","country":"USA","opened":"1999","last":"2026","leagues":["NFL"],"teams":["Tennessee Titans"],"years":[[1999,2026]],"status":"Current","notes":"Nashville, TN, USA · Leagues: NFL · Teams: Tennessee Titans · Opened: 1999 · League use through: 2026 · Current venue"},{"league":"NFL","team":"Washington Commanders","venue":"Northwest Stadium","city":"Landover","region":"MD","country":"USA","opened":"1997","last":"2026","leagues":["NFL"],"teams":["Washington Commanders"],"years":[[1997,2026]],"status":"Current","notes":"Landover, MD, USA · Leagues: NFL · Teams: Washington Commanders · Opened: 1997 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Austin FC","venue":"Q2 Stadium","city":"Austin","region":"TX","country":"USA","opened":"2021","last":"2026","leagues":["MLS"],"teams":["Austin FC"],"years":[[2021,2026]],"status":"Current","notes":"Austin, TX, USA · Leagues: MLS · Teams: Austin FC · Opened: 2021 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Colorado Rapids","venue":"Dick's Sporting Goods Park","city":"Commerce City","region":"CO","country":"USA","opened":"2007","last":"2026","leagues":["MLS"],"teams":["Colorado Rapids"],"years":[[2007,2026]],"status":"Current","notes":"Commerce City, CO, USA · Leagues: MLS · Teams: Colorado Rapids · Opened: 2007 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Columbus Crew","venue":"Lower.com Field","city":"Columbus","region":"OH","country":"USA","opened":"2021","last":"2026","leagues":["MLS"],"teams":["Columbus Crew"],"years":[[2021,2026]],"status":"Current","notes":"Columbus, OH, USA · Leagues: MLS · Teams: Columbus Crew · Opened: 2021 · League use through: 2026 · Current venue"},{"league":"MLS","team":"D.C. United","venue":"Audi Field","city":"Washington","region":"DC","country":"USA","opened":"2018","last":"2026","leagues":["MLS"],"teams":["D.C. United"],"years":[[2018,2026]],"status":"Current","notes":"Washington, DC, USA · Leagues: MLS · Teams: D.C. United · Opened: 2018 · League use through: 2026 · Current venue"},{"league":"MLS","team":"FC Cincinnati","venue":"TQL Stadium","city":"Cincinnati","region":"OH","country":"USA","opened":"2021","last":"2026","leagues":["MLS"],"teams":["FC Cincinnati"],"years":[[2021,2026]],"status":"Current","notes":"Cincinnati, OH, USA · Leagues: MLS · Teams: FC Cincinnati · Opened: 2021 · League use through: 2026 · Current venue"},{"league":"MLS","team":"FC Dallas","venue":"Toyota Stadium","city":"Frisco","region":"TX","country":"USA","opened":"2005","last":"2026","leagues":["MLS"],"teams":["FC Dallas"],"years":[[2005,2026]],"status":"Current","notes":"Frisco, TX, USA · Leagues: MLS · Teams: FC Dallas · Opened: 2005 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Houston Dynamo FC","venue":"Shell Energy Stadium","city":"Houston","region":"TX","country":"USA","opened":"2012","last":"2026","leagues":["MLS"],"teams":["Houston Dynamo FC"],"years":[[2012,2026]],"status":"Current","notes":"Houston, TX, USA · Leagues: MLS · Teams: Houston Dynamo FC · Opened: 2012 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Inter Miami CF","venue":"Chase Stadium","city":"Fort Lauderdale","region":"FL","country":"USA","opened":"2020","last":"2026","leagues":["MLS"],"teams":["Inter Miami CF"],"years":[[2020,2026]],"status":"Current","notes":"Fort Lauderdale, FL, USA · Leagues: MLS · Teams: Inter Miami CF · Opened: 2020 · League use through: 2026 · Current venue"},{"league":"MLS","team":"LA Galaxy","venue":"Dignity Health Sports Park","city":"Carson","region":"CA","country":"USA","opened":"2003","last":"2026","leagues":["MLS"],"teams":["LA Galaxy","Chivas USA"],"years":[[2003,2026],[2003,2013],[2014,2018]],"status":"Current","notes":"Carson, CA, USA · Leagues: MLS · Teams: LA Galaxy; Chivas USA · Opened: 2003 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Los Angeles FC","venue":"BMO Stadium","city":"Los Angeles","region":"CA","country":"USA","opened":"2018","last":"2026","leagues":["MLS"],"teams":["Los Angeles FC"],"years":[[2018,2026]],"status":"Current","notes":"Los Angeles, CA, USA · Leagues: MLS · Teams: Los Angeles FC · Opened: 2018 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Minnesota United FC","venue":"Allianz Field","city":"St. Paul","region":"MN","country":"USA","opened":"2019","last":"2026","leagues":["MLS"],"teams":["Minnesota United FC"],"years":[[2019,2026]],"status":"Current","notes":"St. Paul, MN, USA · Leagues: MLS · Teams: Minnesota United FC · Opened: 2019 · League use through: 2026 · Current venue"},{"league":"MLS","team":"CF Montréal","venue":"Stade Saputo","city":"Montreal","region":"QC","country":"Canada","opened":"2008","last":"2026","leagues":["MLS"],"teams":["CF Montréal"],"years":[[2008,2026]],"status":"Current","notes":"Montreal, QC, Canada · Leagues: MLS · Teams: CF Montréal · Opened: 2008 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Nashville SC","venue":"GEODIS Park","city":"Nashville","region":"TN","country":"USA","opened":"2022","last":"2026","leagues":["MLS"],"teams":["Nashville SC"],"years":[[2022,2026]],"status":"Current","notes":"Nashville, TN, USA · Leagues: MLS · Teams: Nashville SC · Opened: 2022 · League use through: 2026 · Current venue"},{"league":"MLS","team":"New York Red Bulls","venue":"Sports Illustrated Stadium","city":"Harrison","region":"NJ","country":"USA","opened":"2010","last":"2026","leagues":["MLS"],"teams":["New York Red Bulls"],"years":[[2010,2026]],"status":"Current","notes":"Harrison, NJ, USA · Leagues: MLS · Teams: New York Red Bulls · Opened: 2010 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Orlando City SC","venue":"Inter&Co Stadium","city":"Orlando","region":"FL","country":"USA","opened":"2017","last":"2026","leagues":["MLS"],"teams":["Orlando City SC"],"years":[[2017,2026]],"status":"Current","notes":"Orlando, FL, USA · Leagues: MLS · Teams: Orlando City SC · Opened: 2017 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Philadelphia Union","venue":"Subaru Park","city":"Chester","region":"PA","country":"USA","opened":"2010","last":"2026","leagues":["MLS"],"teams":["Philadelphia Union"],"years":[[2010,2026]],"status":"Current","notes":"Chester, PA, USA · Leagues: MLS · Teams: Philadelphia Union · Opened: 2010 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Portland Timbers","venue":"Providence Park","city":"Portland","region":"OR","country":"USA","opened":"1926","last":"2026","leagues":["MLS"],"teams":["Portland Timbers"],"years":[[1926,2026],[2011,2014]],"status":"Current","notes":"Portland, OR, USA · Leagues: MLS · Teams: Portland Timbers · Opened: 1926 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Real Salt Lake","venue":"America First Field","city":"Sandy","region":"UT","country":"USA","opened":"2008","last":"2026","leagues":["MLS"],"teams":["Real Salt Lake"],"years":[[2008,2026]],"status":"Current","notes":"Sandy, UT, USA · Leagues: MLS · Teams: Real Salt Lake · Opened: 2008 · League use through: 2026 · Current venue"},{"league":"MLS","team":"San Diego FC","venue":"Snapdragon Stadium","city":"San Diego","region":"CA","country":"USA","opened":"2022","last":"2026","leagues":["MLS"],"teams":["San Diego FC"],"years":[[2022,2026]],"status":"Current","notes":"San Diego, CA, USA · Leagues: MLS · Teams: San Diego FC · Opened: 2022 · League use through: 2026 · Current venue"},{"league":"MLS","team":"San Jose Earthquakes","venue":"PayPal Park","city":"San Jose","region":"CA","country":"USA","opened":"2015","last":"2026","leagues":["MLS"],"teams":["San Jose Earthquakes"],"years":[[2015,2026]],"status":"Current","notes":"San Jose, CA, USA · Leagues: MLS · Teams: San Jose Earthquakes · Opened: 2015 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Sporting Kansas City","venue":"Children's Mercy Park","city":"Kansas City","region":"KS","country":"USA","opened":"2011","last":"2026","leagues":["MLS"],"teams":["Sporting Kansas City"],"years":[[2011,2026]],"status":"Current","notes":"Kansas City, KS, USA · Leagues: MLS · Teams: Sporting Kansas City · Opened: 2011 · League use through: 2026 · Current venue"},{"league":"MLS","team":"St. Louis City SC","venue":"Energizer Park","city":"St. Louis","region":"MO","country":"USA","opened":"2023","last":"2026","leagues":["MLS"],"teams":["St. Louis City SC"],"years":[[2023,2026]],"status":"Current","notes":"St. Louis, MO, USA · Leagues: MLS · Teams: St. Louis City SC · Opened: 2023 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Toronto FC","venue":"BMO Field","city":"Toronto","region":"ON","country":"Canada","opened":"2007","last":"2026","leagues":["MLS"],"teams":["Toronto FC"],"years":[[2007,2026],[2007,2015]],"status":"Current","notes":"Toronto, ON, Canada · Leagues: MLS · Teams: Toronto FC · Opened: 2007 · League use through: 2026 · Current venue"},{"league":"MLS","team":"Vancouver Whitecaps FC","venue":"BC Place","city":"Vancouver","region":"BC","country":"Canada","opened":"1983","last":"2026","leagues":["MLS"],"teams":["Vancouver Whitecaps FC"],"years":[[1983,2026]],"status":"Current","notes":"Vancouver, BC, Canada · Leagues: MLS · Teams: Vancouver Whitecaps FC · Opened: 1983 · League use through: 2026 · Current venue"},{"league":"MLB","team":"Atlanta Braves","venue":"Atlanta-Fulton County Stadium","city":"Atlanta","region":"GA","country":"USA","opened":"1965","last":"1996","leagues":["MLB"],"teams":["Atlanta Braves"],"years":[[1965,1996]],"status":"Former","notes":"Atlanta, GA, USA · Leagues: MLB · Teams: Atlanta Braves · Opened: 1965 · League use through: 1996 · Former venue"},{"league":"MLB","team":"Texas Rangers","venue":"Arlington Stadium","city":"Arlington","region":"TX","country":"USA","opened":"1965","last":"1993","leagues":["MLB"],"teams":["Texas Rangers"],"years":[[1965,1993]],"status":"Former","notes":"Arlington, TX, USA · Leagues: MLB · Teams: Texas Rangers · Opened: 1965 · League use through: 1993 · Former venue"},{"league":"MLB","team":"Houston Astros","venue":"Astrodome","city":"Houston","region":"TX","country":"USA","opened":"1965","last":"1999","leagues":["MLB","NFL"],"teams":["Houston Astros","Houston Oilers"],"years":[[1965,1999],[1965,1996]],"status":"Former","notes":"Houston, TX, USA · Leagues: MLB, NFL · Teams: Houston Astros; Houston Oilers · Opened: 1965 · League use through: 1999 · Former venue"},{"league":"MLB","team":"San Francisco Giants","venue":"Candlestick Park","city":"San Francisco","region":"CA","country":"USA","opened":"1960","last":"2013","leagues":["MLB","NFL"],"teams":["San Francisco Giants","San Francisco 49ers"],"years":[[1960,1999],[1960,2013]],"status":"Former","notes":"San Francisco, CA, USA · Leagues: MLB, NFL · Teams: San Francisco Giants; San Francisco 49ers · Opened: 1960 · League use through: 2013 · Former venue"},{"league":"MLB","team":"Chicago White Sox","venue":"Comiskey Park","city":"Chicago","region":"IL","country":"USA","opened":"1910","last":"1990","leagues":["MLB"],"teams":["Chicago White Sox"],"years":[[1910,1990]],"status":"Former","notes":"Chicago, IL, USA · Leagues: MLB · Teams: Chicago White Sox · Opened: 1910 · League use through: 1990 · Former venue"},{"league":"MLB","team":"Milwaukee Brewers","venue":"County Stadium","city":"Milwaukee","region":"WI","country":"USA","opened":"1953","last":"2000","leagues":["MLB"],"teams":["Milwaukee Brewers"],"years":[[1953,2000]],"status":"Former","notes":"Milwaukee, WI, USA · Leagues: MLB · Teams: Milwaukee Brewers · Opened: 1953 · League use through: 2000 · Former venue"},{"league":"MLB","team":"Toronto Blue Jays","venue":"Exhibition Stadium","city":"Toronto","region":"ON","country":"Canada","opened":"1976","last":"1989","leagues":["MLB"],"teams":["Toronto Blue Jays"],"years":[[1976,1989]],"status":"Former","notes":"Toronto, ON, Canada · Leagues: MLB · Teams: Toronto Blue Jays · Opened: 1976 · League use through: 1989 · Former venue"},{"league":"MLB","team":"Seattle Mariners","venue":"Kingdome","city":"Seattle","region":"WA","country":"USA","opened":"1976","last":"1999","leagues":["MLB","NFL"],"teams":["Seattle Mariners","Seattle Seahawks"],"years":[[1976,1999],[1976,1999]],"status":"Former","notes":"Seattle, WA, USA · Leagues: MLB, NFL · Teams: Seattle Mariners; Seattle Seahawks · Opened: 1976 · League use through: 1999 · Former venue"},{"league":"MLB","team":"Minnesota Twins","venue":"Metrodome","city":"Minneapolis","region":"MN","country":"USA","opened":"1982","last":"2013","leagues":["MLB","NFL"],"teams":["Minnesota Twins","Minnesota Vikings"],"years":[[1982,2009],[1982,2013]],"status":"Former","notes":"Minneapolis, MN, USA · Leagues: MLB, NFL · Teams: Minnesota Twins; Minnesota Vikings · Opened: 1982 · League use through: 2013 · Former venue"},{"league":"MLB","team":"Montreal Expos","venue":"Montreal Olympic Stadium","city":"Montreal","region":"QC","country":"Canada","opened":"1976","last":"2004","leagues":["MLB"],"teams":["Montreal Expos"],"years":[[1976,2004]],"status":"Former","notes":"Montreal, QC, Canada · Leagues: MLB · Teams: Montreal Expos · Opened: 1976 · League use through: 2004 · Former venue"},{"league":"MLB","team":"Cincinnati Reds","venue":"Riverfront Stadium","city":"Cincinnati","region":"OH","country":"USA","opened":"1970","last":"2002","leagues":["MLB","NFL"],"teams":["Cincinnati Reds","Cincinnati Bengals"],"years":[[1970,2002],[1970,1999]],"status":"Former","notes":"Cincinnati, OH, USA · Leagues: MLB, NFL · Teams: Cincinnati Reds; Cincinnati Bengals · Opened: 1970 · League use through: 2002 · Former venue"},{"league":"MLB","team":"Pittsburgh Pirates","venue":"Three Rivers Stadium","city":"Pittsburgh","region":"PA","country":"USA","opened":"1970","last":"2000","leagues":["MLB","NFL"],"teams":["Pittsburgh Pirates","Pittsburgh Steelers"],"years":[[1970,2000],[1970,2000]],"status":"Former","notes":"Pittsburgh, PA, USA · Leagues: MLB, NFL · Teams: Pittsburgh Pirates; Pittsburgh Steelers · Opened: 1970 · League use through: 2000 · Former venue"},{"league":"MLB","team":"Philadelphia Phillies","venue":"Veterans Stadium","city":"Philadelphia","region":"PA","country":"USA","opened":"1971","last":"2003","leagues":["MLB","NFL"],"teams":["Philadelphia Phillies","Philadelphia Eagles"],"years":[[1971,2003],[1971,2002]],"status":"Former","notes":"Philadelphia, PA, USA · Leagues: MLB, NFL · Teams: Philadelphia Phillies; Philadelphia Eagles · Opened: 1971 · League use through: 2003 · Former venue"},{"league":"MLB","team":"New York Yankees","venue":"Yankee Stadium (1923)","city":"Bronx","region":"NY","country":"USA","opened":"1923","last":"2008","leagues":["MLB"],"teams":["New York Yankees"],"years":[[1923,2008]],"status":"Former","notes":"Bronx, NY, USA · Leagues: MLB · Teams: New York Yankees · Opened: 1923 · League use through: 2008 · Former venue"},{"league":"MLB","team":"Atlanta Braves","venue":"Turner Field","city":"Atlanta","region":"GA","country":"USA","opened":"1996","last":"2016","leagues":["MLB"],"teams":["Atlanta Braves"],"years":[[1996,2016]],"status":"Former","notes":"Atlanta, GA, USA · Leagues: MLB · Teams: Atlanta Braves · Opened: 1996 · League use through: 2016 · Former venue"},{"league":"MLB","team":"Texas Rangers","venue":"Globe Life Park in Arlington","city":"Arlington","region":"TX","country":"USA","opened":"1994","last":"2019","leagues":["MLB"],"teams":["Texas Rangers"],"years":[[1994,2019]],"status":"Former","notes":"Arlington, TX, USA · Leagues: MLB · Teams: Texas Rangers · Opened: 1994 · League use through: 2019 · Former venue"},{"league":"MLB","team":"Oakland Athletics","venue":"Oakland Coliseum","city":"Oakland","region":"CA","country":"USA","opened":"1966","last":"2024","leagues":["MLB"],"teams":["Oakland Athletics"],"years":[[1966,2024]],"status":"Former","notes":"Oakland, CA, USA · Leagues: MLB · Teams: Oakland Athletics · Opened: 1966 · League use through: 2024 · Former venue"},{"league":"NBA","team":"Detroit Pistons","venue":"The Palace of Auburn Hills","city":"Auburn Hills","region":"MI","country":"USA","opened":"1988","last":"2017","leagues":["NBA"],"teams":["Detroit Pistons"],"years":[[1988,2017]],"status":"Former","notes":"Auburn Hills, MI, USA · Leagues: NBA · Teams: Detroit Pistons · Opened: 1988 · League use through: 2017 · Former venue"},{"league":"NBA","team":"Milwaukee Bucks","venue":"Bradley Center","city":"Milwaukee","region":"WI","country":"USA","opened":"1988","last":"2018","leagues":["NBA"],"teams":["Milwaukee Bucks"],"years":[[1988,2018]],"status":"Former","notes":"Milwaukee, WI, USA · Leagues: NBA · Teams: Milwaukee Bucks · Opened: 1988 · League use through: 2018 · Former venue"},{"league":"NBA","team":"Charlotte Hornets","venue":"Charlotte Coliseum","city":"Charlotte","region":"NC","country":"USA","opened":"1988","last":"2005","leagues":["NBA"],"teams":["Charlotte Hornets"],"years":[[1988,2005]],"status":"Former","notes":"Charlotte, NC, USA · Leagues: NBA · Teams: Charlotte Hornets · Opened: 1988 · League use through: 2005 · Former venue"},{"league":"NBA","team":"Cleveland Cavaliers","venue":"Cleveland Coliseum","city":"Richfield","region":"OH","country":"USA","opened":"1974","last":"1994","leagues":["NBA"],"teams":["Cleveland Cavaliers"],"years":[[1974,1994]],"status":"Former","notes":"Richfield, OH, USA · Leagues: NBA · Teams: Cleveland Cavaliers · Opened: 1974 · League use through: 1994 · Former venue"},{"league":"NBA","team":"New Jersey Nets","venue":"Continental Airlines Arena","city":"East Rutherford","region":"NJ","country":"USA","opened":"1981","last":"2010","leagues":["NBA"],"teams":["New Jersey Nets"],"years":[[1981,2010]],"status":"Former","notes":"East Rutherford, NJ, USA · Leagues: NBA · Teams: New Jersey Nets · Opened: 1981 · League use through: 2010 · Former venue"},{"league":"NBA","team":"Indiana Pacers","venue":"Market Square Arena","city":"Indianapolis","region":"IN","country":"USA","opened":"1974","last":"1999","leagues":["NBA"],"teams":["Indiana Pacers"],"years":[[1974,1999]],"status":"Former","notes":"Indianapolis, IN, USA · Leagues: NBA · Teams: Indiana Pacers · Opened: 1974 · League use through: 1999 · Former venue"},{"league":"NBA","team":"Miami Heat","venue":"Miami Arena","city":"Miami","region":"FL","country":"USA","opened":"1988","last":"1999","leagues":["NBA","NHL"],"teams":["Miami Heat","Florida Panthers"],"years":[[1988,1999],[1988,1998]],"status":"Former","notes":"Miami, FL, USA · Leagues: NBA, NHL · Teams: Miami Heat; Florida Panthers · Opened: 1988 · League use through: 1999 · Former venue"},{"league":"NBA","team":"Orlando Magic","venue":"Orlando Arena","city":"Orlando","region":"FL","country":"USA","opened":"1989","last":"2010","leagues":["NBA"],"teams":["Orlando Magic"],"years":[[1989,2010]],"status":"Former","notes":"Orlando, FL, USA · Leagues: NBA · Teams: Orlando Magic · Opened: 1989 · League use through: 2010 · Former venue"},{"league":"NBA","team":"Seattle SuperSonics","venue":"Seattle Center Coliseum","city":"Seattle","region":"WA","country":"USA","opened":"1962","last":"1995","leagues":["NBA"],"teams":["Seattle SuperSonics"],"years":[[1962,1995]],"status":"Former","notes":"Seattle, WA, USA · Leagues: NBA · Teams: Seattle SuperSonics · Opened: 1962 · League use through: 1995 · Former venue"},{"league":"NBA","team":"Sacramento Kings","venue":"Sleep Train Arena","city":"Sacramento","region":"CA","country":"USA","opened":"1988","last":"2016","leagues":["NBA"],"teams":["Sacramento Kings"],"years":[[1988,2016]],"status":"Former","notes":"Sacramento, CA, USA · Leagues: NBA · Teams: Sacramento Kings · Opened: 1988 · League use through: 2016 · Former venue"},{"league":"NBA","team":"Philadelphia 76ers","venue":"Spectrum","city":"Philadelphia","region":"PA","country":"USA","opened":"1967","last":"1996","leagues":["NBA"],"teams":["Philadelphia 76ers"],"years":[[1967,1996]],"status":"Former","notes":"Philadelphia, PA, USA · Leagues: NBA · Teams: Philadelphia 76ers · Opened: 1967 · League use through: 1996 · Former venue"},{"league":"NBA","team":"Phoenix Suns","venue":"US Airways Center (America West Arena)","city":"Phoenix","region":"AZ","country":"USA","opened":"1992","last":"2015","leagues":["NBA"],"teams":["Phoenix Suns"],"years":[[1992,2015]],"status":"Former","notes":"Phoenix, AZ, USA · Leagues: NBA · Teams: Phoenix Suns · Opened: 1992 · League use through: 2015 · Former venue"},{"league":"NBA","team":"San Antonio Spurs","venue":"Alamodome","city":"San Antonio","region":"TX","country":"USA","opened":"1993","last":"2002","leagues":["NBA"],"teams":["San Antonio Spurs"],"years":[[1993,2002]],"status":"Former","notes":"San Antonio, TX, USA · Leagues: NBA · Teams: San Antonio Spurs · Opened: 1993 · League use through: 2002 · Former venue"},{"league":"NBA","team":"Los Angeles Lakers","venue":"The Forum","city":"Inglewood","region":"CA","country":"USA","opened":"1967","last":"1999","leagues":["NBA"],"teams":["Los Angeles Lakers"],"years":[[1967,1999]],"status":"Former","notes":"Inglewood, CA, USA · Leagues: NBA · Teams: Los Angeles Lakers · Opened: 1967 · League use through: 1999 · Former venue"},{"league":"NBA","team":"Washington Bullets; Washington Wizards","venue":"Capital Centre","city":"Landover","region":"MD","country":"USA","opened":"1973","last":"1997","leagues":["NBA"],"teams":["Washington Bullets","Washington Wizards"],"years":[[1973,1997]],"status":"Former","notes":"Landover, MD, USA · Leagues: NBA · Teams: Washington Bullets; Washington Wizards · Opened: 1973 · League use through: 1997 · Former venue"},{"league":"NHL","team":"Detroit Red Wings","venue":"Joe Louis Arena","city":"Detroit","region":"MI","country":"USA","opened":"1979","last":"2017","leagues":["NHL"],"teams":["Detroit Red Wings"],"years":[[1979,2017]],"status":"Former","notes":"Detroit, MI, USA · Leagues: NHL · Teams: Detroit Red Wings · Opened: 1979 · League use through: 2017 · Former venue"},{"league":"NHL","team":"Pittsburgh Penguins","venue":"Mellon Arena","city":"Pittsburgh","region":"PA","country":"USA","opened":"1961","last":"2010","leagues":["NHL"],"teams":["Pittsburgh Penguins"],"years":[[1961,2010]],"status":"Former","notes":"Pittsburgh, PA, USA · Leagues: NHL · Teams: Pittsburgh Penguins · Opened: 1961 · League use through: 2010 · Former venue"},{"league":"NHL","team":"Boston Bruins","venue":"Boston Garden","city":"Boston","region":"MA","country":"USA","opened":"1928","last":"1995","leagues":["NHL"],"teams":["Boston Bruins"],"years":[[1928,1995]],"status":"Former","notes":"Boston, MA, USA · Leagues: NHL · Teams: Boston Bruins · Opened: 1928 · League use through: 1995 · Former venue"},{"league":"NHL","team":"Toronto Maple Leafs","venue":"Maple Leaf Gardens","city":"Toronto","region":"ON","country":"Canada","opened":"1931","last":"1999","leagues":["NHL"],"teams":["Toronto Maple Leafs"],"years":[[1931,1999]],"status":"Former","notes":"Toronto, ON, Canada · Leagues: NHL · Teams: Toronto Maple Leafs · Opened: 1931 · League use through: 1999 · Former venue"},{"league":"NHL","team":"Winnipeg Jets","venue":"Winnipeg Arena","city":"Winnipeg","region":"MB","country":"Canada","opened":"1955","last":"2004","leagues":["NHL"],"teams":["Winnipeg Jets"],"years":[[1955,2004]],"status":"Former","notes":"Winnipeg, MB, Canada · Leagues: NHL · Teams: Winnipeg Jets · Opened: 1955 · League use through: 2004 · Former venue"},{"league":"NHL","team":"Vancouver Canucks","venue":"Pacific Coliseum","city":"Vancouver","region":"BC","country":"Canada","opened":"1968","last":"1995","leagues":["NHL"],"teams":["Vancouver Canucks"],"years":[[1968,1995]],"status":"Former","notes":"Vancouver, BC, Canada · Leagues: NHL · Teams: Vancouver Canucks · Opened: 1968 · League use through: 1995 · Former venue"},{"league":"NHL","team":"Minnesota North Stars","venue":"Met Center","city":"Bloomington","region":"MN","country":"USA","opened":"1967","last":"1993","leagues":["NHL"],"teams":["Minnesota North Stars"],"years":[[1967,1993]],"status":"Former","notes":"Bloomington, MN, USA · Leagues: NHL · Teams: Minnesota North Stars · Opened: 1967 · League use through: 1993 · Former venue"},{"league":"NHL","team":"St. Louis Blues","venue":"St. Louis Arena","city":"St. Louis","region":"MO","country":"USA","opened":"1929","last":"1994","leagues":["NHL"],"teams":["St. Louis Blues"],"years":[[1929,1994]],"status":"Former","notes":"St. Louis, MO, USA · Leagues: NHL · Teams: St. Louis Blues · Opened: 1929 · League use through: 1994 · Former venue"},{"league":"NHL","team":"Hartford Whalers","venue":"Hartford Civic Center","city":"Hartford","region":"CT","country":"USA","opened":"1975","last":"1997","leagues":["NHL"],"teams":["Hartford Whalers"],"years":[[1975,1997]],"status":"Former","notes":"Hartford, CT, USA · Leagues: NHL · Teams: Hartford Whalers · Opened: 1975 · League use through: 1997 · Former venue"},{"league":"NHL","team":"Colorado Rockies; Colorado Avalanche","venue":"McNichols Sports Arena","city":"Denver","region":"CO","country":"USA","opened":"1975","last":"1999","leagues":["NHL"],"teams":["Colorado Rockies","Colorado Avalanche"],"years":[[1975,1999]],"status":"Former","notes":"Denver, CO, USA · Leagues: NHL · Teams: Colorado Rockies; Colorado Avalanche · Opened: 1975 · League use through: 1999 · Former venue"},{"league":"NHL","team":"New Jersey Devils","venue":"Meadowlands Arena","city":"East Rutherford","region":"NJ","country":"USA","opened":"1981","last":"2007","leagues":["NHL"],"teams":["New Jersey Devils"],"years":[[1981,2007]],"status":"Former","notes":"East Rutherford, NJ, USA · Leagues: NHL · Teams: New Jersey Devils · Opened: 1981 · League use through: 2007 · Former venue"},{"league":"NHL","team":"Tampa Bay Lightning","venue":"Thunderdome","city":"St. Petersburg","region":"FL","country":"USA","opened":"1993","last":"1996","leagues":["NHL"],"teams":["Tampa Bay Lightning"],"years":[[1993,1996]],"status":"Former","notes":"St. Petersburg, FL, USA · Leagues: NHL · Teams: Tampa Bay Lightning · Opened: 1993 · League use through: 1996 · Former venue"},{"league":"NHL","team":"Atlanta Flames","venue":"Omni Coliseum","city":"Atlanta","region":"GA","country":"USA","opened":"1972","last":"1980","leagues":["NHL"],"teams":["Atlanta Flames"],"years":[[1972,1980]],"status":"Former","notes":"Atlanta, GA, USA · Leagues: NHL · Teams: Atlanta Flames · Opened: 1972 · League use through: 1980 · Former venue"},{"league":"NFL","team":"Los Angeles Rams","venue":"Anaheim Stadium","city":"Anaheim","region":"CA","country":"USA","opened":"1966","last":"1994","leagues":["NFL"],"teams":["Los Angeles Rams"],"years":[[1966,1994]],"status":"Former","notes":"Anaheim, CA, USA · Leagues: NFL · Teams: Los Angeles Rams · Opened: 1966 · League use through: 1994 · Former venue"},{"league":"NFL","team":"Buffalo Bills","venue":"Highmark Stadium (1973–2025)","city":"Orchard Park","region":"NY","country":"USA","opened":"1973","last":"2025","leagues":["NFL"],"teams":["Buffalo Bills"],"years":[[1973,2025]],"status":"Former","notes":"Orchard Park, NY, USA · Leagues: NFL · Teams: Buffalo Bills · Opened: 1973 · League use through: 2025 · Former venue"},{"league":"NFL","team":"New England Patriots","venue":"Foxboro Stadium","city":"Foxborough","region":"MA","country":"USA","opened":"1971","last":"2001","leagues":["NFL"],"teams":["New England Patriots"],"years":[[1971,2001]],"status":"Former","notes":"Foxborough, MA, USA · Leagues: NFL · Teams: New England Patriots · Opened: 1971 · League use through: 2001 · Former venue"},{"league":"NFL","team":"Atlanta Falcons","venue":"Georgia Dome","city":"Atlanta","region":"GA","country":"USA","opened":"1992","last":"2016","leagues":["NFL"],"teams":["Atlanta Falcons"],"years":[[1992,2016]],"status":"Former","notes":"Atlanta, GA, USA · Leagues: NFL · Teams: Atlanta Falcons · Opened: 1992 · League use through: 2016 · Former venue"},{"league":"NFL","team":"New York Giants; New York Jets","venue":"Giants Stadium","city":"East Rutherford","region":"NJ","country":"USA","opened":"1976","last":"2009","leagues":["NFL","MLS"],"teams":["New York Giants","New York Jets","MetroStars","New York Red Bulls"],"years":[[1976,2009],[1996,2009]],"status":"Former","notes":"East Rutherford, NJ, USA · Leagues: NFL, MLS · Teams: New York Giants; New York Jets; MetroStars; New York Red Bulls · Opened: 1976 · League use through: 2009 · Former venue"},{"league":"NFL","team":"San Diego Chargers","venue":"Jack Murphy Stadium","city":"San Diego","region":"CA","country":"USA","opened":"1967","last":"2016","leagues":["NFL"],"teams":["San Diego Chargers"],"years":[[1967,2016]],"status":"Former","notes":"San Diego, CA, USA · Leagues: NFL · Teams: San Diego Chargers · Opened: 1967 · League use through: 2016 · Former venue"},{"league":"NFL","team":"Los Angeles Raiders; Los Angeles Rams","venue":"Los Angeles Memorial Coliseum","city":"Los Angeles","region":"CA","country":"USA","opened":"1923","last":"2019","leagues":["NFL"],"teams":["Los Angeles Raiders","Los Angeles Rams"],"years":[[1923,2019]],"status":"Former","notes":"Los Angeles, CA, USA · Leagues: NFL · Teams: Los Angeles Raiders; Los Angeles Rams · Opened: 1923 · League use through: 2019 · Former venue"},{"league":"NFL","team":"Denver Broncos","venue":"Mile High Stadium","city":"Denver","region":"CO","country":"USA","opened":"1948","last":"2000","leagues":["NFL"],"teams":["Denver Broncos"],"years":[[1948,2000]],"status":"Former","notes":"Denver, CO, USA · Leagues: NFL · Teams: Denver Broncos · Opened: 1948 · League use through: 2000 · Former venue"},{"league":"NFL","team":"Indianapolis Colts","venue":"RCA Dome","city":"Indianapolis","region":"IN","country":"USA","opened":"1984","last":"2007","leagues":["NFL"],"teams":["Indianapolis Colts"],"years":[[1984,2007]],"status":"Former","notes":"Indianapolis, IN, USA · Leagues: NFL · Teams: Indianapolis Colts · Opened: 1984 · League use through: 2007 · Former venue"},{"league":"NFL","team":"Washington Redskins","venue":"RFK Stadium","city":"Washington","region":"DC","country":"USA","opened":"1961","last":"2017","leagues":["NFL","MLS"],"teams":["Washington Redskins","D.C. United"],"years":[[1961,1996],[1996,2017]],"status":"Former","notes":"Washington, DC, USA · Leagues: NFL, MLS · Teams: Washington Redskins; D.C. United · Opened: 1961 · League use through: 2017 · Former venue"},{"league":"NFL","team":"Detroit Lions","venue":"Silverdome","city":"Pontiac","region":"MI","country":"USA","opened":"1975","last":"2001","leagues":["NFL"],"teams":["Detroit Lions"],"years":[[1975,2001]],"status":"Former","notes":"Pontiac, MI, USA · Leagues: NFL · Teams: Detroit Lions · Opened: 1975 · League use through: 2001 · Former venue"},{"league":"NFL","team":"Dallas Cowboys","venue":"Texas Stadium","city":"Irving","region":"TX","country":"USA","opened":"1971","last":"2008","leagues":["NFL"],"teams":["Dallas Cowboys"],"years":[[1971,2008]],"status":"Former","notes":"Irving, TX, USA · Leagues: NFL · Teams: Dallas Cowboys · Opened: 1971 · League use through: 2008 · Former venue"},{"league":"NFL","team":"St. Louis Rams","venue":"The Dome at America's Center","city":"St. Louis","region":"MO","country":"USA","opened":"1995","last":"2015","leagues":["NFL"],"teams":["St. Louis Rams"],"years":[[1995,2015]],"status":"Former","notes":"St. Louis, MO, USA · Leagues: NFL · Teams: St. Louis Rams · Opened: 1995 · League use through: 2015 · Former venue"},{"league":"MLS","team":"Houston Dynamo","venue":"Robertson Stadium","city":"Houston","region":"TX","country":"USA","opened":"2006","last":"2011","leagues":["MLS"],"teams":["Houston Dynamo"],"years":[[2006,2011]],"status":"Former","notes":"Houston, TX, USA · Leagues: MLS · Teams: Houston Dynamo · Opened: 2006 · League use through: 2011 · Former venue"},{"league":"MLS","team":"Columbus Crew","venue":"Crew Stadium","city":"Columbus","region":"OH","country":"USA","opened":"1999","last":"2021","leagues":["MLS"],"teams":["Columbus Crew"],"years":[[1999,2021]],"status":"Former","notes":"Columbus, OH, USA · Leagues: MLS · Teams: Columbus Crew · Opened: 1999 · League use through: 2021 · Former venue"},{"league":"MLS","team":"FC Dallas","venue":"Pizza Hut Park","city":"Frisco","region":"TX","country":"USA","opened":"2005","last":"2011","leagues":["MLS"],"teams":["FC Dallas"],"years":[[2005,2011]],"status":"Former","notes":"Frisco, TX, USA · Leagues: MLS · Teams: FC Dallas · Opened: 2005 · League use through: 2011 · Former venue"},{"league":"MLS","team":"San Jose Earthquakes","venue":"Buck Shaw Stadium","city":"Santa Clara","region":"CA","country":"USA","opened":"2008","last":"2014","leagues":["MLS"],"teams":["San Jose Earthquakes"],"years":[[2008,2014]],"status":"Former","notes":"Santa Clara, CA, USA · Leagues: MLS · Teams: San Jose Earthquakes · Opened: 2008 · League use through: 2014 · Former venue"},{"league":"MLS","team":"Orlando City SC","venue":"Orlando Citrus Bowl","city":"Orlando","region":"FL","country":"USA","opened":"2015","last":"2016","leagues":["MLS"],"teams":["Orlando City SC"],"years":[[2015,2016]],"status":"Former","notes":"Orlando, FL, USA · Leagues: MLS · Teams: Orlando City SC · Opened: 2015 · League use through: 2016 · Former venue"},{"league":"MLS","team":"New York Red Bulls (temporary)","venue":"Yurcak Field","city":"Piscataway","region":"NJ","country":"USA","opened":"1996","last":"1996","leagues":["MLS"],"teams":["New York Red Bulls (temporary)"],"years":[[1996,1996]],"status":"Former","notes":"Piscataway, NJ, USA · Leagues: MLS · Teams: New York Red Bulls (temporary) · Opened: 1996 · League use through: 1996 · Former venue"},{"league":"NHL","team":"Calgary Flames","venue":"Scotia Place","city":"Calgary","region":"AB","country":"Canada","opened":"2027","last":"2027","leagues":["NHL"],"teams":["Calgary Flames"],"years":[[2027,2027]],"status":"Upcoming","notes":"Calgary, AB, Canada · Leagues: NHL · Team: Calgary Flames · Planned opening: Fall 2027 · Upcoming venue; current home remains Scotiabank Saddledome until transition."}];
+
+const COUNTRY_CATALOG = [
+  "Afghanistan",
+  "Åland Islands",
+  "Albania",
+  "Algeria",
+  "American Samoa",
+  "Andorra",
+  "Angola",
+  "Anguilla",
+  "Antarctica",
+  "Antigua and Barbuda",
+  "Argentina",
+  "Armenia",
+  "Aruba",
+  "Australia",
+  "Austria",
+  "Azerbaijan",
+  "Bahamas",
+  "Bahrain",
+  "Bangladesh",
+  "Barbados",
+  "Belarus",
+  "Belgium",
+  "Belize",
+  "Benin",
+  "Bermuda",
+  "Bhutan",
+  "Bolivia",
+  "Bosnia and Herzegovina",
+  "Botswana",
+  "Bouvet Island",
+  "Brazil",
+  "British Indian Ocean Territory",
+  "British Virgin Islands",
+  "Brunei",
+  "Bulgaria",
+  "Burkina Faso",
+  "Burundi",
+  "Cambodia",
+  "Cameroon",
+  "Canada",
+  "Cape Verde",
+  "Caribbean Netherlands",
+  "Cayman Islands",
+  "Central African Republic",
+  "Chad",
+  "Chile",
+  "China",
+  "Christmas Island",
+  "Cocos (Keeling) Islands",
+  "Colombia",
+  "Comoros",
+  "Congo",
+  "Cook Islands",
+  "Costa Rica",
+  "Croatia",
+  "Cuba",
+  "Curaçao",
+  "Cyprus",
+  "Czechia",
+  "Denmark",
+  "Djibouti",
+  "Dominica",
+  "Dominican Republic",
+  "DR Congo",
+  "Ecuador",
+  "Egypt",
+  "El Salvador",
+  "Equatorial Guinea",
+  "Eritrea",
+  "Estonia",
+  "Eswatini",
+  "Ethiopia",
+  "Falkland Islands",
+  "Faroe Islands",
+  "Fiji",
+  "Finland",
+  "France",
+  "French Guiana",
+  "French Polynesia",
+  "French Southern and Antarctic Lands",
+  "Gabon",
+  "Gambia",
+  "Georgia",
+  "Germany",
+  "Ghana",
+  "Gibraltar",
+  "Greece",
+  "Greenland",
+  "Grenada",
+  "Guadeloupe",
+  "Guam",
+  "Guatemala",
+  "Guernsey",
+  "Guinea",
+  "Guinea-Bissau",
+  "Guyana",
+  "Haiti",
+  "Heard Island and McDonald Islands",
+  "Honduras",
+  "Hong Kong",
+  "Hungary",
+  "Iceland",
+  "India",
+  "Indonesia",
+  "Iran",
+  "Iraq",
+  "Ireland",
+  "Isle of Man",
+  "Israel",
+  "Italy",
+  "Ivory Coast",
+  "Jamaica",
+  "Japan",
+  "Jersey",
+  "Jordan",
+  "Kazakhstan",
+  "Kenya",
+  "Kiribati",
+  "Kosovo",
+  "Kuwait",
+  "Kyrgyzstan",
+  "Laos",
+  "Latvia",
+  "Lebanon",
+  "Lesotho",
+  "Liberia",
+  "Libya",
+  "Liechtenstein",
+  "Lithuania",
+  "Luxembourg",
+  "Macau",
+  "Madagascar",
+  "Malawi",
+  "Malaysia",
+  "Maldives",
+  "Mali",
+  "Malta",
+  "Marshall Islands",
+  "Martinique",
+  "Mauritania",
+  "Mauritius",
+  "Mayotte",
+  "Mexico",
+  "Micronesia",
+  "Moldova",
+  "Monaco",
+  "Mongolia",
+  "Montenegro",
+  "Montserrat",
+  "Morocco",
+  "Mozambique",
+  "Myanmar",
+  "Namibia",
+  "Nauru",
+  "Nepal",
+  "Netherlands",
+  "New Caledonia",
+  "New Zealand",
+  "Nicaragua",
+  "Niger",
+  "Nigeria",
+  "Niue",
+  "Norfolk Island",
+  "North Korea",
+  "North Macedonia",
+  "Northern Mariana Islands",
+  "Norway",
+  "Oman",
+  "Pakistan",
+  "Palau",
+  "Palestine",
+  "Panama",
+  "Papua New Guinea",
+  "Paraguay",
+  "Peru",
+  "Philippines",
+  "Pitcairn Islands",
+  "Poland",
+  "Portugal",
+  "Puerto Rico",
+  "Qatar",
+  "Réunion",
+  "Romania",
+  "Russia",
+  "Rwanda",
+  "Saint Barthélemy",
+  "Saint Helena, Ascension and Tristan da Cunha",
+  "Saint Kitts and Nevis",
+  "Saint Lucia",
+  "Saint Martin",
+  "Saint Pierre and Miquelon",
+  "Saint Vincent and the Grenadines",
+  "Samoa",
+  "San Marino",
+  "São Tomé and Príncipe",
+  "Saudi Arabia",
+  "Senegal",
+  "Serbia",
+  "Seychelles",
+  "Sierra Leone",
+  "Singapore",
+  "Sint Maarten",
+  "Slovakia",
+  "Slovenia",
+  "Solomon Islands",
+  "Somalia",
+  "South Africa",
+  "South Georgia",
+  "South Korea",
+  "South Sudan",
+  "Spain",
+  "Sri Lanka",
+  "Sudan",
+  "Suriname",
+  "Svalbard and Jan Mayen",
+  "Sweden",
+  "Switzerland",
+  "Syria",
+  "Taiwan",
+  "Tajikistan",
+  "Tanzania",
+  "Thailand",
+  "Timor-Leste",
+  "Togo",
+  "Tokelau",
+  "Tonga",
+  "Trinidad and Tobago",
+  "Tunisia",
+  "Türkiye",
+  "Turkmenistan",
+  "Turks and Caicos Islands",
+  "Tuvalu",
+  "Uganda",
+  "Ukraine",
+  "United Arab Emirates",
+  "United Kingdom",
+  "United States",
+  "United States Minor Outlying Islands",
+  "United States Virgin Islands",
+  "Uruguay",
+  "Uzbekistan",
+  "Vanuatu",
+  "Vatican City",
+  "Venezuela",
+  "Vietnam",
+  "Wallis and Futuna",
+  "Western Sahara",
+  "Yemen",
+  "Zambia",
+  "Zimbabwe",
+  "Abkhazia",
+  "Artsakh",
+  "Channel Islands",
+  "Netherlands Antilles",
+  "South Ossetia",
+  "Transnistria"
+];
+
+const GLOBAL_MONUMENT_CATALOG = [
+  {name:'Eiffel Tower', location:'Paris, France'},
+  {name:'Statue of Liberty', location:'New York City, United States'},
+  {name:'Colosseum', location:'Rome, Italy'},
+  {name:'Taj Mahal', location:'Agra, India'},
+  {name:'Great Wall of China', location:'China'},
+  {name:'Pyramids of Giza', location:'Giza, Egypt'},
+  {name:'Great Sphinx of Giza', location:'Giza, Egypt'},
+  {name:'Machu Picchu', location:'Cusco Region, Peru'},
+  {name:'Petra', location:'Ma’an, Jordan'},
+  {name:'Christ the Redeemer', location:'Rio de Janeiro, Brazil'},
+  {name:'Acropolis of Athens', location:'Athens, Greece'},
+  {name:'Parthenon', location:'Athens, Greece'},
+  {name:'Stonehenge', location:'Wiltshire, England'},
+  {name:'Angkor Wat', location:'Siem Reap, Cambodia'},
+  {name:'Borobudur', location:'Central Java, Indonesia'},
+  {name:'Hagia Sophia', location:'Istanbul, Türkiye'},
+  {name:'Leaning Tower of Pisa', location:'Pisa, Italy'},
+  {name:'Sagrada Família', location:'Barcelona, Spain'},
+  {name:'Brandenburg Gate', location:'Berlin, Germany'},
+  {name:'Arc de Triomphe', location:'Paris, France'},
+  {name:'Big Ben / Elizabeth Tower', location:'London, England'},
+  {name:'Tower Bridge', location:'London, England'},
+  {name:'Buckingham Palace', location:'London, England'},
+  {name:'Trevi Fountain', location:'Rome, Italy'},
+  {name:'Pantheon', location:'Rome, Italy'},
+  {name:'Mount Rushmore', location:'South Dakota, United States'},
+  {name:'Lincoln Memorial', location:'Washington, D.C., United States'},
+  {name:'Washington Monument', location:'Washington, D.C., United States'},
+  {name:'Golden Gate Bridge', location:'San Francisco, United States'},
+  {name:'Gateway Arch', location:'St. Louis, Missouri, United States'},
+  {name:'Alcatraz Island', location:'San Francisco, United States'},
+  {name:'Hoover Dam', location:'Nevada–Arizona, United States'},
+  {name:'Space Needle', location:'Seattle, United States'},
+  {name:'CN Tower', location:'Toronto, Canada'},
+  {name:'Château Frontenac', location:'Quebec City, Canada'},
+  {name:'Christchurch Cathedral', location:'Christchurch, New Zealand'},
+  {name:'Sydney Opera House', location:'Sydney, Australia'},
+  {name:'Uluru', location:'Northern Territory, Australia'},
+  {name:'Moai of Easter Island', location:'Rapa Nui, Chile'},
+  {name:'Chichén Itzá', location:'Yucatán, Mexico'},
+  {name:'Teotihuacan', location:'State of Mexico, Mexico'},
+  {name:'Himeji Castle', location:'Himeji, Japan'},
+  {name:'Itsukushima Shrine', location:'Miyajima, Japan'},
+  {name:'Fushimi Inari Shrine', location:'Kyoto, Japan'},
+  {name:'Kinkaku-ji', location:'Kyoto, Japan'},
+  {name:'Forbidden City', location:'Beijing, China'},
+  {name:'Terracotta Army', location:'Xi’an, China'},
+  {name:'Potala Palace', location:'Lhasa, Tibet'},
+  {name:'Marina Bay Sands', location:'Singapore'},
+  {name:'Petronas Twin Towers', location:'Kuala Lumpur, Malaysia'},
+  {name:'Burj Khalifa', location:'Dubai, United Arab Emirates'},
+  {name:'Sheikh Zayed Grand Mosque', location:'Abu Dhabi, United Arab Emirates'},
+  {name:'Baalbek', location:'Baalbek, Lebanon'},
+  {name:'Persepolis', location:'Fars Province, Iran'},
+  {name:'Church of the Holy Sepulchre', location:'Jerusalem'},
+  {name:'Western Wall', location:'Jerusalem'},
+  {name:'Dome of the Rock', location:'Jerusalem'},
+  {name:'Karnak Temple', location:'Luxor, Egypt'},
+  {name:'Abu Simbel', location:'Aswan Governorate, Egypt'},
+  {name:'Lalibela Rock-Hewn Churches', location:'Lalibela, Ethiopia'},
+  {name:'Great Zimbabwe', location:'Masvingo, Zimbabwe'},
+  {name:'Table Mountain', location:'Cape Town, South Africa'},
+  {name:'Robben Island', location:'Cape Town, South Africa'},
+  {name:'Hassan II Mosque', location:'Casablanca, Morocco'},
+  {name:'Aït Benhaddou', location:'Drâa-Tafilalet, Morocco'},
+  {name:'Djenné Great Mosque', location:'Djenné, Mali'},
+  {name:'Victoria Falls', location:'Zambia–Zimbabwe'},
+  {name:'Château de Chambord', location:'Loir-et-Cher, France'},
+  {name:'Mont-Saint-Michel', location:'Normandy, France'},
+  {name:'Neuschwanstein Castle', location:'Bavaria, Germany'},
+  {name:'Bran Castle', location:'Brașov, Romania'},
+  {name:'St. Basil’s Cathedral', location:'Moscow, Russia'},
+  {name:'Kremlin', location:'Moscow, Russia'},
+  {name:'Charles Bridge', location:'Prague, Czechia'},
+  {name:'Old Town Square Astronomical Clock', location:'Prague, Czechia'},
+  {name:'Sistine Chapel', location:'Vatican City'},
+  {name:'St. Peter’s Basilica', location:'Vatican City'},
+  {name:'Laocoön and His Sons', location:'Vatican City'},
+  {name:'Atomium', location:'Brussels, Belgium'},
+  {name:'Rijksmuseum', location:'Amsterdam, Netherlands'},
+  {name:'Anne Frank House', location:'Amsterdam, Netherlands'},
+  {name:'Little Mermaid Statue', location:'Copenhagen, Denmark'},
+  {name:'Auschwitz-Birkenau Memorial', location:'Oświęcim, Poland'},
+  {name:'Palace of Versailles', location:'Versailles, France'},
+  {name:'Alhambra', location:'Granada, Spain'},
+  {name:'Mezquita-Cathedral of Córdoba', location:'Córdoba, Spain'},
+  {name:'Guggenheim Museum Bilbao', location:'Bilbao, Spain'},
+  {name:'Blarney Castle', location:'County Cork, Ireland'},
+  {name:'Edinburgh Castle', location:'Edinburgh, Scotland'},
+  {name:'Dover Castle', location:'Kent, England'},
+  {name:'Giant’s Causeway', location:'County Antrim, Northern Ireland'},
+  {name:'Moai of Rano Raraku', location:'Rapa Nui, Chile'},
+  {name:'Iguazu Falls', location:'Argentina–Brazil'},
+  {name:'Christ of the Andes', location:'Argentina–Chile border'},
+  {name:'National Palace of Pena', location:'Sintra, Portugal'},
+  {name:'Belém Tower', location:'Lisbon, Portugal'},
+  {name:'Meteora Monasteries', location:'Thessaly, Greece'},
+  {name:'Blue Mosque', location:'Istanbul, Türkiye'},
+  {name:'Topkapi Palace', location:'Istanbul, Türkiye'},
+  {name:'Basilica Cistern', location:'Istanbul, Türkiye'},
+  {name:'Qutub Minar', location:'Delhi, India'},
+  {name:'Gateway of India', location:'Mumbai, India'},
+  {name:'Golden Temple', location:'Amritsar, India'},
+  {name:'Baha’i Gardens', location:'Haifa, Israel'},
+  {name:'Drottningholm Palace', location:'Stockholm County, Sweden'},
+  {name:'Hallgrímskirkja', location:'Reykjavík, Iceland'}
+];
+
+const COUNTRY_ALIASES = {
+  'czechrepublic':'czechia', 'turkey':'turkiye',
+  'burma':'myanmar', 'swaziland':'eswatini', 'macedonia':'northmacedonia',
+  'capeverde':'caboverde', 'ivorycoast':'cotedivoire', 'easttimor':'timorleste',
+  'capeverde':'caboverde', 'congo':'republicofthecongo', 'drcongo':'democraticrepublicofthecongo',
+  'democraticrepublicofthecongo':'democraticrepublicofthecongo', 'macao':'macau', 'sãotomeandprincipe':'saotomeandprincipe',
+  'congorepublic':'republicofthecongo',
+  'republicofcongo':'republicofthecongo', 'republicofthecongo':'republicofthecongo',
+  'democraticrepublicofthecongo':'democraticrepublicofthecongo',
+  'unitedstatesofamerica':'unitedstates', 'usa':'unitedstates',
+  'uk':'unitedkingdom', 'greatbritain':'unitedkingdom',
+  'holysee':'vaticancity', 'stateofpalestine':'palestine'
+};
+function countryKey(value){const key=normalizeCatalogName(value);return COUNTRY_ALIASES[key]||key}
+async function ensureCountryCatalog(){
+  const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='countries');
+  if(!c)throw new Error('The Countries collection could not be found.');
+  const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>countryKey(i.name)));
+  let added=0;
+  for(const name of COUNTRY_CATALOG){
+    const key=countryKey(name);
+    if(existing.has(key))continue;
+    const item={id:uid(),collectionId:c.id,name,notes:'',visited:false,createdAt:new Date().toISOString(),catalog:'country'};
+    await put('items',item);items.push(item);existing.add(key);added++;
+  }
+  return added;
+}
+
+
+// Five permanently inhabited U.S. territories. The U.S. Minor Outlying Islands
+// are not included in this practical visited-places collection.
+const US_TERRITORY_CATALOG=['American Samoa','Guam','Northern Mariana Islands','Puerto Rico','U.S. Virgin Islands'];
+async function ensureUSTerritoryCatalog(){
+  let c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='u.s. territories');
+  if(!c){c={id:uid(),name:'U.S. Territories',createdAt:new Date().toISOString()};await put('collections',c);collections.push(c);}
+  const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const name of US_TERRITORY_CATALOG){
+    const key=normalizeCatalogName(name);if(existing.has(key))continue;
+    const item={id:uid(),collectionId:c.id,name,notes:'',visited:false,createdAt:new Date().toISOString(),catalog:'us-territory'};
+    await put('items',item);items.push(item);existing.add(key);added++;
+  }
+  return added;
+}
+
+const CONTINENT_CATALOG=['Africa','Antarctica','Asia','Europe','North America','South America','Australia/Oceania'];
+async function ensureContinentCatalog(){
+  let c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='continents');
+  if(!c){c={id:uid(),name:'Continents',createdAt:new Date().toISOString()};await put('collections',c);collections.push(c);}
+  const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const name of CONTINENT_CATALOG){
+    const key=normalizeCatalogName(name);if(existing.has(key))continue;
+    const item={id:uid(),collectionId:c.id,name,notes:'',visited:false,createdAt:new Date().toISOString(),catalog:'continent'};
+    await put('items',item);items.push(item);existing.add(key);added++;
+  }
+  return added;
+}
+
+async function ensureGlobalMonumentCatalog(){
+  const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='global monuments');
+  if(!c)throw new Error('The Global Monuments collection could not be found.');
+  const existing=new Set(items.filter(i=>i.collectionId===c.id).map(i=>normalizeCatalogName(i.name)));
+  let added=0;
+  for(const entry of GLOBAL_MONUMENT_CATALOG){
+    const key=normalizeCatalogName(entry.name);
+    if(existing.has(key))continue;
+    const item={id:uid(),collectionId:c.id,name:entry.name,notes:entry.location,visited:false,createdAt:new Date().toISOString(),catalog:'global-monument'};
+    await put('items',item);items.push(item);existing.add(key);added++;
+  }
+  return added;
+}
+
+async function ensureProStadiumCatalog(){
+  const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='ballparks & arenas');
+  if(!c)throw new Error('The Ballparks & Arenas collection could not be found.');
+  const existing=items.filter(i=>i.collectionId===c.id);
+  const keys=new Set(existing.map(i=>normalizeCatalogName(i.stadiumKey||i.name)));
+  let added=0,updated=0;
+  for(const entry of PRO_STADIUM_CATALOG){
+    const key=normalizeCatalogName(entry.venue);
+    let match=existing.find(i=>normalizeCatalogName(i.stadiumKey||i.name)===key);
+    if(match){
+      if(match.catalog==='pro-stadium'){
+        const mergedLeagues=[...new Set([...(match.leagues||[]),...entry.leagues])];
+        const mergedTeams=[...new Set([...(match.teams||[]),...entry.teams])];
+        match.leagues=mergedLeagues;match.teams=mergedTeams;
+        match.notes=[entry.city,entry.region,entry.country].filter(Boolean).join(', ')+' · Leagues: '+mergedLeagues.join(', ')+' · Teams: '+mergedTeams.join('; ')+' · Opened: '+entry.opened+' · League use through: '+entry.last+' · '+entry.status+' venue';
+        match.stadiumKey=entry.venue;match.stadiumLeagues=mergedLeagues;match.stadiumTeams=mergedTeams;match.stadiumStatus=entry.status;
+        await put('items',match);updated++;
+      }
+      continue;
+    }
+    const item={id:uid(),collectionId:c.id,name:entry.venue,notes:entry.notes,visited:false,createdAt:new Date().toISOString(),catalog:'pro-stadium',stadiumKey:entry.venue,leagues:entry.leagues,teams:entry.teams,stadiumLeagues:entry.leagues,stadiumTeams:entry.teams,stadiumCity:entry.city,stadiumRegion:entry.region,stadiumCountry:entry.country,stadiumOpened:entry.opened,stadiumLastUsed:entry.last,stadiumStatus:entry.status};
+    await put('items',item);items.push(item);existing.push(item);keys.add(key);added++;
+  }
+  return {added,updated,total:PRO_STADIUM_CATALOG.length};
+}
+
+async function ensureCanadaRegionCatalog(){
+  const c=collections.find(x=>x.name.trim().toLocaleLowerCase()==='canadian provinces & territories');
+  if(!c)throw new Error('The Canadian Provinces & Territories collection could not be found.');
+  const regionItems=items.filter(i=>i.collectionId===c.id);
+  let added=0;
+  for(const [name,abbreviation] of CANADA_REGION_CATALOG){
+    const match=regionItems.find(i=>normalizeCatalogName(i.name)===normalizeCatalogName(name));
+    if(match){
+      if(typeof match.notes==='string' && /^Province or territory abbreviation:\s*[A-Z]{2}$/i.test(match.notes.trim())){
+        match.notes=abbreviation;
+        match.regionAbbreviation=abbreviation;
+        match.catalog=match.catalog||'canada-region';
+        await put('items',match);
+      }
+      continue;
+    }
+    const item={id:uid(),collectionId:c.id,name,notes:abbreviation,visited:false,createdAt:new Date().toISOString(),catalog:'canada-region',regionAbbreviation:abbreviation};
+    await put('items',item);items.push(item);regionItems.push(item);added++;
+  }
+  return added;
+}
+
+function renderGlobalSearch(){
+ const input=$('globalSearch'),host=$('globalSearchResults');
+ if(!input||!host)return;
+ const q=input.value.trim().toLocaleLowerCase();host.innerHTML='';
+ if(!q){host.hidden=true;return}
+ const matches=items.filter(item=>{
+  const collection=collections.find(c=>c.id===item.collectionId);
+  return (item.name+' '+(item.notes||'')+' '+(collection?.name||'')).toLocaleLowerCase().includes(q);
+ }).slice(0,30);
+ host.hidden=false;
+ if(!matches.length){const empty=document.createElement('div');empty.className='global-empty';empty.textContent='No matching items found across your collections.';host.append(empty);return}
+ matches.forEach(item=>{
+  const collection=collections.find(c=>c.id===item.collectionId);if(!collection)return;
+  const button=document.createElement('button');button.type='button';button.className='global-result';
+  const title=document.createElement('span');title.textContent=item.name;
+  const sub=document.createElement('small');sub.textContent=collection.name;title.append(sub);
+  const status=document.createElement('span');status.className='pill';status.textContent=item.visited?'Visited':'Not visited';
+  button.append(title,status);button.onclick=()=>{selectedCollection=collection.id;collectionView='all';collectionSearch=item.name;input.value='';host.hidden=true;render();$('collectionsWorkspace').scrollIntoView({behavior:'smooth',block:'start'});};host.append(button);
+ });
+ if(matches.length===30){const note=document.createElement('div');note.className='global-empty';note.textContent='Showing the first 30 matches. Refine your search to narrow the results.';host.append(note)}
+}
+function applyCollectionNavState(){ $('collectionNavContent').hidden=collectionNavCollapsed; $('toggleCollectionNav').textContent=collectionNavCollapsed?'Show list':'Hide list'; $('toggleCollectionNav').setAttribute('aria-expanded',String(!collectionNavCollapsed)); }
+applyCollectionNavState();
+$('toggleCollectionNav').addEventListener('click',()=>{collectionNavCollapsed=!collectionNavCollapsed;try{localStorage.setItem(COLLECTION_NAV_PREF_KEY,String(collectionNavCollapsed))}catch{}applyCollectionNavState()});
+$('globalSearch').addEventListener('input',renderGlobalSearch);
+
+$('globalSearch').addEventListener('keydown',e=>{if(e.key==='Escape'){$('globalSearch').value='';renderGlobalSearch()}});
+const BUILT_IN_COLLECTIONS=new Set(['U.S. National Parks','Other NPS Sites','U.S. States','Canadian Provinces & Territories','U.S. State Capitals','Countries','Global Monuments','Ballparks & Arenas','Airports','Continents','U.S. Territories','Zoos and Aquariums','U.S. Bucket List']);
+function isCustomCollection(c){return !BUILT_IN_COLLECTIONS.has(c.name)}
+function renderCollectionActions(c){const host=$('collectionActions');host.innerHTML='';host.hidden=!c||!isCustomCollection(c);if(!c||!isCustomCollection(c))return;const rename=document.createElement('button');rename.type='button';rename.className='secondary';rename.textContent='Rename collection';rename.onclick=()=>openCollectionRename(c);const remove=document.createElement('button');remove.type='button';remove.className='danger';remove.textContent='Delete collection';remove.onclick=()=>deleteCustomCollection(c);host.append(rename,remove)}
+function openCollectionRename(c){editorMode='collection-rename';editingItem=null;showModal('Rename collection',`<label>Collection name</label><input name="collectionName" required maxlength="100" value="${esc(c.name)}"><input type="hidden" name="collectionId" value="${esc(c.id)}">`)}
+async function deleteCustomCollection(c){if(!isCustomCollection(c))return;const ownItems=items.filter(i=>i.collectionId===c.id);const ownIds=new Set(ownItems.map(i=>i.id));const ownVisits=visits.filter(v=>ownIds.has(v.itemId));if(!confirm(`Delete the collection “${c.name}” and its ${ownItems.length} item(s) and ${ownVisits.length} visit record(s)? This cannot be undone. Download a backup first if you may want these records later.`))return;for(const v of ownVisits)await del('visits',v.id);for(const i of ownItems)await del('items',i.id);await del('collections',c.id);dashboardSlots=dashboardSlots.map(id=>id===c.id?null:id);saveDashboardSlots();if(selectedCollection===c.id)selectedCollection=null;await refresh();toast('Collection and its records deleted')}
+function renderCollectionList(){
+ const host=$('collections');host.innerHTML='';
+ const shown=collections.map((c,index)=>{const collectionItems=items.filter(x=>x.collectionId===c.id);const visitedCount=collectionItems.filter(x=>x.visited).length;const total=collectionItems.length;return {c,index,visitedCount,total,pct:total?visitedCount/total:0}});
+ shown.sort((a,b)=>a.c.name.localeCompare(b.c.name));
+ shown.forEach(entry=>{const c=entry.c;let b=document.createElement('button');b.className='collection-choice'+(c.id===selectedCollection?' active':'');const visitedCount=entry.visitedCount;const pct=Math.round(entry.pct*100);let main=document.createElement('span');main.className='collection-choice-main';let n=document.createElement('span');n.className='collection-choice-name';n.textContent=c.name;let track=document.createElement('span');track.className='collection-mini-track';track.setAttribute('aria-hidden','true');let fill=document.createElement('span');fill.style.width=pct+'%';track.append(fill);main.append(n,track);let count=document.createElement('span');count.className='pill';count.textContent=`${visitedCount}/${entry.total}`;count.title=`${visitedCount} of ${entry.total} items marked visited`;b.setAttribute('aria-label',`${c.name}: ${visitedCount} of ${entry.total} visited, ${pct}% complete`);b.append(main,count);b.onclick=()=>{selectedCollection=c.id;collectionView='all';collectionSearch='';render()};host.append(b)});
+ if(!shown.length){const empty=document.createElement('div');empty.className='note';empty.textContent=q?'No collections match your search.':'No collections yet.';host.append(empty)}
+}
+function render(){
+renderGlobalSearch();
+renderCatalogStamp();
+renderDashboard();renderCollectionList();
+let c=collections.find(x=>x.id===selectedCollection);$('currentTitle').textContent=c?c.name:'Choose a collection';$('currentMeta').textContent=c?`${items.filter(x=>x.collectionId===c.id).length} items · ${visits.filter(v=>items.some(i=>i.id===v.itemId&&i.collectionId===c.id)).length} visit records`:'';renderCollectionActions(c);$('addItem').disabled=!c;$('items').innerHTML='';$('collectionOverview').innerHTML='';
+if(!c){$('items').innerHTML='<div class="empty">Choose a collection to see its items.</div>';return}
+const allItems=items.filter(i=>i.collectionId===c.id).sort((a,b)=>a.name.localeCompare(b.name));
+const visitedItems=allItems.filter(i=>i.visited),remainingItems=allItems.filter(i=>!i.visited),pct=allItems.length?Math.round(visitedItems.length/allItems.length*100):0;
+const overview=document.createElement('div');overview.className='collection-overview';
+const top=document.createElement('div');top.className='overview-top';const summary=document.createElement('div');const number=document.createElement('div');number.className='overview-count';number.textContent=`${visitedItems.length}/${allItems.length}`;const label=document.createElement('div');label.className='overview-label';label.textContent='items visited';summary.append(number,label);const percent=document.createElement('div');percent.className='overview-label';percent.textContent=`${pct}% complete`;top.append(summary,percent);overview.append(top);
+const track=document.createElement('div');track.className='progress-track';const fill=document.createElement('span');fill.style.width=pct+'%';track.append(fill);overview.append(track);
+const controls=document.createElement('div');controls.className='collection-controls';const tabs=document.createElement('div');tabs.className='view-tabs';
+[['all',`All ${allItems.length}`],['visited',`Visited ${visitedItems.length}`],['remaining',`Remaining ${remainingItems.length}`]].forEach(([key,text])=>{let b=document.createElement('button');b.type='button';b.className='view-tab'+(collectionView===key?' active':'');b.textContent=text;b.onclick=()=>{collectionView=key;render()};tabs.append(b)});
+const search=document.createElement('input');search.type='search';search.placeholder='Find an item…';search.value=collectionSearch;search.setAttribute('aria-label','Search collection items');search.oninput=()=>{collectionSearch=search.value;renderItemsOnly(c,allItems)};
+const sort=document.createElement('select');sort.setAttribute('aria-label','Sort items');[['az','A to Z'],['za','Z to A'],['visited-first','Visited first'],['remaining-first','Remaining first'],['rating','Rating (latest)'],['recent-visit','Last visited (newest)'],['old-visit','Last visited (oldest)']].forEach(([v,t])=>{let o=document.createElement('option');o.value=v;o.textContent='Sort: '+t;if(collectionSort===v)o.selected=true;sort.append(o)});sort.onchange=()=>{collectionSort=sort.value;render()};const expandHistory=document.createElement('button');expandHistory.type='button';expandHistory.className='view-tab';expandHistory.textContent='Expand all history';expandHistory.onclick=()=>document.querySelectorAll('#items details.item-history').forEach(d=>d.open=true);const collapseHistory=document.createElement('button');collapseHistory.type='button';collapseHistory.className='view-tab';collapseHistory.textContent='Collapse all history';collapseHistory.onclick=()=>document.querySelectorAll('#items details.item-history').forEach(d=>d.open=false);controls.append(tabs,search,sort,expandHistory,collapseHistory);overview.append(controls);$('collectionOverview').append(overview);
+if(!allItems.length){$('items').innerHTML='<div class="empty">Nothing here yet. Add your first item to get started.</div>';return}
+renderItemsOnly(c,allItems);
+}
+function renderItemsOnly(c,allItems){
+ const host=$('items');host.innerHTML='';let list=allItems.filter(i=>collectionView==='visited'?!!i.visited:collectionView==='remaining'?!i.visited:true);
+ const q=collectionSearch.trim().toLocaleLowerCase();if(q)list=list.filter(i=>(i.name+' '+(i.notes||'')).toLocaleLowerCase().includes(q));
+ if(collectionSort==='za')list.sort((a,b)=>b.name.localeCompare(a.name));else if(collectionSort==='visited-first')list.sort((a,b)=>Number(!!b.visited)-Number(!!a.visited)||a.name.localeCompare(b.name));else if(collectionSort==='remaining-first')list.sort((a,b)=>Number(!!a.visited)-Number(!!b.visited)||a.name.localeCompare(b.name));else if(collectionSort==='rating'){const gradeRank={S:0,A:1,B:2,C:3,D:4};const latestRating=item=>visits.filter(v=>v.itemId===item.id&&gradeRank[v.grade]!==undefined).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]?.grade||null;list.sort((a,b)=>{const ga=latestRating(a),gb=latestRating(b);if(ga===null&&gb!==null)return 1;if(gb===null&&ga!==null)return -1;if(ga===null&&gb===null)return a.name.localeCompare(b.name);return gradeRank[ga]-gradeRank[gb]||a.name.localeCompare(b.name)})}else if(collectionSort==='recent-visit'||collectionSort==='old-visit'){const latestVisit=item=>visits.filter(v=>v.itemId===item.id&&v.date).reduce((latest,v)=>!latest||String(v.date)>latest?String(v.date):latest,'');list.sort((a,b)=>{const da=latestVisit(a),db=latestVisit(b);if(!da&&db)return 1;if(da&&!db)return -1;if(!da&&!db)return a.name.localeCompare(b.name);return (collectionSort==='recent-visit'?-1:1)*(da.localeCompare(db))||a.name.localeCompare(b.name)})}else list.sort((a,b)=>a.name.localeCompare(b.name));
+ if(!list.length){host.innerHTML='<div class="empty">No items match this view.</div>';return}
+ list.forEach(item=>{let row=document.createElement('div');row.className='item';let check=document.createElement('input');check.type='checkbox';check.checked=!!item.visited;check.title='Visited status';check.onchange=async()=>{
+  const nextVisited=check.checked;
+  const itemVisits=visits.filter(v=>v.itemId===item.id);
+  try{
+    if(!nextVisited&&itemVisits.length){
+      const confirmed=await confirmAppAction('Clear visit history?',{title:'Clear visit history?',description:`${item.name} has ${itemVisits.length} recorded ${itemVisits.length===1?'visit':'visits'}. If you continue, all visit dates, ratings, and notes for this item will be permanently deleted. Do you want to clear the visit history and mark this item as not visited?`,okLabel:'Yes, clear visits',cancelLabel:'No, keep visits'});
+      if(!confirmed){check.checked=true;return}
+      const tx=db.transaction(['items','visits'],'readwrite');
+      tx.objectStore('items').put({...item,visited:false});
+      itemVisits.forEach(visit=>tx.objectStore('visits').delete(visit.id));
+      await new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('The update was cancelled.'))});
+      await refresh();
+      toast('Visit history cleared');
+      return;
+    }
+    if(nextVisited&&!item.visited){
+      // A quick checkbox action is a complete, editable visit record dated today.
+      await put('visits',{id:uid(),itemId:item.id,date:localDateString(),grade:'',notes:''});
+    }
+    item.visited=nextVisited;
+    await put('items',item);
+    await refresh();
+  }catch(error){
+    console.error('Could not update visit status:',error);
+    check.checked=!!item.visited;
+    toast('Could not save this visit. Please try again.');
+  }
+};
+ let body=document.createElement('div');body.className='item-main';let name=document.createElement('div');name.className='item-name';name.textContent=item.name;body.append(name);if(item.catalogLocation){const place=document.createElement('div');place.className='meta';place.textContent=item.catalogLocation;body.append(place)}const summaryVisits=visits.filter(v=>v.itemId===item.id).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));const mostRecent=summaryVisits.find(v=>v.date);const latestRated=summaryVisits.find(v=>v.grade);if(mostRecent||item.visited){const visitSummary=document.createElement('div');visitSummary.className='meta';visitSummary.textContent=mostRecent?`Last visited: ${mostRecent.date}${latestRated?' · Latest rating: '+latestRated.grade:''}`:'Marked visited · No visit date recorded';body.append(visitSummary)}if(item.notes){let note=document.createElement('div');note.className='meta';note.textContent=item.notes;body.append(note)}
+ let iv=visits.filter(v=>v.itemId===item.id).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));if(iv.length){let history=document.createElement('details');history.className='item-history';let historyLabel=document.createElement('summary');historyLabel.textContent=`Show visit history (${iv.length})`;history.append(historyLabel);let vl=document.createElement('div');vl.className='visit-list';iv.forEach(v=>{let line=document.createElement('div');line.className='visit';let entry=document.createElement('div');entry.className='visit-entry';let detail=document.createElement('span');detail.className='visit-detail';detail.textContent=`${v.date}${v.grade?' · '+v.grade:''}${v.notes?' · '+v.notes:''}`;let tools=document.createElement('span');tools.className='visit-tools';let editVisitButton=document.createElement('button');editVisitButton.type='button';editVisitButton.className='secondary';editVisitButton.textContent='Edit';editVisitButton.setAttribute('aria-label',`Edit visit on ${v.date}`);editVisitButton.onclick=()=>openEditVisit(item,v);let deleteVisitButton=document.createElement('button');deleteVisitButton.type='button';deleteVisitButton.className='danger';deleteVisitButton.textContent='Delete';deleteVisitButton.setAttribute('aria-label',`Delete visit on ${v.date}`);deleteVisitButton.onclick=async()=>{if(await confirmAppAction(`Delete this visit record for ${item.name}?`)){await del('visits',v.id);await refresh();toast('Visit record deleted')}};tools.append(editVisitButton,deleteVisitButton);entry.append(detail,tools);line.append(entry);vl.append(line)});history.append(vl);body.append(history)}
+ let actions=document.createElement('div');actions.className='item-actions';let vb=document.createElement('button');vb.textContent='+ Record visit';vb.onclick=()=>openVisit(item);let eb=document.createElement('button');eb.className='secondary';eb.textContent='Edit';eb.onclick=()=>openItem(item);let dbtn=document.createElement('button');dbtn.className='danger';dbtn.textContent='Delete';dbtn.onclick=async()=>{if(await confirmAppAction(`Delete ${item.name} and its visit history?`)){for(let v of iv)await del('visits',v.id);await del('items',item.id);await refresh()}};actions.append(vb,eb,dbtn);body.append(actions);row.append(check,body);host.append(row)})
+}
+function renderDashboard(){
+ const host=$('dashboardStats');host.innerHTML='';
+ for(let index=0;index<6;index++){
+  const collectionId=dashboardSlots[index],c=collections.find(x=>x.id===collectionId);
+  const card=document.createElement('div');card.className='stat'+(c?' selected-stat':' add-stat');
+  if(c){const ownItems=items.filter(x=>x.collectionId===c.id);const visited=ownItems.filter(x=>x.visited).length;const count=document.createElement('strong');count.textContent=`${visited}/${ownItems.length}`;const label=document.createElement('span');label.textContent=c.name;card.append(count,label);card.title='Click to change this collection';card.onclick=()=>openDashboardPicker(index)}
+  else{const b=document.createElement('button');b.type='button';b.textContent='+';b.setAttribute('aria-label',`Choose a collection for progress box ${index+1}`);b.onclick=()=>openDashboardPicker(index);card.append(b)}
+  host.append(card);
+ }
+}
+function openDashboardPicker(index){
+ editorMode='dashboard';editingItem=null;
+ const used=dashboardSlots.filter((id,i)=>id&&i!==index);
+ const options=collections.filter(c=>!used.includes(c.id)).map(c=>`<option value="${esc(c.id)}" ${dashboardSlots[index]===c.id?'selected':''}>${esc(c.name)}</option>`).join('');
+ showModal('Choose a collection',`<label>Collection to track</label><select name="dashboardCollection"><option value="">Leave this box empty</option>${options}</select><p class="note">This box will show unique items marked visited out of all items in the collection.</p><input type="hidden" name="dashboardIndex" value="${index}">`);
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showModal(t,h){$('modalTitle').textContent=t;$('fields').innerHTML=h;$('modal').classList.add('open')}
+function hideModal(){$('modal').classList.remove('open')}
+function confirmAppAction(message,options={}){return new Promise(resolve=>{const modal=$('catalogConfirmModal'),title=$('catalogConfirmTitle'),description=$('catalogConfirmMessage'),ok=$('catalogConfirmOk'),cancel=$('catalogConfirmCancel');title.textContent=options.title||message;description.textContent=options.description||'';description.hidden=!options.description;ok.textContent=options.okLabel||'OK';cancel.textContent=options.cancelLabel||'Cancel';const finish=value=>{modal.classList.remove('open');ok.onclick=null;cancel.onclick=null;modal.onclick=null;document.removeEventListener('keydown',onKey);title.textContent='Update catalogs?';description.textContent='';description.hidden=true;ok.textContent='OK';cancel.textContent='Cancel';resolve(value)};const onKey=e=>{if(e.key==='Escape')finish(false)};ok.onclick=()=>finish(true);cancel.onclick=()=>finish(false);modal.onclick=e=>{if(e.target===modal)finish(false)};document.addEventListener('keydown',onKey);modal.classList.add('open');(options.cancelLabel?cancel:ok).focus()})}
+$('closeModal').onclick=$('cancel').onclick=hideModal;
+function itemNameAlreadyExists(name,collectionId,excludeId=null){const key=String(name||'').trim().toLocaleLowerCase();return items.some(i=>i.collectionId===collectionId&&i.id!==excludeId&&String(i.name||'').trim().toLocaleLowerCase()===key)}
+function openItem(item=null){if(!item&&!selectedCollection){toast('Choose a collection before adding an item');return}editorMode='item';editingItem=item;showModal(item?'Edit item':'Add item',`<input type="hidden" name="collectionId" value="${esc(item?.collectionId||selectedCollection||'')}"><label>Item name</label><input name="name" required maxlength="160" autocomplete="off" value="${esc(item?.name||'')}"><label>Notes (optional)</label><textarea name="notes" rows="3" maxlength="1000">${esc(item?.notes||'')}</textarea>`);const nameField=$('fields').querySelector('input[name="name"]');if(nameField)nameField.focus()}
+function localDateString(date=new Date()){const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,'0'),d=String(date.getDate()).padStart(2,'0');return `${y}-${m}-${d}`}
+function visitFormMarkup(item,visit=null){return `<label>Place</label><input value="${esc(item.name)}" disabled><div class="form-grid"><div><label>Visit date</label><input type="date" name="date" required value="${esc(visit?.date||localDateString())}"></div><div><label>Rating (optional)</label><select name="grade"><option value="" ${!visit?.grade?'selected':''}>Not rated</option>${['S','A','B','C','D'].map(g=>`<option ${visit?.grade===g?'selected':''}>${g}</option>`).join('')}</select></div></div><label>Notes (optional)</label><textarea name="notes" rows="3" maxlength="1000">${esc(visit?.notes||'')}</textarea><p class="note">You can record multiple visits to the same place. Rating and notes are optional.</p>`}
+function openVisit(item){editorMode='visit';editingItem=item;editingVisit=null;showModal('Record a visit',visitFormMarkup(item));const dateField=$('fields').querySelector('input[name="date"]');if(dateField)dateField.focus()}
+function openEditVisit(item,visit){editorMode='visit-edit';editingItem=item;editingVisit=visit;showModal('Edit visit record',visitFormMarkup(item,visit))}
+$('editor').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target);try{if(editorMode==='dashboard'){const index=Number(fd.get('dashboardIndex')),value=fd.get('dashboardCollection')||null;if(index>=0&&index<6){dashboardSlots[index]=value;saveDashboardSlots()}hideModal();render();return}if(editorMode==='collection'){const name=String(fd.get('collectionName')||'').trim();if(!name)return;if(collections.some(c=>c.name.trim().toLowerCase()===name.toLowerCase())){toast('A collection with that name already exists');return}const id=uid();await put('collections',{id,name,createdAt:new Date().toISOString()});selectedCollection=id;hideModal();await refresh();toast('Collection created');return}if(editorMode==='collection-rename'){const name=String(fd.get('collectionName')||'').trim(),id=fd.get('collectionId'),target=collections.find(c=>c.id===id);if(!target||!isCustomCollection(target)||!name)return;if(collections.some(c=>c.id!==id&&c.name.trim().toLowerCase()===name.toLowerCase())){toast('A collection with that name already exists');return}target.name=name;await put('collections',target);hideModal();await refresh();toast('Collection renamed');return}if(editorMode==='visit'){if(!editingItem)throw new Error('Choose an item before recording a visit');await put('visits',{id:uid(),itemId:editingItem.id,date:fd.get('date'),grade:fd.get('grade'),notes:String(fd.get('notes')||'').trim()});editingItem.visited=true;await put('items',editingItem)}else if(editorMode==='visit-edit'){if(!editingVisit)throw new Error('The visit record could not be found');await put('visits',{...editingVisit,date:fd.get('date'),grade:fd.get('grade'),notes:String(fd.get('notes')||'').trim()})}else{const name=String(fd.get('name')||'').trim();if(!name){toast('Please enter an item name');return}const targetCollectionId=editingItem?editingItem.collectionId:String(fd.get('collectionId')||selectedCollection||'');if(!targetCollectionId||!collections.some(c=>c.id===targetCollectionId)){toast('Please select a collection before saving');return}if(itemNameAlreadyExists(name,targetCollectionId,editingItem?.id||null)){toast('An item with that name already exists in this collection');return}const notes=String(fd.get('notes')||'').trim();if(editingItem){await put('items',{...editingItem,name,notes})}else{await put('items',{id:uid(),collectionId:targetCollectionId,name,notes,visited:false,createdAt:new Date().toISOString()})}}hideModal();await refresh();toast(editorMode==='item'?'Item saved on this device':'Saved on this device')}catch(error){console.error('Full Bucket save failed:',error);toast('Could not save. Please try again; your existing records are unchanged.')}};
+$('addItem').onclick=()=>openItem();
+$('addCollection').onclick=()=>{editorMode='collection';editingItem=null;showModal('New collection','<label>Collection name</label><input name="collectionName" required maxlength="100">')};
+
+function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('backup').onclick=()=>{let payload={format:'full-bucket-backup',version:1,createdAt:new Date().toISOString(),collections,items,visits};download('full-bucket-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));toast('Full backup downloaded')};
+$('csv').onclick=()=>{let rows=[['Collection','Item','Visited','Visit date','Grade','Visit notes','Item notes']];items.forEach(i=>{let c=collections.find(x=>x.id===i.collectionId),vs=visits.filter(v=>v.itemId===i.id);if(vs.length)vs.forEach(v=>rows.push([c?.name||'',i.name,i.visited?'Yes':'No',v.date,v.grade||'',v.notes||'',i.notes||'']));else rows.push([c?.name||'',i.name,i.visited?'Yes':'No','','','',i.notes||''])});let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('full-bucket-export.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}));toast('CSV exported')};
+$('restore').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+  let file=e.target.files[0];if(!file)return;
+  try{
+    let data=JSON.parse(await file.text());
+    if(data.format!=='full-bucket-backup'||!Array.isArray(data.collections)||!Array.isArray(data.items)||!Array.isArray(data.visits))throw Error('This is not a Full Bucket JSON backup.');
+    if(!confirm('Restore this backup? Existing local records will be replaced.'))return;
+    let tx=db.transaction(['collections','items','visits'],'readwrite');
+    for(let s of ['collections','items','visits'])tx.objectStore(s).clear();
+    data.collections.forEach(x=>tx.objectStore('collections').put(x));
+    data.items.forEach(x=>tx.objectStore('items').put(x));
+    data.visits.forEach(x=>tx.objectStore('visits').put(x));
+    tx.oncomplete=async()=>{selectedCollection=data.collections[0]?.id||null;await refresh();toast('Backup restored')};
+    tx.onerror=()=>alert('Restore failed. Your existing data may not have been changed.');
+  }catch(err){alert(err.message)}
+  finally{e.target.value=''}
+};
+
+// CSV import is a merge: it adds new records and avoids duplicating matching items/visits.
+function parseCSV(text){
+  text=text.replace(/^\uFEFF/,'');
+  let rows=[],row=[],field='',quoted=false;
+  for(let i=0;i<text.length;i++){
+    let ch=text[i],next=text[i+1];
+    if(quoted){
+      if(ch==='"'&&next==='"'){field+='"';i++}
+      else if(ch==='"')quoted=false;
+      else field+=ch;
+    }else if(ch==='"')quoted=true;
+    else if(ch===','){row.push(field);field=''}
+    else if(ch==='\n'){row.push(field);rows.push(row);row=[];field=''}
+    else if(ch==='\r'){/* ignore CR; LF ends the row */}
+    else field+=ch;
+  }
+  if(field.length||row.length){row.push(field);rows.push(row)}
+  return rows.filter(r=>r.some(v=>String(v).trim()!==''));
+}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00'))}
+
+// Central catalog updater. The current online reference source covers both NPS collections.
+// Other online-backed collections can be registered here as their sources are added.
+const NPS_CATALOG_URL='https://raw.githubusercontent.com/kirkwood-justin/park-atlas-data/main/parks.csv';
+const AIRPORT_CATALOG_URL='https://davidmegginson.github.io/ourairports-data/airports.csv';
+function catalogStamp(){try{return localStorage.getItem(CATALOG_UPDATED_KEY)||''}catch{return ''}}
+function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Catalogs last checked: ${new Date(v).toLocaleDateString()} - Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.`:'Catalogs have not been checked yet. Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.'}
+async function mergeDuplicateNationalParkItems(parksCollection){
+  const parkItems=items.filter(i=>i.collectionId===parksCollection.id);
+  const groups=new Map();
+  for(const item of parkItems){
+    const key=normalizeCatalogName(item.name);
+    if(!key)continue;
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(item);
+  }
+  let merged=0;
+  for(const group of groups.values()){
+    if(group.length<2)continue;
+    // Prefer the record with the most visit history, then the one carrying the
+    // reference catalog code. This keeps a stable item ID wherever possible.
+    const ranked=group.map(item=>({item,count:visits.filter(v=>v.itemId===item.id).length}))
+      .sort((a,b)=>b.count-a.count||Number(!!b.item.npsCode)-Number(!!a.item.npsCode));
+    const primary=ranked[0].item;
+    for(const {item:duplicate} of ranked.slice(1)){
+      const duplicateVisits=visits.filter(v=>v.itemId===duplicate.id);
+      for(const visit of duplicateVisits){
+        await put('visits',{...visit,itemId:primary.id});
+        visit.itemId=primary.id;
+      }
+      primary.visited=!!(primary.visited||duplicate.visited||duplicateVisits.length);
+      const noteParts=[primary.notes,duplicate.notes].map(x=>String(x||'').trim()).filter(Boolean);
+      primary.notes=[...new Set(noteParts)].join(' · ');
+      // Prefer the reference catalog spelling if the retained record lacks a code.
+      if(!primary.npsCode&&duplicate.npsCode)primary.name=duplicate.name;
+      for(const field of ['npsCode','npsDesignation','npsStates'])if(!primary[field]&&duplicate[field])primary[field]=duplicate[field];
+      await put('items',primary);
+      await del('items',duplicate.id);
+      items=items.filter(i=>i.id!==duplicate.id);
+      merged++;
+    }
+  }
+  return merged;
+}
+async function updateNpsCatalog(rows){
+  if(rows.length<2)throw new Error('The downloaded catalog did not contain any site records.');
+  const headers=rows.shift().map(x=>x.trim().toLowerCase());
+  const ix={code:headers.indexOf('park_code'),name:headers.indexOf('name'),designation:headers.indexOf('designation'),states:headers.indexOf('states'),status:headers.indexOf('nps_status')};
+  if(Object.values(ix).some(v=>v<0))throw new Error('The catalog format has changed. No records were imported.');
+  const parks=collections.find(c=>c.name.trim().toLowerCase()==='u.s. national parks');
+  const other=collections.find(c=>c.name.trim().toLowerCase()==='other nps sites');
+  if(!parks||!other)throw new Error('The two NPS collections could not be found.');
+  let addedParks=0,addedOther=0,skipped=0,movedToOther=0;
+  // Correct records imported by earlier versions: only the exact designation
+  // 'National Park' belongs in the National Parks collection. Preserve item IDs
+  // and all visit history when moving an item to Other NPS Sites.
+  for(const item of items){
+    const designation=String(item.npsDesignation||'').trim().toLocaleLowerCase();
+    if(item.collectionId===parks.id && item.catalog==='nps-national-park' && designation && designation!=='national park'){
+      await put('items',{...item,collectionId:other.id,catalog:'nps-site'});
+      item.collectionId=other.id;item.catalog='nps-site';
+      movedToOther++;
+    }
+  }
+  // Collapse existing punctuation/diacritic variants (for example Hawai'i vs
+  // Hawaiʻi) before comparing with the online reference catalog.
+  const mergedDuplicates=await mergeDuplicateNationalParkItems(parks);
+  const existingByCollection=new Map();
+  for(const c of [parks,other]){
+    const list=items.filter(i=>i.collectionId===c.id);
+    existingByCollection.set(c.id,{names:new Set(list.map(i=>normalizeCatalogName(i.name))),codes:new Set(list.map(i=>String(i.npsCode||'').toLowerCase()).filter(Boolean))});
+  }
+  for(const r of rows){
+    const code=(r[ix.code]||'').trim(),name=(r[ix.name]||'').trim(),designation=(r[ix.designation]||'').trim(),states=(r[ix.states]||'').split('|').filter(Boolean).join(', '),status=(r[ix.status]||'').trim().toLowerCase();
+    if(!name||!code||!['unit','trail'].includes(status)){skipped++;continue}
+    const isNationalPark=designation.toLocaleLowerCase()==='national park';
+    const target=isNationalPark?parks:other;
+    const seen=existingByCollection.get(target.id);
+    if(seen.codes.has(code.toLowerCase())||seen.names.has(normalizeCatalogName(name))){skipped++;continue}
+    const note=[designation,states].filter(Boolean).join(' · ');
+    const addedItem={id:uid(),collectionId:target.id,name,notes:note,visited:false,createdAt:new Date().toISOString(),catalog:isNationalPark?'nps-national-park':'nps-site',npsCode:code.toLowerCase(),npsDesignation:designation,npsStates:states};
+    await put('items',addedItem);items.push(addedItem);
+    seen.codes.add(code.toLowerCase());seen.names.add(normalizeCatalogName(name));
+    if(isNationalPark)addedParks++;else addedOther++;
+  }
+  return {addedParks,addedOther,skipped,movedToOther,mergedDuplicates};
+}
+async function updateAirportCatalog(rows,countryRows){
+  if(rows.length<2)throw new Error('The airport reference did not contain any records.');
+  const headers=rows.shift().map(x=>x.trim().toLowerCase());
+  const ix={ident:headers.indexOf('ident'),type:headers.indexOf('type'),name:headers.indexOf('name'),country:headers.indexOf('iso_country'),city:headers.indexOf('municipality'),scheduled:headers.indexOf('scheduled_service'),icao:headers.indexOf('icao_code'),iata:headers.indexOf('iata_code')};
+  if(Object.values(ix).some(v=>v<0))throw new Error('The airport reference format has changed. No airports were imported.');
+  const collection=collections.find(c=>c.name.trim().toLowerCase()==='airports');
+  if(!collection)throw new Error('The Airports collection could not be found.');
+  const countryNames=new Map();
+  if(countryRows&&countryRows.length>1){const ch=countryRows.shift().map(x=>x.trim().toLowerCase());const ci=ch.indexOf('code'),ni=ch.indexOf('name');if(ci>=0&&ni>=0)for(const r of countryRows){const code=(r[ci]||'').trim().toUpperCase(),name=(r[ni]||'').trim();if(code&&name)countryNames.set(code,name)}}
+  const existing=items.filter(i=>i.collectionId===collection.id);
+  const idents=new Set(existing.map(i=>String(i.airportIdent||'').toLowerCase()).filter(Boolean));
+  const iatas=new Set(existing.map(i=>String(i.airportIata||'').toUpperCase()).filter(Boolean));
+  const names=new Set(existing.map(i=>normalizeCatalogName(i.name)));
+  let added=0,skipped=0;
+  for(const r of rows){
+    const ident=(r[ix.ident]||'').trim(),type=(r[ix.type]||'').trim().toLowerCase(),name=(r[ix.name]||'').trim();
+    const countryCode=(r[ix.country]||'').trim().toUpperCase(),city=(r[ix.city]||'').trim();
+    const scheduled=(r[ix.scheduled]||'').trim().toLowerCase(),iata=(r[ix.iata]||'').trim().toUpperCase(),icao=(r[ix.icao]||'').trim().toUpperCase();
+    // Keep major/medium airports that have both an IATA code and scheduled service.
+    if(!ident||!name||!['large_airport','medium_airport'].includes(type)||scheduled!=='yes'||!iata){skipped++;continue}
+    const normalized=normalizeCatalogName(name);
+    if(idents.has(ident.toLowerCase())||iatas.has(iata)||names.has(normalized)){skipped++;continue}
+    const country=countryNames.get(countryCode)||countryCode;
+    const note=[city,country,`IATA: ${iata}`,icao?`ICAO: ${icao}`:''].filter(Boolean).join(' · ');
+    const item={id:uid(),collectionId:collection.id,name,notes:note,visited:false,createdAt:new Date().toISOString(),catalog:'global-airport',airportIdent:ident,airportIata:iata,airportIcao:icao,airportCity:city,airportCountry:country,airportType:type};
+    await put('items',item);items.push(item);
+    idents.add(ident.toLowerCase());iatas.add(iata);names.add(normalized);added++;
+  }
+  return {added,skipped};
+}
+async function refreshAppCache(){
+  try{
+    if('caches'in window){
+      const keys=await caches.keys();
+      await Promise.all(keys.filter(key=>key.startsWith('full-bucket-')).map(key=>caches.delete(key)));
+    }
+    if('serviceWorker'in navigator){
+      const registration=await navigator.serviceWorker.getRegistration();
+      if(registration)await registration.unregister();
+    }
+  }catch(error){console.warn('Full Bucket cache refresh could not finish:',error);}
+}
+$('updateCatalogs').onclick=async()=>{
+  closeMoreMenu();
+  if(!(await confirmAppAction('Update catalogs?')))return;
+  const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Updating catalogs…';
+  let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
+  let updateSucceeded=false;
+  try{
+    // Always reconcile the fixed U.S. Bucket List when the user requests a catalog update.
+    await ensureUSBucketListCatalog();
+    await refresh();
+    // These reference lists are bundled locally and can be checked offline.
+    statesAdded=await ensureUSStateCatalog();
+    territoriesAdded=await ensureUSTerritoryCatalog();
+    capitalsAdded=await ensureStateCapitalCollection();
+    canadaAdded=await ensureCanadaRegionCatalog();
+    countriesAdded=await ensureCountryCatalog();
+    monumentsAdded=await ensureGlobalMonumentCatalog();
+    continentsAdded=await ensureContinentCatalog();
+    zoosAdded=await ensureAzaInstitutionCatalog();
+    const stadiumResult=await ensureProStadiumCatalog();stadiumsAdded=stadiumResult.added;stadiumsUpdated=stadiumResult.updated;
+    const response=await fetch(NPS_CATALOG_URL,{cache:'no-store'});
+    if(!response.ok)throw new Error('The NPS catalog download could not be reached.');
+    const rows=parseCSV(await response.text());
+    const result=await updateNpsCatalog(rows);
+    try{
+      const airportResponse=await fetch(AIRPORT_CATALOG_URL,{cache:'no-store'});
+      if(!airportResponse.ok)throw new Error('The airport catalog download could not be reached.');
+      const airportRows=parseCSV(await airportResponse.text());
+      const countryResponse=await fetch('https://davidmegginson.github.io/ourairports-data/countries.csv',{cache:'no-store'});
+      if(!countryResponse.ok)throw new Error('The airport country-name reference could not be reached.');
+      const airportCountryRows=parseCSV(await countryResponse.text());
+      const airportResult=await updateAirportCatalog(airportRows,airportCountryRows);airportAdded=airportResult.added;
+    }catch(airportErr){airportWarning=' Airports could not be refreshed: '+airportErr.message;}
+    const stamp=new Date().toISOString();try{localStorage.setItem(CATALOG_UPDATED_KEY,stamp)}catch{}
+    await refresh();renderCatalogStamp();
+     // Success is indicated by the refreshed catalog timestamp below; avoid a toast immediately before the automatic reload.
+    updateSucceeded=true;
+  }catch(err){
+    await refresh();
+    const detail=[zoosAdded?`${zoosAdded} AZA-accredited zoos and aquariums added locally.`:'',territoriesAdded?`${territoriesAdded} U.S. Territories added locally.`:'',continentsAdded?`${continentsAdded} Continents added locally.`:'',statesAdded?`${statesAdded} missing U.S. States added locally.`:'',canadaAdded?`${canadaAdded} missing Canadian regions added locally.`:'',countriesAdded?`${countriesAdded} missing countries added locally.`:'',monumentsAdded?`${monumentsAdded} Global Monuments added locally.`:''].filter(Boolean).join(' ');
+    const detailText=detail?' '+detail:'';
+    alert('The catalog update could not be completed: '+err.message+detailText+' Your existing personal records were preserved. Try again when online.');
+  }
+  finally{
+    btn.disabled=false;btn.textContent='↻ Update catalogs';
+    if(updateSucceeded){
+      await refreshAppCache();
+      const refreshedUrl=new URL(location.href);
+      refreshedUrl.searchParams.set('refresh',String(Date.now()));
+      location.replace(refreshedUrl.toString());
+    }
+  }
+};
+$('importCSV').onclick=()=>$('csvFile').click();
+$('csvFile').onchange=async e=>{
+  let file=e.target.files[0];if(!file)return;
+  try{
+    let rows=parseCSV(await file.text());
+    if(rows.length<2)throw Error('The CSV file does not contain any data rows.');
+    let headers=rows.shift().map(x=>x.trim().toLowerCase());
+    let col=headers.indexOf('collection'),name=headers.indexOf('item'),visited=headers.indexOf('visited'),
+        date=headers.indexOf('visit date'),grade=headers.indexOf('grade'),visitNotes=headers.indexOf('visit notes'),itemNotes=headers.indexOf('item notes');
+    if(col<0||name<0||visited<0||date<0||grade<0||visitNotes<0||itemNotes<0)throw Error('Please use a Full Bucket CSV export with the standard column headings.');
+    if(!confirm('Import this CSV into your current Full Bucket data? Existing records will be kept; matching items and visits will not be duplicated.'))return;
+    let collectionByName=new Map(collections.map(c=>[c.name.trim().toLowerCase(),c]));
+    let itemByKey=new Map(items.map(i=>[(i.collectionId+'|'+i.name.trim().toLowerCase()),i]));
+    let visitKeys=new Set(visits.map(v=>{let i=items.find(x=>x.id===v.itemId);return i?i.id+'|'+v.date+'|'+(v.grade||'')+'|'+(v.notes||''):''}));
+    let addedItems=0,addedVisits=0;
+    for(let r of rows){
+      let collectionName=(r[col]||'').trim(),itemName=(r[name]||'').trim();
+      if(!collectionName||!itemName)continue;
+      let c=collectionByName.get(collectionName.toLowerCase());
+      if(!c){c={id:uid(),name:collectionName,createdAt:new Date().toISOString()};await put('collections',c);collectionByName.set(collectionName.toLowerCase(),c);collections.push(c)}
+      let key=c.id+'|'+itemName.toLowerCase(),item=itemByKey.get(key);
+      if(!item){
+        item={id:uid(),collectionId:c.id,name:itemName,notes:(r[itemNotes]||'').trim(),visited:(r[visited]||'').trim().toLowerCase()==='yes',createdAt:new Date().toISOString()};
+        await put('items',item);items.push(item);itemByKey.set(key,item);addedItems++;
+      }else{
+        if((r[visited]||'').trim().toLowerCase()==='yes')item.visited=true;
+        if(!item.notes&&r[itemNotes])item.notes=r[itemNotes].trim();
+        await put('items',item);
+      }
+      let visitDate=(r[date]||'').trim();
+      if(validDate(visitDate)){
+        let g=(r[grade]||'').trim().toUpperCase(),n=(r[visitNotes]||'').trim();
+        if(g&&!['S','A','B','C','D'].includes(g))g='';
+        let vk=item.id+'|'+visitDate+'|'+g+'|'+n;
+        if(!visitKeys.has(vk)){let v={id:uid(),itemId:item.id,date:visitDate,grade:g,notes:n};await put('visits',v);visits.push(v);visitKeys.add(vk);addedVisits++}
+        item.visited=true;await put('items',item);
+      }
+    }
+    selectedCollection=collections[0]?.id||null;
+    await refresh();
+    toast(`CSV imported: ${addedItems} new items, ${addedVisits} visits`);
+  }catch(err){alert('CSV import failed: '+err.message)}
+  finally{e.target.value=''}
+};
+(async()=>{try{db=await openDB();await refresh();await seed();await refresh();await migrateAirportCollectionName();await refresh();await ensureNationalParkCatalog();await ensureUSBucketListCatalog();await refresh();selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();/* Service worker registration intentionally omitted on this preview copy. */}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
+
+</script>
+
+</body></html>
