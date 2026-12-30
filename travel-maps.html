@@ -37,11 +37,11 @@ footer{max-width:1120px;margin:auto;padding:0 20px 25px;color:var(--muted);font-
 .fb-menu-link span{width:22px;text-align:center;font-size:17px}
 body.fb-menu-open{overflow:hidden}
 
+.fb-header-actions{display:flex;align-items:center;gap:16px;min-height:22px;margin-top:12px}.fb-header-actions .back,.fb-header-actions .home,.fb-header-actions .fb-menu-launch{display:inline-flex;align-items:center;margin:0;line-height:1.45}.fb-menu-launch{vertical-align:middle}
 </style>
 </head>
 <body>
-<header><div class="head"><div><div class="eyebrow">Full Bucket</div><h1>My Travel Maps</h1><p>Never Empty. Always Exploring.</p><a class="home" href="./?skipSplash=1">⌂ Home</a>
-<button class="fb-menu-launch" id="fbMenuOpen" type="button" aria-haspopup="dialog" aria-controls="fbMenuDrawer" aria-expanded="false">Menu</button></div><img class="logo" src="header-logo.webp" alt="Full Bucket logo"></div></header>
+<header><div class="head"><div><div class="eyebrow">Full Bucket</div><h1>My Travel Maps</h1><p>Never Empty. Always Exploring.</p><div class="fb-header-actions"><a class="home" href="./?skipSplash=1">⌂ Home</a><button class="fb-menu-launch" id="fbMenuOpen" type="button" aria-haspopup="dialog" aria-controls="fbMenuDrawer" aria-expanded="false">Menu</button></div></div><img class="logo" src="header-logo.webp" alt="Full Bucket logo"></div></header>
 <div class="fb-menu-backdrop" id="fbMenuBackdrop" hidden></div>
 <aside class="fb-menu-drawer" id="fbMenuDrawer" role="dialog" aria-modal="true" aria-labelledby="fbMenuTitle" aria-hidden="true">
  <div class="fb-menu-head"><h2 id="fbMenuTitle">Full Bucket</h2><button type="button" class="fb-menu-close" id="fbMenuClose" aria-label="Close menu">✕</button></div>
