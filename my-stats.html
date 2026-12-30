@@ -14,7 +14,7 @@ main{max-width:1050px;margin:0 auto;padding:20px}.sample{display:inline-flex;ali
 .panel{margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 8px;color:var(--green)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}.hint{font-size:12px;color:var(--muted);margin-top:3px}.legend{font-size:11px;color:var(--muted)}
 .filter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filter-actions{display:flex;gap:6px}.filter-actions button{border:0;border-radius:8px;padding:5px 9px;background:#e4ebe5;color:var(--green);font-size:11px;font-weight:650;cursor:pointer}.filter-actions button:hover{background:#dce6dd}.filter-actions .toggle-filters{border:1px solid var(--line);background:var(--paper)}.check-grid[hidden]{display:none}
 .check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.check-option{display:flex;align-items:center;gap:8px;background:#f0f3ef;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;min-width:0}.check-option input{width:17px;height:17px;margin:0;accent-color:var(--green);flex:0 0 auto}.check-option span{overflow-wrap:anywhere}.collection-icon{width:25px;height:25px;flex:0 0 25px;color:var(--green);display:block}.collection-icon svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
-.chart{width:100%;height:auto;display:block}.chart text{font-family:inherit;fill:#68766f;font-size:11px}.chart .gridline{stroke:#dce3dc;stroke-width:1}.chart .bar{fill:#6f9283}.chart .bar{cursor:pointer;transition:opacity .15s,fill .15s}.chart .bar:hover{opacity:.78}.chart .bar.selected{fill:var(--gold);stroke:var(--green);stroke-width:2}.chart .year-bar:focus{outline:none}.chart .year-bar:focus .bar{stroke:var(--green);stroke-width:3}.chart .year-label{font-weight:650;cursor:pointer}.chart .value{fill:#20312c;font-size:11px;font-weight:700}.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9bad9f #edf0eb;padding-bottom:4px}.chart{height:270px;display:block;max-width:none}.chart text{font-family:inherit;fill:#68766f;font-size:11px}.chart .gridline{stroke:#dce3dc;stroke-width:1}.chart .bar{fill:#6f9283}.chart .bar{cursor:pointer;transition:opacity .15s,fill .15s}.chart .bar:hover{opacity:.78}.chart .bar.selected{fill:var(--gold);stroke:var(--green);stroke-width:2}.chart .year-bar:focus{outline:none}.chart .year-bar:focus .bar{stroke:var(--green);stroke-width:3}.chart .year-label{font-weight:650;cursor:pointer}.chart .value{fill:#20312c;font-size:11px;font-weight:700}.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress-row{margin:16px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}.progress-label strong{color:var(--green)}.progress-label span{color:var(--muted);font-size:11px;white-space:nowrap}.track{height:8px;background:#e1e8e1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--green)}.fill.gold{background:var(--gold)}
 .rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{background:#f1f4ef;border-radius:10px;text-align:center;padding:10px 4px}.rating-cell strong{display:block;font-size:21px;color:var(--green)}.rating-cell span{font-size:10px;color:var(--muted)}
 .places{display:grid;gap:8px}.place{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff}.place-name{font-size:13px;font-weight:650;color:var(--ink)}.place-meta{font-size:11px;color:var(--muted);margin-top:2px}.grade{flex:0 0 auto;min-width:34px;text-align:center;border-radius:8px;padding:6px 8px;background:#e4ebe5;color:var(--green);font-weight:800;font-size:13px}.grade.low{background:#f5e9e5;color:var(--red)}
@@ -531,8 +531,7 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
 </section>
 <section class="panel">
 <div class="panel-head"><div><div class="eyebrow">Your adventures over time</div><h2>Visits by Year</h2><div class="hint">Each bar counts visits in the selected buckets, including repeat visits.</div></div><div class="filter-actions"><button type="button" id="allYears" aria-pressed="true">All Years</button><span class="legend" id="yearSelection" style="align-self:center;padding:5px 4px">All Years</span></div></div>
-<svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Sample visits by year chart"></svg>
-<div class="chart-note">Select a year to filter every statistic on this page. Your records stay on this device.</div>
+<div class="chart-scroll" id="chartScroll"><svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Visits by year chart"></svg></div>
 </section>
 <div class="two-col">
 <section class="panel"><div class="eyebrow">Your bucket progress</div><h2>Places Explored</h2><div class="hint">Progress updates as you change your bucket selections.</div><div id="progressList"></div></section>
@@ -637,14 +636,22 @@ function render(){
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function drawChart(counts){
+ const scroll=$('chartScroll'),chart=$('yearChart');
+ const visibleYears=window.matchMedia('(max-width: 720px)').matches?5:10;
+ const availableWidth=Math.max(300,scroll.clientWidth||chart.parentElement.clientWidth||760);
+ const slot=Math.max(54,availableWidth/visibleYears);
+ const width=Math.max(availableWidth,years.length*slot+60);
  const max=Math.max(1,...counts),top=Math.ceil(max/5)*5||5,base=225,height=190;
- let svg='<line class="gridline" x1="48" y1="35" x2="738" y2="35"/>';
- for(let i=1;i<=4;i++){const y=base-(top*i/4)/top*height;svg+='<line class="gridline" x1="48" y1="'+y+'" x2="738" y2="'+y+'"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+Math.round(top*i/4)+'</text>'}
+ chart.setAttribute('viewBox','0 0 '+width+' 270');
+ chart.style.width=width+'px';
+ let svg='<line class="gridline" x1="48" y1="35" x2="'+(width-18)+'" y2="35"/>';
+ for(let i=1;i<=4;i++){const y=base-(top*i/4)/top*height;svg+='<line class="gridline" x1="48" y1="'+y+'" x2="'+(width-18)+'" y2="'+y+'"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+Math.round(top*i/4)+'</text>'}
  svg+='<text x="28" y="229" text-anchor="end">0</text>';
- if(!years.length){svg+='<text x="380" y="135" text-anchor="middle">Your dated visits will appear here.</text>'}
- years.forEach((year,i)=>{const v=counts[i],h=v/top*height,x=77+i* Math.min(82,650/Math.max(1,years.length-1)),y=base-h,active=selectedYear===year;svg+='<g class="year-bar" data-year="'+year+'" role="button" tabindex="0" aria-label="Show '+year+' statistics, '+v+' visits" aria-pressed="'+active+'"><rect class="bar '+(active?'selected':'')+'" x="'+x+'" y="'+y+'" width="'+Math.min(44,600/Math.max(1,years.length))+'" height="'+Math.max(h,2)+'" rx="6"/><text class="value" x="'+(x+22)+'" y="'+(y-8)+'" text-anchor="middle">'+v+'</text><text class="year-label" x="'+(x+22)+'" y="248" text-anchor="middle">'+year+'</text></g>'});
- const chart=$('yearChart');chart.innerHTML=svg;
+ if(!years.length){svg+='<text x="'+(width/2)+'" y="135" text-anchor="middle">Your dated visits will appear here.</text>'}
+ years.forEach((year,i)=>{const v=counts[i],h=v/top*height,x=48+i*slot+slot*.18,y=base-h,barWidth=Math.min(44,slot*.62),active=selectedYear===year;svg+='<g class="year-bar" data-year="'+year+'" role="button" tabindex="0" aria-label="Show '+year+' statistics, '+v+' visits" aria-pressed="'+active+'"><rect class="bar '+(active?'selected':'')+'" x="'+x+'" y="'+y+'" width="'+barWidth+'" height="'+Math.max(h,2)+'" rx="6"/><text class="value" x="'+(x+barWidth/2)+'" y="'+(y-8)+'" text-anchor="middle">'+v+'</text><text class="year-label" x="'+(x+barWidth/2)+'" y="248" text-anchor="middle">'+year+'</text></g>'});
+ chart.innerHTML=svg;
  chart.querySelectorAll('.year-bar').forEach(bar=>{const choose=()=>{selectedYear=Number(bar.dataset.year);render()};bar.addEventListener('click',choose);bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});
+ scroll.scrollLeft=scroll.scrollWidth-scroll.clientWidth;
 }
 function buildCollectionFilters(){
  const grid=$('collectionChecks');grid.innerHTML='';
@@ -655,7 +662,8 @@ toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=wil
 $('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
 $('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
 $('allYears').addEventListener('click',()=>{selectedYear=null;render()});
-(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));years=[...new Set(visits.map(visitYear).filter(Boolean))].sort((a,b)=>a-b);buildCollectionFilters();initSnapshotPDF();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
+window.addEventListener('resize',()=>drawChart(years.map(y=>visits.filter(v=>visitYear(v)===y&&selected().includes(items.find(i=>i.id===v.itemId)?.collectionId)).length)));
+(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));const recordedYears=visits.map(visitYear).filter(y=>Number.isInteger(y)&&y>=1900&&y<=new Date().getFullYear());years=recordedYears.length?Array.from({length:new Date().getFullYear()-Math.min(...recordedYears)+1},(_,i)=>Math.min(...recordedYears)+i):[];buildCollectionFilters();initSnapshotPDF();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
 
 
 function initSnapshotPDF(){
