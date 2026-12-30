@@ -109,6 +109,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);fon
 <button class="back-to-top" id="backToTop" type="button" aria-label="Return to top" title="Return to top" hidden>↑</button>
 <script>
 const DB_NAME='full-bucket-local',DB_VERSION=1;
+let skipNextCatalogConfirm=false;
 
 let db,collections=[],items=[],visits=[],selectedCollection=null,editingItem=null,editingVisit=null,editorMode='item',collectionView='all',collectionSort='az',collectionSearch='',collectionNavCollapsed=false;
 const COLLECTION_NAV_PREF_KEY='full-bucket-collection-nav-collapsed';
@@ -1070,6 +1071,37 @@ function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.p
 const NPS_CATALOG_URL='https://raw.githubusercontent.com/kirkwood-justin/park-atlas-data/main/parks.csv';
 const AIRPORT_CATALOG_URL='https://davidmegginson.github.io/ourairports-data/airports.csv';
 const UNESCO_CATALOG_URL='https://data.unesco.org/api/explore/v2.1/catalog/datasets/whc001/exports/json?lang=en&timezone=UTC';
+function defaultBucketDataLooksIncomplete(){
+  const minimums=[
+    ['U.S. National Parks',60],['Other NPS Sites',200],['U.S. States',51],
+    ['Canadian Provinces & Territories',13],['U.S. State Capitals',50],
+    ['Countries',190],['Global Monuments',100],['Ballparks & Arenas',80],
+    ['Airports',500],['Continents',7],['U.S. Territories',5],
+    ['Zoos and Aquariums',100],['U.S. Bucket List',100],['UNESCO World Heritage Sites',100]
+  ];
+  let incomplete=0;
+  for(const [name,minimum] of minimums){
+    const collection=collections.find(c=>c.name.trim().toLocaleLowerCase()===name.toLocaleLowerCase());
+    if(!collection||items.filter(item=>item.collectionId===collection.id).length<minimum)incomplete++;
+  }
+  return incomplete>=3;
+}
+async function offerDefaultBucketRecovery(){
+  try{
+    if(!defaultBucketDataLooksIncomplete()||sessionStorage.getItem('full-bucket-refresh-prompt-dismissed')==='1')return;
+    const accepted=await confirmAppAction('Refresh Default Buckets?',{
+      title:'Some bucket lists look incomplete',
+      description:'Full Bucket noticed that several of your built-in lists are missing many of their reference items. Would you like to refresh the default buckets now? Your personal buckets, visited checkboxes, visit history, ratings, and notes will be preserved.',
+      okLabel:'Refresh Default Buckets',cancelLabel:'Not Now'
+    });
+    if(accepted){
+      skipNextCatalogConfirm=true;
+      $('updateCatalogs').click();
+    }else{
+      sessionStorage.setItem('full-bucket-refresh-prompt-dismissed','1');
+    }
+  }catch(error){console.warn('Default bucket recovery prompt could not be shown:',error);}
+}
 function catalogStamp(){try{return localStorage.getItem(CATALOG_UPDATED_KEY)||''}catch{return ''}}
 function renderCatalogStamp(){const v=catalogStamp(),el=$('catalogUpdateStatus');el.innerHTML=v?`Default buckets last refreshed: ${new Date(v).toLocaleDateString()} - Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.`:'Default buckets have not been refreshed yet. Your records are saved directly on this device. Back it up regularly by selecting <strong>Download Backup</strong> in the menu, especially before deleting the app, changing phones, or clearing browser data.'}
 async function mergeDuplicateNationalParkItems(parksCollection){
@@ -1207,7 +1239,7 @@ async function refreshAppCache(){
 }
 $('updateCatalogs').onclick=async()=>{
   closeMoreMenu();
-  if(!(await confirmAppAction('Refresh Default Buckets?',{description:'This refreshes the built-in reference lists and adds available new places. Your personal buckets, visited checkboxes, visit history, ratings, and notes are not erased or changed.'})))return;
+  if(skipNextCatalogConfirm){skipNextCatalogConfirm=false;}else if(!(await confirmAppAction('Refresh Default Buckets?',{description:'This refreshes the built-in reference lists and adds available new places. Your personal buckets, visited checkboxes, visit history, ratings, and notes are not erased or changed.'})))return;
   const btn=$('updateCatalogs');btn.disabled=true;btn.textContent='Refreshing default buckets…';
   let statesAdded=0,territoriesAdded=0,capitalsAdded=0,canadaAdded=0,countriesAdded=0,monumentsAdded=0,continentsAdded=0,stadiumsAdded=0,stadiumsUpdated=0,airportAdded=0,zoosAdded=0,airportWarning='';
   let updateSucceeded=false,unescoWarning='';
@@ -1309,7 +1341,7 @@ $('csvFile').onchange=async e=>{
   }catch(err){alert('CSV import failed: '+err.message)}
   finally{e.target.value=''}
 };
-(async()=>{try{db=await openDB();await refresh();await seed();await refresh();await migrateAirportCollectionName();await refresh();await ensureNationalParkCatalog();await ensureUSBucketListCatalog();await refresh();selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
+(async()=>{try{db=await openDB();await refresh();await seed();await refresh();await migrateAirportCollectionName();await refresh();await ensureNationalParkCatalog();await ensureUSBucketListCatalog();await refresh();setTimeout(offerDefaultBucketRecovery,500);selectedCollection=collections.find(c=>c.name==='U.S. National Parks')?.id||collections[0]?.id||null;render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}catch(e){alert('Full Bucket could not open local storage in this browser. '+e.message)}})();
 
 </script>
 
