@@ -579,7 +579,10 @@ function render(){
  $('totalLabel').textContent=selectedYear===null?'Total recorded visits':'Visits in '+selectedYear;
  $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
  $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Buckets explored';
- $('yearSelection').textContent=(selectedYear===null?'All Years':String(selectedYear))+' · '+(visitMode==='total'?'Total visits':'Unique visits');
+ const selectionLabel=(selectedYear===null?'All Years':String(selectedYear))+' · '+(visitMode==='total'?'Total visits':'Unique visits');
+ $('yearSelection').textContent=selectionLabel;
+ $('milestonesSelection').textContent=selectionLabel;
+ $('ratingsSelection').textContent=selectionLabel;
  $('snapshotPeriod').value=selectedYear===null?'lifetime':String(selectedYear);
  drawChart(counts);
  const progress=chosen.length?chosen.map(id=>{
@@ -609,9 +612,12 @@ function render(){
  ];
  const milestones=permanentCollections.map(([name,symbol])=>{
   const collection=collections.find(c=>c.name===name);
-  const count=collection&&chosenSet.has(collection.id)
-   ?new Set(currentVisits.filter(v=>v.item.collectionId===collection.id).map(v=>v.itemId)).size
-   :0;
+  const collectionVisits=collection&&chosenSet.has(collection.id)
+   ?currentVisits.filter(v=>v.item.collectionId===collection.id)
+   :[];
+  const count=visitMode==='total'
+   ?collectionVisits.length
+   :new Set(collectionVisits.map(v=>v.itemId)).size;
   return [symbol,count,name];
  });
  $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+x[0]+'</div><strong>'+x[1]+'</strong><span>'+escapeHTML(x[2])+'</span></div>').join('');
