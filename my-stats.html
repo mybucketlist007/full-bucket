@@ -660,7 +660,10 @@ $('allYears').addEventListener('click',()=>{selectedYear=null;render()});
 
 function initSnapshotPDF(){
  const p=$("snapshotPeriod"),b=$("snapshotBucket");
- [...years].reverse().forEach(y=>{const o=document.createElement("option");o.value=y;o.textContent=y;p.append(o)});
+ p.querySelectorAll("option:not([value='lifetime'])").forEach(o=>o.remove());
+ b.querySelectorAll("option:not([value='all'])").forEach(o=>o.remove());
+ const availableYears=[...new Set(visits.map(v=>{const y=Number(String(v.date||"").slice(0,4));return Number.isInteger(y)&&y>=1900&&y<=2200?y:null}).filter(Boolean))].sort((a,z)=>z-a);
+ availableYears.forEach(y=>{const o=document.createElement("option");o.value=String(y);o.textContent=String(y);p.append(o)});
  collections.forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;b.append(o)});
  $("createSnapshot").addEventListener("click",async()=>{
   buildJourneySnapshot(p.value,b.value);
