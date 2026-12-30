@@ -423,6 +423,89 @@ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1
  .art-milestones>div{font:7.5px Arial,sans-serif!important;padding:5px 0!important;line-height:1.15!important}
 }
 
+
+/* Full Bucket approved journey snapshot — real HTML/SVG layout */
+@media print{
+ @page{size:letter portrait;margin:.14in}
+ html,body{margin:0!important;padding:0!important;background:#fff!important}
+ body>header,body>footer,body>script,body>main>:not(#pdfSnapshot){display:none!important}
+ body>main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #pdfSnapshot{display:block!important;width:100%!important;height:10.72in!important;min-height:10.72in!important;max-height:10.72in!important;overflow:hidden!important;margin:0!important;padding:0!important;background:#f6edda!important;color:#183c2e!important;font-family:Georgia,serif!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ .fb-sheet{height:100%!important;width:100%!important;display:flex!important;flex-direction:column!important;gap:.07in!important;padding:0!important;overflow:hidden!important;background:linear-gradient(180deg,#f8f0df,#efe2c4)!important}
+ .fb-hero{height:1.58in!important;flex:0 0 1.58in!important;position:relative!important;overflow:hidden!important;text-align:center!important;border-bottom:4px solid #c59a42!important;background:#5e8c99!important}
+ .fb-landscape{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+ .fb-brand{position:absolute!important;top:17%!important;left:0!important;width:100%!important;color:#fff5d7!important;font:italic bold 43pt "Brush Script MT","Segoe Script","URW Chancery L",cursive!important;letter-spacing:-1.5px!important;text-shadow:0 3px 0 #153e2f,0 5px 7px #071d16!important}
+ .fb-tagline{position:absolute!important;top:69%!important;left:0!important;width:100%!important;color:#fff6dc!important;font:bold italic 9pt Georgia!important;text-shadow:0 2px 3px #102c20!important;letter-spacing:.8px!important}
+ .fb-ribbon{position:relative!important;z-index:2!important;align-self:center!important;width:76%!important;min-height:.54in!important;flex:0 0 .54in!important;margin-top:-.16in!important;padding:5px 20px 4px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;color:#173b2d!important;background:linear-gradient(180deg,#fff0ad 0%,#e6bd5b 23%,#c58e2d 52%,#f0d17d 76%,#b57b25 100%)!important;border:2px solid #f8e6a6!important;box-shadow:0 4px 0 #80551c,0 6px 9px #2a291b55,inset 0 2px 3px #fff8d5!important}
+ .fb-ribbon:before,.fb-ribbon:after{content:""!important;position:absolute!important;top:8px!important;width:0!important;height:0!important;border-top:18px solid #9c6c25!important;border-bottom:18px solid #9c6c25!important}
+ .fb-ribbon:before{left:-19px!important;border-left:20px solid transparent!important}
+ .fb-ribbon:after{right:-19px!important;border-right:20px solid transparent!important}
+ .fb-ribbon b{font:bold italic 15pt Georgia!important;line-height:1.05!important;text-shadow:0 1px #fff3c4!important}
+ .fb-ribbon small{font:italic 7pt Georgia!important;margin-top:2px!important}
+ .fb-metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:0 7px!important;flex:0 0 1.00in!important}
+ .fb-metric{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;overflow:hidden!important;border:1.5px solid #c8a75b!important;border-radius:12px!important;background:linear-gradient(145deg,#fff9e8,#f0dfb7)!important;box-shadow:0 2px 4px #71532128,inset 0 1px #fff!important;text-align:center!important;padding:4px 3px!important}
+ .fb-metric-icon{font:22pt Arial!important;color:#1d5239!important;line-height:1!important}
+ .fb-metric b{font:bold 24pt Georgia!important;line-height:1.02!important;color:#17432f!important;margin:2px 0!important}
+ .fb-metric span{font:bold 8.5pt Georgia!important;color:#28291f!important}
+ .fb-metric small{font:italic 6.5pt Georgia!important;color:#6b644e!important;margin-top:1px!important}
+ .fb-main-grid{display:grid!important;grid-template-columns:1.05fr 1.05fr .9fr!important;gap:7px!important;margin:0 7px!important;flex:0 0 2.52in!important;min-height:2.52in!important}
+ .fb-panel{min-width:0!important;overflow:hidden!important;border:1.5px solid #c3a45f!important;border-radius:11px!important;background:linear-gradient(145deg,#fff9e9,#f2e5c8)!important;box-shadow:0 2px 4px #604a231c!important}
+ .fb-panel h3,.fb-years-panel h3,.fb-milestones-panel h3{height:.36in!important;display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;padding:5px 9px!important;background:linear-gradient(90deg,#103b2d,#286246)!important;color:#fff4d9!important;font:bold italic 13pt Georgia!important}
+ .fb-panel h3 i{font-style:normal!important;color:#f0c65f!important;font-size:15pt!important}
+ .fb-panel-body{height:calc(100% - .36in)!important;padding:7px 9px!important;overflow:hidden!important;color:#24271e!important}
+ .fb-highlight{display:flex!important;align-items:center!important;gap:6px!important;padding:6px 0!important;border-bottom:1px solid #e4d6b8!important}
+ .fb-star{font-size:16pt!important;color:#c49332!important}
+ .fb-highlight div{flex:1!important;min-width:0!important}
+ .fb-highlight b{display:block!important;font:bold 8.5pt Georgia!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+ .fb-highlight small{display:block!important;font:italic 6.5pt Georgia!important;color:#786e56!important;margin-top:2px!important}
+ .fb-highlight>strong{display:grid!important;place-items:center!important;flex:0 0 23px!important;width:23px!important;height:23px!important;border-radius:50%!important;border:1px solid #c4a057!important;background:#ead7a1!important;color:#173f30!important;font:bold 11pt Georgia!important}
+ .fb-empty{font:italic 8pt Georgia!important;color:#766d57!important;text-align:center!important;padding:18px 5px!important}
+ .fb-rating-body{display:flex!important;align-items:center!important;justify-content:center!important}
+ .fb-rating-chart{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important}
+ .fb-donut{width:1.35in!important;height:1.35in!important;flex:0 0 1.35in!important;overflow:visible!important}
+ .fb-donut-grade{font:bold 19pt Georgia!important;fill:#173f30!important}
+ .fb-donut-caption{font:bold 5.5pt Arial!important;letter-spacing:.5px!important;fill:#5b685b!important}
+ .fb-legend{flex:1!important;min-width:0!important}
+ .fb-legend-row{display:grid!important;grid-template-columns:9px 1fr auto!important;align-items:center!important;gap:4px!important;margin:8px 0!important;font:7pt Arial!important;white-space:nowrap!important}
+ .fb-legend-row i{width:9px!important;height:9px!important;border-radius:50%!important}
+ .fb-legend-row b{color:#173f30!important}
+ .fb-legend-row strong{font:bold 7pt Arial!important;color:#173f30!important}
+ .fb-numbers{display:flex!important;flex-direction:column!important;justify-content:center!important}
+ .fb-number{display:flex!important;align-items:baseline!important;gap:7px!important;padding:8px 0!important;border-bottom:1px solid #e4d6b8!important}
+ .fb-number b{font:bold 19pt Georgia!important;color:#17432f!important;min-width:28px!important}
+ .fb-number span{font:bold 8pt Georgia!important;color:#31372b!important}
+ .fb-repeat,.fb-busiest{display:flex!important;justify-content:space-between!important;gap:5px!important;padding:7px 0 2px!important;font:7pt Arial!important;color:#665e49!important}
+ .fb-repeat b,.fb-busiest b{color:#17432f!important}
+ .fb-years-panel{margin:0 7px!important;flex:0 0 1.72in!important;min-height:1.72in!important;overflow:hidden!important;border:1.5px solid #c5a25a!important;border-radius:11px!important;background:linear-gradient(135deg,#fdf4df,#f2e2bd)!important;box-shadow:0 2px 4px #604a231c!important}
+ .fb-years-panel h3{height:.38in!important;font-size:14pt!important}
+ .fb-timeline{height:calc(100% - .38in)!important;display:flex!important;align-items:stretch!important;justify-content:space-around!important;padding:9px 10px 6px!important;position:relative!important}
+ .fb-timeline:before{content:""!important;position:absolute!important;top:19px!important;left:9%!important;right:9%!important;height:4px!important;background:linear-gradient(90deg,#e9c45d,#b47e26)!important;box-shadow:0 1px 2px #77551e!important}
+ .fb-year{position:relative!important;z-index:1!important;display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;color:#173f30!important;border-right:1px solid #d9c69b!important;padding:0 3px!important}
+ .fb-year:last-child{border:0!important}
+ .fb-year-dot{width:13px!important;height:13px!important;border-radius:50%!important;background:linear-gradient(145deg,#ffeb9d,#bd8427)!important;border:2px solid #9e7027!important;box-shadow:0 1px 3px #513a1b!important;margin-bottom:5px!important}
+ .fb-year>b{font:bold 13pt Georgia!important;margin-top:1px!important}
+ .fb-year>strong{font:bold 16pt Georgia!important;color:#1d5438!important;margin-top:3px!important}
+ .fb-year>span{font:7pt Georgia!important;color:#5f644f!important}
+ .fb-year>em{font:bold italic 9pt Georgia!important;color:#b17d27!important;margin-top:3px!important}
+ .fb-year>i{display:block!important;width:62%!important;min-height:4px!important;max-height:48px!important;margin-top:auto!important;border-radius:4px 4px 0 0!important;background:linear-gradient(180deg,#edce76,#bb872d)!important;box-shadow:0 1px 3px #73552244!important}
+ .fb-milestones-panel{margin:0 7px!important;flex:1 1 auto!important;min-height:1.48in!important;overflow:hidden!important;border:1.5px solid #b5c28f!important;border-radius:11px!important;background:linear-gradient(135deg,#eff0d8,#dce6c7)!important;box-shadow:0 2px 4px #604a231c!important}
+ .fb-milestones-panel h3{height:.38in!important;background:linear-gradient(90deg,#183f30,#426b43)!important;font-size:13pt!important}
+ .fb-milestones{height:calc(100% - .38in)!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;align-items:center!important;gap:8px!important;padding:8px 10px!important}
+ .fb-milestone{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;border-right:1px solid #b8c59d!important;padding:0 5px!important;color:#213b2b!important}
+ .fb-milestone:last-child{border:0!important}
+ .fb-milestone-icon{font:22pt Georgia!important;color:#b8862d!important;line-height:1!important}
+ .fb-milestone>b{font:bold 19pt Georgia!important;color:#17432f!important;line-height:1.1!important;margin-top:2px!important}
+ .fb-milestone>span{font:bold 8pt Georgia!important;color:#314a33!important}
+ .fb-progress{width:90%!important;height:5px!important;border-radius:5px!important;background:#c5d0ae!important;margin-top:7px!important;overflow:hidden!important}
+ .fb-progress i{display:block!important;height:100%!important;background:linear-gradient(90deg,#d8b34f,#a77926)!important;border-radius:5px!important}
+ .fb-milestone small{font:italic 6.5pt Georgia!important;color:#687457!important;margin-top:3px!important}
+ .fb-footer{position:relative!important;flex:0 0 .53in!important;height:.53in!important;overflow:hidden!important;margin:0!important;border-top:3px solid #c59a42!important;background:#173f35!important;color:#fff1d1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+ .fb-footer svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:.95!important}
+ .fb-footer span,.fb-footer b{position:relative!important;z-index:1!important;text-shadow:0 2px 3px #0a2119!important}
+ .fb-footer span{font:bold italic 11pt Georgia!important}
+ .fb-footer b{font:italic 9pt Georgia!important}
+}
+
 </style>
 </head>
 <body>
@@ -569,62 +652,54 @@ function buildJourneySnapshot(period,bucketId){
  const itemMap=new Map(selectedItems.map(i=>[i.id,i]));
  const scoped=visits.filter(v=>itemMap.has(v.itemId)&&visitYear(v)!==null&&(period==="lifetime"||visitYear(v)===Number(period))).map(v=>({...v,item:itemMap.get(v.itemId)}));
  const uniqueIds=new Set(scoped.map(v=>v.itemId));
- const yearCounts=new Map();scoped.forEach(v=>yearCounts.set(visitYear(v),(yearCounts.get(visitYear(v))||0)+1));
- const yearRows=[...yearCounts.entries()].sort((a,b)=>a[0]-b[0]);
- const peak=yearRows.reduce((a,x)=>x[1]>a[1]?x:a,[null,0]);
- const latestByItem=new Map();
- [...scoped].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{if(!latestByItem.has(v.itemId))latestByItem.set(v.itemId,v)});
+ const yearsMap=new Map();scoped.forEach(v=>yearsMap.set(visitYear(v),(yearsMap.get(visitYear(v))||0)+1));
+ const yearRows=[...yearsMap.entries()].sort((a,b)=>a[0]-b[0]);
+ const latestByItem=new Map();[...scoped].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{if(!latestByItem.has(v.itemId))latestByItem.set(v.itemId,v)});
  const latest=[...latestByItem.values()];
- const gradeNames={S:"Excellent",A:"Great",B:"Good",C:"Average",D:"Below Average"};
- const gradeColors={S:"#245b3d",A:"#91ad36",B:"#2796bd",C:"#e5ae20",D:"#c95737"};
- const ratingCounts=["S","A","B","C","D"].map(g=>[g,latest.filter(v=>v.grade===g).length]);
- const ratedTotal=ratingCounts.reduce((n,x)=>n+x[1],0);
- let sweep=0;const stops=ratingCounts.map(([g,n])=>{const a=sweep;sweep+=ratedTotal?n/ratedTotal*100:0;return gradeColors[g]+" "+a.toFixed(1)+"% "+sweep.toFixed(1)+"%"}).join(",");
- const ratingsHtml=ratedTotal?'<div class="art-donut" style="background:conic-gradient('+stops+')"><span>'+ratedTotal+'<small>Latest Ratings</small></span></div><div class="art-legend">'+ratingCounts.map(([g,n])=>'<div><i style="background:'+gradeColors[g]+'"></i><span><b>'+g+'</b> — '+gradeNames[g]+'</span><strong>'+Math.round(n/ratedTotal*100)+'%</strong></div>').join("")+'</div>':'<p class="art-empty">Your destination ratings will appear here.</p>';
- const bucketRows=collections.map(c=>[c.name,new Set(scoped.filter(v=>v.item.collectionId===c.id).map(v=>v.itemId)).size]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
- const bucketHtml=bucketRows.slice(0,7).map(([n,v])=>'<div class="journey-row"><span>'+escapeHTML(n)+'</span><b>'+v+'</b></div>').join("")||'<p class="art-empty">No visits recorded in this period.</p>';
- const ranked=latest.filter(v=>gradeOrder[v.grade]!==undefined).sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date)));
- const highlightRows=(ranked.length?ranked:latest).slice(0,3);
- const highlightsHtml=highlightRows.map(v=>'<div class="journey-highlights"><span class="star">★</span><div><div class="journey-highlight-name">'+escapeHTML(v.item.name)+'</div><div class="journey-highlight-meta">'+escapeHTML(v.item.collectionName||collections.find(c=>c.id===v.item.collectionId)?.name||"")+'</div></div>'+(v.grade?'<strong class="journey-highlight-grade">'+v.grade+'</strong>':'')+'</div>').join("")||'<p class="art-empty">Your highlights will appear as you explore.</p>';
- const bucketName=collections.find(c=>c.id===bucketId)?.name||"All Buckets";
- const closerSource=(bucketId==="all"?latest:latest.filter(v=>v.item.collectionId===bucketId)).sort((a,b)=>(gradeOrder[b.grade]??-1)-(gradeOrder[a.grade]??-1)||String(b.date).localeCompare(String(a.date))).slice(0,5);
- const closerHtml=closerSource.map(v=>'<div class="journey-row"><span>'+escapeHTML(v.item.name)+'</span><b>'+(v.grade||"Visited")+'</b></div>').join("")||'<p class="art-empty">No destinations in this selection.</p>';
- const stateBucket=collections.find(c=>/^(u\.s\. )?states$/i.test(c.name));
- const states=stateBucket?items.filter(i=>i.collectionId===stateBucket.id&&uniqueIds.has(i.id)).map(i=>i.name).sort((a,b)=>a.localeCompare(b)):[];
- const stateHtml=states.length?states.map(n=>'<span class="journey-state">'+escapeHTML(n)+'</span>').join(""):'<span class="art-empty">No U.S. states recorded in this period.</span>';
- const countryBucket=collections.find(c=>/^countries$/i.test(c.name));
- const countries=countryBucket?new Set(scoped.filter(v=>v.item.collectionId===countryBucket.id).map(v=>v.itemId)).size:0;
- const totalDest=uniqueIds.size;
- const peakYear=peak[0]||"—",peakVisits=peak[1]||0;
- const milestones=[];
- if(totalDest>=25)milestones.push("Visited 25+ unique destinations"+(period==="lifetime"?"":" in "+period));
- if(period==="lifetime"&&scoped.length>=100)milestones.push("Reached 100 total visits");
- if(countries>=10)milestones.push("Explored 10+ countries");
- if(stateBucket&&states.length>=25)milestones.push("Explored 25+ U.S. states");
- if(!milestones.length){milestones.push(totalDest+" unique destinations explored");milestones.push(scoped.length+" recorded visits");}
- const milestoneHtml=milestones.slice(0,4).map(x=>'<div><b>✓</b>'+escapeHTML(x)+'</div>').join("");
- const maxYearVisits=Math.max(1,...yearRows.map(x=>x[1]));
- const yearsHtml=yearRows.slice(-7).map(([y,n])=>'<div class="art-year"><b>'+y+'</b><small>'+n+' '+(n===1?'visit':'visits')+'</small><i style="width:'+Math.max(8,100*n/maxYearVisits)+'%"></i></div>').join("")||'<p class="art-empty">Your yearly visits will appear here.</p>';
- const periodText=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your Journey Snapshot — "+period;
- const periodSmall=period==="lifetime"?"A lifetime of adventures, one bucket at a time!":"Exploring. Discovering. Checking off the bucket list!";
- $("pdfSnapshot").innerHTML =
- '<div class="journey-artwork-sheet">'+
- '<img class="journey-artwork-bg" src="./journey-snapshot-artwork.png" alt="" aria-hidden="true">'+
- '<div class="art-ribbon-label">'+(period==="lifetime"?"Your Lifetime Journey Snapshot":"Your Journey Snapshot — "+escapeHTML(period))+'</div>'+
- '<div class="art-metrics">'+
- '<div class="art-metric"><b>'+scoped.length+'</b><span>Total Visits</span></div>'+
- '<div class="art-metric"><b>'+totalDest+'</b><span>Unique Destinations</span></div>'+
- '<div class="art-metric"><b>'+countries+'</b><span>Countries Visited</span></div>'+
- '<div class="art-metric"><b>'+peakYear+'</b><span>Top Exploring Year · '+peakVisits+' visits</span></div>'+
- '</div>'+
- '<div class="art-buckets">'+(bucketRows.length?bucketRows.slice(0,7).map(([n,v])=>'<div><span>'+escapeHTML(n)+'</span><b>'+v+'</b></div>').join(''):'<p>No visits recorded in this period yet.</p>')+'</div>'+
- '<div class="art-ratings">'+(ratedTotal?'<div class="art-donut" style="background:conic-gradient('+stops+')"><span>'+ratedTotal+'</span></div><div class="art-rating-legend">'+ratingCounts.map(([g,n])=>'<div><i style="background:'+gradeColors[g]+'"></i><span>'+g+' · '+gradeNames[g]+'</span><b>'+n+'</b></div>').join('')+'</div>':'<p>Add ratings to see your breakdown.</p>')+'</div>'+
- '<div class="art-highlights">'+(highlightRows.length?highlightRows.map(v=>'<div><span>★</span><section><b>'+escapeHTML(v.item.name)+'</b><small>'+escapeHTML(v.item.collectionName||collections.find(c=>c.id===v.item.collectionId)?.name||"")+'</small></section><strong>'+(v.grade||"✓")+'</strong></div>').join(''):'<p>Your highlights will appear as you explore.</p>')+'</div>'+
- '<div class="art-year-heading">'+(period==="lifetime"?"Lifetime Highlights":period+" Highlights")+'</div>'+
- '<div class="art-years">'+(yearRows.length?yearRows.slice(-5).map(([y,n])=>'<div><b>'+y+'</b><span>'+n+' '+(n===1?'visit':'visits')+'</span></div>').join(''):'<div><b>—</b><span>No visits yet</span></div>')+'</div>'+
- '<div class="art-states">'+(states.length?states.map(n=>'<span>'+escapeHTML(n)+'</span>').join(''):'<span>No states recorded yet</span>')+'</div>'+
- '<div class="art-milestones">'+milestones.slice(0,4).map(x=>'<div><b>✓</b>'+escapeHTML(x)+'</div>').join('')+'</div>'+
- '</div>';
+ const order={S:5,A:4,B:3,C:2,D:1};
+ const colors={S:"#1d5638",A:"#83a93b",B:"#3195b7",C:"#e4b13e",D:"#cf633f"};
+ const labels={S:"Excellent",A:"Great",B:"Good",C:"Average",D:"Below Average"};
+ const counts=["S","A","B","C","D"].map(g=>[g,latest.filter(v=>v.grade===g).length]);
+ const rated=counts.reduce((n,x)=>n+x[1],0);
+ const avgPoints=latest.filter(v=>order[v.grade]).map(v=>order[v.grade]);
+ const avg=avgPoints.length?avgPoints.reduce((a,b)=>a+b,0)/avgPoints.length:0;
+ const avgGrade=avg?["D","C","B","A","S"][Math.max(0,Math.min(4,Math.round(avg)-1))]:"—";
+ const countryCollection=collections.find(c=>/^countries$/i.test(c.name));
+ const stateCollection=collections.find(c=>/^(u\.s\. )?states$/i.test(c.name));
+ const countries=countryCollection?new Set(scoped.filter(v=>v.item.collectionId===countryCollection.id).map(v=>v.itemId)).size:0;
+ const states=stateCollection?new Set(scoped.filter(v=>v.item.collectionId===stateCollection.id).map(v=>v.itemId)).size:0;
+ const activeBuckets=new Set(scoped.map(v=>v.item.collectionId)).size;
+ const repeatVisits=Math.max(0,scoped.length-uniqueIds.size);
+ const topYear=yearRows.reduce((a,x)=>x[1]>a[1]?x:a,[null,0]);
+ const avgFor=(arr)=>{const a=arr.filter(v=>order[v.grade]).map(v=>order[v.grade]);return a.length?["D","C","B","A","S"][Math.max(0,Math.min(4,Math.round(a.reduce((x,y)=>x+y,0)/a.length)-1))]:"—"};
+ const card=(icon,value,label,sub)=>'<div class="fb-metric"><div class="fb-metric-icon">' + icon + '</div><b>'+value+'</b><span>'+label+'</span><small>'+(sub||"")+'</small></div>';
+ const highlights=[...latest].filter(v=>order[v.grade]).sort((a,b)=>order[b.grade]-order[a.grade]||String(b.date).localeCompare(String(a.date))).slice(0,5);
+ const highlightsHtml=highlights.length?highlights.map(v=>'<div class="fb-highlight"><span class="fb-star">★</span><div><b>'+escapeHTML(v.item.name)+'</b><small>'+escapeHTML(collections.find(c=>c.id===v.item.collectionId)?.name||"")+'</small></div><strong>'+v.grade+'</strong></div>').join(""):'<div class="fb-empty">Your top-rated destinations will appear here as you add visits and ratings.</div>';
+ const circumference=2*Math.PI*43;let offset=0;
+ const donutParts=counts.map(([g,n])=>{const len=rated?circumference*n/rated:0;const p='<circle cx="55" cy="55" r="43" fill="none" stroke="'+colors[g]+'" stroke-width="18" stroke-dasharray="'+len.toFixed(2)+' '+(circumference-len).toFixed(2)+'" stroke-dashoffset="-'+offset.toFixed(2)+'" transform="rotate(-90 55 55)"/>';offset+=len;return p}).join("");
+ const donut='<svg class="fb-donut" viewBox="0 0 110 110" role="img" aria-label="'+rated+' ratings by grade"><circle cx="55" cy="55" r="43" fill="none" stroke="#e9dfc8" stroke-width="18"/>'+donutParts+'<circle cx="55" cy="55" r="31" fill="#fff5df"/><text x="55" y="52" text-anchor="middle" class="fb-donut-grade">'+avgGrade+'</text><text x="55" y="66" text-anchor="middle" class="fb-donut-caption">OVERALL</text></svg>';
+ const legend=counts.map(([g,n])=>'<div class="fb-legend-row"><i style="background:'+colors[g]+'"></i><span><b>'+g+'</b> · '+labels[g]+'</span><strong>'+(rated?Math.round(n/rated*100):0)+'%</strong></div>').join("");
+ const byNumbers=[[yearRows.length,"Years Tracked"],[states,"U.S. States"],[countries,"Countries"],[activeBuckets,"Buckets Explored"]];
+ const numbersHtml=byNumbers.map(x=>'<div class="fb-number"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+ const recentYears=yearRows.slice(-5);const maxYear=Math.max(1,...recentYears.map(x=>x[1]));
+ const yearsHtml=recentYears.length?recentYears.map(([y,n])=>{const yrVisits=scoped.filter(v=>visitYear(v)===y);return '<div class="fb-year"><div class="fb-year-dot"></div><b>'+y+'</b><strong>'+n+'</strong><span>'+(n===1?"visit":"visits")+'</span><em>'+avgFor(yrVisits)+'</em><i style="height:'+Math.max(8,Math.round(n/maxYear*48))+'px"></i></div>'}).join(""):'<div class="fb-empty">Your year-by-year journey will appear here.</div>';
+ const goal=(value,steps)=>{const target=steps.find(x=>x>value)||steps[steps.length-1];return {target:target,pct:Math.min(100,Math.round(value/target*100))}};
+ const milestoneData=[{icon:"✦",value:scoped.length,label:"Total Visits",goal:goal(scoped.length,[25,50,100,250,500,1000])},{icon:"⌖",value:uniqueIds.size,label:"Destinations",goal:goal(uniqueIds.size,[10,25,50,100,250,500])},{icon:"◎",value:countries,label:"Countries",goal:goal(countries,[5,10,25,50,100])},{icon:"⚑",value:states,label:"U.S. States",goal:goal(states,[10,25,40,50])}];
+ const milestoneHtml=milestoneData.map(x=>'<div class="fb-milestone"><div class="fb-milestone-icon">'+x.icon+'</div><b>'+x.value+'</b><span>'+x.label+'</span><div class="fb-progress"><i style="width:'+x.goal.pct+'%"></i></div><small>'+(x.value>=x.goal.target?"Milestone reached":x.goal.target+" next")+'</small></div>').join("");
+ const periodTitle=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your "+escapeHTML(period)+" Journey Snapshot";
+ const topSub=period==="lifetime"?"A lifetime of adventures, one bucket at a time":"A year of exploring, discovering, and checking off the list";
+ const html=[
+ '<div class="fb-sheet">',
+ '<div class="fb-hero"><svg class="fb-landscape" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fbsky" x2="0" y2="1"><stop stop-color="#74b6d6"/><stop offset="1" stop-color="#f8dca2"/></linearGradient><linearGradient id="fblake" x2="0" y2="1"><stop stop-color="#548b91"/><stop offset="1" stop-color="#143e39"/></linearGradient></defs><rect width="1200" height="260" fill="url(#fbsky)"/><circle cx="145" cy="62" r="35" fill="#ffe8a3" opacity=".95"/><path d="M0 190L125 92 208 165 350 35 475 172 610 60 745 177 885 36 1015 158 1120 76 1200 145V260H0Z" fill="#f1f0dc"/><path d="M0 205L125 124 208 183 350 78 475 191 610 103 745 194 885 77 1015 178 1120 116 1200 168V260H0Z" fill="#789a91"/><path d="M0 218L120 163 220 210 360 120 500 216 630 145 760 215 900 120 1040 208 1150 150 1200 186V260H0Z" fill="#244e43"/><path d="M0 222Q260 202 470 225T900 218T1200 220V260H0Z" fill="url(#fblake)"/><path d="M0 238Q260 222 480 240T900 235T1200 237" fill="none" stroke="#b9d6c9" stroke-width="3" opacity=".5"/><g fill="#123a2d"><path d="M35 245l18-52 18 52h-9l15 15H29l15-15zM1060 248l22-68 22 68h-11l17 16h-56l17-16zM1130 247l17-54 17 54h-8l14 14h-46l14-14z"/></g></svg><div class="fb-brand">Full Bucket</div><div class="fb-tagline">Never Empty. Always Exploring.</div></div>',
+ '<div class="fb-ribbon"><span></span><b>'+periodTitle+'</b><span></span><small>'+topSub+'</small></div>',
+ '<div class="fb-metrics">'+card("⌖",scoped.length,"Total Visits",period==="lifetime"?"Lifetime total":"During "+period)+card("▲",uniqueIds.size,"Destinations","Unique places visited")+card("◎",countries,"Countries","Visited")+card("★",avgGrade,"Avg Rating",rated+" rated destinations")+'</div>',
+ '<div class="fb-main-grid"><section class="fb-panel"><h3><i>★</i> Top Highlights</h3><div class="fb-panel-body">'+highlightsHtml+'</div></section><section class="fb-panel"><h3><i>◉</i> Your Ratings</h3><div class="fb-panel-body fb-rating-body">'+(rated?'<div class="fb-rating-chart">'+donut+'<div class="fb-legend">'+legend+'</div></div>':'<div class="fb-empty">Your ratings will appear here after you rate visited destinations.</div>')+'</div></section><section class="fb-panel"><h3><i>✧</i> By the Numbers</h3><div class="fb-panel-body fb-numbers">'+numbersHtml+'<div class="fb-repeat">Repeat visits <b>'+repeatVisits+'</b></div>'+(topYear[0]?'<div class="fb-busiest">Busiest year <b>'+topYear[0]+' · '+topYear[1]+' visits</b></div>':'')+'</div></section></div>',
+ '<section class="fb-years-panel"><h3>✦ Your Journey Through the Years</h3><div class="fb-timeline">'+yearsHtml+'</div></section>',
+ '<section class="fb-milestones-panel"><h3>★ Major Milestones</h3><div class="fb-milestones">'+milestoneHtml+'</div></section>',
+ '<footer class="fb-footer"><svg viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="110" fill="#173f35"/><path d="M0 68L140 20 260 63 390 12 520 67 650 24 790 65 930 16 1060 66 1200 20V110H0Z" fill="#355f49"/><g fill="#0b2e24"><path d="M0 110V55l18-38 18 38v55M48 110V40l20-35 20 35v70M1040 110V43l22-38 22 38v67M1100 110V30l26-44 26 44v80M1160 110V51l18-34 18 34v59"/></g></svg><span>Full Bucket</span><b>Never Empty. Always Exploring.</b></footer>
+ '</div>'
+ ].join("");
+ $("pdfSnapshot").innerHTML=html;
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function drawChart(counts){
