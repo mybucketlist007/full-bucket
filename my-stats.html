@@ -577,9 +577,9 @@ function render(){
  $('totalVisits').textContent=total;
  $('uniquePlaces').textContent=unique;
  $('topYear').textContent=selectedYear===null?peak.year:activeCollections;
- $('totalLabel').textContent=selectedYear===null?'Total recorded visits':'Visits in '+selectedYear;
- $('uniqueLabel').textContent=selectedYear===null?'Unique destinations visited':'Unique destinations that year';
- $('thirdLabel').textContent=selectedYear===null?'Biggest exploring year':'Buckets explored';
+ $('totalLabel').textContent=selectedYear===null?'Total Visits':'Visits in '+selectedYear;
+ $('uniqueLabel').textContent='Unique Destinations';
+ $('thirdLabel').textContent=selectedYear===null?'Top Year':'Buckets Explored';
  const selectionLabel=(selectedYear===null?'All Years':String(selectedYear))+' · '+(visitMode==='total'?'Total visits':'Unique visits');
  $('yearSelection').textContent=selectionLabel;
  $('milestonesSelection').textContent=selectionLabel;
