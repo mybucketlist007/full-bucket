@@ -8,6 +8,7 @@
 <style>
 :root{--green:#173f35;--green2:#245646;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42;--red:#a64c3f}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--green);color:#fff;padding:20px 16px}.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:27px;margin:0;letter-spacing:-.03em}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d6e2dc}main{max-width:980px;margin:auto;padding:18px 14px 40px}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.nav button{flex:1;min-width:100px}.nav button.active{background:var(--green);color:#fff}button{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:white;font:650 14px system-ui;cursor:pointer}button.secondary{background:#e4ebe5;color:var(--green)}button.danger{background:#f6e7e3;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}input,select{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.player-row,.horse-row,.bet-row,.leader-row,.race-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0eb}.player-row:last-child,.horse-row:last-child,.bet-row:last-child,.leader-row:last-child,.race-row:last-child{border-bottom:0}.player-row input{max-width:220px}.small{font-size:12px}.pill{display:inline-block;background:#e8eee9;color:var(--green);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.balance{font-size:20px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.horse-select{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:11px;margin:7px 0;background:#fff}.horse-select input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}.horse-select .wager{width:84px}.bet-remove{padding:5px 8px;font-size:11px;flex-shrink:0}.horse-select:has(input:checked){border-color:#779985;background:#f3f7f2}.empty{padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f1f4ef;border-radius:11px;padding:12px;text-align:center}.stat strong{display:block;font-size:22px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}.section{display:none}.section.active{display:block}.notice{background:#f7f2e5;border:1px solid #eadcb8;border-radius:10px;padding:10px;font-size:12px;margin:10px 0}.win{color:#28714e;font-weight:800}.loss{color:var(--red)}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 24px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(24,42,34,.48);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal-backdrop.show{display:flex}.modal{width:min(100%,390px);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 16px 44px rgba(0,0,0,.2)}.modal h2{margin:0 0 5px;font-size:20px;color:var(--green)}.modal-subtitle{margin:0 0 14px;color:var(--muted);font-size:13px}.payout-line{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.payout-line strong{white-space:nowrap;color:var(--green)}.modal-total{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:12px;border-top:2px solid var(--line);font-weight:700}.modal .actions{justify-content:flex-end}
 @media(max-width:560px){h1{font-size:24px}.grid{grid-template-columns:1fr}.nav button{min-width:calc(50% - 5px)}.panel{padding:13px}.stat-grid{grid-template-columns:repeat(3,1fr)}.horse-select{grid-template-columns:22px 1fr auto}.balance{font-size:18px}}
 </style>
 </head>
@@ -84,6 +85,7 @@
   <p class="muted">Game data is saved in this phone's browser. Download a backup before clearing browser data or changing phones.</p>
  </div>
 </section>
+<div class="modal-backdrop" id="betConfirmation" role="dialog" aria-modal="true" aria-labelledby="betConfirmationTitle"><div class="modal"><h2 id="betConfirmationTitle">Bets placed</h2><p class="modal-subtitle" id="betConfirmationRace"></p><div id="betConfirmationLines"></div><div class="modal-total"><span>Total wager</span><strong id="betConfirmationTotal"></strong></div><div class="actions"><button id="closeBetConfirmation">Done</button></div></div></div>
 <footer>Virtual credits only · Game data stays in this browser on this device</footer>
 </main>
 <script>
@@ -130,6 +132,15 @@ function renderHorses(){
  $('submitBets').disabled=!pid;
  updateWagerTotal();
 }
+function showBetConfirmation(r,selections){
+ const total=selections.reduce((sum,x)=>sum+x.amount,0);
+ $('betConfirmationRace').textContent=r.name;
+ $('betConfirmationLines').innerHTML=selections.map(x=>'<div class="payout-line"><span>#'+esc(x.horse.number)+' '+esc(x.horse.name)+'<br><span class="muted">Bet '+fmt(x.amount)+' credits</span></span><strong>'+fmt(x.amount*(1+x.horse.odds))+' credits payout</strong></div>').join('');
+ $('betConfirmationTotal').textContent=fmt(total)+' credits';
+ $('betConfirmation').classList.add('show');
+}
+$('closeBetConfirmation').onclick=()=> $('betConfirmation').classList.remove('show');
+$('betConfirmation').addEventListener('click',e=>{if(e.target.id==='betConfirmation')$('betConfirmation').classList.remove('show')});
 function updateWagerTotal(){let total=0;document.querySelectorAll('[data-horse-check]:checked').forEach(c=>{total+=Math.max(0,Number(document.querySelector('[data-horse-wager="'+c.dataset.horseCheck+'"]').value)||0)});$('wagerTotal').textContent=fmt(total)+' credits';}
 function renderCurrentBets(){
  const r=race(activeRaceId());if(!r){$('currentBets').innerHTML='<div class="empty">No race selected.</div>';return}
@@ -153,7 +164,7 @@ $('submitBets').onclick=()=>{
  if(total>p.balance){alert('Insufficient credits.');return}
  p.balance-=total;
  selections.forEach(x=>data.bets.push({id:uid(),raceId:r.id,playerId:pid,horseId:x.horse.id,amount:x.amount}));
-  save();alert('Bets saved for '+p.name+'.\\n\\n'+selections.map(x=>'#'+x.horse.number+' '+x.horse.name+' — wager '+fmt(x.amount)+' credits — if winner: '+fmt(x.amount*(1+x.horse.odds))+' credits total payout').join('\\n'));
+  save();showBetConfirmation(r,selections);
 };
 $('addPlayer').onclick=()=>{if(data.players.length>=10){alert('The game supports up to 10 players.');return}const name=$('newPlayerName').value.trim()||'Player '+(data.players.length+1);data.players.push({id:uid(),name,balance:Number(data.settings.startingCredits)||0});$('newPlayerName').value='';save()};
 $('newPlayerName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addPlayer').click()});
