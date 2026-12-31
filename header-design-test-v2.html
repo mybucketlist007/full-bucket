@@ -9,14 +9,14 @@
 .logo{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 6px 12px #0009)}
 .brandname{font:700 clamp(43px,5.1vw,68px)/.95 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:#fff;text-shadow:0 3px 15px #0009}
 .motto{font:italic 700 clamp(17px,2vw,24px)/1.25 Georgia,serif;color:#f2d28c;margin-top:12px;text-shadow:0 2px 9px #000b}
-.navband:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#d9b767;z-index:2}.navband{position:absolute;bottom:0;left:0;right:0;height:59px;background:linear-gradient(100deg,rgba(7,39,27,.98),rgba(19,67,47,.97) 55%,rgba(7,40,28,.99));border-top:0;box-shadow:0 -8px 20px #061b1240;clip-path:none;position:absolute}
+.navband{position:absolute;bottom:0;left:0;right:0;height:59px;background:linear-gradient(100deg,rgba(7,39,27,.98),rgba(19,67,47,.97) 55%,rgba(7,40,28,.99));border-top:2px solid #d9b767;box-shadow:0 -8px 20px #061b1240;clip-path:none}
 .navinner{width:min(1240px,100%);height:100%;margin:auto;padding:0 34px;display:flex;justify-content:flex-start;align-items:center;gap:12px}
-.links{display:flex;align-items:stretch;height:100%;gap:3px}
+.links{display:flex;align-items:stretch;height:100%;gap:3px;flex:0 0 auto}
 .links a{position:relative;display:flex;align-items:center;gap:9px;padding:0 17px;color:#f8f3e8;text-decoration:none;font-size:14px;font-weight:750;white-space:nowrap}
 .links a:hover{background:#ffffff12;color:#f5d58f}.links a.active{color:#f3ce7c;background:#ffffff10}
 .links a.active:after{content:"";position:absolute;bottom:0;left:15px;right:15px;height:4px;background:var(--gold);border-radius:4px 4px 0 0}
 .ico{font-size:20px}
-.menu{display:flex;align-items:center;gap:10px;border:2px solid var(--gold);border-radius:10px;background:#082b20;color:#f8dfaa;padding:10px 15px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px #0003}
+.menu{display:flex;align-items:center;gap:10px;flex:0 0 auto;margin-left:0;border:2px solid var(--gold);border-radius:10px;background:#082b20;color:#f8dfaa;padding:10px 15px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 2px 8px #0003}
 .menu:hover{background:#1e543d}
 .hamb{width:20px;height:15px;display:inline-block;border-top:2px solid;border-bottom:2px solid;position:relative}.hamb:after{content:"";position:absolute;top:5px;left:0;right:0;border-top:2px solid}
 .drop{display:none;position:absolute;z-index:10;right:20px;top:calc(100% - 1px);width:245px;padding:9px;background:#103b2b;border:1px solid var(--gold);border-radius:0 0 12px 12px;box-shadow:0 14px 34px #0005}.drop.open{display:grid}.drop a{color:#fff5df;text-decoration:none;padding:12px;border-radius:7px;font-weight:650}.drop a:hover{background:#ffffff16}
@@ -28,7 +28,7 @@ h1{font:700 36px/1.1 Georgia,serif;color:var(--green);margin:5px 0}.sub{margin:0
 .tile{min-height:108px;padding:17px 18px;border:1px solid #d8c8a6;border-radius:13px;background:linear-gradient(145deg,#fffdf7,#f0e7d5);box-shadow:0 4px 13px #253b2d12}
 .tile b{display:block;font:700 29px Georgia,serif;color:var(--green)}.tile span{font-size:13px;font-weight:600;color:#435448}
 .callout{margin-top:22px;padding:17px 20px;border-left:4px solid var(--gold);border-radius:7px;background:#eee8da;color:#5e695f;font-size:13px}
-@media(max-width:760px){.hero{height:154px;background-position:center 50%}.brand{padding:10px 16px 51px;gap:11px;align-items:center}.logo{width:65px;height:65px}.brandname{font-size:36px}.motto{font-size:13px;margin-top:7px}.navband{height:44px;clip-path:none}.navinner{padding:0 15px;justify-content:flex-start}.links{display:none}.menu{padding:6px 11px;font-size:12px}main{margin:23px auto;padding:0 16px}h1{font-size:29px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:91px;padding:13px}.tile b{font-size:25px}.callout{margin-top:16px}}
+@media(max-width:760px){.hero{height:154px;background-position:center 50%}.brand{padding:10px 16px 51px;gap:11px;align-items:center}.logo{width:65px;height:65px}.brandname{font-size:36px}.motto{font-size:13px;margin-top:7px}.navband{height:44px;clip-path:none}.navinner{padding:0 10px;justify-content:flex-start;gap:2px;overflow-x:auto;scrollbar-width:none}.navinner::-webkit-scrollbar{display:none}.links{display:flex;gap:0}.links a{padding:0 8px;font-size:11px;gap:4px}.ico{font-size:15px}.menu{padding:5px 8px;font-size:11px;gap:6px}main{margin:23px auto;padding:0 16px}h1{font-size:29px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{min-height:91px;padding:13px}.tile b{font-size:25px}.callout{margin-top:16px}}
 @media(min-width:761px) and (max-width:1000px){.logo{width:112px;height:112px}.links a{padding:0 10px;font-size:12px}.navinner{padding:0 17px;gap:5px}}
 </style></head><body>
 <div class="notice">FULL BUCKET · REFINED HEADER PREVIEW · SEPARATE FROM THE LIVE APP</div>
