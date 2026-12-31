@@ -106,64 +106,73 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   const states=topojson.feature(topology,topology.objects.states).features;
   const data={type:'FeatureCollection',features:states};
   mapData=data;
-  mapShell('U.S. State Parks','Select a park marker to see its visit details. Markers use mapped park locations where a name match is available.');
+  mapShell('U.S. State Parks','Each marker represents the general geographic center of its mapped park area. Select a marker to see visit details.');
   const svg=d3.select('#map'),projection=d3.geoAlbersUsa().fitSize([960,600],data),path=d3.geoPath(projection),layer=svg.append('g').attr('class','state-parks-zoom-layer');
   layer.selectAll('path').data(states).join('path').attr('d',path).attr('class','state').attr('aria-hidden','true');
 
-  const cacheKey='full-bucket-state-park-points-v1';
-  let pointData=null;
-  try{
-    const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
-    if(cached&&Array.isArray(cached.features)&&cached.features.length)pointData=cached;
-  }catch(e){}
-  if(!pointData){
-    const pointUrl='https://onemap.cdc.gov/onemapservices/rest/services/EHTN/USParks/FeatureServer/0/query?where=1%3D1&outFields=NAME&returnGeometry=true&outSR=4326&resultRecordCount=2000&f=geojson';
-    pointData=await d3.json(pointUrl);
-    if(!pointData||!Array.isArray(pointData.features))throw new Error('The park location service returned an invalid response.');
-    try{localStorage.setItem(cacheKey,JSON.stringify(pointData));}catch(e){}
+  const stateCodes={
+    'alabama':'AL','alaska':'AK','arizona':'AZ','arkansas':'AR','california':'CA','colorado':'CO','connecticut':'CT','delaware':'DE','florida':'FL','georgia':'GA',
+    'hawaii':'HI','idaho':'ID','illinois':'IL','indiana':'IN','iowa':'IA','kansas':'KS','kentucky':'KY','louisiana':'LA','maine':'ME','maryland':'MD',
+    'massachusetts':'MA','michigan':'MI','minnesota':'MN','mississippi':'MS','missouri':'MO','montana':'MT','nebraska':'NE','nevada':'NV','newhampshire':'NH','newjersey':'NJ',
+    'newmexico':'NM','newyork':'NY','northcarolina':'NC','northdakota':'ND','ohio':'OH','oklahoma':'OK','oregon':'OR','pennsylvania':'PA','rhodeisland':'RI','southcarolina':'SC',
+    'southdakota':'SD','tennessee':'TN','texas':'TX','utah':'UT','vermont':'VT','virginia':'VA','washington':'WA','westvirginia':'WV','wisconsin':'WI','wyoming':'WY'
+  };
+  const stateName=value=>String(value||'').toLowerCase().replace(/[^a-z]/g,'');
+  const normalize=value=>String(value||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+  const coreName=value=>normalize(value).replace(/(statehistoricpark|statepark|stateparks|statehistoricpreserve|statepreserve|staterecreationarea|staterecreation|statebeach|stateforest)$/,'');
+  const cacheKey='full-bucket-state-park-locations-v2';
+  let saved=null;
+  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached))saved=cached;}catch(e){}
+  if(!saved){
+    // One-time public-domain PAD-US 4.1 boundary extract; coordinates are
+    // derived from each real park polygon and cached locally for later visits.
+    const source=await d3.json('https://drawonamap.com/library/us-state-parks.d32350c8b698.geojson');
+    if(!source||!Array.isArray(source.features))throw new Error('The state park boundary dataset could not be read.');
+    saved=[];
+    const byState=new Map();
+    source.features.forEach(feature=>{
+      const p=feature.properties||{},code=String(p.state||'').toUpperCase(),name=String(p.name||'');
+      if(!code||!name||!feature.geometry)return;
+      if(!byState.has(code))byState.set(code,[]);
+      byState.get(code).push(feature);
+    });
+    parkItems.forEach(item=>{
+      const code=stateCodes[stateName(item.catalogLocation)],target=coreName(item.name);
+      if(!code||!target)return;
+      const pool=byState.get(code)||[];
+      let matches=pool.filter(feature=>coreName(feature.properties.name)===target);
+      if(!matches.length&&target.length>=9){
+        matches=pool.filter(feature=>{
+          const candidate=coreName(feature.properties.name);
+          return candidate.length>=9&&(candidate.includes(target)||target.includes(candidate));
+        });
+      }
+      if(!matches.length)return;
+      const center=d3.geoCentroid({type:'FeatureCollection',features:matches});
+      if(center&&Number.isFinite(center[0])&&Number.isFinite(center[1]))saved.push({id:item.id,name:item.name,state:code,coordinates:center});
+    });
+    try{localStorage.setItem(cacheKey,JSON.stringify(saved));}catch(e){}
   }
-
-  const normalizeName=value=>String(value||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
-  const candidates=new Map();
-  (pointData.features||[]).forEach(feature=>{
-    const name=feature.properties&&(feature.properties.NAME||feature.properties.name);
-    if(!name||!feature.geometry||feature.geometry.type!=='Point')return;
-    const key=normalizeName(name);
-    if(!candidates.has(key))candidates.set(key,[]);
-    candidates.get(key).push(feature);
-  });
-  let plotted=0,matched=0,unmatched=0;
-  const stateFeatures=new Map(states.map(feature=>[String(feature.properties&&feature.properties.name||'').toLowerCase(),feature]));
+  const locations=new Map(saved.map(entry=>[entry.id,entry]));
+  let plotted=0,matched=0;
   parkItems.forEach(item=>{
-    const stateName=String(item.catalogLocation||'').trim();
-    const stateFeature=stateFeatures.get(stateName.toLowerCase());
-    const options=candidates.get(normalizeName(item.name))||[];
-    // A name match is not enough: the source includes parks from multiple
-    // jurisdictions. Accept a point only when it also falls inside the
-    // catalog item's stated state. Never substitute a state-centroid marker.
-    const inState=stateFeature?options.filter(candidate=>{
-      const coords=candidate.geometry&&candidate.geometry.coordinates;
-      return Array.isArray(coords)&&coords.length>=2&&d3.geoContains(stateFeature,[Number(coords[0]),Number(coords[1])]);
-    }):[];
-    const feature=inState.length===1?inState[0]:null;
-    let xy=null;
-    if(feature){
-      xy=projection([Number(feature.geometry.coordinates[0]),Number(feature.geometry.coordinates[1])]);
-      if(xy)matched++;
-    }
-    if(!xy){unmatched++;return;}
+    const location=locations.get(item.id);
+    if(!location||!Array.isArray(location.coordinates))return;
+    const xy=projection(location.coordinates);
+    if(!xy)return;
+    matched++;
     const yes=hasVisit(item);if(yes)plotted++;
     const dot=layer.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',yes?7:5)
       .attr('class',yes?'visited':'unvisited').attr('tabindex',0).attr('role','button')
-      .attr('aria-label',item.name+', '+stateName+(yes?', visited':', not visited'));
-    dot.append('title').text(item.name+' · '+stateName+(yes?' · Visited':' · Not yet visited')+(feature?'':' · Approximate state location'));
+      .attr('aria-label',item.name+', '+item.catalogLocation+(yes?', visited':', not visited'));
+    dot.append('title').text(item.name+' · '+item.catalogLocation+(yes?' · Visited':' · Not yet visited')+' · Approximate park-area center');
     dot.on('click',()=>showDetail(item.name,item)).on('keydown',e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();showDetail(item.name,item);}
     });
   });
   const totalVisited=parkItems.filter(hasVisit).length;
   setStats(totalVisited,parkItems.length,'State parks visited');
-  $('sourceNote').textContent=matched+' of '+parkItems.length+' parks have a verified point inside their listed state. '+unmatched+' are omitted until a reliable location is available. Point source: CDC OneMap USParks layer; points are approximate park locations, not boundary outlines.';
+  $('sourceNote').textContent=matched+' of '+parkItems.length+' parks matched to real PAD-US park boundaries; '+(parkItems.length-matched)+' need a location match. Markers use the approximate center of each park area. Source: USGS PAD-US 4.1 public-domain boundary extract.';
   const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));
   svg.call(zoom).on('dblclick.zoom',null);
 }
