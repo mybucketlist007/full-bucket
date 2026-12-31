@@ -145,7 +145,6 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   });
   const totalVisited=parkItems.filter(hasVisit).length;
   setStats(totalVisited,parkItems.length,'State parks visited');
-  $('sourceNote').textContent=matched+' of '+parkItems.length+' parks have bundled approximate locations from mapped PAD-US park areas; '+(parkItems.length-matched)+' need a location match. Source: USGS PAD-US 4.1 public-domain boundaries.';
   const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));
   svg.call(zoom).on('dblclick.zoom',null);
 }
