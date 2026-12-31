@@ -1087,13 +1087,15 @@ $('addCollectionInBuckets').onclick=()=>{editorMode='collection';editingItem=nul
 function download(name,blob){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const MY_PLANS_STORAGE_KEY='full-bucket-my-plans-preview-v1';
 const FLIGHT_LOG_STORAGE_KEY='full-bucket-flight-log-v1';
+const DRIVE_LOG_STORAGE_KEY='full-bucket-drive-log-v1';
 $('backup').onclick=()=>{
   try{
     const myPlans=JSON.parse(localStorage.getItem(MY_PLANS_STORAGE_KEY)||'[]');
     const flightLog=JSON.parse(localStorage.getItem(FLIGHT_LOG_STORAGE_KEY)||'[]');
+    const driveLog=JSON.parse(localStorage.getItem(DRIVE_LOG_STORAGE_KEY)||'[]');
     const dashboardSlots=JSON.parse(localStorage.getItem(DASHBOARD_KEY)||'[]');
-    if(!Array.isArray(myPlans)||!Array.isArray(flightLog)||!Array.isArray(dashboardSlots))throw new Error('One or more saved sections could not be read safely.');
-    const payload={format:'full-bucket-backup',version:2,createdAt:new Date().toISOString(),collections,items,visits,myPlans,flightLog,dashboardSlots};
+    if(!Array.isArray(myPlans)||!Array.isArray(flightLog)||!Array.isArray(driveLog)||!Array.isArray(dashboardSlots))throw new Error('One or more saved sections could not be read safely.');
+    const payload={format:'full-bucket-backup',version:3,createdAt:new Date().toISOString(),collections,items,visits,myPlans,flightLog,driveLog,dashboardSlots};
     download('full-bucket-backup-'+new Date().toISOString().slice(0,10)+'.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
     toast('Complete backup downloaded');
   }catch(error){console.error('Full Bucket backup failed:',error);alert('The backup could not be completed. Your existing records have not been changed. '+error.message)}
@@ -1107,13 +1109,14 @@ $('restoreFile').onchange=async e=>{
     if(data.format!=='full-bucket-backup'||!Array.isArray(data.collections)||!Array.isArray(data.items)||!Array.isArray(data.visits))throw Error('This is not a Full Bucket JSON backup.');
     if(data.myPlans!==undefined&&!Array.isArray(data.myPlans))throw Error('The My Plans section of this backup is not valid.');
     if(data.flightLog!==undefined&&!Array.isArray(data.flightLog))throw Error('The flight log section of this backup is not valid.');
+    if(data.driveLog!==undefined&&!Array.isArray(data.driveLog))throw Error('The road trip log section of this backup is not valid.');
     if(data.dashboardSlots!==undefined&&(!Array.isArray(data.dashboardSlots)||data.dashboardSlots.length>6||data.dashboardSlots.some(x=>x!==null&&typeof x!=='string')))throw Error('The dashboard settings in this backup are not valid.');
-    if(!(await confirmAppAction('Restore this backup?',{description:'Existing buckets, items, visit records, and any included My Plans, flight logs, and dashboard settings will be replaced. Sections missing from older backups will be left unchanged.',okLabel:'Restore Backup',cancelLabel:'Cancel'})))return;
+    if(!(await confirmAppAction('Restore this backup?',{description:'Existing buckets, items, visit records, and any included My Plans, flight logs, road trips, and dashboard settings will be replaced. Sections missing from older backups will be left unchanged.',okLabel:'Restore Backup',cancelLabel:'Cancel'})))return;
     // Apply browser-storage sections first. If any write fails, restore their previous values
     // before touching IndexedDB so a partial restore cannot silently discard those records.
     const storageChanges=[];
     try{
-      for(const [key,value] of [[MY_PLANS_STORAGE_KEY,data.myPlans],[FLIGHT_LOG_STORAGE_KEY,data.flightLog],[DASHBOARD_KEY,data.dashboardSlots]]){
+      for(const [key,value] of [[MY_PLANS_STORAGE_KEY,data.myPlans],[FLIGHT_LOG_STORAGE_KEY,data.flightLog],[DRIVE_LOG_STORAGE_KEY,data.driveLog],[DASHBOARD_KEY,data.dashboardSlots]]){
         if(value===undefined)continue;
         const previous=localStorage.getItem(key);
         storageChanges.push({key,previous});
@@ -1141,6 +1144,7 @@ $('restoreFile').onchange=async e=>{
       const restoredSections=['buckets and visits'];
       if(data.myPlans!==undefined)restoredSections.push('My Plans');
       if(data.flightLog!==undefined)restoredSections.push('flight logs');
+      if(data.driveLog!==undefined)restoredSections.push('road trips');
       if(data.dashboardSlots!==undefined)restoredSections.push('dashboard settings');
       toast('Backup restored: '+restoredSections.join(', '));
     };
