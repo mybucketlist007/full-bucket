@@ -138,7 +138,7 @@ async function loadParks(){$('map').classList.remove('states-view');let features
     const dot=layer.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',yes?7:5)
       .attr('class',yes?'visited':'unvisited').attr('tabindex',0).attr('role','button')
       .attr('aria-label',item.name+', '+item.catalogLocation+(yes?', visited':', not visited'));
-    dot.append('title').text(item.name+' · '+item.catalogLocation+(yes?' · Visited':' · Not yet visited')+' · Approximate park-area center');
+    dot.append('title').text(item.name+' · '+item.catalogLocation+(yes?' · Visited':' · Not yet visited'));
     dot.on('click',()=>showDetail(item.name,item)).on('keydown',e=>{
       if(e.key==='Enter'||e.key===' '){e.preventDefault();showDetail(item.name,item);}
     });
