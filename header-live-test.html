@@ -1,52 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f35">
-<title>Full Bucket — Live Header Test</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#173f35"><title>Full Bucket — Compact Header Test</title>
 <style>
-:root{--forest:#173f35;--cream:#f5f0e6;--paper:#fffdf7;--gold:#c49a42;--ink:#24352e;--muted:#68766f}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.hero{height:clamp(250px,34vw,490px);overflow:hidden;background:#203d32;position:relative}
-.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 12%}
-.hero:after{content:"";position:absolute;inset:auto 0 0;height:5px;background:var(--gold)}
-nav{background:var(--forest);color:#fff;box-shadow:0 5px 18px #152b2440}
-.nav-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,34px);padding:0 18px;min-height:62px}
-nav a{color:#f6f0e2;text-decoration:none;font-size:13px;font-weight:650;letter-spacing:.035em;padding:22px 8px 19px;border-bottom:3px solid transparent}
-nav a:hover,nav a:focus-visible,nav a[aria-current=page]{color:#e4c477;border-color:var(--gold)}
-main{max-width:1320px;margin:0 auto;padding:30px 24px 60px}
-h1{font:600 clamp(25px,3vw,36px)/1.2 Georgia,serif;color:var(--forest);margin:0}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
-.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:#8a7445;font-weight:700;margin-bottom:7px}
-.subtitle{font-size:13px;color:var(--muted);margin-top:6px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.stat{background:var(--paper);border:1px solid #e0d8c7;border-radius:13px;padding:22px 18px;text-align:center;box-shadow:0 4px 16px #27392c0a}
-.stat strong{display:block;font:600 clamp(28px,3vw,38px)/1.2 Georgia,serif;color:var(--forest)}
-.stat span{display:block;margin-top:7px;color:#68766f;font-size:12px;letter-spacing:.035em}
-.section{margin-top:28px;background:var(--paper);border:1px solid #e0d8c7;border-radius:14px;padding:22px}
-.section h2{font:600 21px Georgia,serif;color:var(--forest);margin:0 0 7px}
-.section p{font-size:13px;color:var(--muted);margin:0}
-@media(max-width:700px){.hero{height:260px}.nav-inner{justify-content:flex-start;overflow-x:auto;gap:14px;min-height:56px}.nav-inner a{white-space:nowrap;padding:18px 5px 15px;font-size:12px}main{padding:23px 15px 42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:17px 10px}.intro{align-items:start;flex-direction:column}}
-</style>
-</head>
-<body>
-<header class="hero" aria-label="Full Bucket approved scenic brand header">
-<img src="https://raw.githubusercontent.com/mybucketlist007/full-bucket/header-preview-exact/full-bucket-approved-header.png" alt="Approved Full Bucket mountain and lake brand artwork">
-</header>
-<nav aria-label="Main navigation"><div class="nav-inner">
-<a href="#home" aria-current="page">Home</a><a href="#stats">My Stats</a><a href="#maps">Maps</a><a href="#plans">My Plans</a><a href="#flights">Flights</a>
-</div></nav>
-<main id="home">
-<div class="intro"><div><div class="kicker">Your journey, beautifully collected</div><h1>My Stats</h1><div class="subtitle">Every place has a story. Here's yours so far.</div></div></div>
-<section class="stats" id="stats" aria-label="Travel statistics">
-<div class="stat"><strong>245</strong><span>Places Visited</span></div>
-<div class="stat"><strong>42</strong><span>Countries Visited</span></div>
-<div class="stat"><strong>63</strong><span>U.S. National Parks</span></div>
-<div class="stat"><strong>48</strong><span>States Visited</span></div>
-</section>
-<section class="section" id="maps"><h2>Your world, one adventure at a time</h2><p>Test page — navigation and layout are live. This page is isolated from your existing Full Bucket site.</p></section>
-<section class="section" id="plans"><h2>My Plans</h2><p>Preview navigation target.</p></section>
-<section class="section" id="flights"><h2>Flights</h2><p>Preview navigation target.</p></section>
-</main>
-</body></html>
+:root{--forest:#173f35;--cream:#f5f0e6;--gold:#c49a42;--ink:#24352e;--muted:#68766f}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.brand-header{height:clamp(190px,19vw,285px);position:relative;overflow:hidden;background:var(--forest);border-bottom:4px solid var(--gold)}.brand-art{position:absolute;top:0;left:0;width:100%;height:auto;display:block}.header-links{position:absolute;left:0;right:0;bottom:0;height:22%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:2}.header-links a{display:block;min-width:0;color:transparent;text-decoration:none;outline-offset:-5px}.header-links a:focus-visible{outline:3px solid #f3d58b;background:#ffffff18}
+main{max-width:1320px;margin:0 auto;padding:27px 24px 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:19px}.kicker{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:#8a7445;font-weight:700;margin-bottom:7px}h1{font:600 clamp(25px,3vw,36px)/1.2 Georgia,serif;color:var(--forest);margin:0}.subtitle{font-size:13px;color:var(--muted);margin-top:6px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.stat{background:#fffdf7;border:1px solid #e0d8c7;border-radius:13px;padding:22px 18px;text-align:center;box-shadow:0 4px 16px #27392c0a}.stat strong{display:block;font:600 clamp(28px,3vw,38px)/1.2 Georgia,serif;color:var(--forest)}.stat span{display:block;margin-top:7px;color:#68766f;font-size:12px;letter-spacing:.035em}.section{margin-top:25px;background:#fffdf7;border:1px solid #e0d8c7;border-radius:14px;padding:21px}.section h2{font:600 21px Georgia,serif;color:var(--forest);margin:0 0 7px}.section p{font-size:13px;color:var(--muted);margin:0}
+@media(max-width:700px){.brand-header{height:170px}.header-links{height:23%}main{padding:21px 15px 42px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:17px 10px}.intro{align-items:start;flex-direction:column}}
+</style></head><body>
+<header class="brand-header" aria-label="Full Bucket branded header"><img class="brand-art" src="https://raw.githubusercontent.com/mybucketlist007/full-bucket/header-preview-exact/full-bucket-approved-header.png" alt="Full Bucket approved mountain, lake, logo, motto and navigation design">
+<nav class="header-links" aria-label="Main navigation"><a href="#home" aria-label="Home" title="Home"></a><a href="#stats" aria-label="My Stats" title="My Stats"></a><a href="#maps" aria-label="Maps" title="Maps"></a><a href="#plans" aria-label="My Plans" title="My Plans"></a><a href="#flights" aria-label="Flights" title="Flights"></a></nav></header>
+<main id="home"><div class="intro"><div><div class="kicker">Your journey, beautifully collected</div><h1 id="stats">My Stats</h1><div class="subtitle">Every place has a story. Here's yours so far.</div></div></div>
+<section class="stats" aria-label="Travel statistics"><div class="stat"><strong>245</strong><span>Places Visited</span></div><div class="stat"><strong>42</strong><span>Countries Visited</span></div><div class="stat"><strong>63</strong><span>U.S. National Parks</span></div><div class="stat"><strong>48</strong><span>States Visited</span></div></section>
+<section class="section" id="maps"><h2>Your world, one adventure at a time</h2><p>Compact-header test. Navigation is integrated into the approved header artwork; there is no second navigation bar.</p></section><section class="section" id="plans"><h2>My Plans</h2><p>Preview navigation target.</p></section><section class="section" id="flights"><h2>Flights</h2><p>Preview navigation target.</p></section></main></body></html>
