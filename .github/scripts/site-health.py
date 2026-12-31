@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PAGES = [
     "index.html", "help.html", "my-journey.html", "my-stats.html",
     "journey-snapshot.html", "travel-maps.html", "my-plans.html", "my-flights.html",
+    "my-drives.html",
 ]
 
 class PageAudit(HTMLParser):
