@@ -122,7 +122,7 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   const coreName=value=>normalize(value).replace(/(statehistoricpark|statepark|stateparks|statehistoricpreserve|statepreserve|staterecreationarea|staterecreation|statebeach|stateforest)$/,'');
   const cacheKey='full-bucket-state-park-locations-v2';
   let saved=null;
-  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached))saved=cached;}catch(e){}
+  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached)&&cached.length)saved=cached;}catch(e){}
   if(!saved){
     // One-time public-domain PAD-US 4.1 boundary extract; coordinates are
     // derived from each real park polygon and cached locally for later visits.
@@ -151,6 +151,7 @@ async function loadParks(){$('map').classList.remove('states-view');let features
       const center=d3.geoCentroid({type:'FeatureCollection',features:matches});
       if(center&&Number.isFinite(center[0])&&Number.isFinite(center[1]))saved.push({id:item.id,name:item.name,state:code,coordinates:center});
     });
+    if(!saved.length)throw new Error('The PAD-US boundary file loaded, but none of the 100 park names matched.');
     try{localStorage.setItem(cacheKey,JSON.stringify(saved));}catch(e){}
   }
   const locations=new Map(saved.map(entry=>[entry.id,entry]));
