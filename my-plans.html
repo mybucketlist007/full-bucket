@@ -35,10 +35,9 @@ body.fb-menu-open{overflow:hidden}
 
 .fb-header-actions{display:flex;align-items:center;gap:16px;min-height:22px;margin-top:12px}.fb-header-actions .back,.fb-header-actions .home,.fb-header-actions .fb-menu-launch{display:inline-flex;align-items:center;margin:0;line-height:1.45}.fb-menu-launch{vertical-align:middle}
 </style>
-<link rel="stylesheet" href="shared-header.css">
 </head>
 <body>
-<header class="fb-hero"><div class="fb-brand"><img class="fb-brand-logo" src="header-logo.webp" alt="Full Bucket logo"><div><div class="fb-brand-name">Full Bucket</div><div class="fb-brand-motto">Never Empty. Always Exploring.</div></div></div><div class="fb-navband"><div class="fb-navinner"><nav class="fb-navlinks" aria-label="Main navigation"><a href="./?skipSplash=1"><span class="fb-navicon">⌂</span>Home</a><a href="my-stats.html"><span class="fb-navicon">▥</span>My Stats</a><a href="travel-maps.html"><span class="fb-navicon">⌖</span>Maps</a><a href="my-plans.html" aria-current="page"><span class="fb-navicon">▣</span>My Plans</a><a href="my-flights.html"><span class="fb-navicon">✈</span>Flights</a><a href="help.html"><span class="fb-navicon">ⓘ</span>Help</a></nav><details class="fb-mobile-nav"><summary>☰ &nbsp; Menu</summary><nav aria-label="Mobile navigation"><a href="./?skipSplash=1">⌂&nbsp; Home</a><a href="my-stats.html">▥&nbsp; My Stats</a><a href="travel-maps.html">⌖&nbsp; Maps</a><a href="my-plans.html">▣&nbsp; My Plans</a><a href="my-flights.html">✈&nbsp; Flights</a><a href="help.html">ⓘ&nbsp; Help</a></nav></details></div></div></header>
+<header><div class="head"><div><div class="eyebrow">Full Bucket</div><h1>My Plans</h1><p>Never Empty. Always Exploring.</p><div class="fb-header-actions"><a class="home" href="./?skipSplash=1">⌂ Home</a><button class="fb-menu-launch" id="fbMenuOpen" type="button" aria-haspopup="dialog" aria-controls="fbMenuDrawer" aria-expanded="false">Menu</button></div></div><img class="logo" src="header-logo.webp" alt="Full Bucket logo"></div></header>
 <div class="fb-menu-backdrop" id="fbMenuBackdrop" hidden></div>
 <aside class="fb-menu-drawer" id="fbMenuDrawer" role="dialog" aria-modal="true" aria-labelledby="fbMenuTitle" aria-hidden="true">
  <div class="fb-menu-head"><h2 id="fbMenuTitle">Full Bucket</h2><button type="button" class="fb-menu-close" id="fbMenuClose" aria-label="Close menu">✕</button></div>
@@ -65,7 +64,7 @@ body.fb-menu-open{overflow:hidden}
  </section>
 </aside>
 
-<main><div class="fb-page-heading"><h1>My Plans</h1></div>
+<main>
 <section class="panel"><h2>Create a trip</h2><div class="create-row"><input id="newTitle" maxlength="100" placeholder="Give your trip a name…" aria-label="Trip name"><button id="createTrip">Create</button></div></section>
 <section class="panel"><h2>Your trips</h2><div class="trip-tabs" id="tripTabs"><button type="button" class="active" data-filter="all">All</button><button type="button" data-filter="open">Open</button><button type="button" data-filter="completed">Completed</button></div><div id="plans" class="plans"><div class="empty-state">Your trips will appear here. Create your first trip above.</div></div></section>
 <div class="notice" id="dataNotice">Reading your buckets from Full Bucket in read-only mode. Planning lists are saved separately and never change your bucket-list records.</div>
