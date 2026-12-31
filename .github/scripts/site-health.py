@@ -82,8 +82,8 @@ def main():
 
     index_source = (ROOT / "index.html").read_text(encoding="utf-8")
     for required in (
-        "flightLog", "dashboardSlots", "data.flightLog!==undefined",
-        "data.dashboardSlots!==undefined", "version:2",
+        "flightLog", "driveLog", "dashboardSlots", "data.flightLog!==undefined",
+        "data.driveLog!==undefined", "data.dashboardSlots!==undefined", "version:3",
     ):
         if required not in index_source:
             failures.append(f"index.html: backup protection is missing {required!r}")
