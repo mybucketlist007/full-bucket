@@ -153,7 +153,7 @@ $('submitBets').onclick=()=>{
  if(total>p.balance){alert('Insufficient credits.');return}
  p.balance-=total;
  selections.forEach(x=>data.bets.push({id:uid(),raceId:r.id,playerId:pid,horseId:x.horse.id,amount:x.amount}));
- save();alert('Bets saved for '+p.name+'.');
+  save();alert('Bets saved for '+p.name+'.\\n\\n'+selections.map(x=>'#'+x.horse.number+' '+x.horse.name+' — wager '+fmt(x.amount)+' credits — if winner: '+fmt(x.amount*(1+x.horse.odds))+' credits total payout').join('\\n'));
 };
 $('addPlayer').onclick=()=>{if(data.players.length>=10){alert('The game supports up to 10 players.');return}const name=$('newPlayerName').value.trim()||'Player '+(data.players.length+1);data.players.push({id:uid(),name,balance:Number(data.settings.startingCredits)||0});$('newPlayerName').value='';save()};
 $('newPlayerName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addPlayer').click()});
