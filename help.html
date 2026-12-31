@@ -33,10 +33,10 @@ body.fb-menu-open{overflow:hidden}
 
 .fb-header-actions{display:flex;align-items:center;gap:16px;min-height:22px;margin-top:12px}.fb-header-actions .back,.fb-header-actions .home,.fb-header-actions .fb-menu-launch{display:inline-flex;align-items:center;margin:0;line-height:1.45}.fb-menu-launch{vertical-align:middle;margin:0;padding:8px 11px;border:1px solid #ffffff66;border-radius:8px;background:#ffffff18;color:white;font:600 12px system-ui;line-height:normal}
 </style>
+<link rel="stylesheet" href="shared-header.css">
 </head>
 <body>
-<header><div class="head"><div class="head-copy"><h1>Full Bucket · Quick Help</h1><p>Never Empty. Always Exploring.</p>
-</div><div class="actions"><a href="./?skipSplash=1" aria-label="Home" title="Home">⌂ Home</a><button class="fb-menu-launch" id="fbMenuOpen" type="button" aria-haspopup="dialog" aria-controls="fbMenuDrawer" aria-expanded="false">Menu</button><button onclick="window.print()">Print / Save PDF</button></div></div></header>
+<header class="fb-hero"><div class="fb-brand"><img class="fb-brand-logo" src="header-logo.webp" alt="Full Bucket logo"><div><div class="fb-brand-name">Full Bucket</div><div class="fb-brand-motto">Never Empty. Always Exploring.</div></div></div><div class="fb-navband"><div class="fb-navinner"><nav class="fb-navlinks" aria-label="Main navigation"><a href="./?skipSplash=1"><span class="fb-navicon">⌂</span>Home</a><a href="my-stats.html"><span class="fb-navicon">▥</span>My Stats</a><a href="travel-maps.html"><span class="fb-navicon">⌖</span>Maps</a><a href="my-plans.html"><span class="fb-navicon">▣</span>My Plans</a><a href="my-flights.html"><span class="fb-navicon">✈</span>Flights</a><a href="help.html" aria-current="page"><span class="fb-navicon">ⓘ</span>Help</a></nav><details class="fb-mobile-nav"><summary>☰ &nbsp; Menu</summary><nav aria-label="Mobile navigation"><a href="./?skipSplash=1">⌂&nbsp; Home</a><a href="my-stats.html">▥&nbsp; My Stats</a><a href="travel-maps.html">⌖&nbsp; Maps</a><a href="my-plans.html">▣&nbsp; My Plans</a><a href="my-flights.html">✈&nbsp; Flights</a><a href="help.html">ⓘ&nbsp; Help</a></nav></details></div></div></header>
 <div class="fb-menu-backdrop" id="fbMenuBackdrop" hidden></div>
 <aside class="fb-menu-drawer" id="fbMenuDrawer" role="dialog" aria-modal="true" aria-labelledby="fbMenuTitle" aria-hidden="true">
  <div class="fb-menu-head"><h2 id="fbMenuTitle">Full Bucket</h2><button type="button" class="fb-menu-close" id="fbMenuClose" aria-label="Close menu">✕</button></div>
@@ -63,7 +63,7 @@ body.fb-menu-open{overflow:hidden}
  </section>
 </aside>
 
-<main>
+<main><div class="fb-page-heading"><h1>Help & Instructions</h1></div>
 <p class="intro">Your guide to using Full Bucket, keeping your travel records organized, and—most importantly—protecting your data. Full Bucket stores your information locally in the browser on the device where you use it. It does not automatically sync to another device.</p>
 <div class="grid">
 <section class="card">
