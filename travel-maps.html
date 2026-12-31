@@ -120,44 +120,16 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   const stateName=value=>String(value||'').toLowerCase().replace(/[^a-z]/g,'');
   const normalize=value=>String(value||'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
   const coreName=value=>normalize(value).replace(/(statehistoricpark|statepark|stateparks|statehistoricpreserve|statepreserve|staterecreationarea|staterecreation|statebeach|stateforest)$/,'');
-  const cacheKey='full-bucket-state-park-locations-v2';
-  let saved=null;
-  try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(Array.isArray(cached)&&cached.length)saved=cached;}catch(e){}
-  if(!saved){
-    // One-time public-domain PAD-US 4.1 boundary extract; coordinates are
-    // derived from each real park polygon and cached locally for later visits.
-    const source=await d3.json('https://drawonamap.com/library/us-state-parks.d32350c8b698.geojson');
-    if(!source||!Array.isArray(source.features))throw new Error('The state park boundary dataset could not be read.');
-    saved=[];
-    const byState=new Map();
-    source.features.forEach(feature=>{
-      const p=feature.properties||{},code=String(p.state||'').toUpperCase(),name=String(p.name||'');
-      if(!code||!name||!feature.geometry)return;
-      if(!byState.has(code))byState.set(code,[]);
-      byState.get(code).push(feature);
-    });
-    parkItems.forEach(item=>{
-      const code=stateCodes[stateName(item.catalogLocation)],target=coreName(item.name);
-      if(!code||!target)return;
-      const pool=byState.get(code)||[];
-      let matches=pool.filter(feature=>coreName(feature.properties.name)===target);
-      if(!matches.length&&target.length>=9){
-        matches=pool.filter(feature=>{
-          const candidate=coreName(feature.properties.name);
-          return candidate.length>=9&&(candidate.includes(target)||target.includes(candidate));
-        });
-      }
-      if(!matches.length)return;
-      const center=d3.geoCentroid({type:'FeatureCollection',features:matches});
-      if(center&&Number.isFinite(center[0])&&Number.isFinite(center[1]))saved.push({id:item.id,name:item.name,state:code,coordinates:center});
-    });
-    if(!saved.length)throw new Error('The PAD-US boundary file loaded, but none of the 100 park names matched.');
-    try{localStorage.setItem(cacheKey,JSON.stringify(saved));}catch(e){}
-  }
-  const locations=new Map(saved.map(entry=>[entry.id,entry]));
+  // Read the one-time generated coordinate file bundled with the app.
+  // This avoids a third-party boundary download every time the map opens.
+  const locationData=await d3.json('state-parks-locations.json');
+  if(!locationData||!Array.isArray(locationData.locations))throw new Error('The bundled state park locations file is missing or invalid.');
+  const locations=new Map(locationData.locations.map(entry=>[
+    normalize(entry.name)+'|'+stateName(entry.state),entry
+  ]));
   let plotted=0,matched=0;
   parkItems.forEach(item=>{
-    const location=locations.get(item.id);
+    const location=locations.get(normalize(item.name)+'|'+stateName(item.catalogLocation));
     if(!location||!Array.isArray(location.coordinates))return;
     const xy=projection(location.coordinates);
     if(!xy)return;
@@ -173,7 +145,7 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   });
   const totalVisited=parkItems.filter(hasVisit).length;
   setStats(totalVisited,parkItems.length,'State parks visited');
-  $('sourceNote').textContent=matched+' of '+parkItems.length+' parks matched to real PAD-US park boundaries; '+(parkItems.length-matched)+' need a location match. Markers use the approximate center of each park area. Source: USGS PAD-US 4.1 public-domain boundary extract.';
+  $('sourceNote').textContent=matched+' of '+parkItems.length+' parks have bundled approximate locations from mapped PAD-US park areas; '+(parkItems.length-matched)+' need a location match. Source: USGS PAD-US 4.1 public-domain boundaries.';
   const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));
   svg.call(zoom).on('dblclick.zoom',null);
 }
