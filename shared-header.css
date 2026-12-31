@@ -1,5 +1,5 @@
 /* Full Bucket shared scenic masthead */
-.fb-hero{height:310px;position:relative;color:#fff8e8;background:linear-gradient(90deg,rgba(5,27,19,.78),rgba(5,27,19,.25) 68%,rgba(5,27,19,.08)),linear-gradient(0deg,rgba(5,27,19,.22),transparent 55%),url('header-scenery.svg') center 52%/cover;isolation:isolate}
+.fb-hero{padding:0!important;margin:0;width:100%;height:310px;position:relative;color:#fff8e8;background:linear-gradient(90deg,rgba(5,27,19,.78),rgba(5,27,19,.25) 68%,rgba(5,27,19,.08)),linear-gradient(0deg,rgba(5,27,19,.22),transparent 55%),url('header-scenery.svg') center 52%/cover;isolation:isolate}
 .fb-brand{width:min(1320px,100%);height:100%;margin:auto;padding:28px 42px 92px;display:flex;align-items:center;gap:22px}
 .fb-brand-logo{width:148px;height:148px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 5px 12px #0009)}
 .fb-brand-name{font:700 clamp(46px,5.2vw,76px)/.95 Georgia,'Times New Roman',serif;letter-spacing:-.035em;color:#fff8e8;text-shadow:0 3px 15px #000b}
