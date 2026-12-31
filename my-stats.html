@@ -529,9 +529,10 @@ body.fb-menu-open{overflow:hidden}
 
 .fb-header-actions{display:flex;align-items:center;gap:16px;min-height:22px;margin-top:12px}.fb-header-actions .back,.fb-header-actions .home,.fb-header-actions .fb-menu-launch{display:inline-flex;align-items:center;margin:0;line-height:1.45}.fb-menu-launch{vertical-align:middle}
 </style>
+<link rel="stylesheet" href="shared-header.css">
 </head>
 <body>
-<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Stats</h1><p>Never Empty. Always Exploring.</p><div class="fb-header-actions"><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>Home</a><button class="fb-menu-launch" id="fbMenuOpen" type="button" aria-haspopup="dialog" aria-controls="fbMenuDrawer" aria-expanded="false">Menu</button></div></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<header class="fb-hero"><div class="fb-brand"><img class="fb-brand-logo" src="header-logo.webp" alt="Full Bucket logo"><div><div class="fb-brand-name">Full Bucket</div><div class="fb-brand-motto">Never Empty. Always Exploring.</div></div></div><div class="fb-navband"><div class="fb-navinner"><nav class="fb-navlinks" aria-label="Main navigation"><a href="./?skipSplash=1"><span class="fb-navicon">⌂</span>Home</a><a href="my-stats.html" aria-current="page"><span class="fb-navicon">▥</span>My Stats</a><a href="travel-maps.html"><span class="fb-navicon">⌖</span>Maps</a><a href="my-plans.html"><span class="fb-navicon">▣</span>My Plans</a><a href="my-flights.html"><span class="fb-navicon">✈</span>Flights</a><a href="help.html"><span class="fb-navicon">ⓘ</span>Help</a></nav><details class="fb-mobile-nav"><summary>☰ &nbsp; Menu</summary><nav aria-label="Mobile navigation"><a href="./?skipSplash=1">⌂&nbsp; Home</a><a href="my-stats.html">▥&nbsp; My Stats</a><a href="travel-maps.html">⌖&nbsp; Maps</a><a href="my-plans.html">▣&nbsp; My Plans</a><a href="my-flights.html">✈&nbsp; Flights</a><a href="help.html">ⓘ&nbsp; Help</a></nav></details></div></div></header>
 <div class="fb-menu-backdrop" id="fbMenuBackdrop" hidden></div>
 <aside class="fb-menu-drawer" id="fbMenuDrawer" role="dialog" aria-modal="true" aria-labelledby="fbMenuTitle" aria-hidden="true">
  <div class="fb-menu-head"><h2 id="fbMenuTitle">Full Bucket</h2><button type="button" class="fb-menu-close" id="fbMenuClose" aria-label="Close menu">✕</button></div>
@@ -558,7 +559,7 @@ body.fb-menu-open{overflow:hidden}
  </section>
 </aside>
 
-<main>
+<main><div class="fb-page-heading"><h1>My Stats</h1></div>
 
 <section class="panel">
 <div class="filter-head"><div><h2>Choose Which Buckets Count</h2></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><span id="bucketActions" hidden><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></span><select id="snapshotPeriod" class="period-select" aria-label="Stats time period"><option value="lifetime">All Years</option></select><select id="visitModeSelect" class="period-select" aria-label="Visit count"><option value="total">Total visits</option><option value="unique">Unique visits</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></div>
