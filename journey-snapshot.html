@@ -73,7 +73,7 @@ const chosenItems=items.filter(i=>!allowed||allowed.has(String(i.collectionId)))
 const records=visits.filter(v=>itemMap.has(v.itemId)&&yearOf(v)!==null&&(period==='lifetime'||yearOf(v)===Number(period)));
 const idsFor=pattern=>{const c=collections.find(x=>pattern.test(x.name));if(!c)return null;const own=new Set(records.filter(v=>itemMap.get(v.itemId)?.collectionId===c.id).map(v=>v.itemId));return {count:own.size,collection:c}};
 const parks=idsFor(/national parks/i),states=idsFor(/^(u\.s\. )?states$/i),countries=idsFor(/^countries$/i);
-const nps=idsFor(/other nps sites|national park service sites/i),stateParks=idsFor(/^u\.s\. state parks$/i);
+const nps=idsFor(/other nps sites|national park service sites/i),canada=idsFor(/canadian provinces/i),stateParks=idsFor(/^u\.s\. state parks$/i);
 const totalVisits=records.length,unique=new Set(records.map(v=>v.itemId)).size,repeat=Math.max(0,totalVisits-unique),active=new Set(records.map(v=>itemMap.get(v.itemId)?.collectionId)).size;
 const pctCard=(x,total)=>x?x.count:0;
 const progress=[];
