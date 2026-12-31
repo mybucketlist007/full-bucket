@@ -73,7 +73,7 @@ const chosenItems=items.filter(i=>!allowed||allowed.has(String(i.collectionId)))
 const records=visits.filter(v=>itemMap.has(v.itemId)&&yearOf(v)!==null&&(period==='lifetime'||yearOf(v)===Number(period)));
 const idsFor=pattern=>{const c=collections.find(x=>pattern.test(x.name));if(!c)return null;const own=new Set(records.filter(v=>itemMap.get(v.itemId)?.collectionId===c.id).map(v=>v.itemId));return {count:own.size,collection:c}};
 const parks=idsFor(/national parks/i),states=idsFor(/^(u\.s\. )?states$/i),countries=idsFor(/^countries$/i);
-const nps=idsFor(/other nps sites|national park service sites/i),canada=idsFor(/canadian provinces/i);
+const nps=idsFor(/other nps sites|national park service sites/i),stateParks=idsFor(/^u\.s\. state parks$/i);
 const totalVisits=records.length,unique=new Set(records.map(v=>v.itemId)).size,repeat=Math.max(0,totalVisits-unique),active=new Set(records.map(v=>itemMap.get(v.itemId)?.collectionId)).size;
 const pctCard=(x,total)=>x?x.count:0;
 const progress=[];
@@ -81,7 +81,7 @@ if(parks)progress.push(progressCard('U.S. National Parks',parks.count,63,'Design
 if(states)progress.push(progressCard('U.S. States',states.count,50,'States explored'));
 if(countries)progress.push(progressCard('Countries',countries.count,195,'Countries visited'));
 if(nps)progress.push(progressCard('Other NPS Sites',nps.count,0,'Beyond the 63 National Parks'));
-if(canada)progress.push(progressCard('Canadian Provinces & Territories',canada.count,13,'Provinces & territories visited'));
+if(stateParks)progress.push(progressCard('U.S. State Parks',stateParks.count,chosenItems.filter(i=>String(i.collectionId)===String(stateParks.collection.id)).length,'State parks visited'));
 document.getElementById('progress').innerHTML=progress.join('')||'<p>No major-group collections were found in the selected buckets yet.</p>';
 const visitedByCollection=new Map();records.forEach(v=>{const item=itemMap.get(v.itemId);if(!item)return;const key=String(item.collectionId);if(!visitedByCollection.has(key))visitedByCollection.set(key,new Set());visitedByCollection.get(key).add(v.itemId)});
 const majorIds=new Set([parks,states,countries,nps,canada].filter(Boolean).map(x=>String(x.collection.id)));
