@@ -704,9 +704,11 @@ function render(){
   $('flightHoursMilestone').textContent=(flownMinutes/60).toFixed(1);
   let savedDrives=[];
   try{const parsed=JSON.parse(localStorage.getItem('full-bucket-drive-log-v1')||'[]');savedDrives=Array.isArray(parsed)?parsed:[]}catch{savedDrives=[]}
-  const drivenMiles=savedDrives.reduce((sum,trip)=>sum+(Number(trip.totalMiles)||0),0);
+  // Assign each road trip to the year of its start date (fall back to legacy date).
+  const driveRecords=selectedYear===null?savedDrives:savedDrives.filter(trip=>String(trip.startDate||trip.date||'').startsWith(String(selectedYear)));
+  const drivenMiles=driveRecords.reduce((sum,trip)=>sum+(Number(trip.totalMiles)||0),0);
   $('driveMilesMilestone').textContent=Math.round(drivenMiles).toLocaleString();
-  $('roadTripsMilestone').textContent=savedDrives.length.toLocaleString();
+  $('roadTripsMilestone').textContent=driveRecords.length.toLocaleString();
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function yearCounts(source){return years.map(y=>{const yearVisits=source.filter(v=>visitYear(v)===y);return visitMode==="total"?yearVisits.length:new Set(yearVisits.map(v=>v.itemId)).size})}
