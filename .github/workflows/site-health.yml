@@ -25,5 +25,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate backup and restore storage behavior
+        run: node .github/scripts/backup-restore-test.js
       - name: Check production pages and JavaScript
         run: python .github/scripts/site-health.py
