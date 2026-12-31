@@ -6,139 +6,66 @@
 <meta name="theme-color" content="#173f35">
 <title>Full Bucket — Header Implementation</title>
 <style>
-:root {
-  --forest: #173f35;
-  --forest-deep: #103128;
-  --cream: #f5f0e4;
-  --gold: #d4aa4c;
-  --header-height: clamp(250px, 25vw, 340px);
+:root{--forest:#173f35;--deep:#0d2d27;--cream:#f5f0e4;--gold:#d5ad55;--sand:#c8a77a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--forest);font-family:Georgia,"Times New Roman",serif}
+.site-header{position:relative;isolation:isolate;min-height:310px;overflow:hidden;background:linear-gradient(180deg,#7c9b9a 0%,#b8c5b7 43%,#e4c99d 64%,#456e68 65%,#173f35 100%)}
+.sky-glow{position:absolute;z-index:-3;inset:0;background:radial-gradient(ellipse at 76% 38%,#f6dba8 0,rgba(246,219,168,.35) 16%,transparent 39%),linear-gradient(180deg,#6d8b8a 0%,#c1c9b8 57%,#d7bd91 70%,#416a62 71%,#173f35 100%)}
+.ridge{position:absolute;z-index:-2;left:-5%;right:-5%;bottom:78px;height:220px;background:#536e68;clip-path:polygon(0 82%,12% 48%,20% 62%,34% 12%,47% 58%,58% 28%,70% 64%,82% 18%,100% 75%,100% 100%,0 100%)}
+.ridge::after{content:"";position:absolute;inset:0;background:#e7e1d1;clip-path:polygon(25% 42%,34% 12%,42% 40%,35% 31%,31% 49%,29% 41%,27% 53%,24% 52%,20% 62%)}
+.ridge-back{position:absolute;z-index:-3;left:-4%;right:-4%;bottom:92px;height:190px;background:#82928a;clip-path:polygon(0 76%,15% 39%,24% 57%,42% 8%,54% 55%,68% 30%,80% 59%,91% 25%,100% 63%,100% 100%,0 100%)}
+.tree-line{position:absolute;z-index:-1;left:0;right:0;bottom:62px;height:90px;background:#21483e;clip-path:polygon(0 72%,4% 43%,8% 75%,12% 28%,16% 75%,20% 40%,24% 78%,29% 23%,33% 76%,38% 39%,42% 78%,47% 25%,52% 77%,57% 38%,62% 76%,67% 22%,72% 77%,77% 36%,82% 77%,87% 25%,92% 75%,96% 39%,100% 74%,100% 100%,0 100%)}
+.lake{position:absolute;z-index:-2;left:0;right:0;bottom:62px;height:94px;background:linear-gradient(180deg,#567f79,#234e48 78%,#173f35);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.lake::after{content:"";position:absolute;left:10%;right:8%;top:17px;height:2px;background:linear-gradient(90deg,transparent,#d9c69a88,transparent);box-shadow:80px 18px 0 #d9c69a55,260px 34px 0 #d9c69a44,520px 13px 0 #d9c69a55}
+.brand{position:relative;z-index:1;display:flex;align-items:center;gap:20px;width:min(1180px,92%);margin:0 auto;padding:44px 0 105px;color:#fff8e8;text-shadow:0 2px 9px #102a25a6}
+.brand-mark{width:86px;height:86px;flex:0 0 86px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:#173f35c9;box-shadow:0 4px 18px #102a2540}
+.brand-mark svg{width:62px;height:62px}
+.brand-copy h1{margin:0;font-size:clamp(38px,5vw,64px);line-height:.98;font-weight:600;letter-spacing:.3px}
+.tagline{margin:10px 0 0;color:#f4d58d;font-size:clamp(15px,1.8vw,21px);font-style:italic;letter-spacing:.35px}
+.tagline::after{content:"";display:block;width:230px;max-width:80%;height:2px;margin-top:7px;background:linear-gradient(90deg,var(--gold),transparent)}
+.primary-nav{position:absolute;z-index:2;left:0;right:0;bottom:0;min-height:62px;display:flex;align-items:center;justify-content:center;padding:0 20px;background:linear-gradient(180deg,#1b493c,#102f27);border-top:2px solid var(--gold)}
+.nav-list{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4.5vw,66px);width:100%;max-width:900px;margin:0;padding:0;list-style:none}
+.nav-list a{display:flex;align-items:center;min-height:60px;padding:2px 2px 0;color:var(--cream);text-decoration:none;white-space:nowrap;font-size:clamp(14px,1.2vw,17px);font-weight:600;border-bottom:3px solid transparent}
+.nav-list a:hover,.nav-list a:focus-visible,.nav-list a[aria-current=page]{color:#f0ca70;border-bottom-color:var(--gold)}
+.nav-list a:focus-visible{outline:2px solid var(--cream);outline-offset:4px}
+main{min-height:240px;padding:32px clamp(18px,4vw,56px);background:var(--cream)}
+main h2{max-width:1200px;margin:0 auto;font-size:clamp(28px,3vw,40px);font-weight:600}
+@media(max-width:640px){
+.site-header{min-height:245px}
+.brand{width:90%;gap:13px;padding:32px 0 90px}
+.brand-mark{width:64px;height:64px;flex-basis:64px}
+.brand-mark svg{width:47px;height:47px}
+.brand-copy h1{font-size:clamp(34px,9vw,46px)}
+.tagline{font-size:14px;margin-top:7px}
+.primary-nav{min-height:54px;padding:0 7px}
+.nav-list{justify-content:space-around;gap:3px}
+.nav-list a{min-height:52px;font-size:clamp(10px,2.7vw,13px)}
+.ridge{bottom:70px;height:170px}.ridge-back{bottom:82px;height:150px}.tree-line{bottom:54px;height:70px}.lake{bottom:54px;height:75px}
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  color: var(--forest);
-  background: var(--cream);
-  font-family: Georgia, "Times New Roman", serif;
-}
-
-/* Scenic brand artwork. The approved image is cropped to the header area;
-   it is not used as a screenshot of the page or as a navigation control. */
-.site-header {
-  position: relative;
-  height: var(--header-height);
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--forest);
-}
-.header-art {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-}
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 92px;
-  z-index: -1;
-  background: linear-gradient(180deg, transparent, rgba(8, 35, 27, .32));
-  pointer-events: none;
-}
-
-/* One real navigation row, integrated into the bottom of the header. */
-.primary-nav {
-  position: absolute;
-  inset: auto 0 0;
-  min-height: 62px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 clamp(16px, 5vw, 72px);
-  background: linear-gradient(180deg, rgba(23, 63, 53, .96), rgba(13, 48, 39, .99));
-  border-top: 2px solid var(--gold);
-}
-.nav-list {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(22px, 4vw, 58px);
-  width: 100%;
-  max-width: 900px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.nav-list a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 60px;
-  color: var(--cream);
-  text-decoration: none;
-  white-space: nowrap;
-  font: 600 clamp(14px, 1.15vw, 17px)/1 Georgia, "Times New Roman", serif;
-  border-bottom: 3px solid transparent;
-  padding: 3px 2px 0;
-}
-.nav-list a:hover,
-.nav-list a:focus-visible,
-.nav-list a[aria-current="page"] {
-  color: #f0c96d;
-  border-bottom-color: var(--gold);
-}
-.nav-list a:focus-visible {
-  outline: 2px solid var(--cream);
-  outline-offset: 4px;
-}
-
-/* Temporary neutral content area for reviewing the header independently. */
-main {
-  min-height: 260px;
-  padding: 34px clamp(18px, 4vw, 56px);
-  background: var(--cream);
-}
-main h1 {
-  max-width: 1200px;
-  margin: 0 auto;
-  color: var(--forest);
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 600;
-}
-
-@media (max-width: 640px) {
-  :root { --header-height: 205px; }
-  .primary-nav {
-    min-height: 52px;
-    padding-inline: 8px;
-  }
-  .nav-list {
-    justify-content: space-around;
-    gap: 4px;
-  }
-  .nav-list a {
-    min-height: 50px;
-    font-size: clamp(11px, 2.8vw, 13px);
-    padding-inline: 1px;
-  }
-  main { padding-top: 26px; }
-}
-@media (max-width: 360px) {
-  .nav-list a { font-size: 10px; }
-}
+@media(max-width:360px){.nav-list a{font-size:10px}.brand{gap:9px}.brand-mark{width:56px;height:56px;flex-basis:56px}}
 </style>
 </head>
 <body>
 <header class="site-header">
-  <img
-    class="header-art"
-    src="https://raw.githubusercontent.com/mybucketlist007/full-bucket/header-preview-exact/full-bucket-approved-header.png"
-    alt=""
-    aria-hidden="true"
-  >
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="ridge-back" aria-hidden="true"></div>
+  <div class="ridge" aria-hidden="true"></div>
+  <div class="lake" aria-hidden="true"></div>
+  <div class="tree-line" aria-hidden="true"></div>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none">
+        <circle cx="50" cy="50" r="46" stroke="#d5ad55" stroke-width="2"/>
+        <path d="M13 66 37 35 49 50 61 27 88 66" stroke="#f5f0e4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="m27 66 13-16 10 12 11-17 19 21" stroke="#d5ad55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M18 73c19-7 43-7 64 0M29 80c14-4 29-4 42 0" stroke="#f5f0e4" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <h1>Full Bucket</h1>
+      <p class="tagline">Never Empty. Always Exploring.</p>
+    </div>
+  </div>
   <nav class="primary-nav" aria-label="Main navigation">
     <ul class="nav-list">
       <li><a href="index.html">Home</a></li>
@@ -149,8 +76,6 @@ main h1 {
     </ul>
   </nav>
 </header>
-<main>
-  <h1>My Stats</h1>
-</main>
+<main><h2>My Stats</h2></main>
 </body>
 </html>
