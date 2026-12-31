@@ -62,6 +62,12 @@
  <div class="panel">
   <h2>Race Setup</h2>
   <div class="grid"><div><label for="newRaceName">Race name / number</label><input id="newRaceName" placeholder="Race 1"></div><div style="align-self:end"><button id="addRace" style="width:100%">Create Race</button></div></div>
+  <div class="subpanel" style="margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:12px">
+   <strong>Import a race roster with CSV</strong>
+   <p class="muted">Download the template, enter the race name, horse number, horse name and odds for each horse, then upload the completed CSV. The upload creates a new race and adds all its horses.</p>
+   <div class="actions"><button class="secondary" id="downloadRaceCsv">Download CSV Template</button><label class="secondary" style="display:inline-flex;align-items:center;margin:0;padding:10px 13px;border-radius:10px;cursor:pointer"><input id="uploadRaceCsv" type="file" accept=".csv,text/csv" style="display:none">Upload Race CSV</label></div>
+   <p class="muted">CSV columns: race_name, horse_number, horse_name, odds. Odds are entered as a number to 1 (enter 2 for 2-1).</p>
+  </div>
   <div id="raceList"></div>
  </div>
  <div class="panel">
@@ -154,6 +160,38 @@ $('saveSettings').onclick=()=>{const n=Number($('startingCredits').value);if(!Nu
 $('newGame').onclick=()=>{if(!confirm('Start a new game? This clears players, races, bets and results.'))return;data=initial();save();tab('setup')};
 $('addRace').onclick=()=>{const name=$('newRaceName').value.trim()||'Race '+(data.races.length+1);data.races.push({id:uid(),name,horses:[],settled:false,winnerHorseId:null});$('newRaceName').value='';save();$('editRace').value=data.races[data.races.length-1].id;renderHorseEditor()};
 $('newRaceName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addRace').click()});
+$('downloadRaceCsv').onclick=()=>{const csv='race_name,horse_number,horse_name,odds\\r\\n';const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='horse-racing-roster-template.csv';a.click();URL.revokeObjectURL(url)};
+function parseCsvRows(text){
+ const rows=[];let row=[],field='',quoted=false;
+ for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){field+='"';i++}else if(c==='"')quoted=false;else field+=c}else if(c==='"'){quoted=true}else if(c===','){row.push(field);field=''}else if(c==='\\n'){row.push(field);rows.push(row);row=[];field=''}else if(c!=='\\r'){field+=c}}
+ if(quoted)throw Error('CSV has an unfinished quoted field.');if(field.length||row.length){row.push(field);rows.push(row)}return rows;
+}
+$('uploadRaceCsv').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const rows=parseCsvRows(await file.text()).filter(r=>r.some(v=>v.trim()!==''));
+  if(rows.length<2)throw Error('The CSV needs a header row and at least one horse.');
+  const headers=rows[0].map(x=>x.trim().toLowerCase().replace(/^\\ufeff/,''));
+  const required=['race_name','horse_number','horse_name','odds'];
+  const indexes=required.map(h=>headers.indexOf(h));
+  if(indexes.some(i=>i<0))throw Error('Required columns: race_name, horse_number, horse_name, odds.');
+  const roster=rows.slice(1).map((r,i)=>{
+   const vals=indexes.map(n=>(r[n]??'').trim());
+   if(vals.some(v=>!v))throw Error('Missing information on CSV row '+(i+2)+'.');
+   const [raceName,numText,name,oddsText]=vals,number=Number(numText),odds=Number(oddsText);
+   if(!Number.isInteger(number)||number<1||!Number.isFinite(odds)||odds<0)throw Error('Invalid horse number or odds on CSV row '+(i+2)+'.');
+   return {raceName,number,name,odds};
+  });
+  const raceName=roster[0].raceName;
+  if(roster.some(h=>h.raceName!==raceName))throw Error('One CSV upload can create one race. Make sure every row has the same race_name.');
+  if(data.races.some(r=>r.name.toLowerCase()===raceName.toLowerCase()))throw Error('A race named "'+raceName+'" already exists. Choose a different race name.');
+  const numbers=new Set();for(const h of roster){if(numbers.has(h.number))throw Error('Horse number '+h.number+' appears more than once.');numbers.add(h.number)}
+  if(!confirm('Create "'+raceName+'" with '+roster.length+' horses from this CSV?'))return;
+  const newRace={id:uid(),name:raceName,horses:roster.map(h=>({id:uid(),number:h.number,name:h.name,odds:h.odds})),settled:false,winnerHorseId:null};
+  data.races.push(newRace);save();$('editRace').value=newRace.id;renderHorseEditor();alert('Created '+raceName+' with '+roster.length+' horses.');
+ }catch(err){alert('Could not import race CSV: '+err.message)}finally{e.target.value=''}
+};
+
 $('addHorse').onclick=()=>{const r=race($('editRace').value),number=Number($('horseNumber').value),name=$('horseName').value.trim(),odds=Number($('horseOdds').value);if(!r){alert('Create or select a race first.');return}if(r.settled){alert('This race has already been settled.');return}if(!Number.isInteger(number)||number<1||!name||!Number.isFinite(odds)||odds<0){alert('Enter a valid horse number, name and odds.');return}if(r.horses.some(h=>h.number===number)){alert('That horse number is already used in this race.');return}r.horses.push({id:uid(),number,name,odds});$('horseNumber').value='';$('horseName').value='';save();renderHorseEditor()};
 $('editRace').addEventListener('change',renderHorseEditor);
 function renderHorseEditor(){const r=race($('editRace').value);$('horseList').innerHTML=!r?'<div class="empty">Select a race to manage its horses.</div>':r.horses.length?r.horses.slice().sort((a,b)=>a.number-b.number).map(h=>'<div class="horse-row"><div><strong>#'+h.number+' '+esc(h.name)+'</strong><div class="muted">Odds '+fmt(h.odds)+'-1</div></div><button class="danger" data-delete-horse="'+h.id+'" '+(r.settled?'disabled':'')+'>Remove</button></div>').join(''):'<div class="empty">No horses added yet.</div>'}
