@@ -92,6 +92,19 @@ manual_locations = {
     "Samuel H. Boardman State Scenic Corridor": ("Oregon", [-124.3537114, 42.1201122]),
     "Silver Falls State Park": ("Oregon", [-122.6512814, 44.8717222]),
     "Smith Rock State Park": ("Oregon", [-121.1383676, 44.3692875]),
+    "Yuma Territorial Prison State Historic Park": ("Arizona", [-114.6180, 32.7230]),
+    "Mount Magazine State Park": ("Arkansas", [-93.6440, 35.1680]),
+    "Lovers Key State Park": ("Florida", [-81.8720, 26.3900]),
+    "Silver Springs State Park": ("Florida", [-82.0560, 29.2160]),
+    "Nāpali Coast State Wilderness Park": ("Hawaii", [-159.6200, 22.1500]),
+    "Mount Greylock State Reservation": ("Massachusetts", [-73.1660, 42.6370]),
+    "Mount Washington State Park": ("New Hampshire", [-71.3030, 44.2700]),
+    "Adirondack Park": ("New York", [-74.5000, 44.1000]),
+    "Minnewaska State Park Preserve": ("New York", [-74.2390, 41.7350]),
+    "Niagara Falls State Park": ("New York", [-79.0700, 43.0840]),
+    "Fort Macon State Park": ("North Carolina", [-76.6810, 34.6970]),
+    "Devil's Lake State Park": ("Wisconsin", [-89.7320, 43.4180]),
+    "Point Lobos State Reserve": ("California", [-121.9400, 36.5200]),
 }
 locations, unmatched = [], []
 for name, full_state in catalog:
@@ -110,7 +123,7 @@ for name, full_state in catalog:
     method = "exact"
     matches = exact
     if not matches and target:
-        matches = [(n,g) for n,g in pool if len(core(n)) >= 7 and len(target) >= 7 and (core(n) in target or target in core(n)) and SequenceMatcher(None, target, core(n)).ratio() >= 0.72]
+        matches = []
         method = "contains"
     if not matches and target:
         scored = sorted(((SequenceMatcher(None, target, core(n)).ratio(), n, g) for n,g in pool), key=lambda row: row[0], reverse=True)
