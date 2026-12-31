@@ -1,8 +1,8 @@
-const CACHE='full-bucket-v1-169-site-health-final';
+const CACHE='full-bucket-v1-170-add-my-drives-offline';
 const CACHE_PREFIX='full-bucket-v1-';
 const ASSETS=[
   './','./index.html','./help.html','./my-journey.html','./my-stats.html',
-  './journey-snapshot.html','./travel-maps.html','./my-plans.html','./my-flights.html',
+  './journey-snapshot.html','./travel-maps.html','./my-plans.html','./my-flights.html','./my-drives.html',
   './airports-data.js','./manifest.json','./header-logo.webp','./icon-192.svg',
   './icon-maskable-512.png','./splash-screen.png'
 ];
