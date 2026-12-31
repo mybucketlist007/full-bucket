@@ -1,113 +1,176 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f35"><title>Full Bucket — Journey Snapshot Preview</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>Full Bucket — Lifetime Journey Snapshot</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#e9ece7;color:#18382e;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
-.toolbar{width:min(100% - 24px,1000px);margin:14px auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.toolbar a{color:#173f35;text-decoration:none;font-weight:700;font-size:13px}
+body{margin:0;background:#e8ece6;color:#173f35;font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+.toolbar{width:min(100% - 24px,900px);margin:14px auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toolbar a{color:#173f35;text-decoration:none;font-size:13px;font-weight:700}
 .toolbar button{border:0;border-radius:24px;padding:11px 17px;background:#173f35;color:#fff;font-weight:700;cursor:pointer}
 .toolbar button:disabled{opacity:.6}
-#poster{width:min(100% - 20px,1000px);margin:0 auto 26px;position:relative;container-type:inline-size;box-shadow:0 18px 60px #122b2338;overflow:hidden;background:#f6eedc}
+#poster{width:min(100% - 20px,820px);margin:0 auto 18px;position:relative;container-type:inline-size;overflow:hidden;background:#f6efdc;box-shadow:0 18px 55px #122b2338}
 #art{display:block;width:100%;height:auto}
 .layer{position:absolute;inset:0;pointer-events:none}
-/* Replace only sample values. All original artwork, icons, borders and illustrations stay visible. */
-.value{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;background:rgba(255,248,232,.97);color:#173f35;font-family:Georgia,serif;font-weight:700;line-height:1.05;white-space:nowrap}
-.metric{top:35.85%;height:4.25%;font-size:4.15cqw;border-radius:2px}
-#destinations-visited{left:5.0%;width:15.8%}
-#countries-visited{left:25.0%;width:14.8%}
-#average-rating{left:43.6%;width:12.6%}
-#years-traveled{left:61.0%;width:14.7%}
-#states-visited{left:80.4%;width:14.3%}
-.highlight-list{position:absolute;left:8.3%;top:52.0%;width:25.6%;height:13.2%;display:grid;grid-template-rows:repeat(5,1fr);align-items:center}
-.highlight{display:flex;align-items:center;min-width:0;height:100%;padding:0 .35cqw;background:rgba(255,248,232,.94);font:700 1.72cqw/1.1 Georgia,serif;color:#172c20;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#ratings-ring{position:absolute;left:62.15%;top:51.85%;width:18.1%;height:14.0%;border-radius:50%;background:conic-gradient(#175a39 0 var(--s),#74a92e var(--s) var(--a),#e2b523 var(--a) var(--b),#ec8115 var(--b) var(--c),#cf4028 var(--c) 100%);box-shadow:inset 0 0 0 .45cqw #f7e6b9,0 2px 5px #392d1738}
-#ratings-ring:after{content:"";position:absolute;inset:18%;border-radius:50%;background:#fff3d8;box-shadow:inset 0 1px 4px #6e532b35}
-#rating-center{position:absolute;z-index:1;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#173f35;font-family:Georgia,serif}
-#rating-center strong{font-size:2.25cqw;line-height:1.05}
-#rating-center span{font-size:1.0cqw;font-weight:700}
-.rating-list{position:absolute;left:86.3%;top:52.05%;width:10.0%;height:13.4%;display:grid;grid-template-rows:repeat(5,1fr);align-items:center}
-.rating-line{display:flex;justify-content:flex-end;align-items:center;background:rgba(255,248,232,.96);font:700 1.55cqw/1 Georgia,serif;color:#20352a;white-space:nowrap}
-.timeline-years{position:absolute;left:5.1%;top:75.55%;width:89.8%;height:2.5%;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;text-align:center}
-.timeline-visits{position:absolute;left:5.1%;top:78.05%;width:89.8%;height:2.4%;display:grid;grid-template-columns:repeat(6,1fr);align-items:center;text-align:center}
-.timeline-years span{background:rgba(255,248,232,.95);font:700 2.0cqw/1 Georgia,serif;color:#173f35}
-.timeline-visits span{background:rgba(255,248,232,.95);font:700 1.55cqw/1 Georgia,serif;color:#173f35}
-.milestone-count{position:absolute;top:89.15%;height:2.7%;display:flex;align-items:center;justify-content:center;background:rgba(255,248,232,.96);font:700 2.55cqw/1 Georgia,serif;color:#173f35}
-#parks-count{left:16.4%;width:17.0%}
-#countries-count{left:48.0%;width:14.0%}
-#monuments-count{left:77.4%;width:15.4%}
-#status{width:min(100% - 24px,1000px);margin:0 auto 30px;color:#64736a;font-size:12px}
-@media(max-width:620px){.toolbar{margin:9px auto}.toolbar button{padding:9px 12px;font-size:11px}#poster{width:100%;margin-bottom:14px}.metric{font-size:4.15cqw}.highlight{font-size:1.8cqw}.rating-line{font-size:1.58cqw}.timeline-years span{font-size:2.05cqw}.timeline-visits span{font-size:1.6cqw}.milestone-count{font-size:2.55cqw}}
-@media print{body{background:#fff}.toolbar,#status{display:none}#poster{width:100%;margin:0;box-shadow:none}}
+.metric{position:absolute;top:22.1%;height:5.7%;display:flex;align-items:center;justify-content:center;text-align:center;color:#173f35;font:700 clamp(18px,4.15cqw,42px)/1 Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-shadow:0 1px 0 #fff7e6}
+#states{left:2.5%;width:17.3%}
+#national-parks{left:22.4%;width:17.3%}
+#state-parks{left:42.4%;width:17.1%}
+#countries{left:63.1%;width:17.2%}
+#miles-flown{left:82.7%;width:14.9%;font-size:clamp(15px,3.25cqw,33px)}
+.highlights{position:absolute;left:7.6%;top:38.1%;width:51.8%;height:19.8%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:stretch}
+.highlight-stat{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;text-align:center;padding:3px}
+.highlight-stat:nth-child(odd){border-right:1px solid #c49a4266}
+.highlight-stat:nth-child(-n+2){border-bottom:1px solid #c49a4266}
+.highlight-value{font:700 clamp(23px,4.2cqw,43px)/1 Georgia,serif;color:#173f35;font-variant-numeric:tabular-nums}
+.highlight-label{margin-top:5px;font-size:clamp(10px,1.55cqw,16px);font-weight:750;letter-spacing:.025em;color:#315b49}
+.rating-chart{position:absolute;left:66.1%;top:38.0%;width:30.25%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from -90deg,#175a39 0 var(--s),#83a93b var(--s) var(--a),#3195b7 var(--a) var(--b),#e2b523 var(--b) var(--c),#cf633f var(--c) 100%);box-shadow:0 2px 5px #392d1738}
+.rating-chart:after{content:"";position:absolute;inset:25%;border-radius:50%;background:#fff3d8;border:2px solid #c49a42;box-shadow:inset 0 1px 4px #6e532b35}
+.rating-center{position:absolute;z-index:1;inset:25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#173f35}
+.rating-center strong{font:700 clamp(19px,4.0cqw,40px)/1 Georgia,serif;font-variant-numeric:tabular-nums}
+.rating-center span{font-size:clamp(8px,1.05cqw,11px);font-weight:800;letter-spacing:.1em}
+.rating-stars{position:absolute;left:68.8%;top:58.7%;width:27.0%;height:3.3%;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center}
+.rating-star{font-size:clamp(17px,3.3cqw,34px);line-height:1;text-shadow:0 1px 1px #61451e55}
+.rating-stats{position:absolute;left:68.2%;top:63.35%;width:28.5%;height:1.9%;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:clamp(7px,1.0cqw,10px);font-weight:800;font-variant-numeric:tabular-nums}
+.podium{position:absolute;left:20.0%;top:73.25%;width:60.5%;height:10.5%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4%;align-items:end}
+.podium-place{height:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:3px}
+.podium-info{width:100%;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0;padding:0 2px 3px}
+.podium-count{font:700 clamp(18px,2.55cqw,26px)/1 Georgia,serif;color:#173f35;font-variant-numeric:tabular-nums}
+.podium-name{width:100%;font:700 clamp(9px,1.3cqw,13px)/1.08 system-ui,-apple-system,"Segoe UI",sans-serif;color:#203c30;overflow-wrap:anywhere;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.podium-name.long{font-size:clamp(8px,1.12cqw,11px);letter-spacing:-.02em}
+.podium-name.very-long{font-size:clamp(8px,.98cqw,10px);letter-spacing:-.03em}
+.podium-platform{width:100%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 clamp(24px,3.0cqw,31px)/1 Georgia,serif;border-radius:6px 6px 0 0;box-shadow:0 4px 7px #15291e35,inset 0 1px 0 #ffffff66}
+.second .podium-platform{height:49px;background:#315d4b;border:1px solid #244f40}
+.first .podium-platform{height:73px;background:#c49a42;border:1px solid #9f762c}
+.third .podium-platform{height:39px;background:#a66f4d;border:1px solid #875638}
+#status{width:min(100% - 24px,820px);margin:0 auto 26px;color:#627268;font-size:11px;text-align:center}
+.error{color:#9b453a!important}
+@media(max-width:600px){
+ .toolbar{margin:9px auto}.toolbar button{padding:9px 12px;font-size:11px}
+ #poster{width:100%;margin-bottom:12px}
+ .metric{font-size:4.15cqw}
+ .highlights{top:38.1%;height:19.8%}
+ .highlight-value{font-size:4.2cqw}.highlight-label{font-size:1.55cqw}
+ .rating-chart{left:66.1%;top:38.0%;width:30.25%}
+ .rating-star{font-size:3.3cqw}
+ .podium{top:73.25%;height:10.5%;gap:1.2%}
+ .podium-info{height:56px}.podium-name{font-size:1.3cqw}
+ .podium-name.long{font-size:1.12cqw}.podium-name.very-long{font-size:1.0cqw}
+}
+@media print{body{background:#fff}.toolbar,#status{display:none!important}#poster{width:100%;margin:0;box-shadow:none}}
 </style>
 </head>
 <body>
 <div class="toolbar"><a href="my-stats.html">← Back to My Stats</a><button id="save">Save high-resolution PNG ↓</button></div>
 <main id="poster">
-<img id="art" src="journey-snapshot-artwork.png" alt="Full Bucket mountain and lake journey snapshot artwork">
+<img id="art" src="journey-snapshot-template.png" alt="Full Bucket lifetime journey snapshot artwork">
 <div class="layer" aria-live="polite">
-<div class="value metric" id="destinations-visited">—</div>
-<div class="value metric" id="countries-visited">—</div>
-<div class="value metric" id="average-rating">—</div>
-<div class="value metric" id="years-traveled">—</div>
-<div class="value metric" id="states-visited">—</div>
-<div class="highlight-list" id="highlight-list"></div>
-<div id="ratings-ring"><div id="rating-center"><strong id="rating-percent">—</strong><span>of rated visits</span></div></div>
-<div class="rating-list" id="rating-list"></div>
-<div class="timeline-years" id="timeline-years"></div>
-<div class="timeline-visits" id="timeline-visits"></div>
-<div class="milestone-count" id="parks-count">—</div>
-<div class="milestone-count" id="countries-count">—</div>
-<div class="milestone-count" id="monuments-count">—</div>
+<div class="metric" id="states">—</div>
+<div class="metric" id="national-parks">—</div>
+<div class="metric" id="state-parks">—</div>
+<div class="metric" id="countries">—</div>
+<div class="metric" id="miles-flown">—</div>
+<div class="highlights">
+<div class="highlight-stat"><div class="highlight-value" id="total-visits">—</div><div class="highlight-label">Total Visits</div></div>
+<div class="highlight-stat"><div class="highlight-value" id="unique-visits">—</div><div class="highlight-label">Unique Visits</div></div>
+<div class="highlight-stat"><div class="highlight-value" id="flight-legs">—</div><div class="highlight-label">Flights</div></div>
+<div class="highlight-stat"><div class="highlight-value" id="airports">—</div><div class="highlight-label">Airports</div></div>
+</div>
+<div class="rating-chart" id="rating-chart"><div class="rating-center"><strong id="rating-total">—</strong><span>RATINGS</span></div></div>
+<div class="rating-stars" id="rating-stars"></div>
+<div class="rating-stats" id="rating-stats"></div>
+<div class="podium" id="podium"></div>
 </div>
 </main>
-<div id="status">Loading your saved Full Bucket visits from this device…</div>
+<div id="status">Loading your Full Bucket data from this device…</div>
+<script src="./airports-data.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 <script>
-const DB='full-bucket-local',params=new URLSearchParams(location.search),$=id=>document.getElementById(id);
+const DB='full-bucket-local',FLIGHT_KEY='full-bucket-flight-log-v1';
+const AIRPORTS={
+STL:[38.7487,-90.3700,'St. Louis Lambert'],SFO:[37.6213,-122.3790,'San Francisco'],DEN:[39.8561,-104.6737,'Denver'],ORD:[41.9742,-87.9073,'Chicago O’Hare'],MDW:[41.7868,-87.7522,'Chicago Midway'],LAX:[33.9416,-118.4085,'Los Angeles'],JFK:[40.6413,-73.7781,'New York JFK'],LGA:[40.7769,-73.8740,'New York LaGuardia'],EWR:[40.6895,-74.1745,'Newark'],ATL:[33.6407,-84.4277,'Atlanta'],DFW:[32.8998,-97.0403,'Dallas/Fort Worth'],DAL:[32.8471,-96.8518,'Dallas Love Field'],IAH:[29.9902,-95.3368,'Houston Intercontinental'],HOU:[29.6454,-95.2789,'Houston Hobby'],PHX:[33.4342,-112.0116,'Phoenix'],SEA:[47.4502,-122.3088,'Seattle'],PDX:[45.5898,-122.5951,'Portland'],LAS:[36.0840,-115.1537,'Las Vegas'],MCO:[28.4312,-81.3081,'Orlando'],MIA:[25.7959,-80.2870,'Miami'],FLL:[26.0742,-80.1506,'Fort Lauderdale'],TPA:[27.9755,-82.5332,'Tampa'],BOS:[42.3656,-71.0096,'Boston'],DCA:[38.8512,-77.0402,'Washington Reagan'],IAD:[38.9531,-77.4565,'Washington Dulles'],BWI:[39.1774,-76.6684,'Baltimore'],MSP:[44.8848,-93.2223,'Minneapolis'],DTW:[42.2162,-83.3554,'Detroit'],CLT:[35.2140,-80.9431,'Charlotte'],PHL:[39.8744,-75.2424,'Philadelphia'],SLC:[40.7899,-111.9791,'Salt Lake City'],SAN:[32.7338,-117.1933,'San Diego'],SJC:[37.3639,-121.9289,'San Jose'],AUS:[30.1975,-97.6664,'Austin'],SAT:[29.5337,-98.4698,'San Antonio'],BNA:[36.1263,-86.6774,'Nashville'],RDU:[35.8801,-78.7880,'Raleigh-Durham'],MSY:[29.9934,-90.2580,'New Orleans'],PIT:[40.4959,-80.2329,'Pittsburgh'],CLE:[41.4117,-81.8498,'Cleveland'],MCI:[39.2976,-94.7139,'Kansas City'],IND:[39.7173,-86.2944,'Indianapolis'],CMH:[39.9980,-82.8919,'Columbus'],CVG:[39.0488,-84.6678,'Cincinnati'],MKE:[42.9472,-87.8966,'Milwaukee'],OMA:[41.3032,-95.8941,'Omaha'],DSM:[41.5340,-93.6631,'Des Moines'],OKC:[35.3931,-97.6007,'Oklahoma City'],TUL:[36.1984,-95.8881,'Tulsa'],BUF:[42.9405,-78.7322,'Buffalo'],ROC:[43.1189,-77.6724,'Rochester'],BDL:[41.9389,-72.6832,'Hartford'],PVD:[41.7240,-71.4282,'Providence'],JAX:[30.4941,-81.6879,'Jacksonville'],PBI:[26.6832,-80.0956,'West Palm Beach'],RSW:[26.5362,-81.7552,'Fort Myers'],ANC:[61.1744,-149.9962,'Anchorage'],HNL:[21.3187,-157.9225,'Honolulu'],OGG:[20.8986,-156.4305,'Maui'],KOA:[19.7388,-156.0456,'Kona'],YYZ:[43.6777,-79.6248,'Toronto'],YVR:[49.1967,-123.1815,'Vancouver'],YUL:[45.4706,-73.7408,'Montreal'],YYC:[51.1215,-114.0076,'Calgary'],YOW:[45.3225,-75.6692,'Ottawa'],LHR:[51.4700,-0.4543,'London Heathrow'],LGW:[51.1537,-0.1821,'London Gatwick'],CDG:[49.0097,2.5479,'Paris Charles de Gaulle'],ORY:[48.7262,2.3652,'Paris Orly'],FRA:[50.0379,8.5622,'Frankfurt'],MUC:[48.3538,11.7861,'Munich'],AMS:[52.3105,4.7683,'Amsterdam'],MAD:[40.4983,-3.5676,'Madrid'],BCN:[41.2974,2.0833,'Barcelona'],FCO:[41.8003,12.2389,'Rome Fiumicino'],MXP:[45.6306,8.7281,'Milan Malpensa'],ZRH:[47.4581,8.5555,'Zurich'],VIE:[48.1103,16.5697,'Vienna'],IST:[41.2753,28.7519,'Istanbul'],DXB:[25.2532,55.3657,'Dubai'],DOH:[25.2731,51.6081,'Doha'],HND:[35.5494,139.7798,'Tokyo Haneda'],NRT:[35.7720,140.3929,'Tokyo Narita'],ICN:[37.4602,126.4407,'Seoul Incheon'],PEK:[40.0799,116.6031,'Beijing'],PVG:[31.1443,121.8083,'Shanghai Pudong'],HKG:[22.3080,113.9185,'Hong Kong'],SIN:[1.3644,103.9915,'Singapore'],SYD:[-33.9399,151.1753,'Sydney'],MEL:[-37.6733,144.8433,'Melbourne'],AKL:[-37.0082,174.7850,'Auckland'],GRU:[-23.4356,-46.4731,'Sao Paulo'],MEX:[19.4361,-99.0719,'Mexico City'],CUN:[21.0365,-86.8771,'Cancun'],SJU:[18.4394,-66.0018,'San Juan'],NAS:[25.0390,-77.4662,'Nassau'],MBJ:[18.5037,-77.9134,'Montego Bay']
+};
+Object.assign(AIRPORTS,window.FULL_BUCKET_AIRPORTS||{});
+const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onupgradeneeded=()=>{r.transaction.abort();no(new Error('Open Full Bucket on this device first.'))}})}
-function read(db,s){return new Promise((ok,no)=>{const r=db.transaction(s,'readonly').objectStore(s).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
-function yearOf(v){const n=Number(String(v.date||'').slice(0,4));return Number.isInteger(n)&&n>=1900&&n<=2200?n:null}
-function itemName(i){return i?.name||i?.title||i?.label||'Unnamed destination'}
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onupgradeneeded=()=>{r.transaction.abort();reject(new Error('Open Full Bucket on this device first so its local data is available.'))}})}
+function readAll(db,store){return new Promise((resolve,reject)=>{const r=db.transaction(store,'readonly').objectStore(store).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function resolveAirportCode(value){const raw=String(value||'').trim();const paren=raw.match(/\(([A-Z0-9]{3})\)\s*$/i);if(paren&&AIRPORTS[paren[1].toUpperCase()])return paren[1].toUpperCase();const code=raw.toUpperCase();if(AIRPORTS[code])return code;const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const target=norm(raw);if(!target)return '';for(const [iata,info] of Object.entries(AIRPORTS)){if(norm(info[2])===target)return iata}return code.match(/^[A-Z0-9]{3}$/)?code:''}
+function distanceMiles(a,b){a=resolveAirportCode(a);b=resolveAirportCode(b);const p=AIRPORTS[a],q=AIRPORTS[b];if(!p||!q)return null;const rad=x=>x*Math.PI/180,dLat=rad(q[0]-p[0]),dLon=rad(q[1]-p[1]),x=Math.sin(dLat/2)**2+Math.cos(rad(p[0]))*Math.cos(rad(q[0]))*Math.sin(dLon/2)**2;return Math.round(3958.7613*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x)))}
+function countVisited(items,records,collection){if(!collection)return 0;const ids=new Set(records.filter(v=>String(items.get(String(v.itemId))?.collectionId)===String(collection.id)).map(v=>String(v.itemId)));return ids.size}
+function findCollection(collections,regex){return collections.find(c=>regex.test(String(c.name||'')))||null}
+function yearOfDate(value){const n=Number(String(value||'').slice(0,4));return Number.isInteger(n)&&n>=1900&&n<=2200?n:null}
+function renderPodium(ranked){
+ const slots=[ranked[1],ranked[0],ranked[2]],classes=['second','first','third'],ranks=[2,1,3];
+ $('podium').innerHTML=slots.map((entry,index)=>{
+  const rank=ranks[index],cls=classes[index];
+  if(!entry)return '<div class="podium-place '+cls+'"><div class="podium-info"></div><div class="podium-platform">'+rank+'</div></div>';
+  const name=entry.name||'Unnamed destination',length=name.length;
+  const fit=length>42?' very-long':length>25?' long':'';
+  return '<div class="podium-place '+cls+'"><div class="podium-info"><div class="podium-count">'+entry.count.toLocaleString()+'</div><div class="podium-name'+fit+'">'+esc(name)+'</div></div><div class="podium-platform">'+rank+'</div></div>';
+ }).join('');
+}
 (async()=>{try{
-const db=await openDB();const [collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>read(db,s)));db.close();
-const bucketParam=params.get('buckets'),allowed=bucketParam!==null&&bucketParam!=='all'?new Set(bucketParam?bucketParam.split(','):[]):null;
-const period=params.get('period')||'lifetime',chosenItems=items.filter(i=>!allowed||allowed.has(String(i.collectionId))),itemMap=new Map(chosenItems.map(i=>[String(i.id),i]));
-const all=visits.filter(v=>itemMap.has(String(v.itemId))&&yearOf(v)!==null),records=all.filter(v=>period==='lifetime'||yearOf(v)===Number(period));
-const uniqueIds=new Set(records.map(v=>String(v.itemId))),unique=uniqueIds.size;
-const findCol=pattern=>collections.find(c=>pattern.test(c.name||''));
-const countryCol=findCol(/countries/i),stateCol=findCol(/u\.s\. states|us states|states/i),parkCol=findCol(/national parks/i),monumentCol=findCol(/monuments/i);
-const countIn=c=>c?new Set(records.filter(v=>String(itemMap.get(String(v.itemId))?.collectionId)===String(c.id)).map(v=>String(v.itemId))).size:0;
-const countryCount=countIn(countryCol),stateCount=countIn(stateCol),parkCount=countIn(parkCol),monumentCount=countIn(monumentCol);
-const latest=new Map();records.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(v=>latest.set(String(v.itemId),v));
-const gradeOrder=['S','A','B','C','D'],gradeColors=['#175a39','#74a92e','#e2b523','#ec8115','#cf4028'],gradeValue={S:5,A:4,B:3,C:2,D:1};
-const gradeCounts=gradeOrder.map(g=>[g,[...latest.values()].filter(v=>String(v.grade||'').toUpperCase()===g).length]),rated=gradeCounts.reduce((n,x)=>n+x[1],0);
-const gradeSum=[...latest.values()].reduce((n,v)=>n+(gradeValue[String(v.grade||'').toUpperCase()]||0),0),avg=rated?gradeSum/rated:0;
-$('destinations-visited').textContent=unique.toLocaleString();$('countries-visited').textContent=countryCount.toLocaleString();$('average-rating').textContent=rated?avg.toFixed(1):'—';$('years-traveled').textContent=new Set(records.map(yearOf).filter(Boolean)).size.toLocaleString();$('states-visited').textContent=stateCount.toLocaleString();
+ const db=await openDB();
+ const [collections,itemsArray,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));
+ db.close();
+ const items=new Map(itemsArray.map(i=>[String(i.id),i]));
+ const records=visits.filter(v=>items.has(String(v.itemId)));
+ const uniqueIds=new Set(records.map(v=>String(v.itemId)));
+ const stateCol=findCollection(collections,/^(u\.?s\.?\s*)?states$/i)||findCollection(collections,/u\.?s\.? states/i);
+ const nationalParkCol=findCollection(collections,/national parks/i);
+ const stateParkCol=findCollection(collections,/state parks/i);
+ const countryCol=findCollection(collections,/^countries$/i);
+ const states=countVisited(items,records,stateCol);
+ const nationalParks=countVisited(items,records,nationalParkCol);
+ const stateParks=countVisited(items,records,stateParkCol);
+ const countries=countVisited(items,records,countryCol);
+ $('states').textContent=states.toLocaleString();
+ $('national-parks').textContent=nationalParks.toLocaleString();
+ $('state-parks').textContent=stateParks.toLocaleString();
+ $('countries').textContent=countries.toLocaleString();
 
-const pct=gradeCounts.map(x=>rated?x[1]/rated*100:0);let a=pct[0],b=a+pct[1],c=b+pct[2],d=c+pct[3];
-$('ratings-ring').style.setProperty('--s',a+'%');$('ratings-ring').style.setProperty('--a',b+'%');$('ratings-ring').style.setProperty('--b',c+'%');$('ratings-ring').style.setProperty('--c',d+'%');
-const topShare=rated?Math.round((gradeCounts[0][1]+gradeCounts[1][1])/rated*100):0;$('rating-percent').textContent=topShare+'%';
-$('rating-list').innerHTML=gradeCounts.map(([g,n],i)=>'<div class="rating-line">'+g+' – '+(rated?Math.round(n/rated*100):0)+'%</div>').join('');
+ const counts=new Map(),lastDates=new Map();
+ records.forEach(v=>{const id=String(v.itemId);counts.set(id,(counts.get(id)||0)+1);const d=String(v.date||'');if(d>String(lastDates.get(id)||''))lastDates.set(id,d)});
+ const ranked=[...counts.entries()].map(([id,count])=>({name:items.get(id)?.name||items.get(id)?.title||items.get(id)?.label||'Unnamed destination',count,last:lastDates.get(id)||''}))
+  .sort((a,b)=>b.count-a.count||b.last.localeCompare(a.last)||a.name.localeCompare(b.name)).slice(0,3);
+ renderPodium(ranked);
 
-const counts=new Map();records.forEach(v=>counts.set(String(v.itemId),(counts.get(String(v.itemId))||0)+1));
-const highlights=[...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([id])=>itemName(itemMap.get(id)));
-$('highlight-list').innerHTML=Array.from({length:5},(_,i)=>'<div class="highlight">'+(highlights[i]?esc(highlights[i]):'Your next destination is waiting')+'</div>').join('');
+ let flightRecords=[];
+ try{const raw=JSON.parse(localStorage.getItem(FLIGHT_KEY)||'[]');flightRecords=Array.isArray(raw)?raw:[]}catch{}
+ const flightLegs=flightRecords.flatMap(r=>Array.isArray(r.legs)?r.legs:[]);
+ const airportCodes=new Set();let miles=0,knownLegs=0;
+ flightLegs.forEach(leg=>{
+  const from=resolveAirportCode(leg.from),to=resolveAirportCode(leg.to);
+  if(from)airportCodes.add(from);if(to)airportCodes.add(to);
+  const distance=distanceMiles(leg.from,leg.to);if(distance!==null){miles+=distance;knownLegs++}
+ });
+ $('miles-flown').textContent=Math.round(miles).toLocaleString();
+ $('total-visits').textContent=records.length.toLocaleString();
+ $('unique-visits').textContent=uniqueIds.size.toLocaleString();
+ $('flight-legs').textContent=flightLegs.length.toLocaleString();
+ $('airports').textContent=airportCodes.size.toLocaleString();
 
-const years=new Map();records.forEach(v=>{const y=yearOf(v);if(y)years.set(y,(years.get(y)||0)+1)});
-const yearRows=[...years.entries()].sort((a,b)=>a[0]-b[0]).slice(-6);
-$('timeline-years').innerHTML=Array.from({length:6},(_,i)=>'<span>'+(yearRows[i]?yearRows[i][0]:'—')+'</span>').join('');
-$('timeline-visits').innerHTML=Array.from({length:6},(_,i)=>'<span>'+(yearRows[i]?yearRows[i][1]+' visits':'')+'</span>').join('');
-const totalIn=c=>c?chosenItems.filter(i=>String(i.collectionId)===String(c.id)).length:0;
-$('parks-count').textContent=parkCount.toLocaleString()+' / '+totalIn(parkCol).toLocaleString();
-$('countries-count').textContent=countryCount.toLocaleString()+' / '+totalIn(countryCol).toLocaleString();
-$('monuments-count').textContent=monumentCount.toLocaleString()+' / '+totalIn(monumentCol).toLocaleString();
-$('status').textContent='Live preview · '+records.length+' recorded visits · '+(period==='lifetime'?'Lifetime':period)+' · '+chosenItems.length+' items included. Data is read from this device.';
-}catch(e){$('status').textContent='Could not load Full Bucket data: '+e.message+' — Open the app on this device, then return to this preview.';}}
-)();
-$('save').addEventListener('click',async()=>{const b=$('save');if(!window.html2canvas){alert('Image export library did not load.');return}b.disabled=true;b.textContent='Creating PNG…';try{const canvas=await html2canvas($('poster'),{scale:3,useCORS:true,backgroundColor:'#f6eedc'});const a=document.createElement('a');a.download='Full-Bucket-Journey-Snapshot.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('PNG export failed: '+e.message)}finally{b.disabled=false;b.textContent='Save high-resolution PNG ↓'}});
+ const latest=new Map();
+ records.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))).forEach(v=>latest.set(String(v.itemId),v));
+ const grades=['S','A','B','C','D'],colors=['#175a39','#83a93b','#3195b7','#e2b523','#cf633f'];
+ const gradeCounts=grades.map(g=>[g,[...latest.values()].filter(v=>String(v.grade||'').toUpperCase()===g).length]);
+ const rated=gradeCounts.reduce((n,x)=>n+x[1],0);
+ let cumulative=0;const stops=gradeCounts.map((x,i)=>{cumulative+=rated?x[1]/rated*100:0;return cumulative});
+ const chart=$('rating-chart');
+ if(rated){chart.style.setProperty('--s',stops[0]+'%');chart.style.setProperty('--a',stops[1]+'%');chart.style.setProperty('--b',stops[2]+'%');chart.style.setProperty('--c',stops[3]+'%')}
+ else{chart.style.setProperty('--s','0%');chart.style.setProperty('--a','0%');chart.style.setProperty('--b','0%');chart.style.setProperty('--c','0%');chart.style.background='conic-gradient(from -90deg,#ded7c4 0 100%)'}
+ $('rating-total').textContent=rated.toLocaleString();
+ $('rating-stars').innerHTML=grades.map((g,i)=>'<span class="rating-star" style="color:'+colors[i]+'">★</span>').join('');
+ $('rating-stats').innerHTML=gradeCounts.map(([g,n],i)=>'<span style="color:'+colors[i]+'">'+n+' · '+(rated?Math.round(n/rated*100):0)+'%</span>').join('');
+
+ $('status').textContent='Lifetime snapshot · '+records.length.toLocaleString()+' recorded visits · '+uniqueIds.size.toLocaleString()+' unique destinations · '+flightLegs.length.toLocaleString()+' flight legs · Miles are estimated from airport coordinates.';
+ if(!records.length)$('status').textContent='No visit records have been added on this device yet. Add visits in Full Bucket and reload this preview.';
+}catch(error){$('status').textContent='Could not load Full Bucket data: '+error.message+' — Open the app on this device, then return to this preview.';$('status').classList.add('error')}})();
+$('save').addEventListener('click',async()=>{const button=$('save');if(!window.html2canvas){alert('Image export library did not load.');return}button.disabled=true;button.textContent='Creating PNG…';try{const canvas=await html2canvas($('poster'),{scale:3,useCORS:true,backgroundColor:'#f6efdc'});const a=document.createElement('a');a.download='Full-Bucket-Lifetime-Journey-Snapshot.png';a.href=canvas.toDataURL('image/png');a.click()}catch(e){alert('PNG export failed: '+e.message)}finally{button.disabled=false;button.textContent='Save high-resolution PNG ↓'}});
 </script>
-</body></html>
+</body>
+</html>
