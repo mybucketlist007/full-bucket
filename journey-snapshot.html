@@ -67,7 +67,7 @@ function progressCard(name,count,total,caption){const pct=total?Math.min(100,Mat
 (async()=>{try{
 const db=await openDB();const [collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>read(db,s)));db.close();
 const requested=params.get('buckets');const allowed=requested!==null&&requested!=='all'?new Set(requested?requested.split(','):[]):null;
-const period=params.get('period')||'lifetime';const yearOf=v=>{const n=Number(String(v.date||'').slice(0,4));return Number.isInteger(n)&&n>=1900&&n<=2200?n:null};
+const period=params.get('period')||'lifetime';document.querySelector('.hero h1').textContent=period==='lifetime'?'Your Lifetime Recap':'Your '+period+' Recap';const yearOf=v=>{const n=Number(String(v.date||'').slice(0,4));return Number.isInteger(n)&&n>=1900&&n<=2200?n:null};
 const chosenItems=items.filter(i=>!allowed||allowed.has(String(i.collectionId)));const itemMap=new Map(chosenItems.map(i=>[i.id,i]));
 const records=visits.filter(v=>itemMap.has(v.itemId)&&yearOf(v)!==null&&(period==='lifetime'||yearOf(v)===Number(period)));
 const idsFor=pattern=>{const c=collections.find(x=>pattern.test(x.name));if(!c)return null;const own=new Set(records.filter(v=>itemMap.get(v.itemId)?.collectionId===c.id).map(v=>v.itemId));return {count:own.size,collection:c}};
