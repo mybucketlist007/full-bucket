@@ -104,6 +104,7 @@ manual_locations = {
     "Niagara Falls State Park": ("New York", [-79.0700, 43.0840]),
     "Fort Macon State Park": ("North Carolina", [-76.6810, 34.6970]),
     "Devil's Lake State Park": ("Wisconsin", [-89.7320, 43.4180]),
+    "Mackinac Island State Park": ("Michigan", [-84.6271, 45.8664]),
     "Point Lobos State Reserve": ("California", [-121.9400, 36.5200]),
 }
 locations, unmatched = [], []
