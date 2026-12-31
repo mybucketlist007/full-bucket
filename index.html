@@ -843,7 +843,11 @@ const COUNTRY_ALIASES = {
   'democraticrepublicofthecongo':'democraticrepublicofthecongo',
   'unitedstatesofamerica':'unitedstates', 'usa':'unitedstates',
   'uk':'unitedkingdom', 'greatbritain':'unitedkingdom',
-  'holysee':'vaticancity', 'stateofpalestine':'palestine'
+  'holysee':'vaticancity', 'vatican':'vaticancity', 'stateofpalestine':'palestine',
+  'unitedrepublicoftanzania':'tanzania', 'thebahamas':'bahamas', 'republicofserbia':'serbia',
+  'hongkongsar':'hongkong', 'macaosar':'macau', 'aland':'alandislands',
+  'federatedstatesofmicronesia':'micronesia', 'sainthelena':'sainthelenaascensionandtristandacunha',
+  'southgeorgiaandtheislands':'southgeorgia'
 };
 function countryKey(value){const key=normalizeCatalogName(value);return COUNTRY_ALIASES[key]||key}
 async function ensureCountryCatalog(){
