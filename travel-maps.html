@@ -132,35 +132,26 @@ async function loadParks(){$('map').classList.remove('states-view');let features
     if(!candidates.has(key))candidates.set(key,[]);
     candidates.get(key).push(feature);
   });
-  let plotted=0,matched=0,approximate=0;
+  let plotted=0,matched=0,unmatched=0;
   const stateFeatures=new Map(states.map(feature=>[String(feature.properties&&feature.properties.name||'').toLowerCase(),feature]));
   parkItems.forEach(item=>{
     const stateName=String(item.catalogLocation||'').trim();
     const stateFeature=stateFeatures.get(stateName.toLowerCase());
     const options=candidates.get(normalizeName(item.name))||[];
-    let feature=null;
-    if(options.length===1)feature=options[0];
-    else if(options.length>1&&stateFeature){
-      feature=options.find(candidate=>d3.geoContains(stateFeature,[candidate.geometry.coordinates[0],candidate.geometry.coordinates[1]]))||null;
-    }
+    // A name match is not enough: the source includes parks from multiple
+    // jurisdictions. Accept a point only when it also falls inside the
+    // catalog item's stated state. Never substitute a state-centroid marker.
+    const inState=stateFeature?options.filter(candidate=>{
+      const coords=candidate.geometry&&candidate.geometry.coordinates;
+      return Array.isArray(coords)&&coords.length>=2&&d3.geoContains(stateFeature,[Number(coords[0]),Number(coords[1])]);
+    }):[];
+    const feature=inState.length===1?inState[0]:null;
     let xy=null;
     if(feature){
       xy=projection([Number(feature.geometry.coordinates[0]),Number(feature.geometry.coordinates[1])]);
       if(xy)matched++;
     }
-    if(!xy&&stateFeature){
-      // Fallback for catalog names absent from the point layer: place a
-      // single marker near the state's geographic center, visibly approximate.
-      const center=projection(d3.geoCentroid(stateFeature));
-      if(center){
-        const sameState=parkItems.filter(p=>String(p.catalogLocation||'').toLowerCase()===stateName.toLowerCase());
-        const index=sameState.findIndex(p=>p.id===item.id),angle=(index/Math.max(1,sameState.length))*Math.PI*2-Math.PI/2;
-        const radius=sameState.length===1?0:Math.min(26,8+sameState.length*1.2);
-        xy=[center[0]+Math.cos(angle)*radius,center[1]+Math.sin(angle)*radius];
-        approximate++;
-      }
-    }
-    if(!xy)return;
+    if(!xy){unmatched++;return;}
     const yes=hasVisit(item);if(yes)plotted++;
     const dot=layer.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',yes?7:5)
       .attr('class',yes?'visited':'unvisited').attr('tabindex',0).attr('role','button')
@@ -172,7 +163,7 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   });
   const totalVisited=parkItems.filter(hasVisit).length;
   setStats(totalVisited,parkItems.length,'State parks visited');
-  $('sourceNote').textContent=matched+' of '+parkItems.length+' parks matched to mapped park point locations; '+approximate+' use approximate state-center placement. Point source: CDC OneMap USParks layer. Matched locations are approximate park points, not boundary outlines.';
+  $('sourceNote').textContent=matched+' of '+parkItems.length+' parks have a verified point inside their listed state. '+unmatched+' are omitted until a reliable location is available. Point source: CDC OneMap USParks layer; points are approximate park locations, not boundary outlines.';
   const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));
   svg.call(zoom).on('dblclick.zoom',null);
 }
