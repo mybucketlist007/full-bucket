@@ -287,9 +287,7 @@ async function loadAirports(){
         if(/^\\d{4}-\\d{2}-\\d{2}$/.test(v.date)){const [year,month,day]=v.date.split('-').map(Number);displayDate=new Date(year,month-1,day).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});}
         return '<li><strong>'+escapeHTML(displayDate)+'</strong> · '+v.type+' · '+escapeHTML(v.route)+'</li>';
       }).join('');
-      const airportBucket=collectionFor('Airports'),airportItem=items.find(i=>i.collectionId===airportBucket?.id&&String(i.airportIata||'').toUpperCase()===a.code);
-      showDetail(a.name+' ('+a.code+')',airportItem,dot.node());
-      $('detail').insertAdjacentHTML('beforeend','<div class="history-heading">Flight logbook activity</div><p>Appears in '+a.journeys.size+' saved '+(a.journeys.size===1?'journey':'journeys')+' · '+a.departures+' departure '+(a.departures===1?'leg':'legs')+' · '+a.arrivals+' arrival '+(a.arrivals===1?'leg':'legs')+'</p>'+(dateRows?'<ul>'+dateRows+'</ul>':'<p>No flight dates recorded.</p>'));
+      $('detail').innerHTML='<strong>'+escapeHTML(a.name)+' ('+escapeHTML(a.code)+')</strong><p>Flight logbook activity · Appears in '+a.journeys.size+' saved '+(a.journeys.size===1?'journey':'journeys')+'</p><p>'+a.departures+' departure '+(a.departures===1?'leg':'legs')+' · '+a.arrivals+' arrival '+(a.arrivals===1?'leg':'legs')+'</p><div class="history-heading">Dates in My Flights</div>'+(dateRows?'<ul>'+dateRows+'</ul>':'<p>No flight dates recorded.</p>');
     };
     dot.on('click',detail).on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();detail();}});
   });
