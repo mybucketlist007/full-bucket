@@ -18,11 +18,11 @@ main{max-width:1050px;margin:0 auto;padding:20px}.sample{display:inline-flex;ali
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress-row{margin:16px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}.progress-label strong{color:var(--green)}.progress-label span{color:var(--muted);font-size:11px;white-space:nowrap}.track{height:8px;background:#e1e8e1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--green)}.fill.gold{background:var(--gold)}
 .rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{appearance:none;width:100%;border:1px solid transparent;background:#6f9283;border-radius:10px;text-align:center;padding:10px 4px;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .15s}.rating-cell:hover{background:#5f8374;transform:translateY(-1px)}.rating-cell[aria-pressed="true"]{background:var(--gold);border:1px solid var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.rating-cell strong{display:block;font-size:21px;color:#fff8e8}.rating-cell span{font-size:10px;color:#fff8e8}.rating-cell[aria-pressed="true"] strong,.rating-cell[aria-pressed="true"] span{color:var(--green)}.rating-results{margin:0 0 16px;padding:12px;background:#f8f8f2;border:1px solid var(--line);border-radius:12px}.rating-results h3{font-size:14px;color:var(--green);margin:0 0 9px}.rating-results[hidden]{display:none}.rating-cell:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .places{display:grid;gap:8px}.place{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff}.place-name{font-size:13px;font-weight:650;color:var(--ink)}.place-meta{font-size:11px;color:var(--muted);margin-top:2px}.grade{flex:0 0 auto;min-width:34px;text-align:center;border-radius:8px;padding:6px 8px;background:#e4ebe5;color:var(--green);font-weight:800;font-size:13px}.grade.low{background:#f5e9e5;color:var(--red)}
-.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.mile{min-width:0;min-height:112px}.mile span{font-size:10px;line-height:1.35;overflow-wrap:anywhere}.mile{background:#f1f4ef;border-radius:12px;padding:12px;text-align:center}.mile .symbol{display:block}.mile .symbol{font-size:22px;line-height:1.2}.mile .us-flag-icon{display:inline-block;width:26px;height:18px;vertical-align:middle;filter:drop-shadow(0 1px 1px #0002)}.mile strong{display:block;font-size:21px;color:var(--green);margin:5px 0 1px}.mile span{font-size:10px;color:var(--muted)}
+.milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;min-height:220px;padding:18px 14px 0;background:linear-gradient(180deg,#f8f7f1 0%,#edf1e9 100%);border:1px solid var(--line);border-radius:13px;overflow:hidden}.podium-place{min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;text-align:center}.podium-place.rank-2{grid-column:1}.podium-place.rank-1{grid-column:2}.podium-place.rank-3{grid-column:3}.podium-info{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;padding:0 5px 10px}.podium-count{font:700 14px/1 Georgia,serif;color:var(--green);white-space:nowrap;font-variant-numeric:tabular-nums}.podium-name{width:100%;font-size:12px;line-height:1.2;font-weight:750;color:var(--ink);overflow-wrap:anywhere;text-wrap:balance}.podium-platform{display:flex;align-items:center;justify-content:center;color:#fff;font:800 27px/1 Georgia,serif;border-radius:8px 8px 0 0;box-shadow:0 4px 9px #173f3520,inset 0 1px 0 #ffffff66}.rank-1 .podium-platform{height:104px;background:linear-gradient(160deg,#d4ad56,#b58b35);border:1px solid #a77d2f}.rank-2 .podium-platform{height:78px;background:linear-gradient(160deg,#47735f,#285640);border:1px solid #244d3c}.rank-3 .podium-platform{height:62px;background:linear-gradient(160deg,#b77e5b,#945b3d);border:1px solid #855037}.podium-empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:13px;padding:28px 8px}
 .timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.event{min-width:0;min-height:94px;background:#f1f4ef;border:1px solid #dce5dc;border-radius:12px;padding:11px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.event .symbol{font-size:20px;line-height:1.1;margin-bottom:3px}.event b{display:block;color:var(--green);font-size:23px;line-height:1.15;margin:4px 0 1px}.event span{display:block;font-size:10px;color:var(--muted);margin:0}
 footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
-@media(max-width:720px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}main{padding:14px}.two-col{grid-template-columns:1fr}.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestones{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.stat{min-height:90px;padding:10px}.stat strong{font-size:23px}}
-@media(max-width:390px){.check-grid{grid-template-columns:1fr 1fr}.rating-grid{gap:4px}.rating-cell{padding:8px 2px}}
+@media(max-width:720px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}main{padding:14px}.two-col{grid-template-columns:1fr}.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestones{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-height:195px;padding:14px 7px 0}.podium-info{min-height:78px;padding:0 3px 8px}.podium-count{font-size:12px}.podium-name{font-size:10.5px;line-height:1.15}.rank-1 .podium-platform{height:88px}.rank-2 .podium-platform{height:66px}.rank-3 .podium-platform{height:53px}.podium-platform{font-size:24px}.timeline{grid-template-columns:1fr 1fr}.stat{min-height:90px;padding:10px}.stat strong{font-size:23px}}
+@media(max-width:390px){.check-grid{grid-template-columns:1fr 1fr}.rating-grid{gap:4px}.rating-cell{padding:8px 2px}.milestones{min-height:178px;gap:5px;padding:11px 5px 0}.podium-info{min-height:70px}.podium-count{font-size:11px}.podium-name{font-size:9.5px}.rank-1 .podium-platform{height:78px}.rank-2 .podium-platform{height:59px}.rank-3 .podium-platform{height:47px}.podium-platform{font-size:21px}}
 * :focus-visible{outline:3px solid #c49a42;outline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-radius:7px}
 
 .snapshot-button{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 15px;font:700 13px system-ui;cursor:pointer}.period-select{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--green);padding:7px 10px;font:600 12px system-ui;min-height:32px}.pdf-sheet{display:none}
@@ -599,7 +599,7 @@ body.fb-menu-open{overflow:hidden}
 </section>
 <div class="two-col">
 <section class="panel"><div class="panel-head"><div><h2>Bucket Progress</h2></div><div class="legend" id="placesSelection">All Years · Unique visits</div></div><div id="progressList"></div></section>
-<section class="panel"><div class="panel-head"><div><h2>Journey Milestones</h2></div><div class="legend" id="milestonesSelection">All Years · Total visits</div></div><div class="milestones" id="milestones"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Journey Milestones</h2></div></div><div class="milestones" id="milestones"></div></section>
 </div>
 <section class="panel">
 <div class="panel-head"><div><h2>Ratings & Favorites</h2></div><div class="legend" id="ratingsSelection">All Years · Total visits</div></div>
@@ -648,7 +648,6 @@ function render(){
  $('thirdLabel').textContent=selectedYear===null?'Top Year':'Buckets Explored';
  const selectionLabel=(selectedYear===null?'All Years':String(selectedYear))+' · '+(visitMode==='total'?'Total visits':'Unique visits');
  $('yearSelection').textContent=selectionLabel;
- $('milestonesSelection').textContent=selectionLabel;
  $('ratingsSelection').textContent=selectionLabel;
  $('placesSelection').textContent=(selectedYear===null?'All Years':String(selectedYear))+' · Unique visits';
  $('snapshotPeriod').value=selectedYear===null?'lifetime':String(selectedYear);
@@ -663,36 +662,23 @@ function render(){
    return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
  }).join(''):'<div class="hint">Select at least one bucket to see progress.</div>';
  $('progressList').innerHTML=progress;
- const permanentCollections=[
-  ['U.S. National Parks','🏞️'],
-  ['Other NPS Sites','🏛️'],
-  ['U.S. State Parks','🌲'],
-  ['U.S. Hikes','🥾'],
-  ['UNESCO World Heritage Sites','🏛️'],
-  ['U.S. States','🇺🇸'],
-  ['Canadian Provinces & Territories','🍁'],
-  ['U.S. State Capitals','🏙️'],
-  ['Countries','🌎'],
-  ['Global Monuments','🗽'],
-  ['Ballparks & Arenas','🏟️'],
-  ['Airports','✈️'],
-  ['Continents','🌍'],
-  ['U.S. Territories','🏝️'],
-  ['Zoos and Aquariums','🦁'],
-  ['U.S. Bucket List','🧭']
- ];
- const milestones=permanentCollections.map(([name,symbol])=>{
-  const collection=collections.find(c=>c.name===name);
-  const collectionVisits=collection&&chosenSet.has(collection.id)
-   ?currentVisits.filter(v=>v.item.collectionId===collection.id)
-   :[];
-  const count=visitMode==='total'
-   ?collectionVisits.length
-   :new Set(collectionVisits.map(v=>v.itemId)).size;
-  return [symbol,count,name];
+ const locationCounts=new Map();
+ currentVisits.forEach(v=>{
+  const id=String(v.itemId),item=v.item;
+  if(!item)return;
+  const existing=locationCounts.get(id)||{name:item.name||'Unnamed location',count:0,lastDate:''};
+  existing.count++;
+  const date=String(v.date||'');
+  if(date>existing.lastDate)existing.lastDate=date;
+  locationCounts.set(id,existing);
  });
- const usFlag='<svg class="us-flag-icon" viewBox="0 0 26 18" role="img" aria-label="United States flag" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="18" fill="#fff"/><path fill="#b22234" d="M0 0h26v2H0zm0 4h26v2H0zm0 4h26v2H0zm0 4h26v2H0zm0 4h26v2H0z"/><rect width="11" height="10" fill="#3c3b6e"/><path fill="#fff" d="M2 2h1v1H2zm3 0h1v1H5zm3 0h1v1H8zM3.5 4h1v1h-1zm3 0h1v1h-1zM2 7h1v1H2zm3 0h1v1H5zm3 0h1v1H8z"/></svg>';
-  $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+(x[2]==='U.S. States'?usFlag:x[0])+'</div><strong>'+x[1]+'</strong><span>'+escapeHTML(x[2])+'</span></div>').join('');
+ const topLocations=[...locationCounts.values()]
+  .sort((a,b)=>b.count-a.count||b.lastDate.localeCompare(a.lastDate)||a.name.localeCompare(b.name))
+  .slice(0,3);
+ const podiumSlots=[{rank:2,entry:topLocations[1]},{rank:1,entry:topLocations[0]},{rank:3,entry:topLocations[2]}];
+ $('milestones').innerHTML=topLocations.length
+  ?podiumSlots.filter(slot=>slot.entry).map(({rank,entry})=>'<div class="podium-place rank-'+rank+'"><div class="podium-info"><div class="podium-count">'+entry.count.toLocaleString()+' '+(entry.count===1?'visit':'visits')+'</div><div class="podium-name">'+escapeHTML(entry.name)+'</div></div><div class="podium-platform">'+rank+'</div></div>').join('')
+  :'<div class="podium-empty">No visit records yet.</div>';
  const ratingVisits=visitMode==='total'?currentVisits:[...new Map([...currentVisits].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(v=>[v.itemId,v])).values()];
  const distribution=['S','A','B','C','D'].map(g=>[g,ratingVisits.filter(v=>v.grade===g).length]);
  $('ratingBreakdown').innerHTML=distribution.map(x=>'<button type="button" class="rating-cell" data-grade="'+x[0]+'" aria-pressed="'+(selectedRating===x[0])+'" aria-label="Show '+x[1]+' '+x[0]+' rated visits"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></button>').join('');
