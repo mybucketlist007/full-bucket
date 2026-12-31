@@ -66,7 +66,7 @@ body{margin:0;background:#e8ece6;color:#173f35;font:14px/1.4 system-ui,-apple-sy
 <body>
 <div class="toolbar"><a href="my-stats.html">← Back to My Stats</a><button id="save">Save high-resolution PNG ↓</button></div>
 <main id="poster">
-<img id="art" src="journey-snapshot-template.png" alt="Full Bucket lifetime journey snapshot artwork">
+<img id="art" src="Full-Bucket-Journey-Snapshot.png" alt="Full Bucket lifetime journey snapshot artwork">
 <div class="layer" aria-live="polite">
 <div class="metric" id="states">—</div>
 <div class="metric" id="national-parks">—</div>
@@ -110,7 +110,7 @@ function renderPodium(ranked){
   if(!entry)return '<div class="podium-place '+cls+'"><div class="podium-info"></div><div class="podium-platform">'+rank+'</div></div>';
   const name=entry.name||'Unnamed destination',length=name.length;
   const fit=length>42?' very-long':length>25?' long':'';
-  return '<div class="podium-place '+cls+'"><div class="podium-info"><div class="podium-count">'+entry.count.toLocaleString()+'</div><div class="podium-name'+fit+'">'+esc(name)+'</div></div><div class="podium-platform">'+rank+'</div></div>';
+  return '<div class="podium-place '+cls+'"><div class="podium-info"><div class="podium-count">'+entry.count.toLocaleString()+' '+(entry.count===1?'visit':'visits')+'</div><div class="podium-name'+fit+'">'+esc(name)+'</div></div><div class="podium-platform">'+rank+'</div></div>';
  }).join('');
 }
 (async()=>{try{
