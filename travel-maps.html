@@ -71,7 +71,7 @@ body.fb-menu-open{overflow:hidden}
 <main>
 
 <section class="intro"><h2>See where your travels have taken you.</h2><p>Choose a map to see visited places highlighted. Select any state, country, park, or airport marker for its details. Nothing on this page changes your saved records.</p></section>
-<nav class="tabs" role="tablist" aria-label="Map type"><button class="tab active" id="map-tab-states" type="button" role="tab" aria-selected="true" aria-controls="mapPanel" tabindex="0" data-map="states">U.S. States</button><button class="tab" id="map-tab-countries" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="countries">Countries</button><button class="tab" id="map-tab-parks" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="parks">National Parks</button><button class="tab" id="map-tab-state-parks" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="state-parks">U.S. State Parks</button><button class="tab" id="map-tab-airports" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="airports">U.S. Airports</button></nav>
+<nav class="tabs" role="tablist" aria-label="Map type"><button class="tab active" id="map-tab-states" type="button" role="tab" aria-selected="true" aria-controls="mapPanel" tabindex="0" data-map="states">U.S. States</button><button class="tab" id="map-tab-countries" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="countries">Countries</button><button class="tab" id="map-tab-parks" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="parks">National Parks</button><button class="tab" id="map-tab-state-parks" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="state-parks">U.S. State Parks</button><button class="tab" id="map-tab-capitals" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="capitals">U.S. State Capitals</button><button class="tab" id="map-tab-airports" type="button" role="tab" aria-selected="false" aria-controls="mapPanel" tabindex="-1" data-map="airports">U.S. Airports</button></nav>
 <section class="summary"><div class="stat"><b id="visitedCount">—</b><span id="visitedLabel">Places visited</span></div><div class="stat"><b id="totalCount">—</b><span id="totalLabel">Places in bucket</span></div><div class="stat"><b id="percentCount">—</b><span>Explored</span></div></section>
 <section class="map-panel" id="mapPanel" role="tabpanel" aria-labelledby="map-tab-states" tabindex="0"><div class="map-head"><div><h2 id="mapTitle">United States</h2><p id="mapSubtitle">Tap a state to see its visit details.</p></div><div class="legend" id="mapLegend"><span class="key"><i class="swatch visited"></i>Visited</span><span class="key"><i class="swatch unvisited"></i>Not yet visited</span></div></div>
 <div class="map-wrap" id="mapWrap"><div class="empty" id="loading">Loading your map…</div><svg id="map" class="map-svg" viewBox="0 0 960 600" role="img" aria-label="Interactive travel map" hidden></svg></div>
@@ -148,6 +148,49 @@ async function loadParks(){$('map').classList.remove('states-view');let features
   const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));
   svg.call(zoom).on('dblclick.zoom',null);
 }
+async function loadStateCapitals(){
+  $('map').classList.remove('states-view');
+  const bucket=collectionFor('U.S. State Capitals');
+  const capitalItems=bucket?items.filter(i=>i.collectionId===bucket.id):[];
+  if(!bucket||!capitalItems.length)throw new Error('The U.S. State Capitals bucket was not found on this device.');
+  const topology=await d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json');
+  const states=topojson.feature(topology,topology.objects.states).features;
+  const data={type:'FeatureCollection',features:states};mapData=data;
+  mapShell('U.S. State Capitals','Each red or green marker shows the approximate location of a state capital. Select a marker to see its visit details.');
+  const svg=d3.select('#map'),projection=d3.geoAlbersUsa().fitSize([960,600],data),path=d3.geoPath(projection),layer=svg.append('g').attr('class','capital-zoom-layer');
+  layer.selectAll('path').data(states).join('path').attr('d',path).attr('class','state').attr('aria-hidden','true');
+  const coordinates={
+    AL:[-86.3000,32.3668],AK:[-134.4197,58.3019],AZ:[-112.0740,33.4484],AR:[-92.2896,34.7465],CA:[-121.4944,38.5816],
+    CO:[-104.9903,39.7392],CT:[-72.6851,41.7637],DE:[-75.5244,39.1582],FL:[-84.2807,30.4383],GA:[-84.3880,33.7490],
+    HI:[-157.8583,21.3069],ID:[-116.2023,43.6150],IL:[- Springfield,39.7817],IN:[-86.1581,39.7684],IA:[-93.6091,41.5868],
+    KS:[-95.6890,39.0473],KY:[-84.8733,38.2009],LA:[-91.1403,30.4515],ME:[-69.7795,44.3106],MD:[-76.4922,38.9784],
+    MA:[-71.0589,42.3601],MI:[-84.5555,42.7325],MN:[-93.0899,44.9537],MS:[-90.1848,32.2988],MO:[-92.1735,38.5767],
+    MT:[-112.0391,46.5891],NE:[-96.7026,40.8136],NV:[-119.7674,39.1638],NH:[-71.5376,43.2081],NJ:[-74.7699,40.2171],
+    NM:[-105.9378,35.6870],NY:[-73.7562,42.6526],NC:[-78.6382,35.7796],ND:[-100.7837,46.8083],OH:[-82.9988,39.9612],
+    OK:[-97.5164,35.4676],OR:[-123.0351,44.9429],PA:[-76.8867,40.2732],RI:[-71.4128,41.8240],SC:[-81.0348,34.0007],
+    SD:[-100.3510,44.3683],TN:[-86.7816,36.1627],TX:[-97.7431,30.2672],UT:[-111.8910,40.7608],VT:[-72.5754,44.2601],
+    VA:[-77.4360,37.5407],WA:[-122.9007,47.0379],WV:[-81.6326,38.3498],WI:[-89.4012,43.0731],WY:[-104.8202,41.1400]
+  };
+  coordinates.IL=[-89.6501,39.7817];
+  let plotted=0;
+  capitalItems.forEach(item=>{
+    const abbr=String(item.stateAbbreviation||item.notes||'').trim().toUpperCase(),coords=coordinates[abbr];
+    if(!coords)return;
+    const xy=projection(coords);if(!xy)return;
+    const yes=hasVisit(item);if(yes)plotted++;
+    const dot=layer.append('circle').attr('cx',xy[0]).attr('cy',xy[1]).attr('r',yes?7:5)
+      .attr('class',yes?'visited':'unvisited').attr('tabindex',0).attr('role','button')
+      .attr('aria-label',item.name+', '+abbr+(yes?', visited':', not visited'));
+    dot.append('title').text(item.name+', '+abbr+(yes?' · Visited':' · Not yet visited'));
+    dot.on('click',()=>showDetail(item.name,item)).on('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();showDetail(item.name,item);}
+    });
+  });
+  const totalVisited=capitalItems.filter(hasVisit).length;
+  setStats(totalVisited,capitalItems.length,'Capitals visited');
+  const zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[-120,-120],[1080,720]]).on('zoom',event=>layer.attr('transform',event.transform));
+  svg.call(zoom).on('dblclick.zoom',null);
+}
 async function loadAirports(){
   $('map').classList.add('states-view');
   const topology=await d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json');
@@ -189,7 +232,7 @@ async function loadAirports(){
   $('sourceNote').textContent='Airport locations use the built-in airport reference. Only airports recorded in your flight log are shown; each airport appears once.';
 }
 document.querySelectorAll('.tab').forEach((tab,index,tabs)=>tab.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const step=e.key==='ArrowRight'?1:-1;tabs[(index+step+tabs.length)%tabs.length].focus();tabs[(index+step+tabs.length)%tabs.length].click();}}));
-async function render(which){activeMap=which;$('mapLegend').classList.toggle('parks',which==='parks');document.querySelectorAll('.tab').forEach(b=>{const selected=b.dataset.map===which;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});$('mapPanel').setAttribute('aria-labelledby','map-tab-'+which);$('loading').hidden=false;$('loading').textContent='Loading map boundaries…';$('map').hidden=true;$('detail').innerHTML='<strong>Choose a place on the map</strong><p>Its visit status and recorded dates will appear here.</p>';try{if(which==='states')await loadStates();if(which==='countries')await loadCountries();if(which==='parks')await loadParks();if(which==='state-parks')await loadStateParks();if(which==='airports')await loadAirports();}catch(e){console.error(e);$('loading').hidden=false;$('loading').textContent='The U.S. State Parks map could not load its boundary data. Please try again in a moment. If the problem continues, the map data service may be temporarily unavailable.';$('map').hidden=true;}}
+async function render(which){activeMap=which;$('mapLegend').classList.toggle('parks',which==='parks');document.querySelectorAll('.tab').forEach(b=>{const selected=b.dataset.map===which;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});$('mapPanel').setAttribute('aria-labelledby','map-tab-'+which);$('loading').hidden=false;$('loading').textContent='Loading map boundaries…';$('map').hidden=true;$('detail').innerHTML='<strong>Choose a place on the map</strong><p>Its visit status and recorded dates will appear here.</p>';try{if(which==='states')await loadStates();if(which==='countries')await loadCountries();if(which==='parks')await loadParks();if(which==='state-parks')await loadStateParks();if(which==='capitals')await loadStateCapitals();if(which==='airports')await loadAirports();}catch(e){console.error(e);$('loading').hidden=false;$('loading').textContent='The U.S. State Parks map could not load its boundary data. Please try again in a moment. If the problem continues, the map data service may be temporarily unavailable.';$('map').hidden=true;}}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>render(b.dataset.map)));
 (async()=>{try{db=await openDB();[collections,items,visits]=await Promise.all([getAll('collections'),getAll('items'),getAll('visits')]);await render('states');}catch(e){console.error(e);$('loading').textContent='Could not read Full Bucket data on this device. Open the map from the same browser where you use Full Bucket.';}})();
 </script>
