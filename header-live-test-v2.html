@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>Full Bucket — Header Test</title>
+<style>
+:root{
+  --green:#173f35;
+  --green-dark:#102f28;
+  --cream:#f5f3ec;
+  --paper:#fffefa;
+  --ink:#20312c;
+  --muted:#d6e2dc;
+  --gold:#c49a42;
+  --line:#ffffff24;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+
+/* Compact brand header: no artwork, gradients, or image backgrounds. */
+.site-header{background:var(--green);color:#fff}
+.header-inner{
+  width:min(1050px,calc(100% - 40px));
+  min-height:104px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+}
+.brand{min-width:0}
+.brand-name{
+  margin:0;
+  color:#fff;
+  font-size:clamp(29px,3.4vw,36px);
+  line-height:1.08;
+  font-weight:700;
+  letter-spacing:-.035em;
+}
+.brand-tagline{
+  margin:5px 0 0;
+  color:#d6e2dc;
+  font-size:14px;
+  letter-spacing:.01em;
+}
+.primary-nav{background:var(--green-dark);border-top:1px solid var(--line)}
+.nav-inner{
+  width:min(1050px,calc(100% - 40px));
+  min-height:48px;
+  margin:0 auto;
+  display:flex;
+  align-items:stretch;
+  gap:clamp(20px,4vw,48px);
+}
+.nav-inner a{
+  display:inline-flex;
+  align-items:center;
+  min-height:48px;
+  padding:0 2px;
+  color:#f5f3ec;
+  text-decoration:none;
+  font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;
+  border-bottom:3px solid transparent;
+}
+.nav-inner a:hover,.nav-inner a:focus-visible,.nav-inner a[aria-current="page"]{
+  color:#e2c477;
+  border-bottom-color:var(--gold);
+}
+.nav-inner a:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+main{width:min(1050px,calc(100% - 40px));margin:0 auto;padding:24px 0}
+main h2{margin:0;color:var(--green);font-size:22px;line-height:1.25;font-weight:700}
+@media(max-width:600px){
+  .header-inner{width:calc(100% - 32px);min-height:82px;gap:12px}
+  .brand-name{font-size:29px}
+  .brand-tagline{font-size:12px}
+  .nav-inner{width:100%;min-height:46px;justify-content:space-around;gap:4px;padding:0 8px}
+  .nav-inner a{min-height:46px;font-size:11px;padding:0 3px}
+  main{width:calc(100% - 32px);padding:18px 0}
+}
+@media(max-width:360px){.nav-inner a{font-size:10px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <p class="brand-name">Full Bucket</p>
+      <p class="brand-tagline">Never Empty. Always Exploring.</p>
+    </div>
+  </div>
+  <nav class="primary-nav" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html">Home</a>
+      <a href="my-stats.html" aria-current="page">My Stats</a>
+      <a href="travel-maps.html">Maps</a>
+      <a href="my-plans.html">My Plans</a>
+      <a href="my-flights.html">Flights</a>
+    </div>
+  </nav>
+</header>
+<main><h2>My Stats</h2></main>
+</body>
+</html>
