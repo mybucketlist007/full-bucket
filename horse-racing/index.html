@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>Horse Racing Game</title>
+<style>
+:root{--green:#173f35;--green2:#245646;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42;--red:#a64c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--green);color:#fff;padding:20px 16px}.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:27px;margin:0;letter-spacing:-.03em}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d6e2dc}main{max-width:980px;margin:auto;padding:18px 14px 40px}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.nav button{flex:1;min-width:100px}.nav button.active{background:var(--green);color:#fff}button{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:white;font:650 14px system-ui;cursor:pointer}button.secondary{background:#e4ebe5;color:var(--green)}button.danger{background:#f6e7e3;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}input,select{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.player-row,.horse-row,.bet-row,.leader-row,.race-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0eb}.player-row:last-child,.horse-row:last-child,.bet-row:last-child,.leader-row:last-child,.race-row:last-child{border-bottom:0}.player-row input{max-width:220px}.small{font-size:12px}.pill{display:inline-block;background:#e8eee9;color:var(--green);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.balance{font-size:20px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.horse-select{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:11px;margin:7px 0;background:#fff}.horse-select input[type=checkbox]{width:19px;height:19px;accent-color:var(--green)}.horse-select .wager{width:84px}.horse-select:has(input:checked){border-color:#779985;background:#f3f7f2}.empty{padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f1f4ef;border-radius:11px;padding:12px;text-align:center}.stat strong{display:block;font-size:22px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}.section{display:none}.section.active{display:block}.notice{background:#f7f2e5;border:1px solid #eadcb8;border-radius:10px;padding:10px;font-size:12px;margin:10px 0}.win{color:#28714e;font-weight:800}.loss{color:var(--red)}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 24px}
+@media(max-width:560px){h1{font-size:24px}.grid{grid-template-columns:1fr}.nav button{min-width:calc(50% - 5px)}.panel{padding:13px}.stat-grid{grid-template-columns:repeat(3,1fr)}.horse-select{grid-template-columns:22px 1fr auto}.balance{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="tag">Game night</div><h1>Horse Racing</h1><div class="tag">Pick your horses. Play your credits.</div></div><div style="text-align:right"><div class="tag">Current game</div><strong id="headerPlayers">0 players</strong></div></div></header>
+<main>
+<nav class="nav" aria-label="Game pages">
+<button class="active" data-tab="play">Place Bets</button><button data-tab="results">Race Results</button><button data-tab="leaderboard">Leaderboard</button><button data-tab="setup">Game Setup</button>
+</nav>
+<section id="play" class="section active">
+ <div class="panel">
+  <div class="topline"><h2>Place Your Bets</h2><span class="pill" id="betStatus">Betting open</span></div>
+  <div class="grid">
+   <div><label for="playRace">Race</label><select id="playRace"></select></div>
+   <div><label for="playPlayer">Player</label><select id="playPlayer"></select></div>
+  </div>
+  <div class="row" style="margin:12px 0"><span class="muted">Available credits</span><strong class="balance" id="available">0</strong></div>
+  <div id="horseChoices"></div>
+  <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="wagerTotal">0 credits</strong></div>
+  <div class="actions"><button id="submitBets">Submit Bets</button><button class="secondary" id="clearBets">Clear</button></div>
+  <p class="muted">You can bet on any number of horses. Your combined wagers for this race cannot exceed your available credit balance.</p>
+ </div>
+ <div class="panel"><h2>Bets for this race</h2><div id="currentBets"></div></div>
+</section>
+<section id="results" class="section">
+ <div class="panel">
+  <h2>Enter Race Results</h2>
+  <label for="resultRace">Race</label><select id="resultRace"></select>
+  <div id="resultRaceInfo"></div>
+  <label for="winnerHorse">Winning horse</label><select id="winnerHorse"></select>
+  <div class="actions"><button id="settleRace">Declare Winner & Pay Out</button></div>
+  <p class="muted">Declaring a winner settles all bets for that race and updates player balances. A settled race cannot be settled again.</p>
+ </div>
+ <div class="panel"><h2>Recent payouts</h2><div id="payoutHistory"></div></div>
+</section>
+<section id="leaderboard" class="section">
+ <div class="panel"><div class="topline"><h2>Leaderboard</h2><span class="pill" id="leaderRaceCount">0 races completed</span></div><div id="leaderRows"></div></div>
+ <div class="panel"><h2>Game summary</h2><div class="stat-grid" id="gameSummary"></div></div>
+</section>
+<section id="setup" class="section">
+ <div class="panel">
+  <h2>Game Settings</h2>
+  <div class="grid"><div><label for="startingCredits">Starting credits per player</label><input id="startingCredits" type="number" min="0" step="1"></div><div><label for="maxPlayers">Player limit</label><input id="maxPlayers" type="number" value="10" disabled></div></div>
+  <div class="actions"><button id="saveSettings">Save Settings</button><button class="secondary" id="newGame">Start New Game</button></div>
+  <p class="muted">Starting credits are given once when a player is added. Balances carry forward from race to race.</p>
+ </div>
+ <div class="panel">
+  <div class="topline"><h2>Players</h2><span class="pill" id="playerCount">0 / 10</span></div>
+  <div class="grid"><div><label for="newPlayerName">Add player</label><input id="newPlayerName" maxlength="28" placeholder="Player name (optional)"></div><div style="align-self:end"><button id="addPlayer" style="width:100%">Add Player</button></div></div>
+  <div id="playerList"></div>
+ </div>
+ <div class="panel">
+  <h2>Race Setup</h2>
+  <div class="grid"><div><label for="newRaceName">Race name / number</label><input id="newRaceName" placeholder="Race 1"></div><div style="align-self:end"><button id="addRace" style="width:100%">Create Race</button></div></div>
+  <div id="raceList"></div>
+ </div>
+ <div class="panel">
+  <h2>Horses for selected race</h2>
+  <label for="editRace">Select race</label><select id="editRace"></select>
+  <div class="grid"><div><label for="horseNumber">Horse number</label><input id="horseNumber" type="number" min="1" step="1" placeholder="1"></div><div><label for="horseName">Horse name</label><input id="horseName" maxlength="32" placeholder="Prancer"></div></div>
+  <div class="grid"><div><label for="horseOdds">Odds (to 1)</label><input id="horseOdds" type="number" min="0" step="0.5" value="2"></div><div style="align-self:end"><button id="addHorse" style="width:100%">Add Horse</button></div></div>
+  <p class="muted">Enter 2 for 2-1 odds, 5 for 5-1 odds. A winning wager returns the wager plus wager × odds.</p>
+  <div id="horseList"></div>
+ </div>
+ <div class="panel">
+  <h2>Backup & Data</h2>
+  <div class="actions"><button class="secondary" id="exportData">Download Game Backup</button><label class="secondary" style="display:inline-flex;align-items:center;margin:0;padding:10px 13px;border-radius:10px;cursor:pointer"><input id="importData" type="file" accept="application/json" style="display:none">Restore Backup</label><button class="danger" id="resetGame">Clear All Game Data</button></div>
+  <p class="muted">Game data is saved in this phone's browser. Download a backup before clearing browser data or changing phones.</p>
+ </div>
+</section>
+<footer>Virtual credits only · Game data stays in this browser on this device</footer>
+</main>
+<script>
+(()=> {
+const KEY='horse-racing-game-v1';
+const $=id=>document.getElementById(id);
+const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const initial=()=>({settings:{startingCredits:50},players:[],races:[],bets:[],settlements:[]});
+let data=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return x&&x.players&&x.races?x:initial()}catch{return initial()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function player(id){return data.players.find(p=>p.id===id)}
+function race(id){return data.races.find(r=>r.id===id)}
+function betsFor(rid){return data.bets.filter(b=>b.raceId===rid)}
+function balance(id){const p=player(id);return p?p.balance:0}
+function fmt(n){return Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2})}
+function activeRaceId(){return $('playRace').value||data.races[0]?.id||''}
+function tab(name){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='results')renderResults();if(name==='leaderboard')renderLeaderboard()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+function fillSelect(el,items,selected,label){const old=selected||el.value;el.innerHTML=items.map(x=>'<option value="'+esc(x.id)+'">'+esc(label(x))+'</option>').join('');if(items.some(x=>x.id===old))el.value=old}
+function render(){
+ $('headerPlayers').textContent=data.players.length+' player'+(data.players.length===1?'':'s');
+ $('startingCredits').value=data.settings.startingCredits;
+ $('playerCount').textContent=data.players.length+' / 10';
+ $('playerList').innerHTML=data.players.length?data.players.map(p=>'<div class="player-row"><input aria-label="Player name" data-rename="'+p.id+'" value="'+esc(p.name)+'"><div style="text-align:right"><strong>'+fmt(p.balance)+'</strong><div class="muted">credits</div></div><button class="danger" data-remove-player="'+p.id+'">Remove</button></div>').join(''):'<div class="empty">Add players to start the game.</div>';
+ $('raceList').innerHTML=data.races.length?data.races.map(r=>'<div class="race-row"><div><strong>'+esc(r.name)+'</strong><div class="muted">'+r.horses.length+' horses · '+(r.settled?'Results entered':'Not settled')+'</div></div><button class="danger" data-remove-race="'+r.id+'">Remove</button></div>').join(''):'<div class="empty">Create your first race.</div>';
+ fillSelect($('playRace'),data.races,activeRaceId(),r=>r.name);
+ fillSelect($('resultRace'),data.races,$('resultRace').value,r=>r.name);
+ fillSelect($('editRace'),data.races,$('editRace').value,r=>r.name);
+ fillSelect($('playPlayer'),data.players,$('playPlayer').value,p=>p.name);
+ renderHorses();renderCurrentBets();renderResults();renderLeaderboard();renderHorseEditor();
+}
+function renderHorses(){
+ const r=race(activeRaceId()),pid=$('playPlayer').value;
+ $('betStatus').textContent=r?(r.settled?'Race settled':'Betting open'):'No race selected';
+ $('available').textContent=fmt(balance(pid));
+ if(!r||!r.horses.length){$('horseChoices').innerHTML='<div class="empty">Add a race and horses in Game Setup.</div>';$('submitBets').disabled=true;return}
+ if(r.settled){$('horseChoices').innerHTML='<div class="notice">This race has been settled. Betting is closed.</div>';$('submitBets').disabled=true;return}
+ const existing=betsFor(r.id).filter(b=>b.playerId===pid);
+ $('horseChoices').innerHTML=r.horses.slice().sort((a,b)=>a.number-b.number).map(h=>{const bet=existing.find(b=>b.horseId===h.id);return '<div class="horse-select"><input type="checkbox" data-horse-check="'+h.id+'" '+(bet?'checked':'')+'><div><strong>#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Odds '+fmt(h.odds)+'-1</div></div><input class="wager" type="number" min="0" step="1" data-horse-wager="'+h.id+'" value="'+(bet?bet.amount:'')+'" placeholder="Credits" '+(bet?'':'disabled')+'></div>'}).join('');
+ $('horseChoices').querySelectorAll('[data-horse-check]').forEach(c=>c.addEventListener('change',()=>{const input=$('horseChoices').querySelector('[data-horse-wager="'+c.dataset.horseCheck+'"]');input.disabled=!c.checked;if(!c.checked)input.value='';updateWagerTotal()}));
+ $('horseChoices').querySelectorAll('[data-horse-wager]').forEach(i=>i.addEventListener('input',updateWagerTotal));
+ $('submitBets').disabled=!pid;
+ updateWagerTotal();
+}
+function updateWagerTotal(){let total=0;document.querySelectorAll('[data-horse-check]:checked').forEach(c=>{total+=Math.max(0,Number(document.querySelector('[data-horse-wager="'+c.dataset.horseCheck+'"]').value)||0)});$('wagerTotal').textContent=fmt(total)+' credits';}
+function renderCurrentBets(){
+ const r=race(activeRaceId());if(!r){$('currentBets').innerHTML='<div class="empty">No race selected.</div>';return}
+ const bets=betsFor(r.id);
+ if(!bets.length){$('currentBets').innerHTML='<div class="empty">No bets have been placed for this race.</div>';return}
+ $('currentBets').innerHTML=data.players.map(p=>{const pb=bets.filter(b=>b.playerId===p.id);if(!pb.length)return '';return '<div style="padding:8px 0;border-bottom:1px solid #edf0eb"><div class="row"><strong>'+esc(p.name)+'</strong><span class="muted">'+fmt(pb.reduce((s,b)=>s+b.amount,0))+' credits wagered</span></div>'+pb.map(b=>{const h=r.horses.find(x=>x.id===b.horseId);return '<div class="muted">#'+esc(h?.number??'?')+' '+esc(h?.name??'Horse')+' · '+fmt(b.amount)+' credits at '+fmt(h?.odds??0)+'-1</div>'}).join('')+'</div>'}).join('')+(r.settled?'<div class="notice">Race settled. Bets are locked.</div>':'');
+}
+$('playRace').addEventListener('change',()=>{renderHorses();renderCurrentBets()});
+$('playPlayer').addEventListener('change',()=>renderHorses());
+$('clearBets').onclick=()=>{document.querySelectorAll('[data-horse-check]').forEach(c=>{c.checked=false;const i=document.querySelector('[data-horse-wager="'+c.dataset.horseCheck+'"]');i.value='';i.disabled=true});updateWagerTotal()};
+$('submitBets').onclick=()=>{
+ const r=race(activeRaceId()),pid=$('playPlayer').value,p=player(pid);if(!r||!p||r.settled)return;
+ const selections=[];document.querySelectorAll('[data-horse-check]:checked').forEach(c=>{const h=r.horses.find(x=>x.id===c.dataset.horseCheck),amount=Number(document.querySelector('[data-horse-wager="'+c.dataset.horseCheck+'"]').value);if(h&&Number.isFinite(amount)&&amount>0)selections.push({horse:h,amount})});
+ if(!selections.length){alert('Select at least one horse and enter a wager.');return}
+ const total=selections.reduce((s,x)=>s+x.amount,0);if(!Number.isInteger(total)||selections.some(x=>!Number.isInteger(x.amount))){alert('Wagers must be whole-number credits.');return}
+ const old=betsFor(r.id).filter(b=>b.playerId===pid).reduce((s,b)=>s+b.amount,0);
+ if(total>p.balance+old){alert('Your total wagers cannot exceed your available credits ('+fmt(p.balance+old)+').');return}
+ // Replace this player's existing entries for the selected race; refund their old stake first.
+ p.balance+=old;data.bets=data.bets.filter(b=>!(b.raceId===r.id&&b.playerId===pid));
+ if(total>p.balance){alert('Insufficient credits.');return}
+ p.balance-=total;
+ selections.forEach(x=>data.bets.push({id:uid(),raceId:r.id,playerId:pid,horseId:x.horse.id,amount:x.amount}));
+ save();alert('Bets saved for '+p.name+'.');
+};
+$('addPlayer').onclick=()=>{if(data.players.length>=10){alert('The game supports up to 10 players.');return}const name=$('newPlayerName').value.trim()||'Player '+(data.players.length+1);data.players.push({id:uid(),name,balance:Number(data.settings.startingCredits)||0});$('newPlayerName').value='';save()};
+$('newPlayerName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addPlayer').click()});
+$('saveSettings').onclick=()=>{const n=Number($('startingCredits').value);if(!Number.isFinite(n)||n<0||!Number.isInteger(n)){alert('Enter a whole-number starting credit amount.');return}data.settings.startingCredits=n;save();alert('Game settings saved. Existing player balances were not changed.')};
+$('newGame').onclick=()=>{if(!confirm('Start a new game? This clears players, races, bets and results.'))return;data=initial();save();tab('setup')};
+$('addRace').onclick=()=>{const name=$('newRaceName').value.trim()||'Race '+(data.races.length+1);data.races.push({id:uid(),name,horses:[],settled:false,winnerHorseId:null});$('newRaceName').value='';save();$('editRace').value=data.races[data.races.length-1].id;renderHorseEditor()};
+$('newRaceName').addEventListener('keydown',e=>{if(e.key==='Enter')$('addRace').click()});
+$('addHorse').onclick=()=>{const r=race($('editRace').value),number=Number($('horseNumber').value),name=$('horseName').value.trim(),odds=Number($('horseOdds').value);if(!r){alert('Create or select a race first.');return}if(r.settled){alert('This race has already been settled.');return}if(!Number.isInteger(number)||number<1||!name||!Number.isFinite(odds)||odds<0){alert('Enter a valid horse number, name and odds.');return}if(r.horses.some(h=>h.number===number)){alert('That horse number is already used in this race.');return}r.horses.push({id:uid(),number,name,odds});$('horseNumber').value='';$('horseName').value='';save();renderHorseEditor()};
+$('editRace').addEventListener('change',renderHorseEditor);
+function renderHorseEditor(){const r=race($('editRace').value);$('horseList').innerHTML=!r?'<div class="empty">Select a race to manage its horses.</div>':r.horses.length?r.horses.slice().sort((a,b)=>a.number-b.number).map(h=>'<div class="horse-row"><div><strong>#'+h.number+' '+esc(h.name)+'</strong><div class="muted">Odds '+fmt(h.odds)+'-1</div></div><button class="danger" data-delete-horse="'+h.id+'" '+(r.settled?'disabled':'')+'>Remove</button></div>').join(''):'<div class="empty">No horses added yet.</div>'}
+$('resultRace').addEventListener('change',renderResults);
+function renderResults(){const r=race($('resultRace').value);if(!r){$('resultRaceInfo').innerHTML='<div class="empty">Create a race first.</div>';$('winnerHorse').innerHTML='';$('settleRace').disabled=true;return} $('resultRaceInfo').innerHTML='<div class="notice">'+betsFor(r.id).length+' total bets · '+(r.settled?'Winner: '+esc(r.horses.find(h=>h.id===r.winnerHorseId)?.name||'Unknown')+' · Settled':'Awaiting result')+'</div>';fillSelect($('winnerHorse'),r.horses,$('winnerHorse').value,h=>'#'+h.number+' '+h.name);$('settleRace').disabled=r.settled||!r.horses.length}
+$('settleRace').onclick=()=>{const r=race($('resultRace').value),winner=r?.horses.find(h=>h.id===$('winnerHorse').value);if(!r||!winner||r.settled)return;if(!confirm('Declare #'+winner.number+' '+winner.name+' the winner of '+r.name+'? Payouts will be applied.'))return;const payouts=[];for(const b of betsFor(r.id)){if(b.horseId===winner.id){const h=winner,profit=b.amount*h.odds,total=b.amount+profit;const p=player(b.playerId);if(p)p.balance+=total;payouts.push({playerId:b.playerId,horseId:b.horseId,wager:b.amount,payout:total,profit})}else payouts.push({playerId:b.playerId,horseId:b.horseId,wager:b.amount,payout:0,profit:-b.amount})}r.settled=true;r.winnerHorseId=winner.id;r.settledAt=new Date().toISOString();data.settlements.push({id:uid(),raceId:r.id,winnerHorseId:winner.id,payouts});save();alert('Results saved. Winning payouts have been credited.');tab('results')};
+function renderPayouts(){const recent=data.settlements.slice().reverse();$('payoutHistory').innerHTML=recent.length?recent.map(s=>{const r=race(s.raceId),h=r?.horses.find(x=>x.id===s.winnerHorseId);return '<div style="padding:9px 0;border-bottom:1px solid #edf0eb"><strong>'+esc(r?.name||'Race')+'</strong> · Winner: '+esc(h?.name||'Unknown')+s.payouts.map(p=>'<div class="muted">'+esc(player(p.playerId)?.name||'Player')+' · wager '+fmt(p.wager)+' · '+(p.payout?'payout '+fmt(p.payout):'no payout')+'</div>').join('')+'</div>'}).join(''):'<div class="empty">No results entered yet.</div>'}
+function renderLeaderboard(){const sorted=data.players.slice().sort((a,b)=>b.balance-a.balance);$('leaderRows').innerHTML=sorted.length?sorted.map((p,i)=>'<div class="leader-row"><strong style="width:26px;color:var(--muted)">'+(i+1)+'.</strong><div style="flex:1"><strong>'+esc(p.name)+'</strong></div><strong class="balance">'+fmt(p.balance)+'</strong></div>').join(''):'<div class="empty">Add players to see the leaderboard.</div>';$('leaderRaceCount').textContent+'';const done=data.races.filter(r=>r.settled).length;$('leaderRaceCount').textContent=done+' race'+(done===1?'':'s')+' completed';const totalBets=data.bets.length,totalPaid=data.settlements.reduce((s,x)=>s+x.payouts.reduce((t,p)=>t+p.payout,0),0);$('gameSummary').innerHTML='<div class="stat"><strong>'+data.players.length+'</strong><span>Players</span></div><div class="stat"><strong>'+done+'</strong><span>Races completed</span></div><div class="stat"><strong>'+totalBets+'</strong><span>Bets placed</span></div>'}
+document.addEventListener('click',e=>{const rp=e.target.closest('[data-remove-player]');if(rp){const p=player(rp.dataset.removePlayer);if(!confirm('Remove '+p.name+' and their betting history?'))return;data.players=data.players.filter(x=>x.id!==p.id);data.bets=data.bets.filter(x=>x.playerId!==p.id);data.settlements.forEach(s=>s.payouts=s.payouts.filter(x=>x.playerId!==p.id));save()}const rr=e.target.closest('[data-remove-race]');if(rr){const r=race(rr.dataset.removeRace);if(!confirm('Remove '+r.name+' and all its bets/results?'))return;data.races=data.races.filter(x=>x.id!==r.id);data.bets=data.bets.filter(x=>x.raceId!==r.id);data.settlements=data.settlements.filter(x=>x.raceId!==r.id);save()}const dh=e.target.closest('[data-delete-horse]');if(dh){const r=race($('editRace').value);if(!r||!confirm('Remove this horse?'))return;r.horses=r.horses.filter(h=>h.id!==dh.dataset.deleteHorse);data.bets=data.bets.filter(b=>b.horseId!==dh.dataset.deleteHorse);save();renderHorseEditor()}});
+document.addEventListener('change',e=>{const el=e.target.closest('[data-rename]');if(el){const p=player(el.dataset.rename),name=el.value.trim();if(p&&name){p.name=name;save()}else if(p)el.value=p.name}});
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='horse-racing-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url)};
+$('importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!x.players||!x.races||!x.bets||!x.settings)throw Error('This does not look like a Horse Racing backup.');if(!confirm('Restore this backup? It will replace the current game data on this phone.'))return;data=x;save();alert('Backup restored.')}catch(err){alert('Could not restore backup: '+err.message)}finally{e.target.value=''}};
+$('resetGame').onclick=()=>{if(!confirm('Permanently clear all game data on this phone? Download a backup first if you want to keep it.'))return;data=initial();save()};
+render();
+})();
+</script>
+</body>
+</html>
