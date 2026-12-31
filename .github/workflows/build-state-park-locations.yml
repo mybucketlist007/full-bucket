@@ -1,0 +1,29 @@
+name: Build bundled state park locations
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    if: ${{ !startsWith(github.event.head_commit.message || '', 'Build bundled state park locations') }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Download public boundaries and build park coordinates
+        run: python .github/scripts/build-state-park-locations.py
+      - name: Commit bundled locations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state-parks-locations.json
+          if git diff --cached --quiet; then
+            echo "No changes to bundled park locations."
+          else
+            git commit -m "Build bundled state park locations"
+            git push
+          fi
