@@ -6,11 +6,11 @@ from pathlib import Path
 
 SOURCE = "https://drawonamap.com/library/us-state-parks.d32350c8b698.geojson"
 html = Path("index.html").read_text(encoding="utf-8")
-match = re.search(r"const US_STATE_PARK_CATALOG\\s*=\\s*\\[(.*?)\\];", html, re.S)
+match = re.search(r"const US_STATE_PARK_CATALOG\s*=\s*\[(.*?)\];", html, re.S)
 if not match:
     raise SystemExit("Could not find US_STATE_PARK_CATALOG in index.html")
 
-pairs = re.findall(r"\\[\\s*('(?:\\\\.|[^'\\\\])*')\\s*,\\s*('(?:\\\\.|[^'\\\\])*')\\s*\\]", match.group(1))
+pairs = re.findall(r"\[\s*('(?:\\.|[^'\\])*')\s*,\s*('(?:\\.|[^'\\])*')\s*\]", match.group(1))
 catalog = [(ast.literal_eval(name), ast.literal_eval(state)) for name, state in pairs]
 if len(catalog) != 100:
     raise SystemExit(f"Expected 100 catalog parks; found {len(catalog)}")
