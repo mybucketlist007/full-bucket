@@ -89,6 +89,62 @@ body{background:#e9ece7;color:#1c3029}
 @media(max-width:700px){.hero{height:170px!important}.snapshot-stats{grid-template-columns:repeat(2,1fr)}.visual-grid{grid-template-columns:1fr}.bucket-grid{grid-template-columns:repeat(2,1fr)}.photo-grid{grid-template-columns:1fr 1fr}.photo-card{height:130px}.photo-card:first-child{grid-column:span 2;height:155px}}
 @media(max-width:420px){.snapshot-stat{padding:12px;min-height:92px}.snapshot-stat strong{font-size:29px}.bucket-grid{grid-template-columns:1fr 1fr}.rating-wrap{gap:10px}.rating-donut{width:112px;height:112px;flex-basis:112px}.rating-donut:before{inset:12px}.rating-row{font-size:9px}.place-list{grid-template-columns:1fr}}
 
+
+/* Editorial travel keepsake layout — all elements are native HTML/CSS */
+#snapshot{width:min(100% - 24px,1080px);background:#f5efdf;border:1px solid #d6c69f;box-shadow:0 24px 80px #142d2550}
+.hero{height:370px!important}
+.hero img{object-position:center 53%;filter:saturate(1.08) contrast(1.03)}
+.hero:after{background:linear-gradient(90deg,#071c1ad9 0%,#0d292b55 58%,#0d292b12 100%),linear-gradient(0deg,#071c1ad9 0%,transparent 64%)!important}
+.hero-copy{left:clamp(25px,5vw,64px)!important;right:30px;bottom:42px!important}
+.hero-kicker{font:800 10px system-ui;letter-spacing:.23em;text-transform:uppercase;color:#f1d68c;margin-bottom:8px}
+.brand{font:italic 44px Georgia,serif!important;letter-spacing:-.045em;text-shadow:0 3px 15px #0008}
+.tagline{display:inline-block;background:#d5a52e;color:#172c27!important;padding:7px 17px;margin-top:6px;letter-spacing:.09em!important;font:800 10px system-ui!important;box-shadow:4px 4px 0 #172c27aa}
+.hero h1{font:500 clamp(32px,5vw,52px)/1 Georgia,serif!important;margin:20px 0 0!important;text-shadow:0 3px 15px #0009}
+.hero-location{font:700 9px system-ui;letter-spacing:.17em;color:#f5e6bd;margin-top:9px}
+.content{padding:28px clamp(18px,4vw,48px) 44px!important}
+.snapshot-stats{gap:10px;margin-top:-1px;margin-bottom:36px}
+.snapshot-stat{background:linear-gradient(145deg,#173d3b,#0e282c);border:1px solid #d2ad56;border-radius:4px;color:#fff;padding:17px 18px;min-height:122px;box-shadow:0 7px 0 #c5a35b33}
+.snapshot-stat label{color:#e6d6a8;letter-spacing:.15em}
+.snapshot-stat strong{font:600 39px/1 Georgia,serif;color:#fff;margin:13px 0 5px}
+.snapshot-stat small{color:#d7dfd6}
+.section-head{border-bottom:2px solid #d6c18b;padding-bottom:12px;margin-bottom:16px!important}
+.section-head h2{font:500 clamp(26px,3.8vw,37px)/1 Georgia,serif!important;color:#142f35!important}
+.eyebrow{color:#a27a2b!important}
+.visual-grid-single{margin-bottom:25px}
+.visual-panel{background:#fffaf0;border:1px solid #d9c99f;border-radius:4px;padding:20px 23px;box-shadow:0 8px 20px #372c1810}
+.visual-panel h3{font:500 25px Georgia,serif}
+.rating-wrap{justify-content:flex-start;gap:30px}
+.rating-donut{width:160px;height:160px;flex-basis:160px;box-shadow:0 0 0 7px #eee4cd}
+.rating-donut:before{inset:16px}
+.rating-row{font-size:12px;padding:7px 0}
+.bucket-grid{gap:12px}
+.bucket-card{background:#fffaf0;border:1px solid #d7c79e;border-radius:3px;padding:17px 18px;box-shadow:0 5px 0 #cbb98c55}
+.bucket-card h4{font:500 19px Georgia,serif}
+.bucket-line{height:7px;background:#e4dfd1}
+.bucket-line i{background:linear-gradient(90deg,#1d684c,#d3a73d)}
+.bucket-meta{font-size:10px}
+.timeline-section{margin-top:34px;padding:24px;background:#173b3b;border:1px solid #d3ad59;box-shadow:0 9px 0 #c6a05233}
+.timeline-section .section-head{border-color:#b99044}
+.timeline-section .section-head h2{color:#fff!important}
+.timeline-section .section-head p{color:#d4dfd6}
+.timeline-section .eyebrow{color:#e4c779!important}
+.year-timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px 22px}
+.year-item{min-width:0;color:#fff}
+.year-number{font:500 28px Georgia,serif;color:#f4d58a;margin-bottom:8px}
+.year-track{height:9px;background:#ffffff25;border-radius:12px;overflow:hidden}
+.year-track i{display:block;height:100%;background:linear-gradient(90deg,#d8b65d,#fff0b8);border-radius:12px}
+.year-count{display:flex;align-items:baseline;gap:6px;margin-top:8px}
+.year-count strong{font:600 25px Georgia,serif}.year-count span{font-size:10px;color:#d4dfd6}
+.places{margin-top:36px}
+.place-list{gap:0 30px}
+.place{border-color:#ded2b5}
+.place b{font:500 17px Georgia,serif;color:#1b3735}
+.place span{color:#7b755f}
+.journey-band{margin-top:38px;background:linear-gradient(115deg,#0d282d,#214b43);border-top:4px solid #d4ad54;border-bottom:4px solid #d4ad54;padding:36px clamp(22px,5vw,58px)}
+.journey-band h2{font:italic 36px Georgia,serif}
+.footer{background:#0d252d;border-top:4px solid #d4ad54;padding:25px clamp(22px,5vw,58px)}
+.footer b{font:italic 27px Georgia,serif}
+@media(max-width:650px){.hero{height:290px!important}.brand{font-size:35px!important}.snapshot-stats{grid-template-columns:repeat(2,1fr)}.snapshot-stat{min-height:110px}.snapshot-stat strong{font-size:32px}.content{padding-top:22px!important}.rating-wrap{gap:18px}.rating-donut{width:125px;height:125px;flex-basis:125px}.timeline-section{padding:17px}.year-timeline{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -107,7 +163,7 @@ body{background:#e9ece7;color:#1c3029}
 </aside>
 
 <main id="snapshot">
-<section class="hero"><img crossorigin="anonymous" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yosemite_Valley_(Unsplash).jpg?width=2400" alt="Mountain wilderness landscape"><div class="hero-copy"><div class="brand">Full Bucket</div><div class="tagline">Never Empty. Always Exploring.</div><h1 id="report-title">Your Adventure So Far</h1></div></section>
+<section class="hero"><img crossorigin="anonymous" src="https://images.locationscout.net/2020/07/tunnel-view-yosemite-national-park-california-usa.webp?h=1400&q=83" alt="Classic panoramic view of Yosemite Valley from Tunnel View"><div class="hero-copy"><div class="hero-kicker">A lifetime of getting out there</div><div class="brand">Full Bucket</div><div class="tagline">Never Empty. Always Exploring.</div><h1 id="report-title">Your Adventure So Far</h1><div class="hero-location">YOSEMITE NATIONAL PARK · FEATURED LANDSCAPE</div></div></section>
 <div class="content">
 <section class="snapshot-stats">
 <article class="snapshot-stat"><label>Total visits</label><strong id="stat-visits">—</strong><small>Recorded adventures</small></article>
@@ -121,7 +177,7 @@ body{background:#e9ece7;color:#1c3029}
 </section>
 <div class="section-head" style="margin-top:26px"><div><div class="eyebrow">Across your collections</div><h2>Every corner of your bucket</h2></div><p>Progress calculated from the collections and visits on this device.</p></div>
 <section class="bucket-grid" id="bucket-grid"></section>
-<section class="photo-section"><div class="section-head"><div><div class="eyebrow" style="color:#e0c77f">The places behind the numbers</div><h2>Destination highlights</h2></div><p>Photography matched to recognizable destinations in your visit history.</p></div><div class="photo-grid" id="photo-grid"></div></section>
+<section class="timeline-section"><div class="section-head"><div><div class="eyebrow">Your story, year by year</div><h2>The journey through the years</h2></div><p>Every bar and number comes from your recorded visit dates.</p></div><div class="year-timeline" id="year-timeline"></div></section>
 <section class="places"><div class="section-head" style="margin-top:27px"><div><div class="eyebrow">The latest chapters</div><h2>Recent adventures</h2></div><p>Your latest recorded visits in the selected period.</p></div><div class="place-list" id="places"></div></section>
 <section class="journey-band"><div class="eyebrow" style="color:#e0c77f">The journey continues</div><h2>Never Empty. Always Exploring.</h2><p>Every destination checked off is another story worth keeping. Here’s to the places still waiting to be discovered.</p></section>
 </div><footer class="footer"><b>Full Bucket</b><span>Never Empty. Always Exploring.</span></footer></main>
@@ -135,17 +191,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open(DB,VERSION);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onupgradeneeded=()=>{r.transaction.abort();no(new Error('Open Full Bucket on this device first so its local data is available.'))}})}
 function read(db,s){return new Promise((ok,no)=>{const r=db.transaction(s,'readonly').objectStore(s).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
 function yr(v){const n=Number(String(v.date||'').slice(0,4));return Number.isInteger(n)&&n>=1900&&n<=2200?n:null}
-const photoMap=[
-[/grand canyon/i,'https://images.unsplash.com/photo-1474044159687-1ee9f3a51722?auto=format&fit=crop&w=900&q=85'],
-[/yosemite/i,'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=900&q=85'],
-[/yellowstone/i,'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85'],
-[/zion/i,'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85'],
-[/glacier/i,'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85'],
-[/arches|moab/i,'https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85'],
-[/paris/i,'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=85'],
-[/mountain|lake|forest|park/i,'https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85']
-];
-function photoFor(name){return photoMap.find(([re])=>re.test(name))?.[1]||'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85'}
 (async()=>{try{
 const db=await openDB();const [collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>read(db,s)));db.close();
 const rawBuckets=params.get('buckets');const allowed=rawBuckets!==null&&rawBuckets!=='all'?new Set(rawBuckets?rawBuckets.split(','):[]):null;
@@ -156,9 +201,6 @@ $('report-title').textContent=period==='lifetime'?'Your Lifetime Journey': 'Your
 $('stat-visits').textContent=total.toLocaleString();$('stat-unique').textContent=unique.toLocaleString();$('stat-repeat').textContent=Math.max(0,total-unique).toLocaleString();
 const country=collections.find(c=>/^countries$/i.test(c.name));const countryCount=country?new Set(records.filter(v=>String(itemMap.get(v.itemId)?.collectionId)===String(country.id)).map(v=>v.itemId)).size:0;
 $('stat-countries').textContent=countryCount.toLocaleString();
-const monthCounts=Array(12).fill(0);records.forEach(v=>{const m=Number(String(v.date||'').slice(5,7));if(m>=1&&m<=12)monthCounts[m-1]++});
-const maxMonth=Math.max(1,...monthCounts);const labels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-$('month-bars').innerHTML=monthCounts.map((n,i)=>'<div class="month-col"><b>'+n+'</b><div class="month-bar" style="height:'+Math.max(2,n/maxMonth*95)+'px"></div><span>'+labels[i]+'</span></div>').join('');
 const latest=new Map();records.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{if(!latest.has(v.itemId))latest.set(v.itemId,v)});
 const grades=['S','A','B','C','D'],gradeColors=['#1c583e','#8cae45','#3697b6','#e3b13c','#c96a4d'];const gradeCounts=grades.map(g=>[g,[...latest.values()].filter(v=>String(v.grade||'').toUpperCase()===g).length]);const rated=gradeCounts.reduce((n,x)=>n+x[1],0);
 $('rating-total').textContent=rated;
@@ -167,8 +209,7 @@ $('rating-legend').innerHTML=gradeCounts.map((x,i)=>'<div class="rating-row"><i 
 const visitedByCollection=new Map();records.forEach(v=>{const k=String(itemMap.get(v.itemId)?.collectionId);if(!visitedByCollection.has(k))visitedByCollection.set(k,new Set());visitedByCollection.get(k).add(v.itemId)});
 const groups=collections.filter(c=>!allowed||allowed.has(String(c.id))).map(c=>({name:c.name,total:chosenItems.filter(i=>String(i.collectionId)===String(c.id)).length,done:(visitedByCollection.get(String(c.id))||new Set()).size})).filter(x=>x.total>0).sort((a,b)=>b.done-a.done);
 $('bucket-grid').innerHTML=groups.map(x=>{const pct=Math.min(100,Math.round(x.done/x.total*100));return '<article class="bucket-card"><h4>'+esc(x.name)+'</h4><div class="bucket-line"><i style="width:'+pct+'%"></i></div><div class="bucket-meta"><span>'+x.done+' of '+x.total+' visited</span><b>'+pct+'%</b></div></article>'}).join('')||'<p>No collections found in this selection.</p>';
-const destinations=[...latest.values()].map(v=>({name:itemMap.get(v.itemId)?.name||'Destination',date:v.date})).slice(0,3);
-$('photo-grid').innerHTML=destinations.map((x,i)=>'<article class="photo-card"><img loading="lazy" src="'+photoFor(x.name)+'" alt="Landscape photograph for '+esc(x.name)+'"><div class="photo-caption"><b>'+esc(x.name)+'</b><span>Visited '+esc(x.date)+'</span></div></article>').join('')||'<p>No visited destinations in this selection yet.</p>';
+const yearGroups=new Map();records.forEach(v=>{const y=yr(v);if(y!==null)yearGroups.set(y,(yearGroups.get(y)||0)+1)});const yearRows=[...yearGroups.entries()].sort((a,b)=>a[0]-b[0]);const maxYear=Math.max(1,...yearRows.map(x=>x[1]));$('year-timeline').innerHTML=yearRows.map(([year,count])=>'<article class="year-item"><div class="year-number">'+year+'</div><div class="year-track"><i style="width:'+Math.max(4,count/maxYear*100)+'%"></i></div><div class="year-count"><strong>'+count+'</strong><span>'+(count===1?'visit':'visits')+'</span></div></article>').join('')||'<p>No dated visits in this selection yet.</p>';
 $('places').innerHTML=[...latest.values()].slice(0,12).map(v=>'<div class="place"><b>'+esc(itemMap.get(v.itemId)?.name||'Destination')+'</b><span>'+esc(v.date)+'</span></div>').join('')||'<p>No visits recorded in this period.</p>';
 $('status').textContent='Live preview · '+total+' recorded visits · '+(period==='lifetime'?'Lifetime':period)+' · '+chosenItems.length+' bucket items included.';
 }catch(e){$('status').textContent='Could not load Full Bucket data: '+e.message;$('bucket-grid').innerHTML='<p>Open Full Bucket on this device, then reopen this preview.</p>'}})();
