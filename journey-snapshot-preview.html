@@ -13,7 +13,7 @@
 .mask.dark{background:linear-gradient(145deg,#153e37,#0e2b2c);border-color:#b8913e;color:#fff}
 .mask-title{position:absolute;left:27%;top:12.4%;width:46%;height:4.3%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#244f43,#102f2e);border:1px solid #d4b35f;color:#fff2c8;font:italic 2.2cqw Georgia,serif;text-align:center;white-space:nowrap}
 .stat{top:18.2%;height:10.15%;border-radius:1.2cqw;padding:1.1cqw .8cqw;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.stat:nth-of-type(1){left:2.1%;width:21.6%}.stat:nth-of-type(2){left:24.3%;width:25.5%}.stat:nth-of-type(3){left:50.5%;width:24.2%}.stat:nth-of-type(4){left:75.5%;width:22.3%}
+#visits-card{left:2.1%;width:21.6%}#destinations-card{left:24.3%;width:25.5%}#countries-card{left:50.5%;width:24.2%}#average-card{left:75.5%;width:22.3%}
 .stat .ico{font-size:3.2cqw;line-height:1.1;color:#1a563e}.stat strong{font:700 4.5cqw/1 Georgia,serif;color:#173f35;margin:.45cqw 0}.stat span{font:700 1.65cqw/1.15 Georgia,serif;color:#27372e}.stat small{font:italic 1.3cqw Georgia,serif;color:#7d704f;margin-top:.25cqw}
 .panel{position:absolute;top:32.6%;height:21.4%;padding:1.4cqw 1.3cqw}
 #bucket{left:1.8%;width:31.7%}#ratings{left:34.8%;width:31.7%}#numbers{left:67.6%;width:30.7%;height:24.3%}
@@ -41,10 +41,10 @@
 <img id="art" src="full-bucket-journey-template.jpg" alt="Full Bucket mountain and lake journey snapshot artwork">
 <div class="layer" aria-live="polite">
 <div class="mask-title" id="banner">Your Lifetime Journey Snapshot</div>
-<div class="mask stat"><div class="ico">⌖</div><strong id="visits">—</strong><span>Total Visits</span><small id="period-label">Lifetime</small></div>
-<div class="mask stat"><div class="ico">▲</div><strong id="destinations">—</strong><span>Destinations</span><small>Visited</small></div>
-<div class="mask stat"><div class="ico">◎</div><strong id="countries">—</strong><span>Countries</span><small>Visited</small></div>
-<div class="mask stat"><div class="ico">★</div><strong id="average">—</strong><span>Average Rating</span><small>From recorded visits</small></div>
+<div class="mask stat" id="visits-card"><div class="ico">⌖</div><strong id="visits">—</strong><span>Total Visits</span><small id="period-label">Lifetime</small></div>
+<div class="mask stat" id="destinations-card"><div class="ico">▲</div><strong id="destinations">—</strong><span>Destinations</span><small>Visited</small></div>
+<div class="mask stat" id="countries-card"><div class="ico">◎</div><strong id="countries">—</strong><span>Countries</span><small>Visited</small></div>
+<div class="mask stat" id="average-card"><div class="ico">★</div><strong id="average">—</strong><span>Average Rating</span><small>From recorded visits</small></div>
 <section class="mask panel" id="bucket"><h3>By Bucket</h3><div class="rows" id="bucket-rows"></div></section>
 <section class="mask panel" id="ratings"><h3>Your Ratings</h3><div class="rating-layout"><div class="donut" id="donut"><div class="donut-center"><strong id="rated-total">0</strong><span>RATINGS</span></div></div><div class="legend" id="legend"></div></div></section>
 <section class="mask panel" id="numbers"><h3>By the Numbers</h3><div class="rows" id="number-rows"></div></section>
