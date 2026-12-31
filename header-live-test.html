@@ -1,44 +1,156 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f35"><title>Full Bucket — Header Rebuild Test</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>Full Bucket — Header Implementation</title>
 <style>
-:root{--forest:#123b30;--cream:#f5f0e4;--gold:#d4a83f;--ink:#183b30}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-.site-header{height:clamp(310px,25vw,370px);position:relative;overflow:hidden;background:#163e34;border-bottom:4px solid var(--gold)}
-.approved-art{position:absolute;inset:0 auto auto 0;width:100%;height:auto;display:block}
-.nav-band{position:absolute;z-index:2;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:flex-end;padding:0 clamp(18px,5vw,76px);background:linear-gradient(180deg,#164333 0%,#0d3328 100%);border-top:4px solid var(--gold);border-radius:48% 0 0 0 / 24% 0 0 0;box-shadow:0 -5px 18px #0b2b2440}
-.nav-links{display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2.6vw,42px);width:min(720px,62%)}
-.nav-links a{color:#f8f1df;text-decoration:none;font:600 clamp(13px,1.15vw,17px)/1 Georgia,serif;white-space:nowrap;padding:13px 2px 11px;border-bottom:3px solid transparent}
-.nav-links a.active,.nav-links a:hover{color:#e8bd55;border-color:#e8bd55}
-.nav-links a span{margin-right:7px;font:normal 18px/1 system-ui,sans-serif}
-main{max-width:1320px;margin:0 auto;padding:26px 24px 60px}
-.page-title{display:flex;align-items:center;gap:20px;border-bottom:2px solid #d5a63f;padding:0 0 13px;margin-bottom:20px}
-.mountain{font-size:39px;color:#164333}.page-title h1{margin:0;font:600 clamp(29px,3vw,42px)/1.1 Georgia,serif;color:#164333}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.card{min-height:170px;background:#fffaf0;border:1px solid #e3d5b9;border-radius:14px;padding:19px 20px;box-shadow:0 4px 15px #243b2e0d}
-.card h2{margin:0 0 4px;font:600 19px Georgia,serif}.value{font:600 48px/1.1 Georgia,serif;color:#164333}.detail{font:15px Georgia,serif;color:#485d51}.track{height:10px;border-radius:20px;background:#e1d4b8;margin-top:15px;overflow:hidden}.fill{height:100%;background:#164333;border-radius:20px}
-.note{margin-top:22px;background:#fffaf0;border:1px solid #e3d5b9;border-radius:14px;padding:20px}
-@media(max-width:700px){.site-header{height:190px}.nav-band{height:54px;padding:0 9px;border-radius:28% 0 0 0 / 18% 0 0 0}.nav-links{width:100%;gap:5px;justify-content:space-around}.nav-links a{font-size:11px;padding:10px 0 8px}.nav-links a span{display:none}main{padding:20px 14px 40px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:15px 12px;min-height:145px}.card h2{font-size:15px}.value{font-size:39px}.page-title{gap:12px}}
+:root {
+  --forest: #173f35;
+  --forest-deep: #103128;
+  --cream: #f5f0e4;
+  --gold: #d4aa4c;
+  --header-height: clamp(250px, 25vw, 340px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--forest);
+  background: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Scenic brand artwork. The approved image is cropped to the header area;
+   it is not used as a screenshot of the page or as a navigation control. */
+.site-header {
+  position: relative;
+  height: var(--header-height);
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--forest);
+}
+.header-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 92px;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent, rgba(8, 35, 27, .32));
+  pointer-events: none;
+}
+
+/* One real navigation row, integrated into the bottom of the header. */
+.primary-nav {
+  position: absolute;
+  inset: auto 0 0;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 clamp(16px, 5vw, 72px);
+  background: linear-gradient(180deg, rgba(23, 63, 53, .96), rgba(13, 48, 39, .99));
+  border-top: 2px solid var(--gold);
+}
+.nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(22px, 4vw, 58px);
+  width: 100%;
+  max-width: 900px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  color: var(--cream);
+  text-decoration: none;
+  white-space: nowrap;
+  font: 600 clamp(14px, 1.15vw, 17px)/1 Georgia, "Times New Roman", serif;
+  border-bottom: 3px solid transparent;
+  padding: 3px 2px 0;
+}
+.nav-list a:hover,
+.nav-list a:focus-visible,
+.nav-list a[aria-current="page"] {
+  color: #f0c96d;
+  border-bottom-color: var(--gold);
+}
+.nav-list a:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 4px;
+}
+
+/* Temporary neutral content area for reviewing the header independently. */
+main {
+  min-height: 260px;
+  padding: 34px clamp(18px, 4vw, 56px);
+  background: var(--cream);
+}
+main h1 {
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--forest);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  :root { --header-height: 205px; }
+  .primary-nav {
+    min-height: 52px;
+    padding-inline: 8px;
+  }
+  .nav-list {
+    justify-content: space-around;
+    gap: 4px;
+  }
+  .nav-list a {
+    min-height: 50px;
+    font-size: clamp(11px, 2.8vw, 13px);
+    padding-inline: 1px;
+  }
+  main { padding-top: 26px; }
+}
+@media (max-width: 360px) {
+  .nav-list a { font-size: 10px; }
+}
 </style>
 </head>
 <body>
-<header class="site-header" aria-label="Full Bucket scenic brand header">
-<img class="approved-art" src="https://raw.githubusercontent.com/mybucketlist007/full-bucket/header-preview-exact/full-bucket-approved-header.png" alt="Approved Full Bucket mountain lake artwork with logo and motto">
-<nav class="nav-band" aria-label="Main navigation"><div class="nav-links">
-<a href="#home"><span>⌂</span>Home</a><a class="active" href="#stats"><span>▥</span>My Stats</a><a href="#maps"><span>◈</span>Maps</a><a href="#plans"><span>☷</span>My Plans</a><a href="#flights"><span>✈</span>Flights</a>
-</div></nav>
+<header class="site-header">
+  <img
+    class="header-art"
+    src="https://raw.githubusercontent.com/mybucketlist007/full-bucket/header-preview-exact/full-bucket-approved-header.png"
+    alt=""
+    aria-hidden="true"
+  >
+  <nav class="primary-nav" aria-label="Main navigation">
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="my-stats.html" aria-current="page">My Stats</a></li>
+      <li><a href="travel-maps.html">Maps</a></li>
+      <li><a href="my-plans.html">My Plans</a></li>
+      <li><a href="my-flights.html">Flights</a></li>
+    </ul>
+  </nav>
 </header>
-<main id="home">
-<div class="page-title" id="stats"><span class="mountain">⌁</span><h1>My Stats</h1></div>
-<section class="cards" aria-label="Travel statistics">
-<article class="card"><h2>Places Visited</h2><div class="value">245</div><div class="detail">of 1,236 Total · 20%</div><div class="track"><div class="fill" style="width:20%"></div></div></article>
-<article class="card"><h2>Countries Visited</h2><div class="value">42</div><div class="detail">of 195 Total · 22%</div><div class="track"><div class="fill" style="width:22%"></div></div></article>
-<article class="card"><h2>U.S. National Parks</h2><div class="value">63</div><div class="detail">of 63 Total · 100%</div><div class="track"><div class="fill" style="width:100%"></div></div></article>
-<article class="card"><h2>States Visited</h2><div class="value">48</div><div class="detail">of 50 Total · 96%</div><div class="track"><div class="fill" style="width:96%"></div></div></article>
-</section>
-<section class="note" id="maps"><strong>Header rebuild test</strong><p>This version uses the approved scenic artwork as the brand backdrop, with a single integrated, working navigation band. It is a separate test page; the live app pages are untouched.</p></section>
-<div id="plans"></div><div id="flights"></div>
+<main>
+  <h1>My Stats</h1>
 </main>
-</body></html>
+</body>
+</html>
