@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>My Stats Card Preview — Full Bucket</title>
+<style>
+:root{--green:#173f35;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42;--pale:#f1f4ef;--red:#a64c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:18px 20px}.header-inner{max-width:1050px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:116px}.header-copy{min-width:0}.header-logo{display:block;width:116px;height:116px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 3px 5px #061b1655)}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}h1{margin:4px 0;font-size:34px;letter-spacing:-.03em}header p{margin:0;color:#d6e2dc}.back{display:inline-flex;margin-top:12px;color:#d6e2dc;text-decoration:none;font-size:12px;border-bottom:1px solid #ffffff55;padding-bottom:2px}
+main{max-width:1050px;margin:0 auto;padding:20px}.sample{display:inline-flex;align-items:center;gap:8px;background:#f4ead1;color:#765d2c;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:700;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}.stat{min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:3px;padding-top:17px}.stat strong{display:flex;align-items:center;justify-content:center;height:31px;flex:0 0 31px;font-size:27px;line-height:1.15;color:var(--green)}.stat span{display:flex;align-items:center;justify-content:center;min-height:30px;font-size:12px;line-height:1.25;color:var(--muted)}
+.panel{margin-bottom:16px}.panel h2{font-size:18px;margin:0 0 8px;color:var(--green)}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}.hint{font-size:12px;color:var(--muted);margin-top:3px}.legend{font-size:11px;color:var(--muted)}
+.filter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.filter-actions{display:flex;gap:6px}.filter-actions button{border:0;border-radius:8px;padding:5px 9px;background:#e4ebe5;color:var(--green);font-size:11px;font-weight:650;cursor:pointer}.filter-actions button:hover{background:#dce6dd}.filter-actions .toggle-filters{border:1px solid var(--line);background:var(--paper)}.check-grid[hidden]{display:none}
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.check-option{display:flex;align-items:center;gap:8px;background:#f0f3ef;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12px;font-weight:600;min-width:0}.check-option input{width:17px;height:17px;margin:0;accent-color:var(--green);flex:0 0 auto}.check-option span{overflow-wrap:anywhere}.collection-icon{width:25px;height:25px;flex:0 0 25px;color:var(--green);display:block}.collection-icon svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#9bad9f #edf0eb;padding-bottom:4px}.chart{height:270px;display:block;max-width:none}.chart text{font-family:inherit;fill:#68766f;font-size:11px}.chart .gridline{stroke:#dce3dc;stroke-width:1}.chart .bar{fill:#6f9283}.chart .bar{cursor:pointer;transition:opacity .15s,fill .15s}.chart .bar:hover{opacity:.78}.chart .bar.selected{fill:var(--gold);stroke:var(--green);stroke-width:2}.chart .year-bar:focus{outline:none}.chart .year-bar:focus .bar{stroke:var(--green);stroke-width:3}.chart .year-label{font-weight:650;cursor:pointer}.chart .value{fill:#20312c;font-size:11px;font-weight:700}.chart-note{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}.progress-row{margin:16px 0}.progress-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;margin-bottom:7px}.progress-label strong{color:var(--green)}.progress-label span{color:var(--muted);font-size:11px;white-space:nowrap}.track{height:8px;background:#e1e8e1;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--green)}.fill.gold{background:var(--gold)}
+.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0 16px}.rating-cell{appearance:none;width:100%;border:1px solid transparent;background:#6f9283;border-radius:10px;text-align:center;padding:10px 4px;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,transform .15s}.rating-cell:hover{background:#5f8374;transform:translateY(-1px)}.rating-cell[aria-pressed="true"]{background:var(--gold);border:1px solid var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.rating-cell strong{display:block;font-size:21px;color:#fff8e8}.rating-cell span{font-size:10px;color:#fff8e8}.rating-cell[aria-pressed="true"] strong,.rating-cell[aria-pressed="true"] span{color:var(--green)}.rating-results{margin:0 0 16px;padding:12px;background:#f8f8f2;border:1px solid var(--line);border-radius:12px}.rating-results h3{font-size:14px;color:var(--green);margin:0 0 9px}.rating-results[hidden]{display:none}.rating-cell:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.places{display:grid;gap:8px}.place{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:#fff}.place-name{font-size:13px;font-weight:650;color:var(--ink)}.place-meta{font-size:11px;color:var(--muted);margin-top:2px}.grade{flex:0 0 auto;min-width:34px;text-align:center;border-radius:8px;padding:6px 8px;background:#e4ebe5;color:var(--green);font-weight:800;font-size:13px}.grade.low{background:#f5e9e5;color:var(--red)}
+.milestones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.mile{min-width:0;min-height:112px}.mile span{font-size:10px;line-height:1.35;overflow-wrap:anywhere}.mile{background:#f1f4ef;border-radius:12px;padding:12px;text-align:center}.mile .symbol{display:block}.mile .symbol{font-size:22px;line-height:1.2}.mile .us-flag-icon{display:inline-block;width:26px;height:18px;vertical-align:middle;filter:drop-shadow(0 1px 1px #0002)}.mile strong{display:block;font-size:21px;color:var(--green);margin:5px 0 1px}.mile span{font-size:10px;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.event{min-width:0;min-height:94px;background:#f1f4ef;border:1px solid #dce5dc;border-radius:12px;padding:11px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.event .symbol{font-size:20px;line-height:1.1;margin-bottom:3px}.event b{display:block;color:var(--green);font-size:23px;line-height:1.15;margin:4px 0 1px}.event span{display:block;font-size:10px;color:var(--muted);margin:0}
+footer{max-width:1050px;margin:0 auto;padding:0 20px 30px;color:var(--muted);font-size:12px}
+@media(max-width:720px){header{padding:12px 16px}.header-inner{min-height:82px;gap:10px}.header-logo{width:78px;height:78px}.eyebrow{font-size:10px}h1{font-size:29px}header p{font-size:13px}main{padding:14px}.two-col{grid-template-columns:1fr}.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.milestones{grid-template-columns:repeat(2,1fr)}.timeline{grid-template-columns:1fr 1fr}.stat{min-height:90px;padding:10px}.stat strong{font-size:23px}}
+@media(max-width:390px){.check-grid{grid-template-columns:1fr 1fr}.rating-grid{gap:4px}.rating-cell{padding:8px 2px}}
+* :focus-visible{outline:3px solid #c49a42;outline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{border-radius:7px}
+
+.snapshot-button{border:0;border-radius:10px;background:var(--green);color:white;padding:11px 15px;font:700 13px system-ui;cursor:pointer}.period-select{border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--green);padding:7px 10px;font:600 12px system-ui;min-height:32px}.pdf-sheet{display:none}
+@media print{
+@page{size:letter portrait;margin:.18in}
+html,body{margin:0!important;padding:0!important;background:#fff!important}
+body>header,body>footer,body>script,body>main>:not(#pdfSnapshot){display:none!important}
+body>main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+#pdfSnapshot{display:block!important;width:100%;height:10.62in;overflow:hidden;background:#fff8e8;color:#183d32;font-family:Georgia,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.journey-hero{height:1.48in;position:relative;overflow:hidden;background:linear-gradient(180deg,#b9d9df 0%,#e8e8d1 62%,#315d49 63%,#173f35 100%);border-bottom:4px solid #c49a42;text-align:center;padding:9px 12px;color:#173f35}
+.journey-hero:before{content:"";position:absolute;inset:0;background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 240'%3E%3Cpath fill='%23fff5d9' d='M0 155L130 65 220 145 370 38 510 150 670 35 820 145 920 60 1000 145V240H0Z'/%3E%3Cpath fill='%237d9b8b' d='M0 180L150 100 245 170 400 80 520 175 700 75 850 175 960 90 1000 150V240H0Z'/%3E%3Cpath fill='%232b5b45' d='M0 190L80 140 150 190 230 125 310 190 390 130 470 190 560 125 640 190 720 135 810 190 900 125 1000 190V240H0Z'/%3E%3C/svg%3E") center bottom/cover no-repeat;opacity:.88}
+.journey-hero>*{position:relative;z-index:1}.journey-brand{font:bold italic 32px Georgia;line-height:1.05;text-shadow:0 1px #fff}.journey-tag{font:bold italic 11px Georgia;margin-top:2px}.journey-ribbon{display:inline-block;margin-top:9px;padding:5px 28px;background:#173f35;color:#fff8e8;border:2px solid #c49a42;box-shadow:0 2px 4px #183d3266}.journey-ribbon b{display:block;font:bold italic 16px Georgia}.journey-ribbon span{font:italic 8px Georgia}
+.journey-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:7px 0}.journey-metric{background:#fff1d0;border:1px solid #d7c49b;border-radius:11px;text-align:center;padding:5px 2px}.journey-metric .ico{font-size:19px;line-height:1.1}.journey-metric b{display:block;font:bold 24px Georgia;color:#173f35;line-height:1.05}.journey-metric span{display:block;font:bold 8px Georgia;color:#26352e}.journey-metric em{display:block;font:italic 7px Georgia;color:#68766f}
+.journey-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:6px}.journey-card{background:#fff9e9;border:1px solid #cdbf9e;border-radius:10px;overflow:hidden;min-width:0}.journey-card h3{margin:0;background:#174536;color:#fff8e8;padding:5px 7px;font:bold italic 12px Georgia}.journey-card .inside{padding:6px 7px;font:8px Arial,sans-serif;min-height:1.48in}.journey-row{display:flex;justify-content:space-between;gap:5px;padding:3px 0;border-bottom:1px solid #e5dcc7}.journey-row:last-child{border:0}.journey-row b{font-weight:700}.journey-muted{font:italic 7px Georgia;color:#69756b;margin-top:5px}.journey-rating{display:flex;align-items:center;gap:5px;margin:4px 0;font:8px Arial}.journey-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.journey-grade{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#e6d8b2;color:#173f35;font:bold 9px Georgia}.journey-highlights{display:flex;gap:5px;align-items:center;padding:4px 0;border-bottom:1px solid #e5dcc7}.journey-highlights:last-child{border:0}.journey-highlights .star{font-size:14px;color:#c49a42}.journey-highlight-name{font:bold 8px Georgia}.journey-highlight-grade{margin-left:auto;font:bold 11px Georgia;color:#173f35}
+.journey-adventure{margin-top:7px;display:grid;grid-template-columns:1.2fr 1fr;gap:7px}.journey-year-card{background:linear-gradient(135deg,#315d49,#173f35);border-radius:10px;padding:8px 10px;color:#fff8e8;min-height:1.05in;position:relative;overflow:hidden}.journey-year-card:after{content:"✦  ✧  ✦";position:absolute;right:8px;bottom:3px;font-size:26px;color:#d5b35e;opacity:.45}.journey-year-card h3{font:bold italic 13px Georgia;margin:0 0 5px}.journey-year-card p{font:italic 11px Georgia;margin:5px 0 0}.journey-bars{display:flex;align-items:end;gap:5px;height:47px}.journey-bar-wrap{flex:1;text-align:center;font:7px Arial;color:#fff8e8}.journey-bar{background:#d7b65e;border-radius:4px 4px 0 0;margin:0 auto 3px;width:75%;min-height:3px}.journey-milestone{background:#edf0d8;border:1px solid #b9c79a;border-radius:10px;padding:7px 9px;color:#173f35}.journey-milestone h3{font:bold italic 13px Georgia;margin:0 0 5px}.journey-milestone div{font:8px Arial;padding:3px 0}.journey-milestone b{color:#24603f;margin-right:4px}.journey-footer{margin-top:7px;padding:6px 12px;background:#173f35;color:#fff8e8;border-top:3px solid #c49a42;text-align:center;font:bold italic 10px Georgia}
+}
+/* Approved illustrated journey-snapshot redesign */
+@media print{
+@page{size:letter portrait;margin:.12in}
+#pdfSnapshot{height:10.76in!important;min-height:10.76in!important;overflow:hidden!important;background:#fff3d7!important;border:1px solid #d3b879!important;position:relative!important}
+.journey-hero{height:1.72in!important;padding:12px 16px!important;background:linear-gradient(180deg,#9bc9df 0%,#dce8df 53%,#456f57 54%,#173f35 100%)!important;border-bottom:5px solid #c49a42!important}
+.journey-hero:before{background:none!important;opacity:1!important}
+.journey-hero:after{content:"";position:absolute;inset:0;background:
+url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 260'%3E%3Cpath fill='%23f5f0d9' d='M0 170L140 65 235 150 390 25 520 155 700 45 830 150 990 30 1120 145 1200 85V260H0Z'/%3E%3Cpath fill='%237c9d91' d='M0 190L140 110 245 178 390 78 520 180 700 88 830 180 990 78 1120 175 1200 120V260H0Z'/%3E%3Cpath fill='%232c614b' d='M0 210L80 150 160 210 260 145 350 210 450 140 540 210 650 145 750 210 860 145 950 210 1060 145 1150 210 1200 180V260H0Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;opacity:.9;pointer-events:none}
+.journey-brand{font:bold italic 39px Georgia!important;color:#123d2e!important;text-shadow:0 2px 0 #f8edcf!important}
+.journey-tag{font:bold italic 12px Georgia!important;color:#123d2e!important}
+.journey-ribbon{margin-top:12px!important;padding:7px 36px!important;border:2px solid #d4ad52!important;box-shadow:0 3px 8px #102c2255!important}
+.journey-ribbon b{font:bold italic 18px Georgia!important}.journey-ribbon span{font:italic 9px Georgia!important}
+.journey-metrics{gap:8px!important;margin:8px 0!important}
+.journey-metric{padding:8px 4px!important;border:1.5px solid #d1b777!important;border-radius:13px!important;background:linear-gradient(145deg,#fff9e9,#f4e5bf)!important;min-height:.91in!important}
+.journey-metric .ico{font-size:23px!important}.journey-metric b{font:bold 27px Georgia!important}.journey-metric span{font:bold 9px Georgia!important}.journey-metric em{font:italic 8px Georgia!important}
+.journey-grid{gap:8px!important;margin-top:8px!important}
+.journey-card{border:1.5px solid #c8b681!important;border-radius:12px!important;background:#fff8e8!important;box-shadow:0 2px 4px #715b2b12!important}
+.journey-card h3{padding:7px 9px!important;font:bold italic 15px Georgia!important;background:linear-gradient(90deg,#123f30,#246044)!important}
+.journey-card .inside{padding:8px 9px!important;min-height:1.62in!important;font:9px Arial,sans-serif!important}
+.journey-row{padding:4px 0!important;font-size:9px!important;border-color:#e6d8b7!important}
+.journey-rating{font:9px Arial!important;margin:6px 0!important}
+.journey-dot{width:10px!important;height:10px!important}
+.journey-donut-wrap{display:flex;align-items:center;gap:9px;justify-content:center;padding:6px 0}
+.journey-donut{width:100px;height:100px;border-radius:50%;background:conic-gradient(#245b3d 0 var(--s),#91ad36 var(--s) var(--a),#2796bd var(--a) var(--b),#e5ae20 var(--b) var(--c),#c95737 var(--c) 100%);position:relative;flex:0 0 auto}
+.journey-donut:after{content:attr(data-total);position:absolute;inset:24px;border-radius:50%;background:#fff6df;display:grid;place-items:center;font:bold 20px Georgia;color:#173f35}
+.journey-rating-list{flex:1}
+.journey-highlights{padding:6px 0!important;gap:7px!important}
+.journey-highlights .star{font-size:17px!important}
+.journey-highlight-name{font:bold 9px Georgia!important;line-height:1.2}
+.journey-highlight-grade{font:bold 15px Georgia!important;background:#e7dfbd;border-radius:50%;width:23px;height:23px;display:grid;place-items:center}
+.journey-adventure{margin-top:8px!important;grid-template-columns:1.2fr 1fr!important;gap:8px!important}
+.journey-year-card{min-height:1.2in!important;padding:10px 12px!important;background:linear-gradient(135deg,#38684d,#153d30)!important;border:1px solid #b79a4d!important}
+.journey-year-card h3{font:bold italic 15px Georgia!important}
+.journey-bars{height:57px!important;gap:7px!important}
+.journey-bar{background:linear-gradient(#f4d67d,#c49a42)!important;box-shadow:0 1px 2px #0004!important}
+.journey-year-card p{font:italic 12px Georgia!important}
+.journey-milestone{padding:9px 11px!important;background:linear-gradient(135deg,#f1f2dc,#dce8c9)!important;border:1px solid #b4c394!important}
+.journey-milestone h3{font:bold italic 15px Georgia!important}
+.journey-milestone div{font:9px Arial!important;padding:4px 0!important}
+.journey-lower{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.journey-lower .journey-card .inside{min-height:1.35in!important}
+.journey-footer{margin-top:8px!important;padding:8px 12px!important;background:#123f30!important;border-top:4px solid #c49a42!important;font:bold italic 12px Georgia!important;letter-spacing:.2px}
+}
+
+/* Photo-rich, scrapbook-style PDF template */
+@media print{
+ @page{size:letter portrait;margin:.12in}
+ #pdfSnapshot{height:10.76in!important;min-height:10.76in!important;overflow:hidden!important;background:#f7edcf!important;position:relative!important;padding:0!important;border:1px solid #c6a65e!important;box-sizing:border-box!important}
+ .journey-hero{height:1.72in!important;position:relative!important;overflow:hidden!important;padding:8px 18px!important;text-align:center!important;background:#183f31!important;color:#fff5d9!important;border-bottom:5px solid #c49a42!important}
+ .journey-hero img.hero-photo{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;z-index:0!important;filter:saturate(1.08)!important}
+ .journey-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,40,28,.34),rgba(9,40,28,.12),rgba(9,40,28,.34));z-index:1}
+ .journey-hero>*{position:relative;z-index:2}
+ .journey-brand{font:bold italic 38px Georgia!important;color:#fff7df!important;text-shadow:0 2px 5px #102d23!important;line-height:1!important}
+ .journey-tag{font:bold italic 13px Georgia!important;color:#fff5d9!important;text-shadow:0 1px 4px #102d23!important;margin-top:2px!important}
+ .journey-ribbon{display:inline-block!important;margin:8px auto 0!important;padding:6px 34px!important;background:#12402f!important;border:2px solid #d8b45e!important;box-shadow:0 3px 8px #102d2270!important;transform:skew(-4deg)}
+ .journey-ribbon b{display:block!important;font:bold italic 17px Georgia!important;color:#fff5d9!important}
+ .journey-ribbon span{display:block!important;font:italic 9px Georgia!important;color:#fff5d9!important}
+ .journey-metrics{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:7px!important;margin:7px 8px!important}
+ .journey-metric{min-height:.88in!important;padding:6px 4px!important;text-align:center!important;border:2px solid #c8a95f!important;border-radius:13px!important;background:linear-gradient(145deg,#fff9e8,#f1dfb5)!important;box-shadow:0 2px 5px #604d2518!important}
+ .journey-metric .ico{font-size:23px!important}.journey-metric b{display:block!important;font:bold 25px Georgia!important;color:#17432f!important}.journey-metric span{display:block!important;font:bold 10px Georgia!important;color:#1b201b!important}.journey-metric em{display:block!important;font:italic 8px Georgia!important;color:#385642!important}
+ .journey-grid{display:grid!important;grid-template-columns:1.02fr 1.05fr 1fr!important;gap:7px!important;margin:7px 8px!important}
+ .journey-card{border:1.5px solid #c4a968!important;border-radius:12px!important;overflow:hidden!important;background:#fff7e3!important;box-shadow:0 2px 5px #604d2518!important}
+ .journey-card h3{margin:0!important;padding:7px 9px!important;background:linear-gradient(90deg,#123f30,#276345)!important;color:#fff3d6!important;font:bold italic 14px Georgia!important}
+ .journey-card .inside{padding:7px 9px!important;min-height:1.45in!important;font:9px Georgia!important;color:#28251d!important}
+ .journey-row{display:flex!important;justify-content:space-between!important;gap:6px!important;padding:3px 0!important;border-bottom:1px solid #e7d8b6!important;font:9px Georgia!important}
+ .journey-rating{display:flex!important;align-items:center!important;gap:5px!important;margin:5px 0!important;font:9px Georgia!important}
+ .journey-dot{display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important}
+ .journey-donut-wrap{display:flex!important;align-items:center!important;gap:8px!important;padding:5px 0!important}
+ .journey-donut{width:86px!important;height:86px!important;border-radius:50%!important;position:relative!important;flex:0 0 auto!important}
+ .journey-donut:after{content:attr(data-total)!important;position:absolute!important;inset:21px!important;border-radius:50%!important;background:#fff6df!important;display:grid!important;place-items:center!important;font:bold 18px Georgia!important;color:#173f35!important}
+ .journey-rating-list{flex:1!important}
+ .journey-highlights{display:flex!important;align-items:center!important;gap:6px!important;padding:5px 0!important;border-bottom:1px solid #dfd0aa!important}
+ .journey-highlights img{width:54px!important;height:43px!important;object-fit:cover!important;border:2px solid white!important;box-shadow:0 1px 4px #0004!important;border-radius:5px!important}
+ .journey-highlight-name{font:bold 9px Georgia!important;line-height:1.15!important;flex:1!important}
+ .journey-highlight-grade{font:bold 14px Georgia!important;color:#17432f!important;border:1px solid #c9a957!important;border-radius:50%!important;width:23px!important;height:23px!important;display:grid!important;place-items:center!important}
+ .journey-adventure{display:grid!important;grid-template-columns:1.25fr 1fr!important;gap:7px!important;margin:7px 8px!important}
+ .journey-year-card{min-height:1.34in!important;padding:8px 10px!important;border:2px solid #c5a35b!important;border-radius:12px!important;background:linear-gradient(135deg,#1b503a,#0f3529)!important;color:#fff4d8!important;position:relative!important;overflow:hidden!important}
+ .journey-year-card:after{content:"✦  ✧  ✦";position:absolute;right:12px;bottom:8px;color:#d5b45f;font-size:22px}
+ .journey-year-card h3{font:bold italic 15px Georgia!important;color:#fff4d8!important;margin:0 0 6px!important}
+ .journey-bars{display:flex!important;align-items:end!important;justify-content:space-around!important;height:55px!important;gap:8px!important;font:8px Georgia!important;text-align:center!important;color:#fff4d8!important}
+ .journey-bar-wrap{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:end!important;min-width:25px!important}
+ .journey-bar{width:23px!important;min-height:4px!important;background:linear-gradient(#ffe69a,#c28c30)!important;border-radius:5px 5px 0 0!important;box-shadow:0 1px 4px #0005!important}
+ .journey-year-card p{font:italic 10px Georgia!important;margin:5px 0 0!important;color:#fff1cf!important}
+ .journey-milestone{min-height:1.34in!important;padding:8px 10px!important;border:2px solid #b7c293!important;border-radius:12px!important;background:linear-gradient(135deg,#f1f2d9,#dce6c3)!important;color:#263a28!important}
+ .journey-milestone h3{font:bold italic 15px Georgia!important;margin:0 0 5px!important;color:#17432f!important}
+ .journey-milestone div{font:9px Georgia!important;padding:3px 0!important}
+ .journey-lower{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;margin:0 8px 7px!important}
+ .journey-lower .journey-card .inside{min-height:1.25in!important}
+ .journey-footer{margin:7px 0 0!important;padding:8px 10px!important;background:#123f30!important;border-top:4px solid #c49a42!important;color:#fff2d0!important;text-align:center!important;font:bold italic 11px Georgia!important;letter-spacing:.3px!important}
+ .journey-muted{font:italic 8px Georgia!important;color:#75684e!important;margin-top:4px!important}
+}
+@media print{
+ .journey-photo-strip{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:5px!important;margin:7px 0 2px!important}
+ .journey-polaroid{background:#fff9e8!important;padding:3px 3px 5px!important;box-shadow:0 2px 4px #0005!important;transform:rotate(-1deg)}
+ .journey-polaroid:nth-child(even){transform:rotate(1.2deg)}
+ .journey-polaroid img{display:block!important;width:100%!important;height:35px!important;object-fit:cover!important}
+ .journey-polaroid span{display:block!important;color:#26372a!important;font:7px Georgia!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;text-align:center!important;margin-top:2px!important}
+ .journey-year-card{min-height:1.58in!important}
+ .journey-adventure{grid-template-columns:1.25fr .9fr!important}
+}@media print{
+ .journey-photo-placeholder{width:54px!important;height:43px!important;flex:0 0 54px!important;display:grid!important;place-items:center!important;background:linear-gradient(145deg,#e6d5a9,#c8d2b5)!important;color:#24523a!important;font:22px Georgia!important;border:2px solid #fff!important;box-shadow:0 1px 4px #0004!important;border-radius:5px!important}
+ .journey-polaroid .journey-photo-placeholder{width:100%!important;height:35px!important;flex:initial!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+}
+/* Approved illustrated journey snapshot layout */
+@media print{
+ @page{size:letter portrait;margin:.16in}
+ #pdfSnapshot{display:block!important;width:100%!important;height:10.68in!important;overflow:hidden!important;box-sizing:border-box!important;background:#fff5dc!important;color:#1a2c23!important;padding:0!important;border:1px solid #c5a66a!important;font-family:Georgia,serif!important}
+ .fb-hero{height:1.43in!important;position:relative!important;overflow:hidden!important;background:#d8e5df!important}
+ .fb-hero>img{width:100%!important;height:100%!important;display:block!important;object-fit:cover!important}
+ .fb-tagline{position:absolute!important;left:29%!important;top:68%!important;width:42%!important;height:20%!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(248,240,218,.96)!important;color:#173f35!important;font:bold italic 10pt Georgia!important;text-shadow:0 1px 0 #fff!important;border-radius:3px!important;white-space:nowrap!important}
+ .fb-ribbon{height:.52in!important;width:75%!important;margin:-1px auto 7px!important;position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;text-align:center!important;background:#12402f!important;color:#fff4d8!important;border:2px solid #c9a24f!important;box-shadow:0 2px 4px #60451f55!important;padding:3px 18px!important}
+ .fb-ribbon:before,.fb-ribbon:after{content:""!important;position:absolute!important;top:7px!important;width:0!important;height:0!important;border-top:17px solid #173f35!important;border-bottom:17px solid #173f35!important}
+ .fb-ribbon:before{left:-15px!important;border-left:16px solid transparent!important}
+ .fb-ribbon:after{right:-15px!important;border-right:16px solid transparent!important}
+ .fb-ribbon b{font:bold italic 16pt Georgia!important;line-height:1.05!important}
+ .fb-ribbon span{font:italic 8pt Georgia!important;margin-top:2px!important}
+ .fb-metrics{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:6px!important;margin:0 8px 7px!important}
+ .fb-metrics>div{height:1.03in!important;border:2px solid #d0b878!important;border-radius:13px!important;background:linear-gradient(145deg,#fff9e9,#f1dfb7)!important;text-align:center!important;padding:5px 3px!important;box-shadow:0 2px 3px #59451b18!important}
+ .fb-metrics i{display:block!important;font-style:normal!important;font-size:20pt!important;line-height:1!important}
+ .fb-metrics b{display:block!important;font:bold 24pt Georgia!important;color:#17432f!important;line-height:1.02!important;margin-top:2px!important}
+ .fb-metrics strong{display:block!important;font:bold 10pt Georgia!important;color:#171c17!important}
+ .fb-metrics small{display:block!important;font:italic 7pt Georgia!important;color:#5b624e!important}
+ .fb-top-grid{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:7px!important;margin:0 8px 7px!important}
+ .fb-card{border:1.5px solid #c6aa6c!important;border-radius:11px!important;overflow:hidden!important;background:#fff8e6!important;box-shadow:0 2px 4px #4c3a1c17!important}
+ .fb-card h3{height:.34in!important;margin:0!important;padding:6px 9px!important;background:linear-gradient(90deg,#123f30,#20583d)!important;color:#fff3d6!important;font:bold italic 13pt Georgia!important;line-height:1.1!important}
+ .fb-body{padding:7px 9px!important;height:2.04in!important;overflow:hidden!important;font:8.5pt Georgia!important;color:#24251e!important}
+ .fb-line{display:flex!important;justify-content:space-between!important;gap:7px!important;padding:4px 0!important;border-bottom:1px solid #e4d4ad!important;font:8.5pt Georgia!important}
+ .fb-line b{white-space:nowrap!important;color:#183f30!important}
+ .fb-empty{font:italic 9pt Georgia!important;color:#7b715b!important;padding:12px 4px!important;text-align:center!important}
+ .fb-rating-layout{display:flex!important;align-items:center!important;gap:8px!important;padding:8px 0!important}
+ .fb-donut{width:1.35in!important;height:1.35in!important;border-radius:50%!important;flex:0 0 auto!important;display:grid!important;place-items:center!important}
+ .fb-donut span{width:.74in!important;height:.74in!important;border-radius:50%!important;background:#fff5dc!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;font:bold 19pt Georgia!important;color:#183f30!important}
+ .fb-donut small{font:6.5pt Georgia!important;text-align:center!important}
+ .fb-rating-legend{flex:1!important;font:8pt Georgia!important}
+ .fb-rating-legend>div{display:flex!important;align-items:center!important;gap:4px!important;margin:7px 0!important;white-space:nowrap!important}
+ .fb-rating-legend i{display:inline-block!important;width:9px!important;height:9px!important;border-radius:50%!important;flex:0 0 auto!important}
+ .fb-rating-legend strong{margin-left:auto!important;font-size:7pt!important}
+ .fb-highlight{display:flex!important;align-items:center!important;gap:7px!important;padding:8px 0!important;border-bottom:1px solid #dfd0aa!important}
+ .fb-star{font-size:16pt!important;color:#c49a42!important}
+ .fb-highlight div{flex:1!important;min-width:0!important}
+ .fb-highlight b{display:block!important;font:bold 9pt Georgia!important;line-height:1.15!important}
+ .fb-highlight small{display:block!important;font:italic 7pt Georgia!important;color:#786d56!important;margin-top:2px!important}
+ .fb-highlight>strong{display:grid!important;place-items:center!important;width:26px!important;height:26px!important;border-radius:50%!important;background:#e9d18c!important;border:1px solid #b48a35!important;color:#173f35!important;font:bold 12pt Georgia!important}
+ .fb-mid-grid{display:grid!important;grid-template-columns:1.2fr .95fr!important;gap:7px!important;margin:0 8px 7px!important}
+ .fb-year-panel{height:1.35in!important;border:2px solid #c4a35e!important;border-radius:11px!important;background:linear-gradient(135deg,#164a36,#0e3529)!important;color:#fff4d9!important;padding:7px 10px!important;overflow:hidden!important}
+ .fb-year-panel h3,.fb-milestone-panel h3{font:bold italic 13pt Georgia!important;margin:0 0 5px!important}
+ .fb-years{height:.78in!important;display:flex!important;align-items:end!important;justify-content:space-around!important;gap:10px!important}
+ .fb-year{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:end!important;min-width:28px!important;font:7pt Georgia!important}
+ .fb-year-bar{width:23px!important;min-height:5px!important;border-radius:4px 4px 0 0!important;background:linear-gradient(#f9dc89,#bd8d34)!important;box-shadow:0 1px 3px #0005!important}
+ .fb-year small{font:6pt Georgia!important;color:#f7e7bd!important}
+ .fb-year-panel p{font:italic 8pt Georgia!important;margin:2px 0 0!important}
+ .fb-milestone-panel{height:1.35in!important;border:2px solid #b9c396!important;border-radius:11px!important;background:linear-gradient(135deg,#f0f1d9,#dce5c4)!important;color:#263b28!important;padding:7px 10px!important;overflow:hidden!important}
+ .fb-milestone-panel h3{color:#19432f!important}
+ .fb-milestone{display:flex!important;gap:6px!important;align-items:center!important;padding:4px 0!important;font:8.5pt Georgia!important}
+ .fb-milestone b{color:#23613d!important;font-size:12pt!important}
+ .fb-bottom-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;margin:0 8px 7px!important}
+ .fb-bottom-grid .fb-body{height:2.55in!important}
+ .fb-state-list{display:flex!important;align-content:flex-start!important;align-items:flex-start!important;flex-wrap:wrap!important;gap:5px!important}
+ .fb-state-chip{display:inline-block!important;border:1px solid #c4a25b!important;border-radius:14px!important;padding:4px 8px!important;background:#f5e8c4!important;color:#214b35!important;font:bold 8pt Georgia!important}
+ .fb-footer{height:.30in!important;margin-top:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#123f30!important;border-top:4px solid #c49a42!important;color:#fff1d0!important;font:bold italic 9pt Georgia!important;letter-spacing:.3px!important}
+}
+
+/* Original uploaded Full Bucket artwork with live data overlays */
+@media print{
+ @page{size:8.5in 9.3in;margin:0}
+ html,body{margin:0!important;padding:0!important;background:#fff!important}
+ body>header,body>footer,body>script,body>main>:not(#pdfSnapshot){display:none!important}
+ body>main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #pdfSnapshot{display:block!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ .art-sheet{position:relative;width:100%;aspect-ratio:1000/1312;overflow:hidden;background:url("./full-bucket-journey-template.jpg") center/100% 100% no-repeat;font-family:Georgia,serif;color:#172b21;container-type:inline-size}
+ .art-tagline{position:absolute;z-index:2;left:31.5%;top:8.85%;width:37%;height:3.0%;display:flex;align-items:center;justify-content:center;background:rgba(245,239,216,.96);border-radius:0;color:#173f30;font:bold italic 1.12cqw Georgia;text-align:center;letter-spacing:.015em}
+ .art-ribbon{position:absolute;z-index:2;left:26.8%;top:13.55%;width:46.4%;height:4.25%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#123f30;border:0;box-shadow:none;color:#fff4d9;padding:0}
+ .art-ribbon b{font:bold italic 1.42cqw Georgia;line-height:1.12}.art-ribbon small{font:italic .66cqw Georgia}
+ .art-metric{position:absolute;z-index:2;top:22.7%;height:7.0%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#fff9e9,#f5e8c9);color:#142e22}
+ .art-m1{left:2.2%;width:21.8%}.art-m2{left:26.1%;width:21.8%}.art-m3{left:51.4%;width:21.8%}.art-m4{left:76.7%;width:21.1%}
+ .art-metric b{font:bold 2.55cqw Georgia;color:#16452f;line-height:1}.art-metric strong{font:bold .95cqw Georgia;margin-top:.3cqw}.art-metric small{font:italic .72cqw Georgia;color:#667267}
+ .art-panel{position:absolute;z-index:2;overflow:hidden;background:linear-gradient(145deg,#fff9e9,#fff3d7);color:#172b21}
+ .art-buckets{left:2.0%;top:34.55%;width:31.4%;height:20.4%;padding:.38cqw .8cqw}
+ .art-line{display:flex;justify-content:space-between;align-items:center;gap:.6cqw;padding:.34cqw 0;border-bottom:.12cqw solid #e4d4af;font:.80cqw Georgia;line-height:1.08}
+ .art-line span{min-width:0;overflow-wrap:anywhere}.art-line b{font:bold .86cqw Georgia;flex:0 0 auto}
+ .art-buckets h4{font:bold italic .82cqw Georgia;color:#1a5038;border-top:.2cqw solid #d5b86f;margin:.28cqw 0 .10cqw;padding-top:.20cqw}
+ .art-buckets .art-line{padding:.16cqw 0;font-size:.68cqw;line-height:1.02}
+ .art-grade{color:#1b5639!important}
+ .art-ratings{left:34.8%;top:34.55%;width:31.1%;height:20.4%;display:flex;align-items:center;justify-content:center;gap:.8cqw;padding:.35cqw}
+ .art-donut{width:11.4cqw;height:11.4cqw;flex:0 0 11.4cqw;border-radius:50%;position:relative}
+ .art-donut:after{content:"";position:absolute;inset:2.65cqw;border-radius:50%;background:#fff4d9}
+ .art-donut span{position:absolute;z-index:1;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;font:bold 1.75cqw Georgia;color:#173f35}
+ .art-donut small{font: .72cqw Georgia;color:#43594d}
+ .art-legend{flex:1;min-width:0}.art-legend>div{display:grid;grid-template-columns:.8cqw 1fr auto;gap:.3cqw;align-items:center;margin:.62cqw 0;font:.68cqw Arial,sans-serif}.art-legend i{width:.9cqw;height:.9cqw;border-radius:50%}.art-legend strong{font:bold .8cqw Arial}
+ .art-highlights{left:67.4%;top:34.55%;width:30.4%;height:20.4%;padding:.25cqw .65cqw}
+ .art-highlight{display:flex;align-items:center;gap:.55cqw;padding:.62cqw 0;border-bottom:.12cqw solid #dfcfaa}
+ .art-highlight:last-child{border:0}.art-highlight>span{font-size:1.8cqw;color:#c49a42}
+ .art-highlight div{flex:1;min-width:0}.art-highlight b{display:block;font:bold 1.03cqw Georgia;line-height:1.2}.art-highlight small{display:block;font: .75cqw Arial;color:#68766f;margin-top:.3cqw}
+ .art-highlight>strong{display:grid;place-items:center;width:2.5cqw;height:2.5cqw;border-radius:50%;border:1px solid #c8a95e;background:#f1e4be;color:#173f35;font:bold 1.25cqw Georgia}
+ .art-years{left:2.0%;top:56.7%;width:61.5%;height:22.4%;border-radius:1.1cqw;background:linear-gradient(135deg,#35694d,#123c2e);color:#fff6df;padding:.75cqw 1.0cqw}
+ .art-years h4,.art-milestones h4{font:bold italic 1.35cqw Georgia;margin:0 0 .55cqw;color:#fff6df}
+ .art-year-bars{height:auto;min-height:6.6cqw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));align-items:stretch;gap:.55cqw;padding:.3cqw 0}.art-year-bars.single-year{grid-template-columns:minmax(0,30%);justify-content:center;min-height:7.4cqw}.art-year-bars.single-year .art-year{min-height:6.6cqw;align-items:center;text-align:center;justify-content:center;padding:.65cqw}.art-year-bars.single-year .art-year b{font-size:1.65cqw}.art-year-bars.single-year .art-year small{font-size:.9cqw}.art-year-bars.single-year .art-year i{width:75%!important;height:.65cqw}
+ .art-year{min-width:0;min-height:5.7cqw;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.45cqw;padding:.55cqw .65cqw;border:1px solid #b99a54;border-radius:.65cqw;background:linear-gradient(145deg,#fff3d6,#e8d4a5);color:#173f35;font: .8cqw Georgia;box-shadow:0 .15cqw .35cqw #0c291c55}
+ .art-year b{font:bold 1.15cqw Georgia;color:#174633}
+ .art-year i{display:block;height:.42cqw;max-width:none;border-radius:1cqw;background:linear-gradient(90deg,#e5c46b,#b88b32);box-shadow:inset 0 0 0 1px #a57a2a55}
+ .art-year small{font:bold .72cqw Arial;color:#385a42}
+ .art-years p{font:italic .78cqw Georgia;margin:.35cqw 0 .45cqw}
+ .art-years h5{font:bold italic .85cqw Georgia;margin:.2cqw 0 .35cqw;color:#f4d77f}
+ .art-state-list{display:flex;flex-wrap:wrap;gap:.28cqw;max-height:3.4cqw;overflow:hidden}
+ .art-state{display:inline-block;padding:.28cqw .65cqw;border:1px solid #d2b66f;border-radius:2cqw;background:#f4e8c8;color:#214d38;font:bold .68cqw Georgia}
+ .art-milestones{left:68.0%;top:64.0%;width:17.2%;height:9.2%;background:rgba(239,242,220,.97);padding:.35cqw .5cqw}
+ .art-milestones h4{display:none}
+ .art-milestones div{font:.68cqw Arial;padding:.32cqw 0;color:#1c392a;line-height:1.15}
+ .art-milestones div b{color:#276344;margin-right:.55cqw;font-size:1.1cqw}
+ .art-empty{font:italic .8cqw Georgia;color:#778077;margin:.5cqw}
+}
+
+
+/* Use a real image layer so print waits for and includes the approved artwork. */
+@media print{
+ .art-sheet{background:none!important;position:relative!important}
+ .art-background{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;display:block!important;z-index:0!important}
+ .art-sheet>:not(.art-background){z-index:1}
+}
+
+@media print{
+@page{size:letter portrait;margin:.12in}#pdfSnapshot{display:block!important;width:100%!important;height:10.76in!important;overflow:hidden!important;background:#fff4dc!important;color:#183d32!important;font-family:Georgia,serif!important;border:1px solid #c9ad6d!important}.journey-design{height:100%;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff7e6,#f8edcf)}.journey-hero{height:1.68in;flex:0 0 1.68in;position:relative;overflow:hidden;text-align:center;padding:9px 12px 0;background:linear-gradient(180deg,#b9d9e8 0%,#e5e9d9 63%,#416c53 64%,#173f35 100%);border-bottom:4px solid #c49a42;color:#173f35}.journey-landscape{position:absolute;inset:0;width:100%;height:100%;z-index:0}.journey-brand{position:relative;z-index:1;font:bold italic 36px Georgia;line-height:1.1;color:#123d2e;text-shadow:0 1px 0 #fff4dc}.journey-tag{position:relative;z-index:1;font:bold italic 10px Georgia;color:#123d2e;margin-top:1px}.journey-ribbon{position:relative;z-index:1;display:block;width:58%;margin:13px auto 0;padding:7px 18px 8px;background:linear-gradient(180deg,#1c6044,#123d2e);color:#fff5dc;border:2px solid #d4ad52;clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);box-shadow:0 3px 7px #102c2255}.journey-ribbon b{display:block;font:bold italic 16px Georgia}.journey-ribbon span{display:block;font:italic 8px Georgia;margin-top:2px}.journey-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px 10px 0;margin:0;flex:0 0 1.12in}.journey-metric{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1.5px solid #d1b777;border-radius:13px;background:linear-gradient(145deg,#fffaf0,#f3e3bd);padding:4px;box-shadow:0 2px 4px #755a2515}.journey-metric .ico{font-size:22px;line-height:1}.journey-metric b{font:bold 25px Georgia;color:#173f35;line-height:1.08;margin-top:2px}.journey-metric span{font:bold 9px Georgia;color:#26352e}.journey-metric em{font:italic 7px Georgia;color:#68766f}.journey-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:8px 10px 0;flex:1 1 auto;min-height:0}.journey-card{min-width:0;overflow:hidden;background:#fff9e9;border:1.5px solid #c8b681;border-radius:12px;box-shadow:0 2px 5px #715b2b15}.journey-card h3{margin:0;padding:7px 9px;background:linear-gradient(90deg,#123f30,#286247);color:#fff8e8;font:bold italic 14px Georgia;border-bottom:2px solid #d5b35e}.journey-card .inside{padding:8px 9px;font:8.5px Arial,sans-serif;min-height:0}.journey-muted{font:italic 8px Georgia;color:#68766f;padding:8px 0}.journey-row{display:flex;justify-content:space-between;gap:5px;padding:4px 0;border-bottom:1px solid #e6d8b7;font:8.5px Arial,sans-serif}.journey-row b{font-weight:700;color:#173f35}.journey-subhead{font:bold italic 9px Georgia;color:#1a5038;border-top:1px solid #d6bd7d;margin:5px 0 2px;padding-top:4px}.journey-donut-wrap{display:flex;align-items:center;justify-content:center;gap:9px;padding:10px 0 4px}.journey-donut{width:92px;height:92px;border-radius:50%;position:relative;flex:0 0 auto}.journey-donut:after{content:attr(data-total);position:absolute;inset:23px;border-radius:50%;background:#fff6df;display:grid;place-items:center;font:bold 18px Georgia;color:#173f35}.journey-rating-list{flex:1;min-width:0}.journey-rating{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:4px;margin:7px 0;font:8px Arial}.journey-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.journey-rating strong{color:#173f35}.journey-highlights{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #e5dcc7}.journey-highlights:last-child{border:0}.journey-highlights .star{font-size:15px;color:#c49a42}.journey-highlight-name{font:bold 9px Georgia;line-height:1.2}.journey-highlight-meta{font:italic 7px Georgia;color:#68766f;margin-top:2px}.journey-highlight-grade{margin-left:auto;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#e6d8b2;color:#173f35;font:bold 10px Georgia;flex:0 0 auto}.journey-lower{display:grid;grid-template-columns:1.55fr .9fr;gap:8px;padding:8px 10px 0;flex:0 0 2.28in;min-height:2.28in}.journey-year-card{background:linear-gradient(135deg,#315f49,#123d2e);border:1.5px solid #c49a42;border-radius:13px;padding:9px 11px;color:#fff8e8;position:relative;overflow:hidden}.journey-year-card h3{font:bold italic 14px Georgia;margin:0 0 7px}.journey-year-card:after{content:"✦  ✧  ✦";position:absolute;right:8px;bottom:4px;font-size:24px;color:#d5b35e;opacity:.4}.journey-year-tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.journey-year-tile{background:linear-gradient(145deg,#fff5d9,#e9d49a);color:#173f35;border:1px solid #d5b35e;border-radius:8px;padding:6px 3px;text-align:center;min-width:0}.journey-year-tile b{display:block;font:bold 12px Georgia}.journey-year-tile span{display:block;font:7px Arial;margin-top:3px}.journey-year-tile i{display:block;height:3px;background:#b68b32;border-radius:5px;margin-top:5px}.journey-states-label{font:bold italic 9px Georgia;margin:7px 0 4px}.journey-state-list{display:flex;flex-wrap:wrap;gap:4px}.journey-state{background:#fff2d1;border:1px solid #d7b66b;color:#214c38;border-radius:20px;padding:3px 7px;font:bold 7px Arial}.journey-milestone{background:linear-gradient(145deg,#f0f2dd,#dfe8c8);border:1.5px solid #b9c79a;border-radius:13px;padding:9px 11px;color:#173f35;overflow:hidden}.journey-milestone h3{font:bold italic 14px Georgia;margin:0 0 7px;border-bottom:1px solid #c7d1aa;padding-bottom:6px}.journey-milestone div{font:8px Arial;padding:5px 0;border-bottom:1px solid #d9e0c7;line-height:1.2}.journey-milestone div:last-child{border:0}.journey-milestone b{color:#24603f;margin-right:5px}.journey-footer{margin-top:auto;flex:0 0 .36in;padding:8px 12px 5px;background:#173f35;color:#fff8e8;border-top:3px solid #c49a42;text-align:center;font:bold italic 10px Georgia;position:relative}
+}
+
+@media print{
+.journey-brand,.journey-tag{display:none!important}
+.journey-hero{height:1.8in;flex-basis:1.8in}
+.journey-ribbon{clip-path:none;border-radius:48% 48% 9px 9px / 36% 36% 9px 9px;width:61%;padding:9px 20px 8px}
+.journey-metrics{flex-basis:1.15in}
+.journey-grid{flex:0 0 3.5in}
+.journey-lower{flex-basis:2.9in;min-height:2.9in}
+.journey-footer{flex-basis:1in;padding:34px 12px 9px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#9dbb9d 0%,#466f51 35%,#173f35 75%);overflow:hidden}
+.journey-footer:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 170'%3E%3Cpath fill='%237e9f8b' d='M0 80L120 30 230 82 360 18 500 82 650 24 780 82 930 20 1080 78 1200 30V170H0Z'/%3E%3Cpath fill='%232d5d43' d='M0 100L70 60 125 100 190 48 250 100 330 55 390 100 470 50 530 100 620 52 690 100 780 48 850 100 930 55 1000 100 1080 50 1150 100 1200 70V170H0Z'/%3E%3Cpath fill='%23153c2c' d='M0 125L35 70 70 125 105 82 140 125 180 64 220 125 260 76 300 125 345 70 390 125 435 80 480 125 525 66 570 125 615 78 660 125 705 68 750 125 795 80 840 125 885 65 930 125 975 78 1020 125 1065 68 1110 125 1155 78 1200 125V170H0Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat;opacity:.95}
+.journey-footer{z-index:1}
+.journey-footer:before{z-index:0}
+}
+
+/* Journey Snapshot controls — restore the rounded Full Bucket styling */
+.snapshot-fields{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.snapshot-fields select{
+  appearance:none;-webkit-appearance:none;min-width:0;flex:1 1 210px;
+  height:46px;padding:0 42px 0 15px;border:1px solid #d5ded5;border-radius:13px;
+  background-color:#fffefa;color:#20312c;font:600 13px/1.2 system-ui,-apple-system,Segoe UI,sans-serif;
+  box-shadow:0 2px 5px #173f350d;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23173f35' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:17px
+}
+.snapshot-fields select:hover{border-color:#9aaf9f;background-color:#fff}
+.snapshot-fields select:focus-visible{outline:3px solid #c49a42;outline-offset:2px;border-color:#173f35}
+.snapshot-button{min-height:46px;border-radius:13px;padding:0 17px;white-space:nowrap;box-shadow:0 2px 5px #173f3518;transition:background .15s,transform .15s}
+.snapshot-button:hover{background:#245747;transform:translateY(-1px)}
+@media(max-width:720px){.filter-actions{width:100%;flex-wrap:wrap}.filter-actions .period-select{flex:1 1 130px}.filter-actions .snapshot-button{flex:1 1 100%}}
+
+
+/* Approved full-page Journey Snapshot artwork with live data overlays */
+@media print{
+ @page{size:letter portrait;margin:.12in}
+ #pdfSnapshot{display:block!important;width:100%!important;height:10.76in!important;overflow:hidden!important;border:0!important;background:#fff4dc!important}
+ .journey-artwork-sheet{position:relative!important;width:100%!important;height:100%!important;overflow:hidden!important;background:#fff4dc!important;font-family:Georgia,serif!important;color:#173f35!important}
+ .journey-artwork-bg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:0!important}
+ .art-ribbon-label{position:absolute;z-index:2;left:22%;top:14.0%;width:56%;height:5.1%;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 8px;background:linear-gradient(180deg,#1c6044,#123d2e);border:2px solid #d4ad52;border-radius:45% 45% 9px 9px / 35% 35% 9px 9px;color:#fff5dc;font:bold italic 15px Georgia;text-shadow:0 1px #102c22}
+ .art-metrics{position:absolute;z-index:2;left:2%;top:27.0%;width:96%;height:5.4%;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1%}
+ .art-metric{background:linear-gradient(145deg,#fffaf0,#f3e3bd);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:7px;padding:2px 4px;overflow:hidden}
+ .art-metric b{font:bold 19px Georgia;color:#173f35;line-height:1.05}
+ .art-metric span{font:bold 8px Georgia;color:#26352e;margin-top:2px}
+ .art-buckets{position:absolute;z-index:2;left:3.9%;top:40.1%;width:28.8%;height:20.0%;display:flex;flex-direction:column;justify-content:space-around;font:8px Arial,sans-serif;color:#26352e}
+ .art-buckets>div{display:flex;justify-content:space-between;gap:5px;padding:2px 3px;background:#fff7e5e8;border-bottom:1px solid #d6b65e;line-height:1.25}
+ .art-buckets>div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .art-buckets>div b{color:#173f35;font-weight:700}
+ .art-ratings{position:absolute;z-index:2;left:35.0%;top:42.3%;width:29.3%;height:16.5%;display:flex;align-items:center;justify-content:space-around;gap:5px;background:#fff6df}
+ .art-donut{width:37%;aspect-ratio:1;border-radius:50%;position:relative;flex:0 0 auto}
+ .art-donut:after{content:"";position:absolute;inset:26%;border-radius:50%;background:#fff6df}
+ .art-donut span{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font:bold 16px Georgia;color:#173f35}
+ .art-rating-legend{flex:1;min-width:0;font:7px Arial,sans-serif}
+ .art-rating-legend>div{display:flex;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid #e4d4ad}
+ .art-rating-legend i{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+ .art-rating-legend span{flex:1}
+ .art-rating-legend b{color:#173f35}
+ .art-highlights{position:absolute;z-index:2;left:67.5%;top:40.0%;width:29.0%;height:20.3%;display:flex;flex-direction:column;justify-content:flex-start;padding:5px 7px;background:#fff8e8ef;overflow:hidden}
+ .art-highlights>div{display:flex;align-items:center;gap:5px;padding:7px 1px;border-bottom:1px solid #e5d7b8;min-height:0}
+ .art-highlights>div>span{font-size:14px;color:#c49a42}
+ .art-highlights section{min-width:0;flex:1}
+ .art-highlights section b{display:block;font:bold 8px Georgia;line-height:1.15;overflow-wrap:anywhere}
+ .art-highlights small{display:block;font:italic 6px Georgia;color:#68766f;margin-top:2px}
+ .art-highlights strong{font:bold 11px Georgia;color:#173f35}
+ .art-year-heading{position:absolute;z-index:2;left:72%;top:35.4%;width:23%;height:3.2%;display:flex;align-items:center;justify-content:center;background:#174a35;color:#fff8e8;font:bold italic 10px Georgia;text-align:center}
+ .art-years{position:absolute;z-index:2;left:3.6%;top:67.7%;width:59.4%;height:6.3%;display:grid;grid-template-columns:repeat(5,1fr);gap:1.5%}
+ .art-years>div{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#fff5d9,#e9d49a);border:1px solid #d5b35e;border-radius:7px;color:#173f35;padding:2px;overflow:hidden}
+ .art-years b{font:bold 12px Georgia}
+ .art-years span{font:7px Arial,sans-serif;margin-top:3px}
+ .art-states{position:absolute;z-index:2;left:3.8%;top:78.1%;width:58.5%;height:5.8%;display:flex;align-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:4px;padding:2px 3px;overflow:hidden}
+ .art-states span{background:#fff2d1;border:1px solid #d7b66b;color:#214c38;border-radius:20px;padding:3px 7px;font:bold 7px Arial;white-space:nowrap}
+ .art-milestones{position:absolute;z-index:2;left:68.0%;top:68.4%;width:27.7%;height:15.6%;display:flex;flex-direction:column;justify-content:flex-start;padding:5px 7px;background:#edf0d8ed;overflow:hidden}
+ .art-milestones>div{font:8px Arial,sans-serif;padding:7px 0;border-bottom:1px solid #d9e0c7;line-height:1.2}
+ .art-milestones b{color:#24603f;margin-right:5px}
+}
+
+/* Final alignment pass: preserve the approved artwork's original proportions and use its blank data areas. */
+@media print{
+ @page{size:letter portrait;margin:.12in}
+ #pdfSnapshot{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:10.76in!important;min-height:10.76in!important;
+  overflow:hidden!important;padding:0!important;background:#fff!important;
+ }
+ .journey-artwork-sheet{
+  position:relative!important;display:block!important;flex:0 0 auto!important;
+  width:100%!important;height:9.067in!important;max-height:9.067in!important;
+  overflow:hidden!important;background:#fff4dc!important;
+ }
+ .journey-artwork-bg{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:fill!important;z-index:0!important;
+ }
+ .art-ribbon-label{
+  left:22%!important;top:14.1%!important;width:56%!important;height:5.0%!important;
+  font:italic bold 15px Georgia!important;padding:0 8px!important;
+ }
+ .art-metrics{
+  left:2%!important;top:27.1%!important;width:96%!important;height:2.8%!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1.1%!important;
+ }
+ .art-metric{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;padding:0 3px!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;
+ }
+ .art-metric b{
+  display:block!important;font:bold 20px Georgia!important;line-height:1!important;
+  color:#173f35!important;text-shadow:0 1px 0 #fff8e8!important;
+ }
+ .art-metric span{display:none!important}
+ .art-buckets{
+  left:3.9%!important;top:40.1%!important;width:28.8%!important;height:20.0%!important;
+  padding:0!important;background:transparent!important;justify-content:space-around!important;
+ }
+ .art-buckets>div{
+  background:transparent!important;border:0!important;padding:1px 3px!important;
+  line-height:1.2!important;font:7.5px Arial,sans-serif!important;
+ }
+ .art-ratings{
+  left:35.0%!important;top:42.3%!important;width:29.3%!important;height:16.5%!important;
+  background:transparent!important;gap:4px!important;padding:0!important;
+ }
+ .art-donut{width:45%!important;max-height:100%!important;aspect-ratio:1!important}
+ .art-donut:after{background:#fff6df!important}
+ .art-donut span{font:bold 14px Georgia!important}
+ .art-donut small{font:6px Georgia!important}
+ .art-rating-legend{font:6.5px Arial,sans-serif!important}
+ .art-rating-legend>div{padding:3px 0!important;gap:3px!important}
+ .art-rating-legend i{width:7px!important;height:7px!important}
+ .art-highlights{
+  left:67.5%!important;top:40.1%!important;width:29.0%!important;height:20.0%!important;
+  padding:4px 6px!important;background:transparent!important;
+ }
+ .art-highlights>div{padding:5px 1px!important;background:transparent!important}
+ .art-highlights section b{font:bold 7.5px Georgia!important}
+ .art-highlights small{font:6px Arial,sans-serif!important}
+ .art-highlights strong{font:bold 10px Georgia!important}
+ .art-year-heading{display:none!important}
+ .art-years{
+  left:3.6%!important;top:70.0%!important;width:59.4%!important;height:7.8%!important;
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:1.5%!important;
+  background:transparent!important;padding:0!important;
+ }
+ .art-years>div{
+  min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;padding:2px!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important;
+ }
+ .art-years b{font:bold 12px Georgia!important;color:#173f35!important}
+ .art-years span{font:7px Arial,sans-serif!important;color:#385642!important;margin-top:2px!important}
+ .art-states{
+  left:3.8%!important;top:80.0%!important;width:58.5%!important;height:4.0%!important;
+  gap:3px!important;padding:1px 2px!important;overflow:hidden!important;
+ }
+ .art-states span{font:bold 6.5px Arial,sans-serif!important;padding:2px 5px!important}
+ .art-milestones{
+  left:68.0%!important;top:73.0%!important;width:27.7%!important;height:12.0%!important;
+  padding:3px 6px!important;background:transparent!important;justify-content:flex-start!important;
+ }
+ .art-milestones>div{font:7.5px Arial,sans-serif!important;padding:5px 0!important;line-height:1.15!important}
+}
+
+
+/* Full Bucket approved journey snapshot — real HTML/SVG layout */
+@media print{
+ @page{size:letter portrait;margin:.14in}
+ html,body{margin:0!important;padding:0!important;background:#fff!important}
+ body>header,body>footer,body>script,body>main>:not(#pdfSnapshot){display:none!important}
+ body>main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #pdfSnapshot{display:block!important;width:100%!important;height:10.72in!important;min-height:10.72in!important;max-height:10.72in!important;overflow:hidden!important;margin:0!important;padding:0!important;background:#f6edda!important;color:#183c2e!important;font-family:Georgia,serif!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+ .fb-sheet{height:100%!important;width:100%!important;display:flex!important;flex-direction:column!important;gap:.07in!important;padding:0!important;overflow:hidden!important;background:linear-gradient(180deg,#f8f0df,#efe2c4)!important}
+ .fb-hero{height:1.58in!important;flex:0 0 1.58in!important;position:relative!important;overflow:hidden!important;text-align:center!important;border-bottom:4px solid #c59a42!important;background:#5e8c99!important}
+ .fb-landscape{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+ .fb-brand{position:absolute!important;top:17%!important;left:0!important;width:100%!important;color:#fff5d7!important;font:italic bold 43pt "Brush Script MT","Segoe Script","URW Chancery L",cursive!important;letter-spacing:-1.5px!important;text-shadow:0 3px 0 #153e2f,0 5px 7px #071d16!important}
+ .fb-tagline{position:absolute!important;top:69%!important;left:0!important;width:100%!important;color:#fff6dc!important;font:bold italic 9pt Georgia!important;text-shadow:0 2px 3px #102c20!important;letter-spacing:.8px!important}
+ .fb-ribbon{position:relative!important;z-index:2!important;align-self:center!important;width:76%!important;min-height:.54in!important;flex:0 0 .54in!important;margin-top:-.16in!important;padding:5px 20px 4px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;color:#173b2d!important;background:linear-gradient(180deg,#fff0ad 0%,#e6bd5b 23%,#c58e2d 52%,#f0d17d 76%,#b57b25 100%)!important;border:2px solid #f8e6a6!important;box-shadow:0 4px 0 #80551c,0 6px 9px #2a291b55,inset 0 2px 3px #fff8d5!important}
+ .fb-ribbon:before,.fb-ribbon:after{content:""!important;position:absolute!important;top:8px!important;width:0!important;height:0!important;border-top:18px solid #9c6c25!important;border-bottom:18px solid #9c6c25!important}
+ .fb-ribbon:before{left:-19px!important;border-left:20px solid transparent!important}
+ .fb-ribbon:after{right:-19px!important;border-right:20px solid transparent!important}
+ .fb-ribbon b{font:bold italic 15pt Georgia!important;line-height:1.05!important;text-shadow:0 1px #fff3c4!important}
+ .fb-ribbon small{font:italic 7pt Georgia!important;margin-top:2px!important}
+ .fb-metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;margin:0 7px!important;flex:0 0 1.00in!important}
+ .fb-metric{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0!important;overflow:hidden!important;border:1.5px solid #c8a75b!important;border-radius:12px!important;background:linear-gradient(145deg,#fff9e8,#f0dfb7)!important;box-shadow:0 2px 4px #71532128,inset 0 1px #fff!important;text-align:center!important;padding:4px 3px!important}
+ .fb-metric-icon{font:22pt Arial!important;color:#1d5239!important;line-height:1!important}
+ .fb-metric b{font:bold 24pt Georgia!important;line-height:1.02!important;color:#17432f!important;margin:2px 0!important}
+ .fb-metric span{font:bold 8.5pt Georgia!important;color:#28291f!important}
+ .fb-metric small{font:italic 6.5pt Georgia!important;color:#6b644e!important;margin-top:1px!important}
+ .fb-main-grid{display:grid!important;grid-template-columns:1.05fr 1.05fr .9fr!important;gap:7px!important;margin:0 7px!important;flex:0 0 2.52in!important;min-height:2.52in!important}
+ .fb-panel{min-width:0!important;overflow:hidden!important;border:1.5px solid #c3a45f!important;border-radius:11px!important;background:linear-gradient(145deg,#fff9e9,#f2e5c8)!important;box-shadow:0 2px 4px #604a231c!important}
+ .fb-panel h3,.fb-years-panel h3,.fb-milestones-panel h3{height:.36in!important;display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;padding:5px 9px!important;background:linear-gradient(90deg,#103b2d,#286246)!important;color:#fff4d9!important;font:bold italic 13pt Georgia!important}
+ .fb-panel h3 i{font-style:normal!important;color:#f0c65f!important;font-size:15pt!important}
+ .fb-panel-body{height:calc(100% - .36in)!important;padding:7px 9px!important;overflow:hidden!important;color:#24271e!important}
+ .fb-highlight{display:flex!important;align-items:center!important;gap:6px!important;padding:6px 0!important;border-bottom:1px solid #e4d6b8!important}
+ .fb-star{font-size:16pt!important;color:#c49332!important}
+ .fb-highlight div{flex:1!important;min-width:0!important}
+ .fb-highlight b{display:block!important;font:bold 8.5pt Georgia!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+ .fb-highlight small{display:block!important;font:italic 6.5pt Georgia!important;color:#786e56!important;margin-top:2px!important}
+ .fb-highlight>strong{display:grid!important;place-items:center!important;flex:0 0 23px!important;width:23px!important;height:23px!important;border-radius:50%!important;border:1px solid #c4a057!important;background:#ead7a1!important;color:#173f30!important;font:bold 11pt Georgia!important}
+ .fb-empty{font:italic 8pt Georgia!important;color:#766d57!important;text-align:center!important;padding:18px 5px!important}
+ .fb-rating-body{display:flex!important;align-items:center!important;justify-content:center!important}
+ .fb-rating-chart{display:flex!important;align-items:center!important;gap:8px!important;width:100%!important}
+ .fb-donut{width:1.35in!important;height:1.35in!important;flex:0 0 1.35in!important;overflow:visible!important}
+ .fb-donut-grade{font:bold 19pt Georgia!important;fill:#173f30!important}
+ .fb-donut-caption{font:bold 5.5pt Arial!important;letter-spacing:.5px!important;fill:#5b685b!important}
+ .fb-legend{flex:1!important;min-width:0!important}
+ .fb-legend-row{display:grid!important;grid-template-columns:9px 1fr auto!important;align-items:center!important;gap:4px!important;margin:8px 0!important;font:7pt Arial!important;white-space:nowrap!important}
+ .fb-legend-row i{width:9px!important;height:9px!important;border-radius:50%!important}
+ .fb-legend-row b{color:#173f30!important}
+ .fb-legend-row strong{font:bold 7pt Arial!important;color:#173f30!important}
+ .fb-numbers{display:flex!important;flex-direction:column!important;justify-content:center!important}
+ .fb-number{display:flex!important;align-items:baseline!important;gap:7px!important;padding:8px 0!important;border-bottom:1px solid #e4d6b8!important}
+ .fb-number b{font:bold 19pt Georgia!important;color:#17432f!important;min-width:28px!important}
+ .fb-number span{font:bold 8pt Georgia!important;color:#31372b!important}
+ .fb-repeat,.fb-busiest{display:flex!important;justify-content:space-between!important;gap:5px!important;padding:7px 0 2px!important;font:7pt Arial!important;color:#665e49!important}
+ .fb-repeat b,.fb-busiest b{color:#17432f!important}
+ .fb-years-panel{margin:0 7px!important;flex:0 0 1.72in!important;min-height:1.72in!important;overflow:hidden!important;border:1.5px solid #c5a25a!important;border-radius:11px!important;background:linear-gradient(135deg,#fdf4df,#f2e2bd)!important;box-shadow:0 2px 4px #604a231c!important}
+ .fb-years-panel h3{height:.38in!important;font-size:14pt!important}
+ .fb-timeline{height:calc(100% - .38in)!important;display:flex!important;align-items:stretch!important;justify-content:space-around!important;padding:9px 10px 6px!important;position:relative!important}
+ .fb-timeline:before{content:""!important;position:absolute!important;top:19px!important;left:9%!important;right:9%!important;height:4px!important;background:linear-gradient(90deg,#e9c45d,#b47e26)!important;box-shadow:0 1px 2px #77551e!important}
+ .fb-year{position:relative!important;z-index:1!important;display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;text-align:center!important;color:#173f30!important;border-right:1px solid #d9c69b!important;padding:0 3px!important}
+ .fb-year:last-child{border:0!important}
+ .fb-year-dot{width:13px!important;height:13px!important;border-radius:50%!important;background:linear-gradient(145deg,#ffeb9d,#bd8427)!important;border:2px solid #9e7027!important;box-shadow:0 1px 3px #513a1b!important;margin-bottom:5px!important}
+ .fb-year>b{font:bold 13pt Georgia!important;margin-top:1px!important}
+ .fb-year>strong{font:bold 16pt Georgia!important;color:#1d5438!important;margin-top:3px!important}
+ .fb-year>span{font:7pt Georgia!important;color:#5f644f!important}
+ .fb-year>em{font:bold italic 9pt Georgia!important;color:#b17d27!important;margin-top:3px!important}
+ .fb-year>i{display:block!important;width:62%!important;min-height:4px!important;max-height:48px!important;margin-top:auto!important;border-radius:4px 4px 0 0!important;background:linear-gradient(180deg,#edce76,#bb872d)!important;box-shadow:0 1px 3px #73552244!important}
+ .fb-milestones-panel{margin:0 7px!important;flex:1 1 auto!important;min-height:1.48in!important;overflow:hidden!important;border:1.5px solid #b5c28f!important;border-radius:11px!important;background:linear-gradient(135deg,#eff0d8,#dce6c7)!important;box-shadow:0 2px 4px #604a231c!important}
+ .fb-milestones-panel h3{height:.38in!important;background:linear-gradient(90deg,#183f30,#426b43)!important;font-size:13pt!important}
+ .fb-milestones{height:calc(100% - .38in)!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;align-items:center!important;gap:8px!important;padding:8px 10px!important}
+ .fb-milestone{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;text-align:center!important;border-right:1px solid #b8c59d!important;padding:0 5px!important;color:#213b2b!important}
+ .fb-milestone:last-child{border:0!important}
+ .fb-milestone-icon{font:22pt Georgia!important;color:#b8862d!important;line-height:1!important}
+ .fb-milestone>b{font:bold 19pt Georgia!important;color:#17432f!important;line-height:1.1!important;margin-top:2px!important}
+ .fb-milestone>span{font:bold 8pt Georgia!important;color:#314a33!important}
+ .fb-progress{width:90%!important;height:5px!important;border-radius:5px!important;background:#c5d0ae!important;margin-top:7px!important;overflow:hidden!important}
+ .fb-progress i{display:block!important;height:100%!important;background:linear-gradient(90deg,#d8b34f,#a77926)!important;border-radius:5px!important}
+ .fb-milestone small{font:italic 6.5pt Georgia!important;color:#687457!important;margin-top:3px!important}
+ .fb-footer{position:relative!important;flex:0 0 .53in!important;height:.53in!important;overflow:hidden!important;margin:0!important;border-top:3px solid #c59a42!important;background:#173f35!important;color:#fff1d1!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
+ .fb-footer svg{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:.95!important}
+ .fb-footer span,.fb-footer b{position:relative!important;z-index:1!important;text-shadow:0 2px 3px #0a2119!important}
+ .fb-footer span{font:bold italic 11pt Georgia!important}
+ .fb-footer b{font:italic 9pt Georgia!important}
+}
+
+ #bucketActions:not([hidden]){display:inline-flex;align-items:center;gap:7px}
+#ratingFavoritesLists[hidden]{display:none}
+.flight-milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.flight-mile{min-width:0;min-height:94px;background:#f1f4ef;border:1px solid #dce5dc;border-radius:12px;padding:11px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.flight-mile .symbol{font-size:21px;line-height:1.2}.flight-mile strong{display:block;font-size:23px;color:var(--green);margin:4px 0 1px}.flight-mile span{font-size:10px;color:var(--muted)}@media(max-width:720px){.flight-milestones{gap:8px}.flight-mile{min-height:88px;padding:9px}.flight-mile strong{font-size:21px}}
+
+/* Full Bucket shared page menu */
+.fb-menu-launch{display:inline-flex;align-items:center;justify-content:center;margin:12px 0 0;padding:0 0 2px;border:0;border-bottom:1px solid #ffffff55;border-radius:0;background:transparent;color:#d6e2dc;font:400 12px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;text-decoration:none;cursor:pointer}
+.fb-menu-launch:hover,.fb-menu-launch:focus-visible{color:#fff;border-bottom-color:#fff;outline:none}
+.fb-menu-backdrop{position:fixed;inset:0;z-index:10000;background:#10231d80;opacity:0;visibility:hidden;transition:opacity .24s,visibility .24s}
+.fb-menu-backdrop.open{opacity:1;visibility:visible}
+.fb-menu-drawer{position:fixed;z-index:10001;right:0;top:0;height:100dvh;width:min(350px,88vw);padding:22px 20px calc(22px + env(safe-area-inset-bottom));background:#fffefa;color:#20312c;box-shadow:-14px 0 40px #10231d30;transform:translateX(105%);visibility:hidden;transition:transform .24s ease,visibility .24s;overflow-y:auto}
+.fb-menu-drawer.open{transform:translateX(0);visibility:visible}
+.fb-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid #dce3dc}
+.fb-menu-head h2{margin:0;color:#173f35;font-size:25px;line-height:1.15;letter-spacing:-.025em}
+.fb-menu-close{width:38px;height:38px;padding:0;border:0;border-radius:10px;background:#e4ebe5;color:#173f35;font-size:17px;cursor:pointer}
+.fb-menu-group{padding:16px 0 12px;border-bottom:1px solid #dce3dc}
+.fb-menu-group h3{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#68766f}
+.fb-menu-link{width:100%;display:flex;align-items:center;gap:12px;padding:10px;border:0;border-radius:10px;background:transparent;color:#20312c;text-align:left;text-decoration:none;font:600 14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer}
+.fb-menu-link:hover,.fb-menu-link:focus-visible{background:#f0f3ef;color:#173f35;outline:none}
+.fb-menu-link span{width:22px;text-align:center;font-size:17px}
+body.fb-menu-open{overflow:hidden}
+
+.fb-header-actions{display:flex;align-items:center;gap:16px;min-height:22px;margin-top:12px}.fb-header-actions .back,.fb-header-actions .home,.fb-header-actions .fb-menu-launch{display:inline-flex;align-items:center;margin:0;line-height:1.45}.fb-menu-launch{vertical-align:middle}
+
+/* Separate illustrated metric-card preview */
+.preview-note{display:inline-flex;align-items:center;margin:0 0 10px;padding:6px 10px;border:1px solid #d8c18b;border-radius:999px;background:#fff5dc;color:#765d2c;font-size:10px;font-weight:800;letter-spacing:.08em}
+.stats.stats-illustrated{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.stats-illustrated .stat{position:relative;min-height:146px;justify-content:center;gap:2px;padding:13px 9px 12px;border:1.5px solid #d7c49b;border-radius:17px;background:linear-gradient(145deg,#fff9e9 0%,#f4e7c8 100%);box-shadow:0 3px 8px #6f5b2a12;overflow:hidden}
+.stats-illustrated .stat:after{content:"";position:absolute;inset:5px;border:1px solid #e6d8b7;border-radius:12px;pointer-events:none}
+.stats-illustrated .stat-icon{height:40px;display:flex;align-items:center;justify-content:center;font-size:34px;line-height:1;filter:drop-shadow(0 2px 1px #6f5b2a22)}
+.stats-illustrated .stat strong{height:auto;min-height:34px;flex:0 0 auto;font:700 31px/1 Georgia,serif;letter-spacing:-.03em;color:#174536}
+.stats-illustrated .stat span{min-height:0;font:700 12px/1.2 Georgia,serif;color:#283a31}
+.stats-illustrated .stat .stat-sub{display:block;margin-top:2px;font:italic 10px/1.2 Georgia,serif;color:#7b725e}
+@media(max-width:720px){.stats.stats-illustrated{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stats-illustrated .stat{min-height:132px}.stats-illustrated .stat strong{font-size:28px}}
+@media(max-width:390px){.stats.stats-illustrated{gap:7px}.stats-illustrated .stat{padding:10px 6px;min-height:126px}.stats-illustrated .stat-icon{font-size:30px}.stats-illustrated .stat span{font-size:11px}}
+
+</style>
+</head>
+<body>
+<header><div class="header-inner"><div class="header-copy"><div class="eyebrow">Full Bucket</div><h1>My Stats</h1><p>Never Empty. Always Exploring.</p><div class="fb-header-actions"><a class="back" href="./?skipSplash=1" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" style="vertical-align:-3px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>Home</a><button class="fb-menu-launch" id="fbMenuOpen" type="button" aria-haspopup="dialog" aria-controls="fbMenuDrawer" aria-expanded="false">Menu</button></div></div><img class="header-logo" src="header-logo.webp" alt="Full Bucket travel bucket logo" width="116" height="116"></div></header>
+<div class="fb-menu-backdrop" id="fbMenuBackdrop" hidden></div>
+<aside class="fb-menu-drawer" id="fbMenuDrawer" role="dialog" aria-modal="true" aria-labelledby="fbMenuTitle" aria-hidden="true">
+ <div class="fb-menu-head"><h2 id="fbMenuTitle">Full Bucket</h2><button type="button" class="fb-menu-close" id="fbMenuClose" aria-label="Close menu">✕</button></div>
+ <section class="fb-menu-group"><h3>Your pages</h3>
+ <a class="fb-menu-link" href="my-stats.html"><span>▥</span> My Stats</a>
+ <a class="fb-menu-link" href="travel-maps.html"><span>🗺️</span> My Travel Maps</a>
+ <a class="fb-menu-link" href="my-plans.html"><span>🧳</span> My Plans</a>
+ <a class="fb-menu-link" href="my-flights.html"><span>✈</span> My Flights</a>
+ <a class="fb-menu-link" href="./?skipSplash=1"><span>⌂</span> Home</a>
+ <a class="fb-menu-link" href="help.html"><span>ⓘ</span> Help &amp; Instructions</a></section>
+ <section class="fb-menu-group"><h3>Travel Links</h3>
+ <a class="fb-menu-link" href="https://maps.google.com/" target="_blank" rel="noopener noreferrer"><span>📍</span> Google Maps</a>
+ <a class="fb-menu-link" href="https://www.google.com/travel/flights" target="_blank" rel="noopener noreferrer"><span>✈️</span> Google Flights</a>
+ <a class="fb-menu-link" href="https://www.booking.com/" target="_blank" rel="noopener noreferrer"><span>🏨</span> Booking.com</a>
+ <a class="fb-menu-link" href="https://www.tripadvisor.com/" target="_blank" rel="noopener noreferrer"><span>🧭</span> Tripadvisor</a>
+ <a class="fb-menu-link" href="https://www.costcotravel.com/" target="_blank" rel="noopener noreferrer"><span>🌴</span> Costco Travel</a>
+ <a class="fb-menu-link" href="https://www.airbnb.com/" target="_blank" rel="noopener noreferrer"><span>🏡</span> Airbnb</a></section>
+
+ <section class="fb-menu-group"><h3>Data &amp; backup</h3>
+ <a class="fb-menu-link" href="./?skipSplash=1&amp;openMenu=1#data-backup"><span>⇄</span> Open Data &amp; Backup on Home</a>
+ </section>
+ <section class="fb-menu-group"><h3>Maintenance</h3>
+ <a class="fb-menu-link" href="./?skipSplash=1&amp;openMenu=1#data-backup"><span>↻</span> Open Maintenance on Home</a>
+ </section>
+</aside>
+
+<main>
+
+<section class="panel">
+<div class="filter-head"><div><h2>Choose Which Buckets Count</h2></div><div class="filter-actions"><button type="button" id="toggleCollections" class="toggle-filters" aria-expanded="false" aria-controls="collectionChecks">Show buckets</button><span id="bucketActions" hidden><button type="button" id="selectAll">Select all</button><button type="button" id="clearAll">Clear all</button></span><select id="snapshotPeriod" class="period-select" aria-label="Stats time period"><option value="lifetime">All Years</option></select><select id="visitModeSelect" class="period-select" aria-label="Visit count"><option value="total">Total visits</option><option value="unique">Unique visits</option></select><button type="button" id="createSnapshot" class="snapshot-button">✦ Create Journey Snapshot</button></div></div>
+<div class="check-grid" id="collectionChecks" hidden>
+<label class="check-option"><input type="checkbox" value="parks" checked><span>U.S. National Parks</span></label>
+<label class="check-option"><input type="checkbox" value="states" checked><span>US States</span></label>
+<label class="check-option"><input type="checkbox" value="countries" checked><span>Countries</span></label>
+<label class="check-option"><input type="checkbox" value="venues" checked><span>Ballparks & Arenas</span></label>
+<label class="check-option"><input type="checkbox" value="airports" checked><span>Airports</span></label>
+<label class="check-option"><input type="checkbox" value="monuments" checked><span>Global Monuments</span></label>
+<label class="check-option"><input type="checkbox" value="cities" checked><span>Cities</span></label>
+</div>
+</section>
+<section id="pdfSnapshot" class="pdf-sheet"></section>
+<div class="preview-note">DESIGN PREVIEW · These cards are a separate copy; the live My Stats page is unchanged.</div>
+<section class="stats stats-illustrated" aria-label="Journey highlights">
+<div class="stat stat-visits"><div class="stat-icon" aria-hidden="true">🗺️</div><strong id="totalVisits">78</strong><span id="totalLabel">Total Visits</span><small class="stat-sub">Your adventures logged</small></div>
+<div class="stat stat-destinations"><div class="stat-icon" aria-hidden="true">⛰️</div><strong id="uniquePlaces">64</strong><span id="uniqueLabel">Unique Destinations</span><small class="stat-sub">Different places explored</small></div>
+<div class="stat stat-countries"><div class="stat-icon" aria-hidden="true">🌎</div><strong id="countriesVisited">0</strong><span id="countriesLabel">Countries Visited</span><small class="stat-sub">Across the world</small></div>
+<div class="stat stat-top-year"><div class="stat-icon" aria-hidden="true">🏆</div><strong id="topYear">2025</strong><span id="thirdLabel">Top Year</span><small class="stat-sub">Your biggest year yet</small></div>
+</section>
+<section class="panel">
+<div class="panel-head"><div><h2>Visits by Year</h2></div><div class="legend" id="yearSelection">All Years · Total visits</div></div>
+<div class="chart-scroll" id="chartScroll"><svg id="yearChart" class="chart" viewBox="0 0 760 270" role="img" aria-label="Visits by year chart"></svg></div>
+</section>
+<div class="two-col">
+<section class="panel"><div class="panel-head"><div><h2>Bucket Progress</h2></div><div class="legend" id="placesSelection">All Years · Unique visits</div></div><div id="progressList"></div></section>
+<section class="panel"><div class="panel-head"><div><h2>Journey Milestones</h2></div><div class="legend" id="milestonesSelection">All Years · Total visits</div></div><div class="milestones" id="milestones"></div></section>
+</div>
+<section class="panel">
+<div class="panel-head"><div><h2>Ratings & Favorites</h2></div><div class="legend" id="ratingsSelection">All Years · Total visits</div></div>
+<div class="rating-grid" id="ratingBreakdown"></div>
+<div class="rating-results" id="ratingResults" hidden aria-live="polite"></div>
+<div class="two-col" id="ratingFavoritesLists">
+<div><h2 style="font-size:15px">Highest rated</h2><div class="places" id="highestRated"></div></div>
+<div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
+</div>
+</section>
+<section class="panel"><div class="panel-head"><h2>Flight &amp; Distance Milestones</h2></div><div class="flight-milestones" aria-label="Flight milestones"><div class="flight-mile"><div class="symbol">✈️</div><strong id="flightMilesMilestone">0</strong><span>Total Miles Flown</span></div><div class="flight-mile"><div class="symbol">⏱️</div><strong id="flightHoursMilestone">0.0</strong><span>Total Hours Flown</span></div></div></section>
+</main>
+<footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
+<script src="./airports-data.js"></script>
+<script>
+
+
+const DB_NAME='full-bucket-local',DB_VERSION=1;
+let collections=[],items=[],visits=[],selectedYear=null,selectedRating=null,years=[],visitMode="total";
+const gradeOrder={S:5,A:4,B:3,C:2,D:1};
+const $=id=>document.getElementById(id);
+function openDB(){return new Promise((ok,no)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error);req.onupgradeneeded=()=>{req.transaction.abort();no(new Error('Full Bucket data is not initialized on this device. Open the main app first.'))}})}
+function readAll(db,store){return new Promise((ok,no)=>{const req=db.transaction(store,'readonly').objectStore(store).getAll();req.onsuccess=()=>ok(req.result);req.onerror=()=>no(req.error)})}
+function selected(){return [...document.querySelectorAll('#collectionChecks input:checked')].map(x=>x.value)}
+function visitYear(v){const y=Number(String(v.date||'').slice(0,4));return Number.isInteger(y)&&y>=1900&&y<=2200?y:null}
+function visitsForChosen(){const chosen=new Set(selected()),validItems=new Map(items.filter(i=>chosen.has(i.collectionId)).map(i=>[i.id,i]));return visits.filter(v=>validItems.has(v.itemId)&&visitYear(v)!==null&&(selectedYear===null||visitYear(v)===selectedYear)).map(v=>({...v,item:validItems.get(v.itemId)}))}
+function render(){
+ const chosen=selected(),chosenSet=new Set(chosen),filteredItems=items.filter(i=>chosenSet.has(i.collectionId)),itemsById=new Map(filteredItems.map(i=>[i.id,i]));
+ const filteredVisits=visits.filter(v=>itemsById.has(v.itemId)&&visitYear(v)!==null).map(v=>({...v,item:itemsById.get(v.itemId)}));
+ const counts=yearCounts(filteredVisits);
+ const currentVisits=selectedYear===null?filteredVisits:filteredVisits.filter(v=>visitYear(v)===selectedYear);
+ const uniqueIds=new Set(currentVisits.map(v=>v.itemId));
+ const total=currentVisits.length,unique=uniqueIds.size;
+ const countByYear=years.map((y,i)=>({year:y,count:counts[i]}));
+ const peak=countByYear.reduce((a,b)=>b.count>a.count?b:a,{year:'—',count:0});
+ const activeCollections=new Set(currentVisits.map(v=>v.item.collectionId)).size;
+ $('totalVisits').textContent=total;
+ $('uniquePlaces').textContent=unique;
+ const countryCollection=collections.find(c=>/^countries(?: visited)?$/i.test(c.name));
+ const countryCount=countryCollection?new Set(currentVisits.filter(v=>v.item.collectionId===countryCollection.id).map(v=>v.itemId)).size:0;
+ $('countriesVisited').textContent=countryCount;
+ $('countriesLabel').textContent=selectedYear===null?'Countries Visited':'Countries in '+selectedYear;
+ $('topYear').textContent=selectedYear===null?peak.year:activeCollections;
+ $('totalLabel').textContent=selectedYear===null?'Total Visits':'Visits in '+selectedYear;
+ $('uniqueLabel').textContent='Unique Destinations';
+ $('thirdLabel').textContent=selectedYear===null?'Top Year':'Buckets Explored';
+ const selectionLabel=(selectedYear===null?'All Years':String(selectedYear))+' · '+(visitMode==='total'?'Total visits':'Unique visits');
+ $('yearSelection').textContent=selectionLabel;
+ $('milestonesSelection').textContent=selectionLabel;
+ $('ratingsSelection').textContent=selectionLabel;
+ $('placesSelection').textContent=(selectedYear===null?'All Years':String(selectedYear))+' · Unique visits';
+ $('snapshotPeriod').value=selectedYear===null?'lifetime':String(selectedYear);
+ drawChart(counts);
+ const progress=chosen.length?chosen.map(id=>{
+   const c=collections.find(x=>x.id===id);if(!c)return '';
+   const ownItems=filteredItems.filter(i=>i.collectionId===id);
+   const ownVisits=currentVisits.filter(v=>v.item.collectionId===id);
+   const uniqueVisited=new Set(ownVisits.map(v=>v.itemId)).size;
+   const pct=ownItems.length?Math.round(uniqueVisited/ownItems.length*100):0;
+   const value=selectedYear===null?uniqueVisited+' of '+ownItems.length+' · '+pct+'%':uniqueVisited+' destinations · '+ownVisits.length+' visits';
+   return '<div class="progress-row"><div class="progress-label"><strong>'+escapeHTML(c.name)+'</strong><span>'+value+'</span></div><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+ }).join(''):'<div class="hint">Select at least one bucket to see progress.</div>';
+ $('progressList').innerHTML=progress;
+ const permanentCollections=[
+  ['U.S. National Parks','🏞️'],
+  ['Other NPS Sites','🏛️'],
+  ['U.S. State Parks','🌲'],
+  ['U.S. Hikes','🥾'],
+  ['UNESCO World Heritage Sites','🏛️'],
+  ['U.S. States','🇺🇸'],
+  ['Canadian Provinces & Territories','🍁'],
+  ['U.S. State Capitals','🏙️'],
+  ['Countries','🌎'],
+  ['Global Monuments','🗽'],
+  ['Ballparks & Arenas','🏟️'],
+  ['Airports','✈️'],
+  ['Continents','🌍'],
+  ['U.S. Territories','🏝️'],
+  ['Zoos and Aquariums','🦁'],
+  ['U.S. Bucket List','🧭']
+ ];
+ const milestones=permanentCollections.map(([name,symbol])=>{
+  const collection=collections.find(c=>c.name===name);
+  const collectionVisits=collection&&chosenSet.has(collection.id)
+   ?currentVisits.filter(v=>v.item.collectionId===collection.id)
+   :[];
+  const count=visitMode==='total'
+   ?collectionVisits.length
+   :new Set(collectionVisits.map(v=>v.itemId)).size;
+  return [symbol,count,name];
+ });
+ const usFlag='<svg class="us-flag-icon" viewBox="0 0 26 18" role="img" aria-label="United States flag" xmlns="http://www.w3.org/2000/svg"><rect width="26" height="18" fill="#fff"/><path fill="#b22234" d="M0 0h26v2H0zm0 4h26v2H0zm0 4h26v2H0zm0 4h26v2H0zm0 4h26v2H0z"/><rect width="11" height="10" fill="#3c3b6e"/><path fill="#fff" d="M2 2h1v1H2zm3 0h1v1H5zm3 0h1v1H8zM3.5 4h1v1h-1zm3 0h1v1h-1zM2 7h1v1H2zm3 0h1v1H5zm3 0h1v1H8z"/></svg>';
+  $('milestones').innerHTML=milestones.map(x=>'<div class="mile"><div class="symbol">'+(x[2]==='U.S. States'?usFlag:x[0])+'</div><strong>'+x[1]+'</strong><span>'+escapeHTML(x[2])+'</span></div>').join('');
+ const ratingVisits=visitMode==='total'?currentVisits:[...new Map([...currentVisits].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(v=>[v.itemId,v])).values()];
+ const distribution=['S','A','B','C','D'].map(g=>[g,ratingVisits.filter(v=>v.grade===g).length]);
+ $('ratingBreakdown').innerHTML=distribution.map(x=>'<button type="button" class="rating-cell" data-grade="'+x[0]+'" aria-pressed="'+(selectedRating===x[0])+'" aria-label="Show '+x[1]+' '+x[0]+' rated visits"><strong>'+x[1]+'</strong><span>'+x[0]+' ratings</span></button>').join('');
+ $('ratingBreakdown').querySelectorAll('.rating-cell').forEach(button=>button.addEventListener('click',()=>{const grade=button.dataset.grade;selectedRating=selectedRating===grade?null:grade;render()}));
+ const rated=ratingVisits.filter(v=>gradeOrder[v.grade]!==undefined).map(v=>({...v,item:items.find(i=>i.id===v.itemId)})).filter(v=>v.item).sort((a,b)=>gradeOrder[b.grade]-gradeOrder[a.grade]||String(b.date).localeCompare(String(a.date)));
+ const makePlace=(v,low)=>{const c=collections.find(x=>x.id===v.item.collectionId);return '<div class="place"><div><div class="place-name">'+escapeHTML(v.item.name)+'</div><div class="place-meta">'+escapeHTML(c?.name||'')+' · '+escapeHTML(v.date)+'</div></div><span class="grade '+(low?'low':'')+'">'+v.grade+'</span></div>'};
+ const ratingResults=$('ratingResults');
+ if(selectedRating!==null){
+  const matches=rated.filter(v=>v.grade===selectedRating);
+  ratingResults.hidden=false;
+  ratingResults.innerHTML='<h3>'+selectedRating+'-rated places ('+matches.length+')</h3>'+(matches.length?'<div class="places">'+matches.map(v=>makePlace(v,false)).join('')+'</div>':'<div class="hint">No '+selectedRating+'-rated visits for this selection.</div>');
+ }else{ratingResults.hidden=true;ratingResults.innerHTML=''}
+ $('ratingFavoritesLists').hidden=selectedRating!==null;
+ const high=rated.length?rated.filter(v=>v.grade===rated[0].grade):[];
+ const low=rated.length?rated.filter(v=>v.grade===rated[rated.length-1].grade):[];
+ $('highestRated').innerHTML=high.length?high.map(v=>makePlace(v,false)).join(''):'<div class="hint">No rated visits for this selection.</div>';
+ $('lowestRated').innerHTML=low.length?low.map(v=>makePlace(v,true)).join(''):'<div class="hint">No rated visits for this selection.</div>';
+// Flight milestones use the same year selection as the rest of this page.
+  let savedFlights=[];
+  try{const parsed=JSON.parse(localStorage.getItem('full-bucket-flight-log-v1')||'[]');savedFlights=Array.isArray(parsed)?parsed:[]}catch{savedFlights=[]}
+  const flightRecords=selectedYear===null?savedFlights:savedFlights.filter(r=>String(r.date||'').startsWith(String(selectedYear)));
+  const airportLookup=window.FULL_BUCKET_AIRPORTS||{};
+  const flightCode=value=>{const raw=String(value||'').trim();const match=raw.match(/\\(([A-Z0-9]{3})\\)\\s*$/i);return match?match[1].toUpperCase():raw.toUpperCase()};
+  const flightMilesBetween=(from,to)=>{const p=airportLookup[flightCode(from)],q=airportLookup[flightCode(to)];if(!p||!q)return null;const rad=x=>x*Math.PI/180,dLat=rad(q[0]-p[0]),dLon=rad(q[1]-p[1]),a=Math.sin(dLat/2)**2+Math.cos(rad(p[0]))*Math.cos(rad(q[0]))*Math.sin(dLon/2)**2;return Math.round(3958.7613*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)))};
+  let flownMiles=0,flownMinutes=0;
+  flightRecords.forEach(record=>(Array.isArray(record.legs)?record.legs:[]).forEach(leg=>{const miles=flightMilesBetween(leg.from,leg.to);if(miles!==null){flownMiles+=miles;flownMinutes+=Math.round((miles/500*60+35)/5)*5}}));
+  $('flightMilesMilestone').textContent=flownMiles.toLocaleString();
+  $('flightHoursMilestone').textContent=(flownMinutes/60).toFixed(1);
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function yearCounts(source){return years.map(y=>{const yearVisits=source.filter(v=>visitYear(v)===y);return visitMode==="total"?yearVisits.length:new Set(yearVisits.map(v=>v.itemId)).size})}
+function drawChart(counts){
+ const scroll=$('chartScroll'),chart=$('yearChart');
+ const visibleYears=window.matchMedia('(max-width: 720px)').matches?5:10;
+ const availableWidth=Math.max(300,scroll.clientWidth||chart.parentElement.clientWidth||760);
+ const slot=Math.max(54,availableWidth/visibleYears);
+ const width=Math.max(availableWidth,years.length*slot+60);
+ const max=Math.max(1,...counts),top=Math.ceil(max/5)*5||5,base=225,height=190;
+ chart.setAttribute('viewBox','0 0 '+width+' 270');
+ chart.style.width=width+'px';
+ let svg='<line class="gridline" x1="48" y1="35" x2="'+(width-18)+'" y2="35"/>';
+ for(let i=1;i<=4;i++){const y=base-(top*i/4)/top*height;svg+='<line class="gridline" x1="48" y1="'+y+'" x2="'+(width-18)+'" y2="'+y+'"/><text x="28" y="'+(y+4)+'" text-anchor="end">'+Math.round(top*i/4)+'</text>'}
+ svg+='<text x="28" y="229" text-anchor="end">0</text>';
+ if(!years.length){svg+='<text x="'+(width/2)+'" y="135" text-anchor="middle">Your dated visits will appear here.</text>'}
+ years.forEach((year,i)=>{const v=counts[i],h=v/top*height,x=48+i*slot+slot*.18,y=base-h,barWidth=Math.min(44,slot*.62),active=selectedYear===year;svg+='<g class="year-bar" data-year="'+year+'" role="button" tabindex="0" aria-label="Show '+year+' statistics, '+v+' visits" aria-pressed="'+active+'"><rect class="bar '+(active?'selected':'')+'" x="'+x+'" y="'+y+'" width="'+barWidth+'" height="'+Math.max(h,2)+'" rx="6"/><text class="value" x="'+(x+barWidth/2)+'" y="'+(y-8)+'" text-anchor="middle">'+v+'</text><text class="year-label" x="'+(x+barWidth/2)+'" y="248" text-anchor="middle">'+year+'</text></g>'});
+ chart.innerHTML=svg;
+ chart.querySelectorAll('.year-bar').forEach(bar=>{const choose=()=>{selectedYear=Number(bar.dataset.year);render()};bar.addEventListener('click',choose);bar.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}})});
+ scroll.scrollLeft=scroll.scrollWidth-scroll.clientWidth;
+}
+function buildCollectionFilters(){
+ const grid=$('collectionChecks');grid.innerHTML='';
+ collections.forEach(c=>{const label=document.createElement('label');label.className='check-option';const input=document.createElement('input');input.type='checkbox';input.value=c.id;input.checked=true;input.addEventListener('change',render);const span=document.createElement('span');span.textContent=c.name;label.append(input,span);grid.append(label)});
+}
+const grid=$('collectionChecks'),toggle=$('toggleCollections');
+toggle.addEventListener('click',()=>{const willHide=!grid.hidden;grid.hidden=willHide;$('bucketActions').hidden=willHide;toggle.textContent=willHide?'Show buckets':'Hide buckets';toggle.setAttribute('aria-expanded',String(!willHide))});
+$('selectAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=true);render()});
+$('clearAll').addEventListener('click',()=>{grid.querySelectorAll('input').forEach(x=>x.checked=false);render()});
+$('snapshotPeriod').addEventListener('change',()=>{selectedYear=$('snapshotPeriod').value==='lifetime'?null:Number($('snapshotPeriod').value);render()});
+function setVisitMode(mode){visitMode=mode;$('visitModeSelect').value=mode;render()}
+$('visitModeSelect').addEventListener('change',e=>setVisitMode(e.target.value));
+window.addEventListener('resize',()=>{const chosen=new Set(selected()),valid=new Map(items.filter(i=>chosen.has(i.collectionId)).map(i=>[i.id,i]));drawChart(yearCounts(visits.filter(v=>valid.has(v.itemId)&&visitYear(v)!==null)))});
+(async()=>{try{const db=await openDB();[collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>readAll(db,s)));collections.sort((a,b)=>a.name.localeCompare(b.name));const recordedYears=visits.map(visitYear).filter(y=>Number.isInteger(y)&&y>=1900&&y<=new Date().getFullYear());years=recordedYears.length?Array.from({length:new Date().getFullYear()-Math.min(...recordedYears)+1},(_,i)=>Math.min(...recordedYears)+i):[];buildCollectionFilters();grid.querySelectorAll('input').forEach(input=>{input.checked=true;input.defaultChecked=true});initSnapshotPDF();render();if(!visits.length){const note=document.createElement('div');note.className='hint';note.style.marginBottom='12px';note.textContent='No visit records have been added on this device yet. Record visits in Full Bucket and they will appear here.';$('yearChart').after(note)}}catch(e){$('totalVisits').textContent='—';$('uniquePlaces').textContent='—';$('topYear').textContent='—';const note=document.createElement('div');note.className='hint';note.textContent=e.message+' Return to Full Bucket and try again.';$('yearChart').after(note)}})();
+
+
+function initSnapshotPDF(){
+ const p=$("snapshotPeriod");
+ p.querySelectorAll("option:not([value='lifetime'])").forEach(o=>o.remove());
+ const availableYears=[...new Set(visits.map(visitYear).filter(y=>y!==null))].sort((a,z)=>z-a);
+ availableYears.forEach(y=>{const o=document.createElement("option");o.value=String(y);o.textContent=String(y);p.append(o)});
+ $("createSnapshot").textContent="✦ Create Journey Snapshot";
+ $("createSnapshot").addEventListener("click",()=>{
+  const query=new URLSearchParams({period:p.value,buckets:selected().join(",")});
+  window.location.href="./journey-snapshot.html?"+query.toString();
+ });
+}
+function buildJourneySnapshot(period,bucketId){
+ const chosen=new Set(bucketId&&bucketId!=="all"?[bucketId]:selected());
+ const selectedItems=items.filter(i=>chosen.has(i.collectionId));
+ const itemMap=new Map(selectedItems.map(i=>[i.id,i]));
+ const scoped=visits.filter(v=>itemMap.has(v.itemId)&&visitYear(v)!==null&&(period==="lifetime"||visitYear(v)===Number(period))).map(v=>({...v,item:itemMap.get(v.itemId)}));
+ const uniqueIds=new Set(scoped.map(v=>v.itemId));
+ const yearsMap=new Map();scoped.forEach(v=>yearsMap.set(visitYear(v),(yearsMap.get(visitYear(v))||0)+1));
+ const yearRows=[...yearsMap.entries()].sort((a,b)=>a[0]-b[0]);
+ const latestByItem=new Map();[...scoped].sort((a,b)=>String(b.date).localeCompare(String(a.date))).forEach(v=>{if(!latestByItem.has(v.itemId))latestByItem.set(v.itemId,v)});
+ const latest=[...latestByItem.values()];
+ const order={S:5,A:4,B:3,C:2,D:1};
+ const colors={S:"#1d5638",A:"#83a93b",B:"#3195b7",C:"#e4b13e",D:"#cf633f"};
+ const labels={S:"Excellent",A:"Great",B:"Good",C:"Average",D:"Below Average"};
+ const counts=["S","A","B","C","D"].map(g=>[g,latest.filter(v=>v.grade===g).length]);
+ const rated=counts.reduce((n,x)=>n+x[1],0);
+ const avgPoints=latest.filter(v=>order[v.grade]).map(v=>order[v.grade]);
+ const avg=avgPoints.length?avgPoints.reduce((a,b)=>a+b,0)/avgPoints.length:0;
+ const avgGrade=avg?["D","C","B","A","S"][Math.max(0,Math.min(4,Math.round(avg)-1))]:"—";
+ const countryCollection=collections.find(c=>/^countries$/i.test(c.name));
+ const stateCollection=collections.find(c=>/^(u\.s\. )?states$/i.test(c.name));
+ const countries=countryCollection?new Set(scoped.filter(v=>v.item.collectionId===countryCollection.id).map(v=>v.itemId)).size:0;
+ const states=stateCollection?new Set(scoped.filter(v=>v.item.collectionId===stateCollection.id).map(v=>v.itemId)).size:0;
+ const activeBuckets=new Set(scoped.map(v=>v.item.collectionId)).size;
+ const repeatVisits=Math.max(0,scoped.length-uniqueIds.size);
+ const topYear=yearRows.reduce((a,x)=>x[1]>a[1]?x:a,[null,0]);
+ const avgFor=(arr)=>{const a=arr.filter(v=>order[v.grade]).map(v=>order[v.grade]);return a.length?["D","C","B","A","S"][Math.max(0,Math.min(4,Math.round(a.reduce((x,y)=>x+y,0)/a.length)-1))]:"—"};
+ const card=(icon,value,label,sub)=>'<div class="fb-metric"><div class="fb-metric-icon">' + icon + '</div><b>'+value+'</b><span>'+label+'</span><small>'+(sub||"")+'</small></div>';
+ const highlights=[...latest].filter(v=>order[v.grade]).sort((a,b)=>order[b.grade]-order[a.grade]||String(b.date).localeCompare(String(a.date))).slice(0,5);
+ const highlightsHtml=highlights.length?highlights.map(v=>'<div class="fb-highlight"><span class="fb-star">★</span><div><b>'+escapeHTML(v.item.name)+'</b><small>'+escapeHTML(collections.find(c=>c.id===v.item.collectionId)?.name||"")+'</small></div><strong>'+v.grade+'</strong></div>').join(""):'<div class="fb-empty">Your top-rated destinations will appear here as you add visits and ratings.</div>';
+ const circumference=2*Math.PI*43;let offset=0;
+ const donutParts=counts.map(([g,n])=>{const len=rated?circumference*n/rated:0;const p='<circle cx="55" cy="55" r="43" fill="none" stroke="'+colors[g]+'" stroke-width="18" stroke-dasharray="'+len.toFixed(2)+' '+(circumference-len).toFixed(2)+'" stroke-dashoffset="-'+offset.toFixed(2)+'" transform="rotate(-90 55 55)"/>';offset+=len;return p}).join("");
+ const donut='<svg class="fb-donut" viewBox="0 0 110 110" role="img" aria-label="'+rated+' ratings by grade"><circle cx="55" cy="55" r="43" fill="none" stroke="#e9dfc8" stroke-width="18"/>'+donutParts+'<circle cx="55" cy="55" r="31" fill="#fff5df"/><text x="55" y="52" text-anchor="middle" class="fb-donut-grade">'+avgGrade+'</text><text x="55" y="66" text-anchor="middle" class="fb-donut-caption">OVERALL</text></svg>';
+ const legend=counts.map(([g,n])=>'<div class="fb-legend-row"><i style="background:'+colors[g]+'"></i><span><b>'+g+'</b> · '+labels[g]+'</span><strong>'+(rated?Math.round(n/rated*100):0)+'%</strong></div>').join("");
+ const byNumbers=[[yearRows.length,"Years Tracked"],[states,"U.S. States"],[countries,"Countries"],[activeBuckets,"Buckets Explored"]];
+ const numbersHtml=byNumbers.map(x=>'<div class="fb-number"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("");
+ const recentYears=yearRows.slice(-5);const maxYear=Math.max(1,...recentYears.map(x=>x[1]));
+ const yearsHtml=recentYears.length?recentYears.map(([y,n])=>{const yrVisits=scoped.filter(v=>visitYear(v)===y);return '<div class="fb-year"><div class="fb-year-dot"></div><b>'+y+'</b><strong>'+n+'</strong><span>'+(n===1?"visit":"visits")+'</span><em>'+avgFor(yrVisits)+'</em><i style="height:'+Math.max(8,Math.round(n/maxYear*48))+'px"></i></div>'}).join(""):'<div class="fb-empty">Your year-by-year journey will appear here.</div>';
+ const goal=(value,steps)=>{const target=steps.find(x=>x>value)||steps[steps.length-1];return {target:target,pct:Math.min(100,Math.round(value/target*100))}};
+ const milestoneData=[{icon:"✦",value:scoped.length,label:"Total Visits",goal:goal(scoped.length,[25,50,100,250,500,1000])},{icon:"⌖",value:uniqueIds.size,label:"Destinations",goal:goal(uniqueIds.size,[10,25,50,100,250,500])},{icon:"◎",value:countries,label:"Countries",goal:goal(countries,[5,10,25,50,100])},{icon:"⚑",value:states,label:"U.S. States",goal:goal(states,[10,25,40,50])}];
+ const milestoneHtml=milestoneData.map(x=>'<div class="fb-milestone"><div class="fb-milestone-icon">'+x.icon+'</div><b>'+x.value+'</b><span>'+x.label+'</span><div class="fb-progress"><i style="width:'+x.goal.pct+'%"></i></div><small>'+(x.value>=x.goal.target?"Milestone reached":x.goal.target+" next")+'</small></div>').join("");
+ const periodTitle=period==="lifetime"?"Your Lifetime Journey Snapshot":"Your "+escapeHTML(period)+" Journey Snapshot";
+ const topSub=period==="lifetime"?"A lifetime of adventures, one bucket at a time":"A year of exploring, discovering, and checking off the list";
+ const html=[
+ '<div class="fb-sheet">',
+ '<div class="fb-hero"><svg class="fb-landscape" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fbsky" x2="0" y2="1"><stop stop-color="#74b6d6"/><stop offset="1" stop-color="#f8dca2"/></linearGradient><linearGradient id="fblake" x2="0" y2="1"><stop stop-color="#548b91"/><stop offset="1" stop-color="#143e39"/></linearGradient></defs><rect width="1200" height="260" fill="url(#fbsky)"/><circle cx="145" cy="62" r="35" fill="#ffe8a3" opacity=".95"/><path d="M0 190L125 92 208 165 350 35 475 172 610 60 745 177 885 36 1015 158 1120 76 1200 145V260H0Z" fill="#f1f0dc"/><path d="M0 205L125 124 208 183 350 78 475 191 610 103 745 194 885 77 1015 178 1120 116 1200 168V260H0Z" fill="#789a91"/><path d="M0 218L120 163 220 210 360 120 500 216 630 145 760 215 900 120 1040 208 1150 150 1200 186V260H0Z" fill="#244e43"/><path d="M0 222Q260 202 470 225T900 218T1200 220V260H0Z" fill="url(#fblake)"/><path d="M0 238Q260 222 480 240T900 235T1200 237" fill="none" stroke="#b9d6c9" stroke-width="3" opacity=".5"/><g fill="#123a2d"><path d="M35 245l18-52 18 52h-9l15 15H29l15-15zM1060 248l22-68 22 68h-11l17 16h-56l17-16zM1130 247l17-54 17 54h-8l14 14h-46l14-14z"/></g></svg><div class="fb-brand">Full Bucket</div><div class="fb-tagline">Never Empty. Always Exploring.</div></div>',
+ '<div class="fb-ribbon"><span></span><b>'+periodTitle+'</b><span></span><small>'+topSub+'</small></div>',
+ '<div class="fb-metrics">'+card("⌖",scoped.length,"Total Visits",period==="lifetime"?"Lifetime total":"During "+period)+card("▲",uniqueIds.size,"Destinations","Unique places visited")+card("◎",countries,"Countries","Visited")+card("★",avgGrade,"Avg Rating",rated+" rated destinations")+'</div>',
+ '<div class="fb-main-grid"><section class="fb-panel"><h3><i>★</i> Top Highlights</h3><div class="fb-panel-body">'+highlightsHtml+'</div></section><section class="fb-panel"><h3><i>◉</i> Your Ratings</h3><div class="fb-panel-body fb-rating-body">'+(rated?'<div class="fb-rating-chart">'+donut+'<div class="fb-legend">'+legend+'</div></div>':'<div class="fb-empty">Your ratings will appear here after you rate visited destinations.</div>')+'</div></section><section class="fb-panel"><h3><i>✧</i> By the Numbers</h3><div class="fb-panel-body fb-numbers">'+numbersHtml+'<div class="fb-repeat">Repeat visits <b>'+repeatVisits+'</b></div>'+(topYear[0]?'<div class="fb-busiest">Busiest year <b>'+topYear[0]+' · '+topYear[1]+' visits</b></div>':'')+'</div></section></div>',
+ '<section class="fb-years-panel"><h3>✦ Your Journey Through the Years</h3><div class="fb-timeline">'+yearsHtml+'</div></section>',
+ '<section class="fb-milestones-panel"><h3>★ Major Milestones</h3><div class="fb-milestones">'+milestoneHtml+'</div></section>',
+ '<footer class="fb-footer"><svg viewBox="0 0 1200 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1200" height="110" fill="#173f35"/><path d="M0 68L140 20 260 63 390 12 520 67 650 24 790 65 930 16 1060 66 1200 20V110H0Z" fill="#355f49"/><g fill="#0b2e24"><path d="M0 110V55l18-38 18 38v55M48 110V40l20-35 20 35v70M1040 110V43l22-38 22 38v67M1100 110V30l26-44 26 44v80M1160 110V51l18-34 18 34v59"/></g></svg><span>Full Bucket</span><b>Never Empty. Always Exploring.</b></footer>',
+ '</div>'
+ ].join("");
+ $("pdfSnapshot").innerHTML=html;
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+</script>
+
+<script>
+(()=>{const trigger=document.getElementById('fbMenuOpen'),drawer=document.getElementById('fbMenuDrawer'),backdrop=document.getElementById('fbMenuBackdrop'),close=document.getElementById('fbMenuClose');if(!trigger||!drawer||!backdrop||!close)return;
+function setOpen(open){drawer.classList.toggle('open',open);backdrop.classList.toggle('open',open);backdrop.hidden=!open;drawer.setAttribute('aria-hidden',String(!open));trigger.setAttribute('aria-expanded',String(open));document.body.classList.toggle('fb-menu-open',open);if(open)close.focus();else trigger.focus()}
+trigger.addEventListener('click',()=>setOpen(true));close.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open'))setOpen(false)});
+})();
+</script>
