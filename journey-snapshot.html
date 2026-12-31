@@ -80,7 +80,7 @@ const progress=[];
 if(parks)progress.push(progressCard('U.S. National Parks',parks.count,63,'Designated parks visited'));
 if(states)progress.push(progressCard('U.S. States',states.count,50,'States explored'));
 if(countries)progress.push(progressCard('Countries',countries.count,195,'Countries visited'));
-if(nps)progress.push(progressCard('Other NPS Sites',nps.count,0,'Beyond the 63 National Parks'));
+if(nps)progress.push(progressCard('Other NPS Sites',nps.count,chosenItems.filter(i=>String(i.collectionId)===String(nps.collection.id)).length,'Beyond the 63 National Parks'));
 if(stateParks)progress.push(progressCard('U.S. State Parks',stateParks.count,chosenItems.filter(i=>String(i.collectionId)===String(stateParks.collection.id)).length,'State parks visited'));
 document.getElementById('progress').innerHTML=progress.join('')||'<p>No major-group collections were found in the selected buckets yet.</p>';
 const visitedByCollection=new Map();records.forEach(v=>{const item=itemMap.get(v.itemId);if(!item)return;const key=String(item.collectionId);if(!visitedByCollection.has(key))visitedByCollection.set(key,new Set());visitedByCollection.get(key).add(v.itemId)});
