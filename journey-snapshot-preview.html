@@ -6,50 +6,36 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9ece7;color:#18382e;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 .toolbar{width:min(100% - 24px,1000px);margin:14px auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.toolbar a{color:#173f35;text-decoration:none;font-weight:700;font-size:13px}.toolbar button{border:0;border-radius:24px;padding:11px 17px;background:#173f35;color:#fff;font-weight:700;cursor:pointer}.toolbar button:disabled{opacity:.6}
-#poster{width:min(100% - 20px,1000px);margin:0 auto 26px;position:relative;container-type:inline-size;box-shadow:0 18px 60px #122b2338;overflow:hidden;background:#f6eedc}
-#art{display:block;width:100%;height:auto}
-.layer{position:absolute;inset:0;pointer-events:none}
-.mask{position:absolute;background:linear-gradient(145deg,#fff7e5,#f3e5c9);border:1px solid #d6bd84;box-shadow:inset 0 1px #fff9,0 1px 3px #604a1b15;overflow:hidden}
-.mask.dark{background:linear-gradient(145deg,#153e37,#0e2b2c);border-color:#b8913e;color:#fff}
-.mask-title{position:absolute;left:27%;top:12.4%;width:46%;height:4.3%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#244f43,#102f2e);border:1px solid #d4b35f;color:#fff2c8;font:italic 2.2cqw Georgia,serif;text-align:center;white-space:nowrap}
-.stat{top:18.2%;height:10.15%;border-radius:1.2cqw;padding:1.1cqw .8cqw;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#visits-card{left:2.1%;width:21.6%}#destinations-card{left:24.3%;width:25.5%}#countries-card{left:50.5%;width:24.2%}#average-card{left:75.5%;width:22.3%}
-.stat .ico{font-size:3.2cqw;line-height:1.1;color:#1a563e}.stat strong{font:700 4.5cqw/1 Georgia,serif;color:#173f35;margin:.45cqw 0}.stat span{font:700 1.65cqw/1.15 Georgia,serif;color:#27372e}.stat small{font:italic 1.3cqw Georgia,serif;color:#7d704f;margin-top:.25cqw}
-.panel{position:absolute;top:32.6%;height:21.4%;padding:1.4cqw 1.3cqw}
-#bucket{left:1.8%;width:31.7%}#ratings{left:34.8%;width:31.7%}#numbers{left:67.6%;width:30.7%;height:24.3%}
-.panel h3{font:700 2.25cqw/1.1 Georgia,serif;margin:0 0 1cqw;color:#173f35;border-bottom:1px solid #d5c18f;padding-bottom:.7cqw}
-.panel.dark h3{color:#fff1c7;border-color:#b28b40}
-.rows{display:grid;gap:.55cqw}.data-row{display:flex;align-items:center;justify-content:space-between;gap:.7cqw;font:600 1.55cqw/1.2 Georgia,serif;color:#243a30}.data-row b{font-size:1.7cqw;color:#173f35}.data-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rating-layout{display:flex;align-items:center;gap:1.4cqw;height:calc(100% - 3cqw)}
-.donut{width:15cqw;height:15cqw;max-width:150px;max-height:150px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative}
-.donut:before{content:"";position:absolute;inset:17%;border-radius:50%;background:#fff7e5}.donut-center{position:relative;text-align:center;color:#173f35}.donut-center strong{display:block;font:700 2.5cqw Georgia,serif}.donut-center span{font:700 1.1cqw Georgia,serif}
+#poster{width:min(100% - 20px,1000px);margin:0 auto 26px;position:relative;container-type:inline-size;box-shadow:0 18px 60px #122b2338;overflow:hidden;background:#f6eedc}#art{display:block;width:100%;height:auto}.layer{position:absolute;inset:0;pointer-events:none}
+.mask{position:absolute;background:linear-gradient(145deg,#fff8e8,#f4e8d0);overflow:hidden;color:#18382e}
+.stat{top:29.1%;height:10.5%;width:18.1%;padding:.7cqw .4cqw;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#visits-card{left:3.2%}#destinations-card{left:23.9%}#average-card{left:44.6%}#years-card{left:65.3%}#states-card{left:86%}
+.stat strong{font:700 4.1cqw/1 Georgia,serif;color:#173f35;margin:.4cqw 0}.stat span{font:700 1.7cqw/1.1 Georgia,serif;text-align:center}
+.panel{position:absolute;padding:1.1cqw 1.5cqw;top:45.7%;height:14.2%}#bucket{left:4.1%;width:55.5%}#ratings{left:63.7%;width:32.1%}
+.rows{display:grid;gap:.75cqw}.data-row{display:flex;align-items:center;justify-content:space-between;gap:.7cqw;font:600 1.75cqw/1.2 Georgia,serif;color:#243a30}.data-row b{font-size:1.85cqw;color:#173f35}.data-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rating-layout{display:flex;align-items:center;gap:1.1cqw;height:100%}.donut{width:14cqw;height:14cqw;max-width:140px;max-height:140px;flex:none;border-radius:50%;display:grid;place-items:center;position:relative}.donut:before{content:"";position:absolute;inset:20%;border-radius:50%;background:#fff8e8}.donut-center{position:relative;text-align:center;color:#173f35}.donut-center strong{display:block;font:700 2.4cqw Georgia,serif}.donut-center span{font:700 1cqw Georgia,serif}
 .legend{flex:1;min-width:0;display:grid;gap:.55cqw}.legend-row{display:flex;align-items:center;gap:.5cqw;font:600 1.35cqw Georgia,serif;color:#34483d}.legend-row i{width:1cqw;height:1cqw;border-radius:50%;flex:none}.legend-row b{margin-left:auto}
-#timeline{left:1.8%;top:57.7%;width:61.5%;height:16.3%;padding:1.2cqw 1.4cqw}
-#timeline h3{font:700 2.35cqw Georgia,serif;margin:0 0 1.3cqw;color:#173f35}
-.years{display:grid;grid-template-columns:repeat(5,1fr);gap:.9cqw;height:72%}.year{min-width:0;text-align:center;border-right:1px solid #d5c08c;padding:0 .3cqw}.year:last-child{border:0}.year b{display:block;font:700 2.7cqw Georgia,serif;color:#173f35}.year strong{display:block;font:700 2cqw Georgia,serif;color:#254c3c;margin:.5cqw 0}.year span{font:italic 1.2cqw Georgia,serif;color:#756b50}
-#milestones{left:65.3%;top:60.6%;width:32.7%;height:13.4%;padding:1.3cqw}
-#milestones h3{font:700 2.2cqw Georgia,serif;margin:0 0 .8cqw;color:#173f35}
-.mile{display:flex;gap:.7cqw;align-items:center;padding:.55cqw 0;border-bottom:1px solid #dfd1b2;font:600 1.35cqw/1.2 Georgia,serif;color:#304236}.mile:last-child{border:0}.mile b{color:#173f35;font-size:1.6cqw}
+#timeline{left:4.1%;top:64.5%;width:91.8%;height:7.4%;padding:1.15cqw 1.5cqw}.years{display:grid;grid-template-columns:repeat(6,1fr);gap:.5cqw;height:100%}.year{min-width:0;text-align:center;border-right:1px solid #d5c08c;padding:0 .3cqw}.year:last-child{border:0}.year b{display:block;font:700 2.2cqw Georgia,serif;color:#173f35}.year strong{display:block;font:700 1.7cqw Georgia,serif;color:#254c3c;margin:.3cqw 0}.year span{font:italic 1.1cqw Georgia,serif;color:#756b50}
+#milestones{left:4.1%;top:75.5%;width:91.8%;height:9.2%;padding:1.2cqw 1.5cqw}#mile-rows{display:grid;grid-template-columns:repeat(3,1fr);height:100%;align-items:center}.mile{display:flex;gap:.8cqw;align-items:center;justify-content:center;padding:.5cqw;border-right:1px solid #d7c79f;font:600 1.55cqw/1.2 Georgia,serif;color:#304236;text-align:center}.mile:last-child{border:0}.mile b{color:#173f35;font-size:2.2cqw}
 #status{width:min(100% - 24px,1000px);margin:0 auto 30px;color:#64736a;font-size:12px}
-@media(max-width:620px){.toolbar{margin:9px auto}.toolbar button{padding:9px 12px;font-size:11px}#poster{width:100%;margin-bottom:14px}.stat .ico{font-size:3.5cqw}.stat strong{font-size:4.7cqw}.stat span{font-size:1.8cqw}.panel{padding:1.1cqw}.panel h3{font-size:2.4cqw}.data-row{font-size:1.6cqw}.data-row b{font-size:1.8cqw}.legend-row{font-size:1.4cqw}.year b{font-size:2.9cqw}.year strong{font-size:2.1cqw}.mile{font-size:1.4cqw}}
+@media(max-width:620px){.toolbar{margin:9px auto}.toolbar button{padding:9px 12px;font-size:11px}#poster{width:100%;margin-bottom:14px}.stat strong{font-size:4.3cqw}.stat span{font-size:1.8cqw}.data-row{font-size:1.8cqw}.data-row b{font-size:1.9cqw}.legend-row{font-size:1.4cqw}.year b{font-size:2.4cqw}.year strong{font-size:1.9cqw}.mile{font-size:1.5cqw}}
 @media print{body{background:#fff}.toolbar,#status{display:none}#poster{width:100%;margin:0;box-shadow:none}}
 </style>
 </head>
 <body>
 <div class="toolbar"><a href="my-stats.html">← Back to My Stats</a><button id="save">Save high-resolution PNG ↓</button></div>
 <main id="poster">
-<img id="art" src="full-bucket-journey-template.jpg" alt="Full Bucket mountain and lake journey snapshot artwork">
+<img id="art" src="journey-snapshot-artwork.png" alt="Full Bucket mountain and lake journey snapshot artwork">
 <div class="layer" aria-live="polite">
-<div class="mask-title" id="banner">Your Lifetime Journey Snapshot</div>
-<div class="mask stat" id="visits-card"><div class="ico">⌖</div><strong id="visits">—</strong><span>Total Visits</span><small id="period-label">Lifetime</small></div>
-<div class="mask stat" id="destinations-card"><div class="ico">▲</div><strong id="destinations">—</strong><span>Destinations</span><small>Visited</small></div>
-<div class="mask stat" id="countries-card"><div class="ico">◎</div><strong id="countries">—</strong><span>Countries</span><small>Visited</small></div>
-<div class="mask stat" id="average-card"><div class="ico">★</div><strong id="average">—</strong><span>Average Rating</span><small>From recorded visits</small></div>
-<section class="mask panel" id="bucket"><h3>By Bucket</h3><div class="rows" id="bucket-rows"></div></section>
-<section class="mask panel" id="ratings"><h3>Your Ratings</h3><div class="rating-layout"><div class="donut" id="donut"><div class="donut-center"><strong id="rated-total">0</strong><span>RATINGS</span></div></div><div class="legend" id="legend"></div></div></section>
-<section class="mask panel" id="numbers"><h3>By the Numbers</h3><div class="rows" id="number-rows"></div></section>
-<section class="mask" id="timeline"><h3 id="timeline-title">Your Journey Through the Years</h3><div class="years" id="years"></div></section>
-<section class="mask" id="milestones"><h3>Milestones</h3><div id="mile-rows"></div></section>
+<div class="mask stat" id="visits-card"><strong id="visits">—</strong><span>Destinations<br>Visited</span></div>
+<div class="mask stat" id="destinations-card"><strong id="destinations">—</strong><span>Countries<br>Visited</span></div>
+<div class="mask stat" id="average-card"><strong id="average">—</strong><span>Average<br>Rating</span></div>
+<div class="mask stat" id="years-card"><strong id="years-traveled">—</strong><span>Years<br>Traveled</span></div>
+<div class="mask stat" id="states-card"><strong id="states">—</strong><span>U.S. States<br>Visited</span></div>
+<section class="mask panel" id="bucket"><div class="rows" id="bucket-rows"></div></section>
+<section class="mask panel" id="ratings"><div class="rating-layout"><div class="donut" id="donut"><div class="donut-center"><strong id="rated-total">0</strong><span>RATINGS</span></div></div><div class="legend" id="legend"></div></div></section>
+<section class="mask" id="timeline"><div class="years" id="years"></div></section>
+<section class="mask" id="milestones"><div id="mile-rows"></div></section>
 </div>
 </main>
 <div id="status">Loading your saved Full Bucket visits from this device…</div>
@@ -59,6 +45,7 @@ const DB='full-bucket-local',params=new URLSearchParams(location.search),$=id=>d
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function openDB(){return new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onupgradeneeded=()=>{r.transaction.abort();no(new Error('Open Full Bucket on this device first.'))}})}
 function read(db,s){return new Promise((ok,no)=>{const r=db.transaction(s,'readonly').objectStore(s).getAll();r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+function yearsCount(rows){return new Set(rows.map(v=>yearOf(v)).filter(Boolean)).size}
 function yearOf(v){const n=Number(String(v.date||'').slice(0,4));return Number.isInteger(n)&&n>=1900&&n<=2200?n:null}
 (async()=>{try{
 const db=await openDB();const [collections,items,visits]=await Promise.all(['collections','items','visits'].map(s=>read(db,s)));db.close();
@@ -73,21 +60,19 @@ const latest=new Map();records.slice().sort((a,b)=>String(a.date).localeCompare(
 const gradeOrder=['S','A','B','C','D'],gradeColors=['#1b5c3e','#82a94b','#3a91b1','#e0b43f','#d36c4b'],gradeValue={S:5,A:4,B:3,C:2,D:1};
 const gradeCounts=gradeOrder.map(g=>[g,[...latest.values()].filter(v=>String(v.grade||'').toUpperCase()===g).length]),rated=gradeCounts.reduce((n,x)=>n+x[1],0);
 const gradeSum=[...latest.values()].reduce((n,v)=>n+(gradeValue[String(v.grade||'').toUpperCase()]||0),0),avg=rated?gradeSum/rated:0;
-$('visits').textContent=total.toLocaleString();$('destinations').textContent=unique.toLocaleString();$('countries').textContent=countryCount.toLocaleString();$('average').textContent=rated?avg.toFixed(1):'—';
-$('period-label').textContent=period==='lifetime'?'Lifetime':period;
-$('banner').textContent=period==='lifetime'?'Your Lifetime Journey Snapshot':'Your '+period+' Journey Snapshot';
-$('timeline-title').textContent=period==='lifetime'?'Your Journey Through the Years':'Your '+period+' Adventures';
+$('visits').textContent=unique.toLocaleString();$('destinations').textContent=countryCount.toLocaleString();$('average').textContent=rated?avg.toFixed(1):'—';$('years-traveled').textContent=yearsCount(records).toLocaleString();$('states').textContent=stateCount.toLocaleString();
+
 let offset=0;const stops=gradeCounts.map((x,i)=>{const from=offset;offset+=rated?x[1]/rated*100:0;return gradeColors[i]+' '+from+'% '+offset+'%'});$('donut').style.background='conic-gradient('+(rated?stops.join(','):'#d8d3c4 0 100%')+')';$('rated-total').textContent=rated;
 $('legend').innerHTML=gradeCounts.map((x,i)=>'<div class="legend-row"><i style="background:'+gradeColors[i]+'"></i>'+x[0]+' Grade <b>'+(rated?Math.round(x[1]/rated*100):0)+'%</b></div>').join('');
 const visitedByCollection=new Map();records.forEach(v=>{const id=String(itemMap.get(v.itemId)?.collectionId);if(!visitedByCollection.has(id))visitedByCollection.set(id,new Set());visitedByCollection.get(id).add(v.itemId)});
 const groups=collections.filter(c=>!allowed||allowed.has(String(c.id))).map(c=>({name:c.name,total:chosenItems.filter(i=>String(i.collectionId)===String(c.id)).length,done:(visitedByCollection.get(String(c.id))||new Set()).size})).filter(x=>x.total>0).sort((a,b)=>b.done-a.done);
 $('bucket-rows').innerHTML=groups.slice(0,8).map(x=>'<div class="data-row"><span>'+esc(x.name)+'</span><b>'+x.done+'/'+x.total+'</b></div>').join('')||'<div class="data-row">No collections found</div>';
-const years=new Map();records.forEach(v=>{const y=yearOf(v);if(y)years.set(y,(years.get(y)||0)+1)});const yearRows=[...years.entries()].sort((a,b)=>a[0]-b[0]),topYears=yearRows.slice(-5);
+const years=new Map();records.forEach(v=>{const y=yearOf(v);if(y)years.set(y,(years.get(y)||0)+1)});const yearRows=[...years.entries()].sort((a,b)=>a[0]-b[0]),topYears=yearRows.slice(-6);
 $('years').innerHTML=topYears.map(([y,n])=>'<div class="year"><b>'+y+'</b><strong>'+n+'</strong><span>'+(n===1?'visit':'visits')+'</span></div>').join('')||'<div class="year"><b>—</b><strong>0</strong><span>No visits yet</span></div>';
 const repeats=Math.max(0,total-unique),tracked=years.size;
 $('number-rows').innerHTML=[['Years Tracked',tracked],['U.S. States',stateCount],['National Parks',parkCount],['Repeat Visits',repeats]].map(x=>'<div class="data-row"><span>'+x[0]+'</span><b>'+x[1].toLocaleString()+'</b></div>').join('');
 const milestones=[];if(total>=1)milestones.push(['First recorded visit', '✓']);if(total>=100)milestones.push(['100+ recorded visits',total]);if(unique>=25)milestones.push(['25+ destinations',unique]);if(countryCount>=10)milestones.push(['10+ countries explored',countryCount]);if(parkCount>=25)milestones.push(['25+ National Parks',parkCount]);if(!milestones.length)milestones.push(['Your next milestone is waiting','→']);
-$('mile-rows').innerHTML=milestones.slice(0,4).map(x=>'<div class="mile"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
+$('mile-rows').innerHTML=milestones.slice(0,3).map(x=>'<div class="mile"><b>'+x[1]+'</b><span>'+x[0]+'</span></div>').join('');
 $('status').textContent='Live preview · '+total+' recorded visits · '+(period==='lifetime'?'Lifetime':period)+' · '+chosenItems.length+' items included. Data is read from this device.';
 }catch(e){$('status').textContent='Could not load Full Bucket data: '+e.message+' — Open the app on this device, then return to this preview.';}}
 )();
