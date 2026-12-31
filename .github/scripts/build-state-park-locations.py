@@ -88,7 +88,7 @@ for name, full_state in catalog:
         matches = [(n,g) for n,g in pool if core(n) and (core(n) in target or target in core(n))]
         method = "contains"
     if not matches and target:
-        scored = sorted(((SequenceMatcher(None, target, core(n)).ratio(), n, g) for n,g in pool), reverse=True)
+        scored = sorted(((SequenceMatcher(None, target, core(n)).ratio(), n, g) for n,g in pool), key=lambda row: row[0], reverse=True)
         if scored and scored[0][0] >= 0.88:
             best = scored[0][0]
             matches = [(n,g) for score,n,g in scored if score >= best - 0.015]
