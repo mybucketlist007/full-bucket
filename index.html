@@ -1088,6 +1088,32 @@ function download(name,blob){let a=document.createElement('a');a.href=URL.create
 const MY_PLANS_STORAGE_KEY='full-bucket-my-plans-preview-v1';
 const FLIGHT_LOG_STORAGE_KEY='full-bucket-flight-log-v1';
 const DRIVE_LOG_STORAGE_KEY='full-bucket-drive-log-v1';
+function validateBackupData(data){
+  if(!data||data.format!=='full-bucket-backup'||!Array.isArray(data.collections)||!Array.isArray(data.items)||!Array.isArray(data.visits))throw Error('This is not a Full Bucket JSON backup.');
+  if(data.myPlans!==undefined&&!Array.isArray(data.myPlans))throw Error('The My Plans section of this backup is not valid.');
+  if(data.flightLog!==undefined&&!Array.isArray(data.flightLog))throw Error('The flight log section of this backup is not valid.');
+  if(data.driveLog!==undefined&&!Array.isArray(data.driveLog))throw Error('The road trip section of this backup is not valid.');
+  if(data.dashboardSlots!==undefined&&(!Array.isArray(data.dashboardSlots)||data.dashboardSlots.length>6||data.dashboardSlots.some(x=>x!==null&&typeof x!=='string')))throw Error('The dashboard settings in this backup are not valid.');
+  return true;
+}
+function rollbackBackupStorageSections(changes){
+  for(const change of changes){try{if(change.previous===null)localStorage.removeItem(change.key);else localStorage.setItem(change.key,change.previous)}catch(error){console.error('Could not roll back browser storage:',error)}}
+}
+function applyBackupStorageSections(data){
+  const changes=[];
+  try{
+    for(const [key,value] of [[MY_PLANS_STORAGE_KEY,data.myPlans],[FLIGHT_LOG_STORAGE_KEY,data.flightLog],[DRIVE_LOG_STORAGE_KEY,data.driveLog],[DASHBOARD_KEY,data.dashboardSlots]]){
+      if(value===undefined)continue;
+      const previous=localStorage.getItem(key);
+      changes.push({key,previous});
+      localStorage.setItem(key,JSON.stringify(value));
+    }
+  }catch(storageError){
+    rollbackBackupStorageSections(changes);
+    throw Error('Browser storage could not accept the backup. Your existing records were restored where possible. '+storageError.message);
+  }
+  return changes;
+}
 $('backup').onclick=()=>{
   try{
     const myPlans=JSON.parse(localStorage.getItem(MY_PLANS_STORAGE_KEY)||'[]');
@@ -1106,30 +1132,15 @@ $('restoreFile').onchange=async e=>{
   let file=e.target.files[0];if(!file)return;
   try{
     let data=JSON.parse(await file.text());
-    if(data.format!=='full-bucket-backup'||!Array.isArray(data.collections)||!Array.isArray(data.items)||!Array.isArray(data.visits))throw Error('This is not a Full Bucket JSON backup.');
-    if(data.myPlans!==undefined&&!Array.isArray(data.myPlans))throw Error('The My Plans section of this backup is not valid.');
-    if(data.flightLog!==undefined&&!Array.isArray(data.flightLog))throw Error('The flight log section of this backup is not valid.');
-    if(data.driveLog!==undefined&&!Array.isArray(data.driveLog))throw Error('The road trip log section of this backup is not valid.');
-    if(data.dashboardSlots!==undefined&&(!Array.isArray(data.dashboardSlots)||data.dashboardSlots.length>6||data.dashboardSlots.some(x=>x!==null&&typeof x!=='string')))throw Error('The dashboard settings in this backup are not valid.');
+    validateBackupData(data);
     if(!(await confirmAppAction('Restore this backup?',{description:'Existing buckets, items, visit records, and any included My Plans, flight logs, road trips, and dashboard settings will be replaced. Sections missing from older backups will be left unchanged.',okLabel:'Restore Backup',cancelLabel:'Cancel'})))return;
     // Apply browser-storage sections first. If any write fails, restore their previous values
     // before touching IndexedDB so a partial restore cannot silently discard those records.
-    const storageChanges=[];
-    try{
-      for(const [key,value] of [[MY_PLANS_STORAGE_KEY,data.myPlans],[FLIGHT_LOG_STORAGE_KEY,data.flightLog],[DRIVE_LOG_STORAGE_KEY,data.driveLog],[DASHBOARD_KEY,data.dashboardSlots]]){
-        if(value===undefined)continue;
-        const previous=localStorage.getItem(key);
-        storageChanges.push({key,previous});
-        localStorage.setItem(key,JSON.stringify(value));
-      }
-    }catch(storageError){
-      for(const change of storageChanges){try{if(change.previous===null)localStorage.removeItem(change.key);else localStorage.setItem(change.key,change.previous)}catch{}}
-      throw Error('Browser storage could not accept the backup. Your existing buckets and records were not changed. '+storageError.message);
-    }
+    const storageChanges=applyBackupStorageSections(data);
     let tx;
     try{tx=db.transaction(['collections','items','visits'],'readwrite')}
     catch(transactionError){
-      for(const change of storageChanges){try{if(change.previous===null)localStorage.removeItem(change.key);else localStorage.setItem(change.key,change.previous)}catch{}}
+      rollbackBackupStorageSections(storageChanges);
       throw transactionError;
     }
     for(let store of ['collections','items','visits'])tx.objectStore(store).clear();
