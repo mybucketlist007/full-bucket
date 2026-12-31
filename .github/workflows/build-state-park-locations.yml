@@ -1,4 +1,5 @@
 name: Build bundled state park locations
+# Builds a compact local coordinate file from the public PAD-US extract.
 on:
   push:
     branches: [main]
