@@ -52,7 +52,7 @@ body{background:#e9ece7;color:#1c3029}
 .snapshot-stat label{display:block;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#738078;font-weight:800}
 .snapshot-stat strong{display:block;font:500 34px/1 Georgia,serif;letter-spacing:-.04em;color:#173f35;margin:12px 0 4px}
 .snapshot-stat small{font-size:10px;color:#7b867e}
-.visual-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:12px;margin-bottom:13px}
+.visual-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:13px}.visual-grid-single .visual-panel{max-width:100%}
 .visual-panel{background:#fffdf7;border:1px solid #e3dece;border-radius:7px;padding:17px 18px;min-width:0}
 .visual-panel h3{font:500 21px Georgia,serif;color:#173f35;margin:0}
 .panel-sub{font-size:10px;color:#7a857d;margin:3px 0 14px}
@@ -107,7 +107,7 @@ body{background:#e9ece7;color:#1c3029}
 </aside>
 
 <main id="snapshot">
-<section class="hero"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1800&q=88" alt="Mountain wilderness landscape"><div class="hero-copy"><div class="brand">Full Bucket</div><div class="tagline">Never Empty. Always Exploring.</div><h1 id="report-title">Your Adventure So Far</h1></div></section>
+<section class="hero"><img crossorigin="anonymous" src="https://commons.wikimedia.org/wiki/Special:FilePath/Yosemite_Valley_(Unsplash).jpg?width=2400" alt="Mountain wilderness landscape"><div class="hero-copy"><div class="brand">Full Bucket</div><div class="tagline">Never Empty. Always Exploring.</div><h1 id="report-title">Your Adventure So Far</h1></div></section>
 <div class="content">
 <section class="snapshot-stats">
 <article class="snapshot-stat"><label>Total visits</label><strong id="stat-visits">—</strong><small>Recorded adventures</small></article>
@@ -116,9 +116,8 @@ body{background:#e9ece7;color:#1c3029}
 <article class="snapshot-stat"><label>Countries visited</label><strong id="stat-countries">—</strong><small>Across the world</small></article>
 </section>
 <div class="section-head"><div><div class="eyebrow">The story in your stats</div><h2>Your journey, in color</h2></div><p>Real visit history, grouped into a visual year or lifetime recap.</p></div>
-<section class="visual-grid">
-<article class="visual-panel"><h3>When you explored</h3><div class="panel-sub">Visits by month</div><div class="month-bars" id="month-bars"></div></article>
-<article class="visual-panel"><h3>Your ratings</h3><div class="panel-sub">Latest rating for each destination</div><div class="rating-wrap"><div class="rating-donut" id="rating-donut"><div class="rating-center"><strong id="rating-total">0</strong><span>Rated places</span></div></div><div class="rating-legend" id="rating-legend"></div></div></article>
+<section class="visual-grid visual-grid-single">
+<article class="visual-panel"><h3>How you rate your adventures</h3><div class="panel-sub">Your latest rating for each destination</div><div class="rating-wrap"><div class="rating-donut" id="rating-donut"><div class="rating-center"><strong id="rating-total">0</strong><span>Rated places</span></div></div><div class="rating-legend" id="rating-legend"></div></div></article>
 </section>
 <div class="section-head" style="margin-top:26px"><div><div class="eyebrow">Across your collections</div><h2>Every corner of your bucket</h2></div><p>Progress calculated from the collections and visits on this device.</p></div>
 <section class="bucket-grid" id="bucket-grid"></section>
