@@ -594,7 +594,7 @@ body.fb-menu-open{overflow:hidden}
 <div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
 </div>
 </section>
-<section class="panel"><div class="panel-head"><h2>Your Milestones</h2><div class="legend" id="journeyHighlightsSelection">All Years · Unique visits</div></div><div class="timeline" id="journeyHighlights"></div><div class="flight-milestones" aria-label="Flight milestones"><div class="flight-mile"><div class="symbol">✈️</div><strong id="flightMilesMilestone">0</strong><span>Total Miles Flown</span></div><div class="flight-mile"><div class="symbol">⏱️</div><strong id="flightHoursMilestone">0.0</strong><span>Total Hours Flown</span></div></div></section>
+<section class="panel"><div class="panel-head"><h2>Flight &amp; Distance Milestones</h2></div><div class="flight-milestones" aria-label="Flight milestones"><div class="flight-mile"><div class="symbol">✈️</div><strong id="flightMilesMilestone">0</strong><span>Total Miles Flown</span></div><div class="flight-mile"><div class="symbol">⏱️</div><strong id="flightHoursMilestone">0.0</strong><span>Total Hours Flown</span></div></div></section>
 </main>
 <footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
 <script src="./airports-data.js"></script>
@@ -610,7 +610,6 @@ function readAll(db,store){return new Promise((ok,no)=>{const req=db.transaction
 function selected(){return [...document.querySelectorAll('#collectionChecks input:checked')].map(x=>x.value)}
 function visitYear(v){const y=Number(String(v.date||'').slice(0,4));return Number.isInteger(y)&&y>=1900&&y<=2200?y:null}
 function visitsForChosen(){const chosen=new Set(selected()),validItems=new Map(items.filter(i=>chosen.has(i.collectionId)).map(i=>[i.id,i]));return visits.filter(v=>validItems.has(v.itemId)&&visitYear(v)!==null&&(selectedYear===null||visitYear(v)===selectedYear)).map(v=>({...v,item:validItems.get(v.itemId)}))}
-function makeEvent(year,label,icon){return '<div class="event"><div class="symbol" aria-hidden="true">'+icon+'</div><b>'+year+'</b><span>'+label+'</span></div>'}
 function render(){
  const chosen=selected(),chosenSet=new Set(chosen),filteredItems=items.filter(i=>chosenSet.has(i.collectionId)),itemsById=new Map(filteredItems.map(i=>[i.id,i]));
  const filteredVisits=visits.filter(v=>itemsById.has(v.itemId)&&visitYear(v)!==null).map(v=>({...v,item:itemsById.get(v.itemId)}));
