@@ -689,13 +689,7 @@ function render(){
  const low=rated.length?rated.filter(v=>v.grade===rated[rated.length-1].grade):[];
  $('highestRated').innerHTML=high.length?high.map(v=>makePlace(v,false)).join(''):'<div class="hint">No rated visits for this selection.</div>';
  $('lowestRated').innerHTML=low.length?low.map(v=>makePlace(v,true)).join(''):'<div class="hint">No rated visits for this selection.</div>';
- const highlights=$('journeyHighlights');
- const normalizedName=name=>String(name||'').toLowerCase().replace(/[^a-z]/g,'');
- const stateCollection=collections.find(c=>['usstates','unitedstates'].includes(normalizedName(c.name)));
- const countryCollection=collections.find(c=>normalizedName(c.name)==='countries');
- const stateCount=stateCollection&&chosenSet.has(stateCollection.id)?new Set(currentVisits.filter(v=>v.item.collectionId===stateCollection.id).map(v=>v.itemId)).size:0;
- const countryCount=countryCollection&&chosenSet.has(countryCollection.id)?new Set(currentVisits.filter(v=>v.item.collectionId===countryCollection.id).map(v=>v.itemId)).size:0;
-  // Flight milestones use the same year selection as the rest of this page.
+// Flight milestones use the same year selection as the rest of this page.
   let savedFlights=[];
   try{const parsed=JSON.parse(localStorage.getItem('full-bucket-flight-log-v1')||'[]');savedFlights=Array.isArray(parsed)?parsed:[]}catch{savedFlights=[]}
   const flightRecords=selectedYear===null?savedFlights:savedFlights.filter(r=>String(r.date||'').startsWith(String(selectedYear)));
@@ -706,8 +700,6 @@ function render(){
   flightRecords.forEach(record=>(Array.isArray(record.legs)?record.legs:[]).forEach(leg=>{const miles=flightMilesBetween(leg.from,leg.to);if(miles!==null){flownMiles+=miles;flownMinutes+=Math.round((miles/500*60+35)/5)*5}}));
   $('flightMilesMilestone').textContent=flownMiles.toLocaleString();
   $('flightHoursMilestone').textContent=(flownMinutes/60).toFixed(1);
- $('journeyHighlightsSelection').textContent=(selectedYear===null?'All Years':String(selectedYear))+' · Unique visits';
- highlights.innerHTML=makeEvent(stateCount,'U.S. States','🇺🇸')+makeEvent(countryCount,'Countries','🌎');
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function yearCounts(source){return years.map(y=>{const yearVisits=source.filter(v=>visitYear(v)===y);return visitMode==="total"?yearVisits.length:new Set(yearVisits.map(v=>v.itemId)).size})}
