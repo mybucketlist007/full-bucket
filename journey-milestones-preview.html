@@ -76,7 +76,8 @@ function readAll(db,store){return new Promise((resolve,reject)=>{const req=db.tr
    const rank=[2,1,3][index],cls=classes[index];
    if(!entry)return '<div class="place '+cls+' empty"><div class="place-info"><div class="count">—</div><div class="visit-label">visits</div><div class="destination"></div></div><div class="platform"><span class="rank">'+rank+'</span></div></div>';
    const name=entry.item.name||entry.item.title||entry.item.label||'Unnamed destination';
-   return '<div class="place '+cls+'"><div class="place-info"><div class="count">'+entry.count.toLocaleString()+'</div><div class="visit-label">'+(entry.count===1?'visit':'visits')+'</div><div class="destination">'+esc(name)+'</div></div><div class="platform"><span class="rank">'+rank+'</span></div></div>';
+   const length=name.length,fit=length>34?' very-long':length>22?' long':'';
+   return '<div class="place '+cls+'"><div class="place-info"><div class="count">'+entry.count.toLocaleString()+'</div><div class="visit-label">'+(entry.count===1?'visit':'visits')+'</div><div class="destination'+fit+'">'+esc(name)+'</div></div><div class="platform"><span class="rank">'+rank+'</span></div></div>';
  }).join('');
  $('status').textContent=visits.length.toLocaleString()+' recorded visits · '+totals.size.toLocaleString()+' destinations with visits · Ranked by total recorded visits, including repeat visits.';
  if(!ranked.length)$('status').textContent='No visit records found on this device yet. Add a visit in Full Bucket and reload this preview.';
