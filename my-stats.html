@@ -594,7 +594,7 @@ body.fb-menu-open{overflow:hidden}
 <div><h2 style="font-size:15px">Lowest rated</h2><div class="places" id="lowestRated"></div></div>
 </div>
 </section>
-<section class="panel"><div class="panel-head"><h2>Flight &amp; Distance Milestones</h2></div><div class="flight-milestones" aria-label="Flight milestones"><div class="flight-mile"><div class="symbol">✈️</div><strong id="flightMilesMilestone">0</strong><span>Total Miles Flown</span></div><div class="flight-mile"><div class="symbol">⏱️</div><strong id="flightHoursMilestone">0.0</strong><span>Total Hours Flown</span></div></div></section>
+<section class="panel"><div class="panel-head"><h2>Flight &amp; Distance Milestones</h2></div><div class="flight-milestones" aria-label="Flight and driving milestones"><div class="flight-mile"><div class="symbol">✈️</div><strong id="flightMilesMilestone">0</strong><span>Total Miles Flown</span></div><div class="flight-mile"><div class="symbol">⏱️</div><strong id="flightHoursMilestone">0.0</strong><span>Total Hours Flown</span></div><div class="flight-mile"><div class="symbol">🚗</div><strong id="driveMilesMilestone">0</strong><span>Total Miles Driven</span></div><div class="flight-mile"><div class="symbol">📍</div><strong id="roadTripsMilestone">0</strong><span>Total Road Trips</span></div></div></section>
 </main>
 <footer>Full Bucket · © 2027 Full Bucket. All rights reserved.</footer>
 <script src="./airports-data.js"></script>
@@ -701,6 +701,11 @@ function render(){
   flightRecords.forEach(record=>(Array.isArray(record.legs)?record.legs:[]).forEach(leg=>{const miles=flightMilesBetween(leg.from,leg.to);if(miles!==null){flownMiles+=miles;flownMinutes+=Math.round((miles/500*60+35)/5)*5}}));
   $('flightMilesMilestone').textContent=flownMiles.toLocaleString();
   $('flightHoursMilestone').textContent=(flownMinutes/60).toFixed(1);
+  let savedDrives=[];
+  try{const parsed=JSON.parse(localStorage.getItem('full-bucket-drive-log-v1')||'[]');savedDrives=Array.isArray(parsed)?parsed:[]}catch{savedDrives=[]}
+  const drivenMiles=savedDrives.reduce((sum,trip)=>sum+(Number(trip.totalMiles)||0),0);
+  $('driveMilesMilestone').textContent=Math.round(drivenMiles).toLocaleString();
+  $('roadTripsMilestone').textContent=savedDrives.length.toLocaleString();
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function yearCounts(source){return years.map(y=>{const yearVisits=source.filter(v=>visitYear(v)===y);return visitMode==="total"?yearVisits.length:new Set(yearVisits.map(v=>v.itemId)).size})}
