@@ -341,7 +341,7 @@ function updateWagerTotal(){
  const r=playerRace();let total=0,potential=0;const lines=[];
  const hasEnteredAmount=[...document.querySelectorAll('[data-amount]')].some(el=>el.value.trim()!=='');
  $('submitPlayerBets').classList.toggle('pending-submit',hasEnteredAmount);
- document.querySelectorAll('[data-amount]').forEach(a=>{const amount=Number(a.value||0);if(!Number.isFinite(amount)||amount<=0)return;const h=r?.horses.find(x=>x.id===a.dataset.amount);if(!h)return;const payout=amount*(1+Number(h.odds||0));total+=amount;potential+=payout;lines.push('<div class="row" style="padding:5px 0;border-bottom:1px solid #e3e9e2"><span><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Bet '+fmt(amount)+' credits · Odds '+fmt(h.odds)+'-1</div></span><strong>'+fmt(payout)+' credits</strong></div>')});
+ document.querySelectorAll('[data-amount]').forEach(a=>{const amount=Number(a.value||0);if(!Number.isFinite(amount)||amount<=0)return;const h=r?.horses.find(x=>x.id===a.dataset.amount);if(!h)return;const payout=amount*(1+Number(h.odds||0));total+=amount;potential+=payout;lines.push('<div class="row" style="padding:5px 0;border-bottom:1px solid #e3e9e2"><span><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Bet '+fmt(amount)+' credits · Odds '+fmt(h.odds)+'-1</div></span><strong>to win '+fmt(payout)+'</strong></div>')});
  $('playerWagerTotal').textContent=fmt(total)+' credits';
  $('playerBetSummary').innerHTML='<strong>Bet Summary</strong>'+(lines.length?lines.join(''):'');
 }
