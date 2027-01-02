@@ -46,10 +46,15 @@
   <div class="panel">
    <div class="topline"><h2>Saved Player Roster</h2><div style="display:flex;align-items:center;gap:8px"><span class="pill" id="rosterCount">0 saved</span><button class="secondary" id="toggleRoster" style="padding:5px 9px;font-size:12px">Show</button></div></div>
    <div id="rosterContent" class="hidden">
-    <div class="grid"><div><label for="startingCredits">Starting credits per player</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="50"></div><div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"><button id="addRosterPlayer" style="width:100%;margin-top:7px">Add Player</button></div></div>
+    <div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"><button id="addRosterPlayer" style="width:100%;margin-top:7px">Add Player</button></div>
     <div id="rosterList"></div>
-    <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. Saving a name does not add them to the game. Choose Add to This Game when you want them to participate. Starting credits apply only to newly added participants.</p>
+    <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. Saving a name does not add them to the game. Choose Add to This Game when you want them to participate. Starting credits are configured separately in Game Settings and apply only to new participants.</p>
    </div>
+  </div>
+  <div class="panel">
+   <h2>Game Settings</h2>
+   <div style="max-width:260px"><label for="startingCredits">Starting credits for new players</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="50"></div>
+   <p class="muted">This amount is assigned only when a player joins this game for the first time. Existing player balances are not changed.</p>
   </div>
   <div class="panel">
    <div class="topline"><h2>Players in This Game</h2><span class="pill" id="participantCount">0 / 10</span></div>
@@ -186,11 +191,12 @@ async function saveRosterPlayer(name){
 }
 async function addPlayer(name){
  if(!name.trim())throw new Error('Enter a player name.');
+ const startingCredits=getStartingCredits();
  const secret=rand(32);
  const id=await rpc('host_add_player',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_name:name.trim(),p_player_secret:secret});
  if(id){
   const ids=[...new Set([...snapshot.participants.map(x=>x.player_id),id])];
-  await rpc('host_set_participants',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_ids:ids,p_starting_credits:getStartingCredits()});
+  await rpc('host_set_participants',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_ids:ids,p_starting_credits:startingCredits});
   await refresh();
   const link=makePlayerLink(name.trim(),secret);
   const html='<div class="success"><strong>'+esc(name)+'</strong> added to this game. Give this personal link to that player only:<div class="player-link">'+esc(link)+'</div><div class="actions"><button class="secondary" data-copy-link>Copy Invitation Link</button></div></div>';
