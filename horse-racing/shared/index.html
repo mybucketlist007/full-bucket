@@ -331,11 +331,14 @@ $('addRace').onclick=async()=>{
  }catch(e){message(e.message,'error')}
 };
 function renderHostRaces(){
+ const selectedWinners={};
+ document.querySelectorAll('select[id^="winner-"]').forEach(select=>{selectedWinners[select.id]=select.value});
  $('hostRaceDetails').innerHTML=snapshot.races.length?snapshot.races.map(r=>{
   const horseOptions=r.horses.map(h=>'<option value="'+h.id+'">'+'#'+esc(h.number)+' '+esc(h.name)+' ('+fmt(h.odds)+'-1)</option>').join('');
   const bets=r.bets.length?r.bets.map(b=>'<div class="bet-row"><span>'+esc(b.player_name)+' · '+cash(b.amount)+' on '+esc((r.horses.find(h=>h.id===b.horse_id)||{}).name||'Horse')+'</span><strong>'+ (b.payout?cash(b.payout)+' paid':'—')+'</strong></div>').join(''):'<div class="empty">No bets placed.</div>';
   return '<div class="panel"><div class="topline"><h3 style="margin:0">'+esc(r.number)+'. '+esc(r.name)+'</h3><span class="pill">'+(r.status==='settled'?'Settled':'Open')+'</span></div><div class="muted">'+r.horses.map(h=>'#'+esc(h.number)+' '+esc(h.name)+' ('+fmt(h.odds)+'-1)').join(' · ')+'</div><h4>Bets</h4>'+bets+(r.status==='open'?'<label>Winning horse</label><select id="winner-'+r.id+'">'+horseOptions+'</select><div class="actions"><button data-settle="'+r.id+'">Declare Winner & Pay Out</button></div>':'<div class="success">Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||'')+'</div>')+'</div>';
  }).join(''):'<div class="empty">Create a race to see bets and enter results.</div>';
+ Object.entries(selectedWinners).forEach(([id,value])=>{const select=$(id);if(select&&[...select.options].some(option=>option.value===value))select.value=value});
  document.querySelectorAll('[data-settle]').forEach(b=>b.onclick=async()=>{try{const rid=b.dataset.settle;const winner=$('winner-'+rid).value;if(!winner)throw new Error('Select a winning horse.');if(!await confirmDialog('Settle this race and pay out all winning bets? Balances will be updated.',{title:'Settle race',confirmLabel:'Settle race'}))return;await rpc('host_settle_race',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_race_id:rid,p_winning_horse_id:winner});await refresh();message('Race settled and balances updated.')}catch(e){message(e.message,'error')}});
 }
 function renderHostLeaderboard(){
