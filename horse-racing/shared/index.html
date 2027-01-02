@@ -104,10 +104,8 @@
 <footer>Virtual credits only · Shared game data is stored online</footer>
 </main>
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
 const SUPABASE_URL='https://opirdjktrijnxtdjwdng.supabase.co';
 const SUPABASE_KEY='sb_publishable_5U9z63DohzAl0JC3NxAjNw_wMm20cQI';
-const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const LS='lets-go-racing-shared-v1';
 const getSaved=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch{return {}}};
@@ -119,7 +117,16 @@ const code=()=>{const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const a=new Uint8
 function persist(){localStorage.setItem(LS,JSON.stringify(saved))}
 function message(text,type='success'){ $('message').innerHTML=text?'<div class="'+type+'">'+esc(text)+'</div>':''; }
 function setStatus(s){$('connectionStatus').textContent=s}
-async function rpc(name,args){const {data,error}=await sb.rpc(name,args);if(error)throw error;return data}
+async function rpc(name,args){
+ const response=await fetch(SUPABASE_URL+'/functions/v1/shared-game-api',{
+  method:'POST',
+  headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
+  body:JSON.stringify({action:name,args})
+ });
+ const body=await response.json().catch(()=>({error:'The server returned an unreadable response.'}));
+ if(!response.ok)throw new Error(body.error||'The request could not be completed.');
+ return body.data;
+}
 function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));}
 function hostTab(id){document.querySelectorAll('#host .tab-content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-host-tab]').forEach(x=>x.classList.toggle('active',x.dataset.hostTab===id));}
 function playerTab(id){document.querySelectorAll('#player .tab-content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-player-tab]').forEach(x=>x.classList.toggle('active',x.dataset.playerTab===id));}
