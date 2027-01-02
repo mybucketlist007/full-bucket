@@ -56,12 +56,12 @@
    <div id="rosterContent" class="hidden">
     <div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"><button id="addRosterPlayer" style="width:100%;margin-top:7px">Add Player</button></div>
     <div id="rosterList"></div>
-    <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. Saving a name does not add them to the game. Choose Add to This Game when you want them to participate. Starting credits are configured separately in Game Settings and apply only to new participants.</p>
+    <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. Saving a name does not add them to the game. Choose Add to This Game when you want them to participate. Starting bankroll is configured separately in Game Settings and apply only to new participants.</p>
    </div>
   </div>
   <div class="panel">
    <h2>Game Settings</h2>
-   <div style="max-width:260px"><label for="startingCredits">Starting credits for new players</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="500"></div>
+   <div style="max-width:260px"><label for="startingCredits">Starting bankroll for new players</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="500"></div>
    <p class="muted">This amount is assigned only when a player joins this game for the first time. Existing player balances are not changed.</p>
   </div>
   <div class="panel">
@@ -104,7 +104,7 @@
 <section id="player" class="hidden">
  <div class="panel">
   <div class="topline" style="align-items:center;margin-bottom:5px"><h2 id="playerGameTitle" style="font-size:23px;margin:0">Player</h2><span class="pill" id="playerRankBadge" style="font-size:13px;padding:6px 11px">—</span></div>
-  <div class="row"><span class="muted">Your available credits</span><strong class="balance" id="playerBalance">0</strong></div>
+  <div class="row"><span class="muted">Your available balance</span><strong class="balance" id="playerBalance">0</strong></div>
  </div>
  <nav class="nav" aria-label="Player pages">
   <button class="active" data-player-tab="playerbets">Place Bets</button><button data-player-tab="playerresults">Race Results</button><button data-player-tab="playerleader">Leaderboard</button>
@@ -116,7 +116,7 @@
    <div id="playerHorseChoices"></div>
    <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="playerWagerTotal">0 credits</strong></div><div id="playerBetSummary" class="notice" style="margin-top:10px"><strong>Potential winnings</strong><div class="muted" style="margin-top:5px">Enter wager amounts to see your bet, odds and potential payout.</div></div>
    <div class="actions"><button id="submitPlayerBets">Submit Bets</button><button class="secondary" id="clearPlayerBets">Clear</button></div>
-   <p class="muted">Enter a credit amount beside each horse you want to back. Saving updates all your bets for this race; blank amounts are not included. Your combined wagers cannot exceed your available balance.</p>
+   <p class="muted">Enter a dollar amount beside each horse you want to back. Saving updates all your bets for this race; blank amounts are not included. Your combined wagers cannot exceed your available balance.</p>
   </div>
   <details class="panel" id="managePlayerBets"><summary>Manage your bets</summary><div id="playerCurrentBets" style="margin-top:10px"></div></details>
  </section>
@@ -124,7 +124,7 @@
  <section id="playerleader" class="tab-content"><div class="panel"><h2>Leaderboard</h2><div id="playerLeaderboard"></div></div></section>
  <div class="actions"><button class="secondary" id="playerExit">Leave This Device</button></div>
 </section>
-<footer>Virtual credits only · Shared game data is stored online</footer>
+<footer>Play money only — no real money is involved · Shared game data is stored online</footer>
 </main>
 <div id="fbConfirmOverlay" class="fb-overlay" role="dialog" aria-modal="true" aria-labelledby="fbConfirmTitle"><div class="fb-dialog"><h2 id="fbConfirmTitle">Please confirm</h2><p id="fbConfirmText"></p><div class="fb-dialog-actions"><button type="button" class="fb-cancel" id="fbConfirmCancel">Cancel</button><button type="button" class="fb-confirm" id="fbConfirmAccept">Continue</button></div></div></div><div id="fbToast" class="fb-toast" role="status" aria-live="polite"></div>
 <script type="module">
@@ -137,6 +137,7 @@ let saved=getSaved(), session=null, snapshot=null, roster=[], poll=null, selecte
 const playerBetDrafts={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
+const cash=n=>String.fromCharCode(36)+Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
 const rand=bytes=>{const a=new Uint8Array(bytes);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
 const code=()=>{const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const a=new Uint8Array(6);crypto.getRandomValues(a);return [...a].map(x=>chars[x%chars.length]).join('')};
 function persist(){localStorage.setItem(LS,JSON.stringify(saved))}
@@ -145,7 +146,7 @@ function message(text,type='success'){const el=$('fbToast');if(!el)return;el.tex
 function confirmDialog(text,{title='Are you sure?',confirmLabel='Continue',danger=false}={}){return new Promise(resolve=>{const overlay=$('fbConfirmOverlay'),accept=$('fbConfirmAccept'),cancel=$('fbConfirmCancel');$('fbConfirmTitle').textContent=title;$('fbConfirmText').textContent=text;accept.textContent=confirmLabel;accept.style.background=danger?'#a64c3f':'var(--green)';overlay.classList.add('open');const finish=value=>{overlay.classList.remove('open');accept.removeEventListener('click',yes);cancel.removeEventListener('click',no);overlay.removeEventListener('click',outside);document.removeEventListener('keydown',escape);resolve(value)};const yes=()=>finish(true),no=()=>finish(false),outside=e=>{if(e.target===overlay)no()},escape=e=>{if(e.key==='Escape')no()};accept.addEventListener('click',yes);cancel.addEventListener('click',no);overlay.addEventListener('click',outside);document.addEventListener('keydown',escape);cancel.focus()})}
 function setStatus(s){$('connectionStatus').textContent=s}
 async function rpc(name,args){
- if(name==='host_set_participants'){args.p_starting_credits=Number(args.p_starting_credits);if(!Number.isInteger(args.p_starting_credits)||args.p_starting_credits<0||args.p_starting_credits>1000000)throw new Error('Starting credits must be a whole number from 0 to 1,000,000.');}
+ if(name==='host_set_participants'){args.p_starting_credits=Number(args.p_starting_credits);if(!Number.isInteger(args.p_starting_credits)||args.p_starting_credits<0||args.p_starting_credits>1000000)throw new Error('Starting bankroll must be a whole dollar amount from 0 to 1,000,000.');}
  const response=await fetch(SUPABASE_URL+'/functions/v1/shared-game-api',{
   method:'POST',
   headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
@@ -212,7 +213,7 @@ async function joinGame(codeValue,name){
 $('joinGame').onclick=()=>joinGame($('joinCode').value,$('joinName').value);
 function getStartingCredits(){
  const value=$('startingCredits').value;
- if(value===''||!Number.isInteger(Number(value))||Number(value)<0||Number(value)>1000000)throw new Error('Enter a whole-number starting credit amount from 0 to 1,000,000.');
+ if(value===''||!Number.isInteger(Number(value))||Number(value)<0||Number(value)>1000000)throw new Error('Enter a whole-dollar starting bankroll from 0 to 1,000,000.');
  return Number(value);
 }
 async function saveRosterPlayer(name){
@@ -257,7 +258,7 @@ function renderHost(){
   try{await rpc('host_remove_roster_player',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_roster_id:b.dataset.removeRoster});await refresh();message(name+' was deleted from your saved roster.');}
   catch(e){b.disabled=false;message(e.message||'Could not delete saved player.','error')}
  });
- $('participantList').innerHTML=snapshot.participants.length?snapshot.participants.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong><div class="muted">'+fmt(p.starting_credits)+' starting credits</div></div><div style="display:flex;align-items:center;gap:10px"><strong class="balance">'+fmt(p.balance)+'</strong><button class="danger" data-remove-player="'+esc(p.player_id)+'" data-player-name="'+esc(p.name)+'">Remove</button></div></div>').join(''):'<div class="empty">No players in this game yet.</div>';
+ $('participantList').innerHTML=snapshot.participants.length?snapshot.participants.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong><div class="muted">'+cash(p.starting_credits)+' starting bankroll</div></div><div style="display:flex;align-items:center;gap:10px"><strong class="balance">'+cash(p.balance)+'</strong><button class="danger" data-remove-player="'+esc(p.player_id)+'" data-player-name="'+esc(p.name)+'">Remove</button></div></div>').join(''):'<div class="empty">No players in this game yet.</div>';
  document.querySelectorAll('[data-remove-player]').forEach(b=>b.onclick=async()=>{
   const name=b.dataset.playerName;
   if(!await confirmDialog('Remove '+name+' from this game? Their saved roster name and completed results will be kept.',{title:'Remove player',confirmLabel:'Remove',danger:true}))return;
@@ -295,17 +296,17 @@ $('addRace').onclick=async()=>{
 function renderHostRaces(){
  $('hostRaceDetails').innerHTML=snapshot.races.length?snapshot.races.map(r=>{
   const horseOptions=r.horses.map(h=>'<option value="'+h.id+'">'+'#'+esc(h.number)+' '+esc(h.name)+' ('+fmt(h.odds)+'-1)</option>').join('');
-  const bets=r.bets.length?r.bets.map(b=>'<div class="bet-row"><span>'+esc(b.player_name)+' · '+fmt(b.amount)+' on '+esc((r.horses.find(h=>h.id===b.horse_id)||{}).name||'Horse')+'</span><strong>'+ (b.payout?fmt(b.payout)+' paid':'—')+'</strong></div>').join(''):'<div class="empty">No bets placed.</div>';
+  const bets=r.bets.length?r.bets.map(b=>'<div class="bet-row"><span>'+esc(b.player_name)+' · '+cash(b.amount)+' on '+esc((r.horses.find(h=>h.id===b.horse_id)||{}).name||'Horse')+'</span><strong>'+ (b.payout?cash(b.payout)+' paid':'—')+'</strong></div>').join(''):'<div class="empty">No bets placed.</div>';
   return '<div class="panel"><div class="topline"><h3 style="margin:0">'+esc(r.number)+'. '+esc(r.name)+'</h3><span class="pill">'+(r.status==='settled'?'Settled':'Open')+'</span></div><div class="muted">'+r.horses.map(h=>'#'+esc(h.number)+' '+esc(h.name)+' ('+fmt(h.odds)+'-1)').join(' · ')+'</div><h4>Bets</h4>'+bets+(r.status==='open'?'<label>Winning horse</label><select id="winner-'+r.id+'">'+horseOptions+'</select><div class="actions"><button data-settle="'+r.id+'">Declare Winner & Pay Out</button></div>':'<div class="success">Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||'')+'</div>')+'</div>';
  }).join(''):'<div class="empty">Create a race to see bets and enter results.</div>';
  document.querySelectorAll('[data-settle]').forEach(b=>b.onclick=async()=>{try{const rid=b.dataset.settle;const winner=$('winner-'+rid).value;if(!winner)throw new Error('Select a winning horse.');if(!await confirmDialog('Settle this race and pay out all winning bets? Balances will be updated.',{title:'Settle race',confirmLabel:'Settle race'}))return;await rpc('host_settle_race',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_race_id:rid,p_winning_horse_id:winner});await refresh();message('Race settled and balances updated.')}catch(e){message(e.message,'error')}});
 }
 function renderHostLeaderboard(){
  const rows=[...snapshot.participants].sort((a,b)=>b.balance-a.balance);
- $('hostLeaderboard').innerHTML=rows.length?rows.map((p,i)=>'<div class="leader-row"><span><strong>#'+(i+1)+' '+esc(p.name)+'</strong></span><strong class="balance">'+fmt(p.balance)+'</strong></div>').join(''):'<div class="empty">Add players to see the leaderboard.</div>';
+ $('hostLeaderboard').innerHTML=rows.length?rows.map((p,i)=>'<div class="leader-row"><span><strong>#'+(i+1)+' '+esc(p.name)+'</strong></span><strong class="balance">'+cash(p.balance)+'</strong></div>').join(''):'<div class="empty">Add players to see the leaderboard.</div>';
  const settled=snapshot.races.filter(r=>r.status==='settled').length;
  const bets=snapshot.races.reduce((n,r)=>n+r.bets.length,0);
- $('hostSummary').innerHTML='<div class="stat"><strong>'+snapshot.participants.length+'</strong><span>Players</span></div><div class="stat"><strong>'+snapshot.races.length+'</strong><span>Races</span></div><div class="stat"><strong>'+settled+'</strong><span>Completed</span></div><div class="stat"><strong>'+bets+'</strong><span>Bets placed</span></div><div class="stat"><strong>'+fmt(snapshot.participants.reduce((n,p)=>n+p.balance,0))+'</strong><span>Credits remaining</span></div><div class="stat"><strong>'+snapshot.races.reduce((n,r)=>n+r.horses.length,0)+'</strong><span>Horses</span></div>';
+ $('hostSummary').innerHTML='<div class="stat"><strong>'+snapshot.participants.length+'</strong><span>Players</span></div><div class="stat"><strong>'+snapshot.races.length+'</strong><span>Races</span></div><div class="stat"><strong>'+settled+'</strong><span>Completed</span></div><div class="stat"><strong>'+bets+'</strong><span>Bets placed</span></div><div class="stat"><strong>'+cash(snapshot.participants.reduce((n,p)=>n+p.balance,0))+'</strong><span>Bankroll remaining</span></div><div class="stat"><strong>'+snapshot.races.reduce((n,r)=>n+r.horses.length,0)+'</strong><span>Horses</span></div>';
 }
 function playerRace(){return snapshot.races.find(r=>r.id===$('playerRace').value)||snapshot.races[0]}
 function renderPlayer(){
@@ -314,14 +315,14 @@ function renderPlayer(){
  const rank=me?1+snapshot.players.filter(p=>p.balance>me.balance).length:null;
  const suffix=n=>n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');
  $('playerRankBadge').textContent=rank?rank+suffix(rank)+' place':'Rank unavailable';
- $('playerBalance').textContent=fmt(me?.balance);
+ $('playerBalance').textContent=cash(me?.balance);
  const old=$('playerRace').value;
  $('playerRace').innerHTML=snapshot.races.map(r=>'<option value="'+r.id+'">'+esc(r.number)+'. '+esc(r.name)+(r.status==='settled'?' · Settled':'')+'</option>').join('');
  if(snapshot.races.some(r=>r.id===old))$('playerRace').value=old;
  renderPlayerRace();
  $('playerRaceResults').innerHTML=snapshot.races.length?snapshot.races.map(r=>'<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+(r.status==='settled'?'Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||''):'Awaiting result')+'</div></div><span class="pill">'+(r.status==='settled'?'Final':'Open')+'</span></div>').join(''):'<div class="empty">No races have been added.</div>';
  const sorted=[...snapshot.players].sort((a,b)=>b.balance-a.balance);
- $('playerLeaderboard').innerHTML=sorted.map((p,i)=>'<div class="leader-row"><span>#'+(i+1)+' '+esc(p.name)+'</span><strong class="balance">'+fmt(p.balance)+'</strong></div>').join('');
+ $('playerLeaderboard').innerHTML=sorted.map((p,i)=>'<div class="leader-row"><span>#'+(i+1)+' '+esc(p.name)+'</span><strong class="balance">'+cash(p.balance)+'</strong></div>').join('');
 }
 function renderPlayerRace(){
  const r=playerRace();if(!r){$('playerHorseChoices').innerHTML='<div class="empty">The host has not added any races yet.</div>'; $('playerCurrentBets').innerHTML='';return}
@@ -330,11 +331,11 @@ function renderPlayerRace(){
   const b=myBets.find(x=>x.horse_id===h.id);
   const draft=playerBetDrafts[r.id+':'+h.id];
   const amount=draft?draft.amount:(b?b.amount:'');
-  return '<div class="horse-select"><div><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Odds: <strong>'+fmt(h.odds)+'-1</strong></div></div><input type="text" inputmode="numeric" pattern="[0-9]*" class="wager" data-amount="'+h.id+'" placeholder="Credits" aria-label="Credits to wager on '+esc(h.name)+'" value="'+amount+'" '+(r.status==='settled'?'disabled':'')+'></div>';
+  return '<div class="horse-select"><div><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Odds: <strong>'+fmt(h.odds)+'-1</strong></div></div><input type="text" inputmode="numeric" pattern="[0-9]*" class="wager" data-amount="'+h.id+'" placeholder="Dollar amount" aria-label="Dollars to wager on '+esc(h.name)+'" value="'+amount+'" '+(r.status==='settled'?'disabled':'')+'></div>';
  }).join('');
  document.querySelectorAll('[data-amount]').forEach(el=>el.addEventListener('input',()=>{const id=r.id+':'+el.dataset.amount;playerBetDrafts[id]={amount:el.value};updateWagerTotal()}));
- $('playerWagerTotal').textContent=fmt(myBets.reduce((n,b)=>n+b.amount,0))+' credits';
- $('playerCurrentBets').innerHTML=myBets.length?myBets.map(b=>{const h=r.horses.find(x=>x.id===b.horse_id);return '<div class="bet-row"><span>'+'#'+esc(h?.number??'')+' '+esc(h?.name||'Horse')+' · '+fmt(b.amount)+' credits</span><span>'+(r.status==='settled'?(b.payout?'<strong class="win">+'+fmt(b.payout)+'</strong>':'<span class="loss">Lost</span>'):'<button class="danger" data-delete-bet="'+b.id+'">Remove</button>')+'</span></div>'}).join(''):'<div class="empty">You have not placed bets on this race.</div>';
+ $('playerWagerTotal').textContent=cash(myBets.reduce((n,b)=>n+b.amount,0));
+ $('playerCurrentBets').innerHTML=myBets.length?myBets.map(b=>{const h=r.horses.find(x=>x.id===b.horse_id);return '<div class="bet-row"><span>'+'#'+esc(h?.number??'')+' '+esc(h?.name||'Horse')+' · '+cash(b.amount)+'</span><span>'+(r.status==='settled'?(b.payout?'<strong class="win">+'+cash(b.payout)+'</strong>':'<span class="loss">Lost</span>'):'<button class="danger" data-delete-bet="'+b.id+'">Remove</button>')+'</span></div>'}).join(''):'<div class="empty">You have not placed bets on this race.</div>';
  document.querySelectorAll('[data-delete-bet]').forEach(b=>b.onclick=async()=>{try{if(!await confirmDialog('Remove this bet and refund its stake to your balance?',{title:'Remove bet',confirmLabel:'Remove bet',danger:true}))return;const removedBet=myBets.find(x=>x.id===b.dataset.deleteBet);await rpc('player_delete_bet',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret,p_bet_id:b.dataset.deleteBet});if(removedBet)delete playerBetDrafts[r.id+':'+removedBet.horse_id];await refresh();message('Bet removed and stake refunded.')}catch(e){message(e.message,'error')}});
  $('submitPlayerBets').disabled=r.status==='settled';
  updateWagerTotal();
@@ -343,8 +344,8 @@ function updateWagerTotal(){
  const r=playerRace();let total=0,potential=0;const lines=[];
  const hasEnteredAmount=[...document.querySelectorAll('[data-amount]')].some(el=>el.value.trim()!=='');
  $('submitPlayerBets').classList.toggle('pending-submit',hasEnteredAmount);
- document.querySelectorAll('[data-amount]').forEach(a=>{const amount=Number(a.value||0);if(!Number.isFinite(amount)||amount<=0)return;const h=r?.horses.find(x=>x.id===a.dataset.amount);if(!h)return;const payout=amount*(1+Number(h.odds||0));total+=amount;potential+=payout;lines.push('<div class="row" style="padding:5px 0;border-bottom:1px solid #e3e9e2"><span><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted"><strong>Bet '+fmt(amount)+'</strong> credits to <strong>Win</strong> <strong>'+fmt(payout)+'</strong> credits</div></span></div>')});
- $('playerWagerTotal').textContent=fmt(total)+' credits';
+ document.querySelectorAll('[data-amount]').forEach(a=>{const amount=Number(a.value||0);if(!Number.isFinite(amount)||amount<=0)return;const h=r?.horses.find(x=>x.id===a.dataset.amount);if(!h)return;const payout=amount*(1+Number(h.odds||0));total+=amount;potential+=payout;lines.push('<div class="row" style="padding:5px 0;border-bottom:1px solid #e3e9e2"><span><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted"><strong>Bet '+cash(amount)+'</strong> to <strong>Win</strong> <strong>'+cash(payout)+'</strong></div></span></div>')});
+ $('playerWagerTotal').textContent=cash(total);
  $('playerBetSummary').innerHTML='<strong>Bet Summary</strong>'+(lines.length?lines.join(''):'');
 }
 $('playerRace').onchange=renderPlayerRace;
