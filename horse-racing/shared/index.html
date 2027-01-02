@@ -194,7 +194,7 @@ async function addPlayer(name){
  }
 }
 $('toggleRoster').onclick=()=>{const hidden=$('rosterContent').classList.toggle('hidden');$('toggleRoster').textContent=hidden?'Show':'Hide'};
-$('addRosterPlayer').onclick=async()=>{try{await addPlayer($('newRosterName').value);$('newRosterName').value=''}catch(e){message(e.message,'error')}};
+$('addRosterPlayer').onclick=async()=>{const field=$('newRosterName');const name=field.value;field.value='';try{await addPlayer(name)}catch(e){field.value=name;message(e.message,'error')}};
 async function renderHostHistory(){
  const games=await rpc('host_games_snapshot',{p_host_secret:session.hostSecret});
  $('hostGameHistory').innerHTML=games.length?games.map(g=>'<div class="race-row"><div><strong>'+esc(g.name)+'</strong><div class="muted">Code '+esc(g.join_code)+' · '+esc(g.status)+' · '+new Date(g.created_at).toLocaleDateString()+'</div></div><button class="secondary" data-open-game="'+esc(g.join_code)+'">Open Game</button></div>').join(''):'<div class="empty">No previous games yet.</div>';
