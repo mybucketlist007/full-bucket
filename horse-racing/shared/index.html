@@ -326,7 +326,7 @@ function parseRaceCsv(text){
 }
 $('raceCsvFile').onchange=()=>{$('importRaceCsv').disabled=!$('raceCsvFile').files.length;$('raceCsvStatus').textContent=$('raceCsvFile').files[0]?.name||''};
 $('downloadRaceCsvTemplate').onclick=()=>{
- const csv='race_number,race_name,horse_number,horse_name,odds\\n1,Derby Trial,1,Fast Runner,2\\n1,Derby Trial,2,Lucky Star,5\\n1,Derby Trial,3,Night Flyer,8\\n2,Allowance Race,1,Silver Comet,3\\n2,Allowance Race,2,Midnight Run,6\\n';
+ const csv='race_number,race_name,horse_number,horse_name,odds\n1,Derby Trial,1,Fast Runner,2\n1,Derby Trial,2,Lucky Star,5\n1,Derby Trial,3,Night Flyer,8\n2,Allowance Race,1,Silver Comet,3\n2,Allowance Race,2,Midnight Run,6\n';
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');a.href=url;a.download='lets-go-racing-race-template.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
