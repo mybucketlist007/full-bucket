@@ -103,7 +103,7 @@
 
 <section id="player" class="hidden">
  <div class="panel">
-  <div class="topline"><h2 id="playerGameTitle">Place Your Bets</h2><span class="pill" id="playerNameBadge"></span></div>
+  <div class="topline" style="align-items:center;margin-bottom:5px"><h2 id="playerGameTitle" style="font-size:23px;margin:0">Player</h2><span class="pill" id="playerRankBadge" style="font-size:13px;padding:6px 11px">—</span></div>
   <div class="row"><span class="muted">Your available credits</span><strong class="balance" id="playerBalance">0</strong></div>
  </div>
  <nav class="nav" aria-label="Player pages">
@@ -309,9 +309,11 @@ function renderHostLeaderboard(){
 }
 function playerRace(){return snapshot.races.find(r=>r.id===$('playerRace').value)||snapshot.races[0]}
 function renderPlayer(){
- $('playerGameTitle').textContent=snapshot.game.name;
- $('playerNameBadge').textContent=session.playerName;
  const me=snapshot.players.find(p=>p.name.toLowerCase()===session.playerName.toLowerCase());
+ $('playerGameTitle').textContent=session.playerName;
+ const rank=me?1+snapshot.players.filter(p=>p.balance>me.balance).length:null;
+ const suffix=n=>n%100>=11&&n%100<=13?'th':({1:'st',2:'nd',3:'rd'}[n%10]||'th');
+ $('playerRankBadge').textContent=rank?rank+suffix(rank)+' place':'Rank unavailable';
  $('playerBalance').textContent=fmt(me?.balance);
  const old=$('playerRace').value;
  $('playerRace').innerHTML=snapshot.races.map(r=>'<option value="'+r.id+'">'+esc(r.number)+'. '+esc(r.name)+(r.status==='settled'?' · Settled':'')+'</option>').join('');
