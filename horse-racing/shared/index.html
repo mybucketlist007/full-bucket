@@ -34,6 +34,7 @@
    <p class="muted">Anyone with the shared link and game code can select a player name. Only share the game code with people who should participate.</p>
   </div>
  </div>
+ <div class="panel" id="returnHostPanel" style="display:none"><h2>Already hosting a game?</h2><p class="muted">Return to the existing game saved on this device. This will not create a new game.</p><button id="returnHostGame">Return to Existing Host Game</button></div>
  <div class="panel"><h2>How it works</h2><p class="muted">The host manages the roster, races, horses and results. All players use the same shared game link and select their name to place bets. Balances and results synchronize across phones. This is a separate shared version; the original one-device game is unchanged.</p></div>
 </section>
 
@@ -153,7 +154,17 @@ async function rpc(name,args){
  if(!response.ok)throw new Error(body.error||'The request could not be completed.');
  return body.data;
 }
-function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));}
+function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));if(which==='welcome')updateHostReturnVisibility()}
+function updateHostReturnVisibility(){$('returnHostPanel').style.display=saved.hostSecret&&saved.currentGame?'block':'none'}
+async function returnToHostGame(){
+ if(!saved.hostSecret||!saved.currentGame){message('No saved host access was found on this device. Use Restore Host Access with your backup file.','error');return}
+ try{
+  clearInterval(poll);setStatus('Connecting to your saved host game…');message('');
+  session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};
+  await refresh();show('host');startPolling();message('Returned to your existing host game.');
+ }catch(e){session=null;setStatus('Not connected');show('welcome');message('Could not reopen the saved host game: '+(e.message||'Check your host backup.'),'error')}
+}
+$('returnHostGame').onclick=returnToHostGame;
 function hostTab(id){document.querySelectorAll('#host .tab-content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-host-tab]').forEach(x=>x.classList.toggle('active',x.dataset.hostTab===id));}
 function playerTab(id){document.querySelectorAll('#player .tab-content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-player-tab]').forEach(x=>x.classList.toggle('active',x.dataset.playerTab===id));}
 document.querySelectorAll('[data-host-tab]').forEach(b=>b.onclick=()=>hostTab(b.dataset.hostTab));
@@ -391,6 +402,7 @@ $('restoreAccess').onchange=async e=>{
  e.target.value='';
 };
 function init(){
+ updateHostReturnVisibility();
  const params=new URLSearchParams(location.search);
  const c=params.get('code'),n=params.get('name'),k=params.get('key');
  if(c&&n&&k){$('joinCode').value=c;loadJoinPlayers().then(()=>{$('joinName').value=n;joinGame(c,n)}).catch(e=>message(e.message,'error'));return}
