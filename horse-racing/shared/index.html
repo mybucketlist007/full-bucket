@@ -20,24 +20,24 @@
   <h2>Start or join a game</h2>
   <div class="grid">
    <div><h3 style="margin:4px 0">Host a game</h3><p class="muted">Create a new shared game. Your saved player roster stays available for future games on this device.</p><button id="createGame">Create New Game</button></div>
-   <div><h3 style="margin:4px 0">Join as a player</h3><p class="muted">Use the personal invitation link supplied by the host.</p><button class="secondary" id="showJoin">Enter Game Details</button></div>
+   <div><h3 style="margin:4px 0">Join as a player</h3><p class="muted">Open the shared game link, enter the game code if needed, and choose your name.</p><button class="secondary" id="showJoin">Enter Game Details</button></div>
   </div>
   <div id="joinForm" class="hidden">
    <label for="joinCode">Game code</label><input id="joinCode" autocomplete="off">
-   <label for="joinName">Your player name</label><input id="joinName" autocomplete="name">
-   <label for="joinSecret">Personal access key</label><input id="joinSecret" autocomplete="off">
-   <div class="actions"><button id="joinGame">Join Game</button></div>
-   <p class="muted">Your personal access key is private. Do not share your invitation link with other players.</p>
+   <div class="actions"><button class="secondary" id="loadJoinPlayers">Find Players</button></div>
+   <label for="joinName">Select your name</label><select id="joinName" disabled><option value="">Enter the game code and find players</option></select>
+   <div class="actions"><button id="joinGame" disabled>Join Game</button></div>
+   <p class="muted">Anyone with the shared link and game code can select a player name. Only share the game code with people who should participate.</p>
   </div>
  </div>
- <div class="panel"><h2>How it works</h2><p class="muted">The host manages the roster, races, horses and results. Each player uses their own invitation link to place and manage only their own bets. Balances and results synchronize across phones. This is a separate shared version; the original one-device game is unchanged.</p></div>
+ <div class="panel"><h2>How it works</h2><p class="muted">The host manages the roster, races, horses and results. All players use the same shared game link and select their name to place bets. Balances and results synchronize across phones. This is a separate shared version; the original one-device game is unchanged.</p></div>
 </section>
 
 <section id="host" class="hidden">
  <div class="panel">
   <div class="topline"><h2 id="hostGameTitle">Game Setup</h2><span class="pill" id="hostGameCode"></span></div>
-  <p class="muted">Share the game code and each player's personal invitation link. Keep your host access on this device.</p>
-  <div class="actions"><button class="secondary" id="copyGameCode">Copy Game Code</button><button class="secondary" id="newSharedGame">Start Another Game</button><button class="danger" id="hostExit">Sign Out Here</button></div>
+  <p class="muted">Share the single player link and game code with everyone. Players select their name when they join. Keep your host access on this device.</p>
+  <div class="actions"><button class="secondary" id="copyGameCode">Copy Game Code</button><button class="secondary" id="copyPlayerLink">Copy Shared Player Link</button><button class="secondary" id="newSharedGame">Start Another Game</button><button class="danger" id="hostExit">Sign Out Here</button></div>
  </div>
  <nav class="nav" aria-label="Host pages">
   <button class="active" data-host-tab="hostsetup">Players & Setup</button><button data-host-tab="hostbets">Bets & Results</button><button data-host-tab="hostleader">Leaderboard</button>
@@ -53,7 +53,7 @@
   </div>
   <div class="panel">
    <h2>Game Settings</h2>
-   <div style="max-width:260px"><label for="startingCredits">Starting credits for new players</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="50"></div>
+   <div style="max-width:260px"><label for="startingCredits">Starting credits for new players</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="500"></div>
    <p class="muted">This amount is assigned only when a player joins this game for the first time. Existing player balances are not changed.</p>
   </div>
   <div class="panel">
@@ -153,8 +153,8 @@ async function refresh(){
  }
  setStatus('Connected · updates every 5 seconds');
 }
-function makePlayerLink(name,secret){
- const u=new URL(location.href);u.search='';u.searchParams.set('code',session.joinCode);u.searchParams.set('name',name);u.searchParams.set('key',secret);return u.toString();
+function makePlayerLink(){
+ const u=new URL(location.href);u.search='';u.searchParams.set('code',session.joinCode);return u.toString();
 }
 function copyText(text){if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(text);const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();return Promise.resolve()}
 async function createGame(){
@@ -164,20 +164,31 @@ async function createGame(){
   const joinCode=code();
   await rpc('create_shared_game',{p_game_name:"Let's Go Racing",p_join_code:joinCode,p_host_secret:saved.hostSecret});
   session={mode:'host',joinCode,hostSecret:saved.hostSecret};saved.currentGame=joinCode;persist();
-  await refresh();show('host');startPolling();message('Your shared game is ready. Add players and share their individual invitation links.'); 
+  await refresh();show('host');startPolling();message('Your shared game is ready. Add players, then share the single player link and game code.'); 
  }catch(e){setStatus('Not connected');message(e.message||'Could not create game.','error')}
 }
 $('createGame').onclick=createGame;
 $('showJoin').onclick=()=>$('joinForm').classList.toggle('hidden');
-async function joinGame(codeValue,name,key){
+async function loadJoinPlayers(){
+ const codeValue=$('joinCode').value.trim().toUpperCase();
+ if(!codeValue)throw new Error('Enter the game code first.');
+ const players=await rpc('player_join_options',{p_join_code:codeValue});
+ $('joinName').innerHTML='<option value="">Choose your name</option>'+players.map(p=>'<option value="'+esc(p.name)+'">'+esc(p.name)+'</option>').join('');
+ $('joinName').disabled=!players.length;$('joinGame').disabled=!players.length;
+ if(!players.length)throw new Error('No active players were found. Check the game code or ask the host to add you.');
+ message(players.length+' players found. Select your name to continue.');
+}
+$('loadJoinPlayers').onclick=()=>loadJoinPlayers().catch(e=>message(e.message,'error'));
+async function joinGame(codeValue,name){
  try{
+  if(!name)throw new Error('Choose your player name.');
   setStatus('Connecting…');message('');
-  session={mode:'player',joinCode:codeValue.trim().toUpperCase(),playerName:name.trim(),playerSecret:key.trim()};
+  session={mode:'player',joinCode:codeValue.trim().toUpperCase(),playerName:name.trim(),playerSecret:''};
   await refresh();show('player');startPolling();message('You are connected. Your bets and balance are saved online.');
   const u=new URL(location.href);u.search='';history.replaceState({},'',u);
- }catch(e){session=null;setStatus('Not connected');message(e.message||'Could not join. Check the invitation details.','error')}
+ }catch(e){session=null;setStatus('Not connected');message(e.message||'Could not join. Check the game details.','error')}
 }
-$('joinGame').onclick=()=>joinGame($('joinCode').value,$('joinName').value,$('joinSecret').value);
+$('joinGame').onclick=()=>joinGame($('joinCode').value,$('joinName').value);
 function getStartingCredits(){
  const value=$('startingCredits').value;
  if(value===''||!Number.isInteger(Number(value))||Number(value)<0||Number(value)>1000000)throw new Error('Enter a whole-number starting credit amount from 0 to 1,000,000.');
@@ -198,9 +209,7 @@ async function addPlayer(name){
   const ids=[...new Set([...snapshot.participants.map(x=>x.player_id),id])];
   await rpc('host_set_participants',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_ids:ids,p_starting_credits:startingCredits});
   await refresh();
-  const link=makePlayerLink(name.trim(),secret);
-  const html='<div class="success"><strong>'+esc(name)+'</strong> added to this game. Give this personal link to that player only:<div class="player-link">'+esc(link)+'</div><div class="actions"><button class="secondary" data-copy-link>Copy Invitation Link</button></div></div>';
-  $('message').innerHTML=html;$('message').querySelector('[data-copy-link]').onclick=()=>copyText(link).then(()=>message('Invitation link copied.'));
+  message(name.trim()+' added to this game. All players use the same shared player link and game code.');
  }else{
   await refresh();
   message(name.trim()+' saved to your roster. This game already has 10 players; add this player to a future game or when a spot is available.');
@@ -309,6 +318,7 @@ $('submitPlayerBets').onclick=async()=>{
 $('playerExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
 $('hostExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
 $('copyGameCode').onclick=()=>copyText(session.joinCode).then(()=>message('Game code copied.'));
+$('copyPlayerLink').onclick=()=>copyText(makePlayerLink()).then(()=>message('Shared player link copied.'));
 $('newSharedGame').onclick=()=>{if(!confirm('Create a separate new game? The current game and its history will remain saved.'))return;createGame()};
 $('downloadBackup').onclick=()=>{
  const payload={format:'lets-go-racing-shared-backup-v1',exported_at:new Date().toISOString(),project:SUPABASE_URL,join_code:session.joinCode,host_secret:session.hostSecret,game:snapshot};
@@ -329,7 +339,8 @@ $('restoreAccess').onchange=async e=>{
 function init(){
  const params=new URLSearchParams(location.search);
  const c=params.get('code'),n=params.get('name'),k=params.get('key');
- if(c&&n&&k){$('joinCode').value=c;$('joinName').value=n;$('joinSecret').value=k;joinGame(c,n,k);return}
+ if(c&&n&&k){$('joinCode').value=c;loadJoinPlayers().then(()=>{$('joinName').value=n;joinGame(c,n)}).catch(e=>message(e.message,'error'));return}
+ if(c){$('joinCode').value=c;$('joinForm').classList.remove('hidden');loadJoinPlayers().catch(e=>message(e.message,'error'))}
  if(saved.hostSecret&&saved.currentGame){
   session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};
   refresh().then(()=>{show('host');startPolling()}).catch(()=>{session=null;show('welcome');setStatus('Not connected')});
