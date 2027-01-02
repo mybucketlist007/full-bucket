@@ -48,7 +48,7 @@
    <div id="rosterContent" class="hidden">
     <div class="grid"><div><label for="startingCredits">Starting credits per player</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="50"></div><div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"><button id="addRosterPlayer" style="width:100%;margin-top:7px">Add Player</button></div></div>
     <div id="rosterList"></div>
-    <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. The starting credit amount applies to players newly added to this game; existing player balances are not changed.</p>
+    <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. Saving a name does not add them to the game. Choose Add to This Game when you want them to participate. Starting credits apply only to newly added participants.</p>
    </div>
   </div>
   <div class="panel">
@@ -178,6 +178,12 @@ function getStartingCredits(){
  if(value===''||!Number.isInteger(Number(value))||Number(value)<0||Number(value)>1000000)throw new Error('Enter a whole-number starting credit amount from 0 to 1,000,000.');
  return Number(value);
 }
+async function saveRosterPlayer(name){
+ if(!name.trim())throw new Error('Enter a player name.');
+ await rpc('host_save_roster_player',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_name:name.trim()});
+ await refresh();
+ message(name.trim()+' was saved to your roster. They have not been added to this game.');
+}
 async function addPlayer(name){
  if(!name.trim())throw new Error('Enter a player name.');
  const secret=rand(32);
@@ -195,7 +201,7 @@ async function addPlayer(name){
  }
 }
 $('toggleRoster').onclick=()=>{const hidden=$('rosterContent').classList.toggle('hidden');$('toggleRoster').textContent=hidden?'Show':'Hide'};
-$('addRosterPlayer').onclick=async()=>{const field=$('newRosterName');const name=field.value;field.value='';try{await addPlayer(name)}catch(e){field.value=name;message(e.message,'error')}};
+$('addRosterPlayer').onclick=async()=>{const field=$('newRosterName');const name=field.value;field.value='';try{await saveRosterPlayer(name)}catch(e){field.value=name;message(e.message,'error')}};
 async function renderHostHistory(){
  const games=await rpc('host_games_snapshot',{p_host_secret:session.hostSecret});
  $('hostGameHistory').innerHTML=games.length?games.map(g=>'<div class="race-row"><div><strong>'+esc(g.name)+'</strong><div class="muted">Code '+esc(g.join_code)+' · '+esc(g.status)+' · '+new Date(g.created_at).toLocaleDateString()+'</div></div><button class="secondary" data-open-game="'+esc(g.join_code)+'">Open Game</button></div>').join(''):'<div class="empty">No previous games yet.</div>';
