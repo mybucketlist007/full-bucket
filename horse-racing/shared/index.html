@@ -345,7 +345,7 @@ function parseRaceCsv(text){
  let headerIndex=rows.findIndex(candidate=>required.every(name=>candidate.map(normalizeHeader).includes(name)));
  let compactFormat=false;
  if(headerIndex<0){
-  headerIndex=rows.findIndex(candidate=>compact(candidate.join(''))==='raceracehorsehorseodds');
+  headerIndex=rows.findIndex(candidate=>compact(candidate.join(''))==='raceracenamehorsehorsenameodds');
   compactFormat=headerIndex>=0;
  }
  let parsedRows=[];
@@ -355,7 +355,7 @@ function parseRaceCsv(text){
    const leading=line.match(/^(\d{1,2})(.*)$/);
    if(!leading)throw new Error('Could not read race number on data row '+(i+2)+'.');
    let raceNumberText=leading[1],rest=leading[2];
-   if(raceNumberText.length===2&&/^20\d{2}/.test(raceNumberText+rest)) {raceNumberText=raceNumberText[0];rest=raceNumberText.slice(1)+rest}
+   if(/^\d(?:19|20)\d{2}/.test(line)) {raceNumberText=line[0];rest=line.slice(1)}
    const tail=rest.match(/^(.*)(\d{1,2})\s+(.+?)(\d+(?:\.\d+)?)$/);
    if(!tail)throw new Error('Could not separate race name, horse number, horse name and odds on data row '+(i+2)+'.');
    return [raceNumberText,tail[1].trim(),tail[2],tail[3].trim(),tail[4]];
