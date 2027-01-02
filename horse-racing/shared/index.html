@@ -65,8 +65,8 @@
   <div class="panel">
    <h2>Backup & Restore</h2>
    <p class="muted">Download a backup of this game's records and your host access key. Keep the file somewhere private.</p>
-   <div class="actions"><button class="secondary" id="downloadBackup">Download Game Backup</button></div>
-   <div class="notice">The backup contains game records and sensitive host credentials. Keep it private. A full database restore workflow is still being built; this download is an export, not an automatic restore.</div>
+   <div class="actions"><button class="secondary" id="downloadBackup">Download Game Backup</button><label class="secondary" style="display:inline-flex;align-items:center;margin:0;padding:10px 13px;border-radius:10px;cursor:pointer"><input id="restoreAccess" type="file" accept="application/json" style="display:none">Restore Host Access</label></div>
+   <div class="notice">The file contains game records and your host access key. Keep it private. Restore Host Access reconnects this device to the existing online game; it does not re-import deleted database records.</div>
   </div>
  </section>
  <section id="hostbets" class="tab-content">
@@ -273,6 +273,17 @@ $('downloadBackup').onclick=()=>{
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lets-go-racing-'+session.joinCode+'-backup.json';a.click();URL.revokeObjectURL(a.href);
 };
 
+$('restoreAccess').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const b=JSON.parse(await f.text());
+  if(b.format!=='lets-go-racing-shared-backup-v1'||!b.join_code||!b.host_secret)throw new Error('This is not a supported Let's Go Racing backup.');
+  session={mode:'host',joinCode:b.join_code,hostSecret:b.host_secret};
+  saved.hostSecret=b.host_secret;saved.currentGame=b.join_code;persist();
+  await refresh();show('host');startPolling();message('Host access restored for game '+b.join_code+'.');
+ }catch(err){message(err.message,'error')}
+ e.target.value='';
+};
 function init(){
  const params=new URLSearchParams(location.search);
  const c=params.get('code'),n=params.get('name'),k=params.get('key');
