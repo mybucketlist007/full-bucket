@@ -119,7 +119,7 @@
  </section>
  <section id="playerresults" class="tab-content"><div class="panel"><h2>Race Results</h2><div id="playerRaceResults"></div></div></section>
  <section id="playerleader" class="tab-content"><div class="panel"><h2>Leaderboard</h2><div id="playerLeaderboard"></div></div></section>
- <div class="actions"><button class="secondary" id="playerExit">Leave This Device</button></div>
+ <div class="actions"><button class="secondary" id="returnHostFromPlayer" style="display:none">Return to Host Dashboard</button><button class="secondary" id="playerExit">Leave This Device</button></div>
 </section>
 <footer>Play money only — no real money is involved · Shared game data is stored online</footer>
 </main>
@@ -154,7 +154,7 @@ async function rpc(name,args){
  if(!response.ok)throw new Error(body.error||'The request could not be completed.');
  return body.data;
 }
-function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));if(which==='welcome')updateHostReturnVisibility()}
+function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));if(which==='welcome')updateHostReturnVisibility();if(which==='player')updatePlayerHostReturnVisibility()}
 function updateHostReturnVisibility(){$('returnHostPanel').style.display=saved.hostSecret&&saved.currentGame?'block':'none'}
 async function returnToHostGame(){
  if(!saved.hostSecret||!saved.currentGame){message('No saved host access was found on this device. Use Restore Host Access with your backup file.','error');return}
@@ -380,6 +380,9 @@ $('submitPlayerBets').onclick=async()=>{
   await refresh();message('Your bets have been saved.'); 
  }catch(e){message(e.message,'error')}
 };
+function updatePlayerHostReturnVisibility(){$('returnHostFromPlayer').style.display=session?.mode==='player'&&saved.hostSecret&&saved.currentGame===session.joinCode?'inline-flex':'none'}
+async function returnToHostFromPlayer(){const prior=session;if(prior?.mode!=='player'||!saved.hostSecret||saved.currentGame!==prior.joinCode){message('Host access for this game is not saved on this device.','error');return}clearInterval(poll);try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){}delete saved.playerSession;persist();session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};try{await refresh();show('host');startPolling();message('Returned to your existing host game.')}catch(e){session=null;show('welcome');setStatus('Not connected');message('Could not reopen the saved host game: '+(e.message||'Check your host access.'),'error')}}
+$('returnHostFromPlayer').onclick=returnToHostFromPlayer;
 $('playerExit').onclick=async()=>{clearInterval(poll);const prior=session;session=null;if(prior?.mode==='player'){try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){message('Could not release the player name yet. It will become available automatically after the session expires.','error')}}delete saved.playerSession;persist();show('welcome');setStatus('Not connected')};
 $('hostExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
 $('copyGameCode').onclick=()=>copyText(session.joinCode).then(()=>message('Game code copied.'));
