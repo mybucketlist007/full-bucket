@@ -165,6 +165,7 @@ async function refresh(){
   roster=await rpc('host_roster_snapshot',{p_join_code:session.joinCode,p_host_secret:session.hostSecret});
   renderHost();
  }else{
+  await rpc('player_touch_session',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret});
   snapshot=await rpc('player_game_snapshot',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret});
   renderPlayer();
  }
@@ -200,11 +201,16 @@ async function joinGame(codeValue,name){
  try{
   if(!name)throw new Error('Choose your player name.');
   setStatus('Connecting…');message('');
-  session={mode:'player',joinCode:codeValue.trim().toUpperCase(),playerName:name.trim(),playerSecret:''};
-  saved.playerSession={joinCode:session.joinCode,playerName:session.playerName};persist();
+  const joinCode=codeValue.trim().toUpperCase(),playerName=name.trim();
+  const prior=saved.playerSession;
+  const playerSecret=prior?.joinCode===joinCode&&prior?.playerName?.toLowerCase()===playerName.toLowerCase()&&prior?.playerSecret?prior.playerSecret:rand(32);
+  const claimed=await rpc('player_claim_session',{p_join_code:joinCode,p_player_name:playerName,p_player_secret:playerSecret});
+  if(claimed!==true)throw new Error('That player name is already being used on another device. Please choose another name.');
+  session={mode:'player',joinCode,playerName,playerSecret};
+  saved.playerSession={joinCode,playerName,playerSecret};persist();
   await refresh();show('player');startPolling();message('You are connected. Your bets and balance are saved online.');
   const u=new URL(location.href);u.search='';history.replaceState({},'',u);
- }catch(e){session=null;setStatus('Not connected');message(e.message||'Could not join. Check the game details.','error')}
+ }catch(e){session=null;setStatus('Not connected');message(e.message||'Could not join. Check the game details.','error');loadJoinPlayers().catch(()=>{})}
 }
 $('joinGame').onclick=()=>joinGame($('joinCode').value,$('joinName').value);
 function getStartingCredits(){
@@ -354,7 +360,7 @@ $('submitPlayerBets').onclick=async()=>{
   await refresh();message('Your bets have been saved.'); 
  }catch(e){message(e.message,'error')}
 };
-$('playerExit').onclick=()=>{clearInterval(poll);session=null;delete saved.playerSession;persist();show('welcome');setStatus('Not connected')};
+$('playerExit').onclick=async()=>{clearInterval(poll);const prior=session;session=null;if(prior?.mode==='player'){try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){message('Could not release the player name yet. It will become available automatically after the session expires.','error')}}delete saved.playerSession;persist();show('welcome');setStatus('Not connected')};
 $('hostExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
 $('copyGameCode').onclick=()=>copyText(session.joinCode).then(()=>message('Game code copied.'));
 $('copyPlayerLink').onclick=()=>copyText(makePlayerLink()).then(()=>message('Shared player link copied.'));
@@ -381,7 +387,8 @@ function init(){
  if(c&&n&&k){$('joinCode').value=c;loadJoinPlayers().then(()=>{$('joinName').value=n;joinGame(c,n)}).catch(e=>message(e.message,'error'));return}
  if(c){$('joinCode').value=c;$('joinForm').classList.remove('hidden');loadJoinPlayers().catch(e=>message(e.message,'error'));return}
  if(saved.playerSession?.joinCode&&saved.playerSession?.playerName){
-  session={mode:'player',joinCode:saved.playerSession.joinCode,playerName:saved.playerSession.playerName,playerSecret:''};
+  session={mode:'player',joinCode:saved.playerSession.joinCode,playerName:saved.playerSession.playerName,playerSecret:saved.playerSession.playerSecret||rand(32)};
+  saved.playerSession.playerSecret=session.playerSecret;persist();
   refresh().then(()=>{show('player');startPolling()}).catch(e=>{session=null;show('welcome');setStatus('Not connected');message('Could not reconnect to your saved game: '+e.message,'error')});return;
  }
  if(saved.hostSecret&&saved.currentGame){
