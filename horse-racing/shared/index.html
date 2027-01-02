@@ -40,9 +40,9 @@
 
 <section id="host" class="hidden">
  <div class="panel">
-  <div class="topline"><h2 id="hostGameTitle">Game Setup</h2><span class="pill" id="hostGameCode"></span></div>
+  <div class="topline"><h2 id="hostGameTitle">Game Setup</h2><div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap"><span class="pill" id="hostGameStatus"></span><span class="pill" id="hostGameCode"></span></div></div>
   <p class="muted">Share the single player link and game code with everyone. Players select their name when they join. Keep your host access on this device.</p>
-  <div class="actions"><button class="secondary" id="copyGameCode">Copy Game Code</button><button class="secondary" id="copyPlayerLink">Copy Shared Player Link</button><button class="secondary" id="newSharedGame">Start Another Game</button><button class="danger" id="hostExit">Sign Out Here</button></div>
+  <div class="actions"><button class="secondary" id="copyGameCode">Copy Game Code</button><button class="secondary" id="copyPlayerLink">Copy Shared Player Link</button><button class="secondary" id="newSharedGame">Start Another Game</button><button id="endCurrentGame">End Game</button><button class="danger" id="deleteCurrentGame">Delete Game</button><button class="secondary" id="hostExit">Sign Out Here</button></div>
  </div>
  <nav class="nav" aria-label="Host pages">
   <button class="active" data-host-tab="hostsetup">Players & Setup</button><button data-host-tab="hostbets">Bets & Results</button><button data-host-tab="hostleader">Leaderboard</button>
@@ -155,7 +155,7 @@ async function rpc(name,args){
  return body.data;
 }
 function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));if(which==='welcome')updateHostReturnVisibility();if(which==='player')updatePlayerHostReturnVisibility()}
-function updateHostReturnVisibility(){$('returnHostPanel').style.display=saved.hostSecret&&saved.currentGame?'block':'none'}
+function updateHostReturnVisibility(){$('returnHostPanel').style.display=saved.hostSecret?'block':'none'}
 async function returnToHostGame(){
  if(!saved.hostSecret){message('No saved host access was found on this device. Use Restore Host Access with your backup file.','error');return}
  try{
@@ -277,8 +277,13 @@ async function renderHostHistory(){
  document.querySelectorAll('[data-open-game]').forEach(b=>b.onclick=async()=>{session.joinCode=b.dataset.openGame;saved.currentGame=session.joinCode;persist();await refresh();message('Opened saved game '+session.joinCode+'.')});
 }
 function renderHost(){
+ const gameEnded=snapshot.game.status==='ended';
  $('hostGameTitle').textContent=snapshot.game.name;
+ $('hostGameStatus').textContent=gameEnded?'GAME ENDED':(snapshot.game.status||'ACTIVE').toUpperCase();
  $('hostGameCode').textContent='CODE '+session.joinCode;
+ $('endCurrentGame').textContent=gameEnded?'Game Ended':'End Game';
+ $('endCurrentGame').disabled=gameEnded;
+ $('endCurrentGame').classList.toggle('secondary',gameEnded);
  $('rosterCount').textContent=roster.filter(p=>p.active!==false).length+' saved';
  $('participantCount').textContent=snapshot.participants.length+' / 10';
  $('rosterList').innerHTML=roster.length?roster.filter(p=>p.active!==false).map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="secondary" data-add-saved="'+esc(p.name)+'" '+(snapshot.participants.length>=10?'disabled':'')+'>Add to This Game</button><button class="danger" data-remove-roster="'+esc(p.id)+'" data-roster-name="'+esc(p.name)+'">Delete</button></div></div>').join(''):'<div class="empty">Your saved roster will appear here as you add players.</div>';
@@ -399,6 +404,8 @@ $('hostExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setS
 $('copyGameCode').onclick=()=>copyText(session.joinCode).then(()=>message('Game code copied.'));
 $('copyPlayerLink').onclick=()=>copyText(makePlayerLink()).then(()=>message('Shared player link copied.'));
 $('newSharedGame').onclick=async()=>{if(!await confirmDialog('Create a separate new game? Your current game and its history will remain saved.',{title:'Start a new game',confirmLabel:'Create game'}))return;createGame()};
+$('endCurrentGame').onclick=async()=>{if(!session||session.mode!=='host')return;if(!await confirmDialog('End game '+session.joinCode+'? Players will no longer be able to join or place bets. All players, balances, bets and results will be kept. This cannot be undone.',{title:'End this game?',confirmLabel:'End Game'}))return;const b=$('endCurrentGame');b.disabled=true;try{await rpc('host_end_game',{p_join_code:session.joinCode,p_host_secret:session.hostSecret});await refresh();message('Game ended. All game history has been preserved.')}catch(e){b.disabled=false;message(e.message||'Could not end this game.','error')}};
+$('deleteCurrentGame').onclick=async()=>{if(!session||session.mode!=='host')return;const codeValue=session.joinCode;if(!await confirmDialog('Permanently delete game '+codeValue+'? This removes its players, races, horses, bets, balances and results from the online database. This cannot be undone. Download a backup first if you may need the records.',{title:'Permanently delete this game?',confirmLabel:'Delete Game',danger:true}))return;const b=$('deleteCurrentGame');b.disabled=true;try{await rpc('host_delete_game',{p_join_code:codeValue,p_host_secret:session.hostSecret});clearInterval(poll);session=null;if(saved.currentGame===codeValue)saved.currentGame='';delete saved.playerSession;persist();show('welcome');setStatus('Not connected');$('hostGameChoices').innerHTML='';message('Game '+codeValue+' was permanently deleted. Other games under your host access are still available.')}catch(e){b.disabled=false;message(e.message||'Could not delete this game.','error')}};
 $('downloadBackup').onclick=()=>{
  const payload={format:'lets-go-racing-shared-backup-v1',exported_at:new Date().toISOString(),project:SUPABASE_URL,join_code:session.joinCode,host_secret:session.hostSecret,game:snapshot};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lets-go-racing-'+session.joinCode+'-backup.json';a.click();URL.revokeObjectURL(a.href);
