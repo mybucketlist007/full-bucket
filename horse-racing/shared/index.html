@@ -337,6 +337,7 @@ function renderPlayerRace(){
  $('playerCurrentBets').innerHTML=myBets.length?myBets.map(b=>{const h=r.horses.find(x=>x.id===b.horse_id);return '<div class="bet-row"><span>'+esc(h?.name||'Horse')+' · '+fmt(b.amount)+' credits</span><span>'+(r.status==='settled'?(b.payout?'<strong class="win">+'+fmt(b.payout)+'</strong>':'<span class="loss">Lost</span>'):'<button class="danger" data-delete-bet="'+b.id+'">Remove</button>')+'</span></div>'}).join(''):'<div class="empty">You have not placed bets on this race.</div>';
  document.querySelectorAll('[data-delete-bet]').forEach(b=>b.onclick=async()=>{try{if(!await confirmDialog('Remove this bet and refund its stake to your balance?',{title:'Remove bet',confirmLabel:'Remove bet',danger:true}))return;await rpc('player_delete_bet',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret,p_bet_id:b.dataset.deleteBet});await refresh();message('Bet removed and stake refunded.')}catch(e){message(e.message,'error')}});
  $('submitPlayerBets').disabled=r.status==='settled';
+ updateWagerTotal();
 }
 function updateWagerTotal(){
  const r=playerRace();let total=0,potential=0;const lines=[];
