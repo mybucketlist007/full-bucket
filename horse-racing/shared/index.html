@@ -113,7 +113,7 @@
    <div id="playerHorseChoices"></div>
    <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="playerWagerTotal">0 &#36;</strong></div><div id="playerBetSummary" class="notice" style="margin-top:10px"><strong>Potential winnings</strong><div class="muted" style="margin-top:5px">Enter wager amounts to see your bet, odds and potential payout.</div></div>
    <div class="actions"><button id="submitPlayerBets">Submit Bets</button><button class="secondary" id="clearPlayerBets">Clear</button></div>
-   <p class="muted">Enter a dollar amount beside each horse you want to back. Saving updates all your bets for this race; blank amounts are not included. Your combined wagers cannot exceed your available balance.</p>
+
   </div>
   
   <div class="panel" style="margin-top:14px">
@@ -124,7 +124,7 @@
  <section id="playerleader" class="tab-content"><div class="panel"><h2>Leaderboard</h2><div id="playerLeaderboard"></div></div></section>
  <div class="actions"><button class="secondary" id="returnHostFromPlayer" style="display:none">Return to Host Dashboard</button><button class="secondary" id="playerExit">Leave This Device</button></div>
 </section>
-<footer>Play money only — no real money is involved · Shared game data is stored online</footer>
+<footer>Play money only · Shared game data is stored online</footer>
 </main>
 <div id="fbConfirmOverlay" class="fb-overlay" role="dialog" aria-modal="true" aria-labelledby="fbConfirmTitle"><div class="fb-dialog"><h2 id="fbConfirmTitle">Please confirm</h2><p id="fbConfirmText"></p><div class="fb-dialog-actions"><button type="button" class="fb-cancel" id="fbConfirmCancel">Cancel</button><button type="button" class="fb-confirm" id="fbConfirmAccept">Continue</button></div></div></div><div id="fbToast" class="fb-toast" role="status" aria-live="polite"></div>
 <script type="module">
@@ -394,7 +394,7 @@ function renderPlayerRace(){
   }).join(''):'<div class="muted">No bets were recorded for you in this race.</div>';
   $('playerHorseChoices').innerHTML='<div class="notice" style="border-color:#b9d6c5"><strong>Race complete</strong><div style="margin-top:5px">Winning horse: <strong>#'+esc(winningHorse?.number??'')+' '+esc(winningHorse?.name||'Unknown')+'</strong></div></div><div class="panel" style="margin-top:10px"><h4 style="margin-top:0">Your race results</h4><div style="font-weight:700;color:'+(totalReturned>0?'#176b45':'#405047')+';margin-bottom:7px">'+outcome+'</div>'+betRows+'<div class="row" style="padding-top:10px"><span>Total wagered</span><strong>'+cash(totalWagered)+'</strong></div><div class="row"><span>Total returned</span><strong>'+cash(totalReturned)+'</strong></div><div class="row" style="border-top:1px solid #dce4dc;padding-top:9px"><strong>'+(net>=0?'Net result':'Net loss')+'</strong><strong style="color:'+(net>=0?'#176b45':'#7a4b3b')+'">'+(net>0?'+':'')+cash(net)+'</strong></div></div>';
   $('playerWagerTotal').textContent=cash(0);
-  $('playerBetSummary').innerHTML='<strong>Race settled</strong><div class="muted" style="margin-top:5px">Your final result is shown above. Your available balance is updated at the top of the page.</div>';
+  $('playerBetSummary').innerHTML='<strong>Race settled</strong>';
   $('submitPlayerBets').disabled=true;
   $('submitPlayerBets').classList.remove('pending-submit');
   return;
