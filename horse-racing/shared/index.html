@@ -346,7 +346,7 @@ function updateWagerTotal(){
  $('playerBetSummary').innerHTML='<strong>Bet Summary</strong>'+(lines.length?lines.join(''):'');
 }
 $('playerRace').onchange=renderPlayerRace;
-$('clearPlayerBets').onclick=()=>{const race=playerRace();document.querySelectorAll('[data-amount]').forEach(x=>{x.value='';if(race)playerBetDrafts[race.id+':'+x.dataset.amount]={amount:''}});updateWagerTotal()};
+$('clearPlayerBets').onclick=()=>{const race=playerRace();document.querySelectorAll('[data-amount]').forEach(x=>{const savedBet=race?.bets?.find(b=>b.horse_id===x.dataset.amount);x.value=savedBet?savedBet.amount:'';if(race)delete playerBetDrafts[race.id+':'+x.dataset.amount]});updateWagerTotal()};
 $('submitPlayerBets').onclick=async()=>{
  try{
   const r=playerRace();if(!r||r.status!=='open')throw new Error('Betting is closed.');
