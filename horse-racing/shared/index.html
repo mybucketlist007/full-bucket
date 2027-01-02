@@ -104,7 +104,7 @@
   <div class="row"><span class="muted">Your available balance</span><strong class="balance" id="playerBalance">0</strong></div>
  </div>
  <nav class="nav" aria-label="Player pages">
-  <button class="active" data-player-tab="playerbets">Place Bets</button><button data-player-tab="playerresults">Race Results</button><button data-player-tab="playerleader">Leaderboard</button>
+  <button class="active" data-player-tab="playerbets">Place Bets</button><button data-player-tab="playerleader">Leaderboard</button>
  </nav>
  <section id="playerbets" class="tab-content active">
   <div class="panel">
@@ -116,8 +116,11 @@
    <p class="muted">Enter a dollar amount beside each horse you want to back. Saving updates all your bets for this race; blank amounts are not included. Your combined wagers cannot exceed your available balance.</p>
   </div>
   
+  <div class="panel" style="margin-top:14px">
+   <div class="topline" style="margin-bottom:8px"><h2 style="margin:0">Race History</h2><span class="pill">Completed</span></div>
+   <div id="playerRaceResults"></div>
+  </div>
  </section>
- <section id="playerresults" class="tab-content"><div class="panel"><h2>Race Results</h2><div id="playerRaceResults"></div></div></section>
  <section id="playerleader" class="tab-content"><div class="panel"><h2>Leaderboard</h2><div id="playerLeaderboard"></div></div></section>
  <div class="actions"><button class="secondary" id="returnHostFromPlayer" style="display:none">Return to Host Dashboard</button><button class="secondary" id="playerExit">Leave This Device</button></div>
 </section>
@@ -360,14 +363,15 @@ function renderPlayer(){
  $('playerRace').innerHTML=snapshot.races.map(r=>'<option value="'+r.id+'">'+esc(r.number)+'. '+esc(r.name)+(r.status==='settled'?' · Settled':'')+'</option>').join('');
  if(snapshot.races.some(r=>r.id===old))$('playerRace').value=old;
  renderPlayerRace();
- $('playerRaceResults').innerHTML=snapshot.races.length?snapshot.races.map(r=>{
+ const completedRaces=snapshot.races.filter(r=>r.status==='settled');
+ $('playerRaceResults').innerHTML=completedRaces.length?completedRaces.map(r=>{
   const raceBets=r.bets||[];
   const wagered=raceBets.reduce((n,b)=>n+Number(b.amount||0),0);
   const returned=raceBets.reduce((n,b)=>n+Number(b.payout||0),0);
   const net=returned-wagered;
   const netLabel=!raceBets.length?'No bet':net>0?'Won '+cash(net):net<0?'Lost '+cash(Math.abs(net)):'Even '+cash(0);
-  return '<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+(r.status==='settled'?'Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||''):'Awaiting result')+(r.status==='settled'?' · <strong style="color:'+(net>0?'#176b45':net<0?'#7a4b3b':'#405047')+'">'+netLabel+'</strong>':'')+'</div></div><span class="pill">'+(r.status==='settled'?'Final':'Open')+'</span></div>';
- }).join(''):'<div class="empty">No races have been added.</div>';
+  return '<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||'Not recorded')+'</div></div><strong style="white-space:nowrap;color:'+(net>0?'#176b45':net<0?'#7a4b3b':'#405047')+'">'+netLabel+'</strong></div>';
+ }).join(''):'<div class="empty">No completed races yet. Your results will appear here after the host declares a winner.</div>';
  const sorted=[...snapshot.players].sort((a,b)=>b.balance-a.balance);
  $('playerLeaderboard').innerHTML=sorted.map((p,i)=>'<div class="leader-row"><span>#'+(i+1)+' '+esc(p.name)+'</span><strong class="balance">'+cash(p.balance)+'</strong></div>').join('');
 }
