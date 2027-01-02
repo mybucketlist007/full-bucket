@@ -203,7 +203,17 @@ function renderHost(){
  $('participantCount').textContent=snapshot.participants.length+' / 10';
  $('rosterList').innerHTML=roster.length?roster.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong></div><button class="secondary" data-add-saved="'+esc(p.name)+'" '+(snapshot.participants.length>=10?'disabled':'')+'>Add to This Game</button></div>').join(''):'<div class="empty">Your saved roster will appear here as you add players.</div>';
  document.querySelectorAll('[data-add-saved]').forEach(b=>b.onclick=()=>addPlayer(b.dataset.addSaved).catch(e=>message(e.message,'error')));
- $('participantList').innerHTML=snapshot.participants.length?snapshot.participants.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong><div class="muted">'+fmt(p.starting_credits)+' starting credits</div></div><strong class="balance">'+fmt(p.balance)+'</strong></div>').join(''):'<div class="empty">No players in this game yet.</div>';
+ $('participantList').innerHTML=snapshot.participants.length?snapshot.participants.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong><div class="muted">'+fmt(p.starting_credits)+' starting credits</div></div><div style="display:flex;align-items:center;gap:10px"><strong class="balance">'+fmt(p.balance)+'</strong><button class="danger" data-remove-player="'+esc(p.player_id)+'" data-player-name="'+esc(p.name)+'">Remove</button></div></div>').join(''):'<div class="empty">No players in this game yet.</div>';
+ document.querySelectorAll('[data-remove-player]').forEach(b=>b.onclick=async()=>{
+  const name=b.dataset.playerName;
+  if(!confirm('Remove '+name+' from this game? Their saved roster name and completed results will be kept.'))return;
+  b.disabled=true;
+  try{
+   await rpc('host_remove_player',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_id:b.dataset.removePlayer});
+   await refresh();
+   message(name+' was removed from this game. Their name remains in your saved roster.');
+  }catch(e){b.disabled=false;message(e.message||'Could not remove player.','error')}
+ });
  $('hostRaceList').innerHTML=snapshot.races.length?snapshot.races.map(r=>'<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+r.horses.length+' horses · '+(r.status==='settled'?'Settled':'Betting open')+'</div></div></div>').join(''):'<div class="empty">No races created yet.</div>';
  renderHostRaces();renderHostLeaderboard();
 }
