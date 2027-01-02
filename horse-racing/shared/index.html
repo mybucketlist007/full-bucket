@@ -349,7 +349,8 @@ function parseRaceCsv(text){
  const required=['race_number','race_name','horse_number','horse_name','odds'];
  const headerIndex=rows.findIndex(candidate=>required.every(name=>candidate.map(normalizeHeader).includes(name)));
  if(headerIndex<0)throw new Error('Could not find all required columns. Expected: Race #, Race Name, Horse #, Horse Name, Odds. Save as CSV and make sure the headings are all on one row.');
- const headers=rows.splice(headerIndex,1)[0].map(normalizeHeader);
+ const headers=rows[headerIndex].map(normalizeHeader);
+ rows.splice(0,headerIndex+1);
  const idx={raceNumber:headers.indexOf('race_number'),race:headers.indexOf('race_name'),number:headers.indexOf('horse_number'),name:headers.indexOf('horse_name'),odds:headers.indexOf('odds')};
  const groups=new Map();
  rows.forEach((r,i)=>{
