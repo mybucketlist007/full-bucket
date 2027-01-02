@@ -316,24 +316,18 @@ function renderHost(){
 }
 function parseRaceCsv(text){
  const source=String(text||'').replace(/^\uFEFF/,'').replace(/\u0000/g,'');
- const firstLine=source.split(/\r?\n/).find(line=>line.trim())||'';
+ const lines=source.split(/\r?\n/).filter(line=>line.trim());
+ const firstLine=lines[0]||'';
  const counts=[',',';','\t'].map(delimiter=>{let count=0,quoted=false;for(let i=0;i<firstLine.length;i++){const ch=firstLine[i];if(ch==='"'&&firstLine[i+1]==='"'){i++}else if(ch==='"')quoted=!quoted;else if(ch===delimiter&&!quoted)count++}return count});
  const delimiter=[',',';','\t'][counts.indexOf(Math.max(...counts))];
  const rows=[];let row=[],field='',quoted=false;
  for(let i=0;i<source.length;i++){
   const ch=source[i];
-  if(quoted){
-   if(ch==='"'&&source[i+1]==='"'){field+='"';i++}
-   else if(ch==='"')quoted=false;
-   else field+=ch;
-  }else if(ch==='"'){quoted=true}
+  if(quoted){if(ch==='"'&&source[i+1]==='"'){field+='"';i++}else if(ch==='"')quoted=false;else field+=ch}
+  else if(ch==='"')quoted=true;
   else if(ch===delimiter){row.push(field.trim());field=''}
-  else if(ch==='\r'||ch==='\n'){
-   if(ch==='\r'&&source[i+1]==='\n')i++;
-   row.push(field.trim());field='';
-   if(row.some(v=>v!==''))rows.push(row);
-   row=[];
-  }else field+=ch;
+  else if(ch==='\r'||ch==='\n'){if(ch==='\r'&&source[i+1]==='\n')i++;row.push(field.trim());field='';if(row.some(v=>v!==''))rows.push(row);row=[]}
+  else field+=ch;
  }
  if(quoted)throw new Error('The CSV has an unfinished quoted field.');
  row.push(field.trim());if(row.some(v=>v!==''))rows.push(row);
@@ -347,14 +341,34 @@ function parseRaceCsv(text){
   return h.replace(/[\s-]+/g,'_');
  };
  const required=['race_number','race_name','horse_number','horse_name','odds'];
- const headerIndex=rows.findIndex(candidate=>required.every(name=>candidate.map(normalizeHeader).includes(name)));
- if(headerIndex<0)throw new Error('Could not find all required columns. Expected: Race #, Race Name, Horse #, Horse Name, Odds. Save as CSV and make sure the headings are all on one row.');
- const headers=rows[headerIndex].map(normalizeHeader);
- rows.splice(0,headerIndex+1);
- const idx={raceNumber:headers.indexOf('race_number'),race:headers.indexOf('race_name'),number:headers.indexOf('horse_number'),name:headers.indexOf('horse_name'),odds:headers.indexOf('odds')};
+ const compact=value=>String(value||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ let headerIndex=rows.findIndex(candidate=>required.every(name=>candidate.map(normalizeHeader).includes(name)));
+ let compactFormat=false;
+ if(headerIndex<0){
+  headerIndex=rows.findIndex(candidate=>compact(candidate.join(''))==='raceracehorsehorseodds');
+  compactFormat=headerIndex>=0;
+ }
+ let parsedRows=[];
+ if(compactFormat){
+  parsedRows=rows.slice(headerIndex+1).map((r,i)=>{
+   const line=r.join('').trim();
+   const leading=line.match(/^(\d{1,2})(.*)$/);
+   if(!leading)throw new Error('Could not read race number on data row '+(i+2)+'.');
+   let raceNumberText=leading[1],rest=leading[2];
+   if(raceNumberText.length===2&&/^20\d{2}/.test(raceNumberText+rest)) {raceNumberText=raceNumberText[0];rest=raceNumberText.slice(1)+rest}
+   const tail=rest.match(/^(.*)(\d{1,2})\s+(.+?)(\d+(?:\.\d+)?)$/);
+   if(!tail)throw new Error('Could not separate race name, horse number, horse name and odds on data row '+(i+2)+'.');
+   return [raceNumberText,tail[1].trim(),tail[2],tail[3].trim(),tail[4]];
+  });
+ }else{
+  if(headerIndex<0)throw new Error('Could not find all required columns. Expected: Race #, Race Name, Horse #, Horse Name, Odds.');
+  const headers=rows[headerIndex].map(normalizeHeader);
+  const idx={raceNumber:headers.indexOf('race_number'),race:headers.indexOf('race_name'),number:headers.indexOf('horse_number'),name:headers.indexOf('horse_name'),odds:headers.indexOf('odds')};
+  parsedRows=rows.slice(headerIndex+1).map(r=>[r[idx.raceNumber],r[idx.race],r[idx.number],r[idx.name],r[idx.odds]]);
+ }
  const groups=new Map();
- rows.forEach((r,i)=>{
-  const raceNum=Number(r[idx.raceNumber]),race=r[idx.race],num=Number(r[idx.number]),name=r[idx.name],odds=Number(r[idx.odds]);
+ parsedRows.forEach((r,i)=>{
+  const raceNum=Number(r[0]),race=String(r[1]||'').trim(),num=Number(r[2]),name=String(r[3]||'').trim(),odds=Number(r[4]);
   if(!Number.isInteger(raceNum)||raceNum<1||!race||!Number.isInteger(num)||num<1||!name||!Number.isFinite(odds)||odds<=0)throw new Error('Invalid data on CSV row '+(i+2)+'. Check race number, race name, horse number, horse name and positive odds.');
   const key=String(raceNum);
   if(!groups.has(key))groups.set(key,{number:raceNum,name:race,horses:[]});
