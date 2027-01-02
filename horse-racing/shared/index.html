@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173f35">
+<title>Let's Go Racing — Shared Game Play</title>
+<style>
+:root{--green:#173f35;--green2:#245646;--cream:#f5f3ec;--paper:#fffefa;--ink:#20312c;--muted:#68766f;--line:#dce3dc;--gold:#c49a42;--red:#a64c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}header{background:var(--green);color:#fff;padding:20px 16px}.head{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:27px;margin:0;letter-spacing:-.03em}.tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#d6e2dc}main{max-width:980px;margin:auto;padding:18px 14px 40px}.nav{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}.nav button{flex:1;min-width:100px}.nav button.active{background:var(--green);color:#fff}button{border:0;border-radius:10px;padding:10px 13px;background:var(--green);color:white;font:650 14px system-ui;cursor:pointer}button.secondary{background:#e4ebe5;color:var(--green)}button.danger{background:#f6e7e3;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}input,select,textarea{width:100%;border:1px solid #cbd6ce;border-radius:9px;padding:10px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:100px;resize:vertical}label{display:block;font-size:12px;font-weight:700;margin:10px 0 5px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px;margin-bottom:14px}.panel h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.player-row,.horse-row,.bet-row,.leader-row,.race-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #edf0eb}.player-row:last-child,.horse-row:last-child,.bet-row:last-child,.leader-row:last-child,.race-row:last-child{border-bottom:0}.small{font-size:12px}.pill{display:inline-block;background:#e8eee9;color:var(--green);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:700}.balance{font-size:20px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}.horse-select{display:grid;grid-template-columns:24px 1fr 92px;align-items:center;gap:8px;padding:11px;border:1px solid var(--line);border-radius:11px;margin:7px 0;background:#fff}.horse-select input{width:19px;height:19px;accent-color:var(--green)}.horse-select:has(input:checked){border-color:#779985;background:#f3f7f2}.empty{padding:20px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--muted)}.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#f1f4ef;border-radius:11px;padding:12px;text-align:center}.stat strong{display:block;font-size:22px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}.section{display:none}.section.active{display:block}.notice{background:#f7f2e5;border:1px solid #eadcb8;border-radius:10px;padding:10px;font-size:12px;margin:10px 0}.error{background:#f8e9e6;border:1px solid #e8c5bd;color:#873d32;border-radius:10px;padding:10px;margin:10px 0;font-size:13px}.success{background:#edf5ed;border:1px solid #cfe0d0;color:#285a3d;border-radius:10px;padding:10px;margin:10px 0;font-size:13px}.win{color:#28714e;font-weight:800}.loss{color:var(--red)}.topline{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 24px}.player-link{font-size:11px;overflow-wrap:anywhere;background:#f1f4ef;padding:8px;border-radius:8px;margin-top:6px}.tab-content{display:none}.tab-content.active{display:block}.status{font-size:12px;color:#dce9e0}
+@media(max-width:560px){h1{font-size:24px}.grid{grid-template-columns:1fr}.nav button{min-width:calc(50% - 5px)}.panel{padding:13px}.stat-grid{grid-template-columns:repeat(3,1fr)}.balance{font-size:18px}.horse-select{grid-template-columns:22px 1fr 78px}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><div class="tag">Shared game play</div><h1>Let's Go Racing</h1></div><div style="text-align:right"><div class="tag">Connection</div><strong id="connectionStatus" class="status">Not connected</strong></div></div></header>
+<main>
+<div id="message"></div>
+<section id="welcome">
+ <div class="panel">
+  <h2>Start or join a game</h2>
+  <div class="grid">
+   <div><h3 style="margin:4px 0">Host a game</h3><p class="muted">Create a new shared game. Your saved player roster stays available for future games on this device.</p><button id="createGame">Create New Game</button></div>
+   <div><h3 style="margin:4px 0">Join as a player</h3><p class="muted">Use the personal invitation link supplied by the host.</p><button class="secondary" id="showJoin">Enter Game Details</button></div>
+  </div>
+  <div id="joinForm" class="hidden">
+   <label for="joinCode">Game code</label><input id="joinCode" autocomplete="off">
+   <label for="joinName">Your player name</label><input id="joinName" autocomplete="name">
+   <label for="joinSecret">Personal access key</label><input id="joinSecret" autocomplete="off">
+   <div class="actions"><button id="joinGame">Join Game</button></div>
+   <p class="muted">Your personal access key is private. Do not share your invitation link with other players.</p>
+  </div>
+ </div>
+ <div class="panel"><h2>How it works</h2><p class="muted">The host manages the roster, races, horses and results. Each player uses their own invitation link to place and manage only their own bets. Balances and results synchronize across phones. This is a separate shared version; the original one-device game is unchanged.</p></div>
+</section>
+
+<section id="host" class="hidden">
+ <div class="panel">
+  <div class="topline"><h2 id="hostGameTitle">Game Setup</h2><span class="pill" id="hostGameCode"></span></div>
+  <p class="muted">Share the game code and each player's personal invitation link. Keep your host access on this device.</p>
+  <div class="actions"><button class="secondary" id="copyGameCode">Copy Game Code</button><button class="secondary" id="newSharedGame">Start Another Game</button><button class="danger" id="hostExit">Sign Out Here</button></div>
+ </div>
+ <nav class="nav" aria-label="Host pages">
+  <button class="active" data-host-tab="hostsetup">Players & Setup</button><button data-host-tab="hostbets">Bets & Results</button><button data-host-tab="hostleader">Leaderboard</button>
+ </nav>
+ <section id="hostsetup" class="tab-content active">
+  <div class="panel">
+   <div class="topline"><h2>Saved Player Roster</h2><span class="pill" id="rosterCount">0 saved</span></div>
+   <div class="grid"><div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"></div><div style="align-self:end"><button id="addRosterPlayer" style="width:100%">Add to Roster & Game</button></div></div>
+   <div id="rosterList"></div>
+   <p class="muted">Saved names remain available for future games. Adding a player creates a fresh personal invitation link for this game.</p>
+  </div>
+  <div class="panel">
+   <div class="topline"><h2>Players in This Game</h2><span class="pill" id="participantCount">0 / 10</span></div>
+   <div id="participantList"></div>
+  </div>
+  <div class="panel">
+   <h2>Race Setup</h2>
+   <div class="grid"><div><label for="raceNumber">Race number</label><input id="raceNumber" type="number" min="1" step="1" value="1"></div><div><label for="raceName">Race name</label><input id="raceName" placeholder="Race 1"></div></div>
+   <label for="horseLines">Horses (one per line: number, name, odds-to-1)</label>
+   <textarea id="horseLines" placeholder="1, Fast Runner, 2&#10;2, Lucky Star, 5&#10;3, Night Flyer, 8"></textarea>
+   <div class="actions"><button id="addRace">Create Race</button></div>
+   <p class="muted">Example: enter 2 for 2-1 odds. A winning bet returns the stake plus stake × odds.</p>
+   <div id="hostRaceList"></div>
+  </div>
+  <div class="panel">
+   <h2>Backup & Restore</h2>
+   <p class="muted">Download a backup of this game's records and your host access key. Keep the file somewhere private.</p>
+   <div class="actions"><button class="secondary" id="downloadBackup">Download Game Backup</button><label class="secondary" style="display:inline-flex;align-items:center;margin:0;padding:10px 13px;border-radius:10px;cursor:pointer"><input id="restoreBackup" type="file" accept="application/json" style="display:none">Restore Backup</label></div>
+   <div class="notice">The backup contains sensitive host credentials. Do not send it to players or post it publicly.</div>
+  </div>
+ </section>
+ <section id="hostbets" class="tab-content">
+  <div class="panel"><h2>Race Bets & Results</h2><div id="hostRaceDetails"></div></div>
+ </section>
+ <section id="hostleader" class="tab-content">
+  <div class="panel"><h2>Leaderboard</h2><div id="hostLeaderboard"></div></div>
+  <div class="panel"><h2>Game Summary</h2><div id="hostSummary" class="stat-grid"></div></div>
+ </section>
+</section>
+
+<section id="player" class="hidden">
+ <div class="panel">
+  <div class="topline"><h2 id="playerGameTitle">Place Your Bets</h2><span class="pill" id="playerNameBadge"></span></div>
+  <div class="row"><span class="muted">Your available credits</span><strong class="balance" id="playerBalance">0</strong></div>
+ </div>
+ <nav class="nav" aria-label="Player pages">
+  <button class="active" data-player-tab="playerbets">Place Bets</button><button data-player-tab="playerresults">Race Results</button><button data-player-tab="playerleader">Leaderboard</button>
+ </nav>
+ <section id="playerbets" class="tab-content active">
+  <div class="panel">
+   <h2>Place Your Bets</h2>
+   <label for="playerRace">Race</label><select id="playerRace"></select>
+   <div id="playerHorseChoices"></div>
+   <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="playerWagerTotal">0 credits</strong></div>
+   <div class="actions"><button id="submitPlayerBets">Submit Bets</button><button class="secondary" id="clearPlayerBets">Clear</button></div>
+   <p class="muted">You can bet on multiple horses. Your combined wagers for this race cannot exceed your available balance. You can change or remove bets until the race is settled.</p>
+  </div>
+  <div class="panel"><h2>Your Bets for This Race</h2><div id="playerCurrentBets"></div></div>
+ </section>
+ <section id="playerresults" class="tab-content"><div class="panel"><h2>Race Results</h2><div id="playerRaceResults"></div></div></section>
+ <section id="playerleader" class="tab-content"><div class="panel"><h2>Leaderboard</h2><div id="playerLeaderboard"></div></div></section>
+ <div class="actions"><button class="secondary" id="playerExit">Leave This Device</button></div>
+</section>
+<footer>Virtual credits only · Shared game data is stored online</footer>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.89.0';
+const SUPABASE_URL='https://opirdjktrijnxtdjwdng.supabase.co';
+const SUPABASE_KEY='sb_publishable_5U9z63DohzAl0JC3NxAjNw_wMm20cQI';
+const sb=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const LS='lets-go-racing-shared-v1';
+const getSaved=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch{return {}}};
+let saved=getSaved(), session=null, snapshot=null, roster=[], poll=null, selectedRace='';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
+const rand=bytes=>{const a=new Uint8Array(bytes);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const code=()=>{const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const a=new Uint8Array(6);crypto.getRandomValues(a);return [...a].map(x=>chars[x%chars.length]).join('')};
+function persist(){localStorage.setItem(LS,JSON.stringify(saved))}
+function message(text,type='success'){ $('message').innerHTML=text?'<div class="'+type+'">'+esc(text)+'</div>':''; }
+function setStatus(s){$('connectionStatus').textContent=s}
+async function rpc(name,args){const {data,error}=await sb.rpc(name,args);if(error)throw error;return data}
+function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));}
+function hostTab(id){document.querySelectorAll('#host .tab-content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-host-tab]').forEach(x=>x.classList.toggle('active',x.dataset.hostTab===id));}
+function playerTab(id){document.querySelectorAll('#player .tab-content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-player-tab]').forEach(x=>x.classList.toggle('active',x.dataset.playerTab===id));}
+document.querySelectorAll('[data-host-tab]').forEach(b=>b.onclick=()=>hostTab(b.dataset.hostTab));
+document.querySelectorAll('[data-player-tab]').forEach(b=>b.onclick=()=>playerTab(b.dataset.playerTab));
+function startPolling(){clearInterval(poll);poll=setInterval(()=>refresh().catch(()=>setStatus('Reconnecting…')),5000)}
+async function refresh(){
+ if(!session)return;
+ if(session.mode==='host'){
+  snapshot=await rpc('host_game_snapshot',{p_join_code:session.joinCode,p_host_secret:session.hostSecret});
+  roster=await rpc('host_roster_snapshot',{p_join_code:session.joinCode,p_host_secret:session.hostSecret});
+  renderHost();
+ }else{
+  snapshot=await rpc('player_game_snapshot',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret});
+  renderPlayer();
+ }
+ setStatus('Connected · updates every 5 seconds');
+}
+function makePlayerLink(name,secret){
+ const u=new URL(location.href);u.search='';u.searchParams.set('code',session.joinCode);u.searchParams.set('name',name);u.searchParams.set('key',secret);return u.toString();
+}
+function copyText(text){if(navigator.clipboard?.writeText)return navigator.clipboard.writeText(text);const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();document.execCommand('copy');t.remove();return Promise.resolve()}
+async function createGame(){
+ try{
+  setStatus('Connecting…');message('');
+  if(!saved.hostSecret)saved.hostSecret=rand(32);
+  const joinCode=code();
+  await rpc('create_shared_game',{p_game_name:"Let's Go Racing",p_join_code:joinCode,p_host_secret:saved.hostSecret});
+  session={mode:'host',joinCode,hostSecret:saved.hostSecret};saved.currentGame=joinCode;persist();
+  await refresh();show('host');startPolling();message('Your shared game is ready. Add players and share their individual invitation links.'); 
+ }catch(e){setStatus('Not connected');message(e.message||'Could not create game.','error')}
+}
+$('createGame').onclick=createGame;
+$('showJoin').onclick=()=>$('joinForm').classList.toggle('hidden');
+async function joinGame(codeValue,name,key){
+ try{
+  setStatus('Connecting…');message('');
+  session={mode:'player',joinCode:codeValue.trim().toUpperCase(),playerName:name.trim(),playerSecret:key.trim()};
+  await refresh();show('player');startPolling();message('You are connected. Your bets and balance are saved online.');
+  const u=new URL(location.href);u.search='';history.replaceState({},'',u);
+ }catch(e){session=null;setStatus('Not connected');message(e.message||'Could not join. Check the invitation details.','error')}
+}
+$('joinGame').onclick=()=>joinGame($('joinCode').value,$('joinName').value,$('joinSecret').value);
+async function addPlayer(name){
+ if(!name.trim())throw new Error('Enter a player name.');
+ if(snapshot.players.length>=10)throw new Error('This game is limited to 10 players.');
+ const secret=rand(32);
+ const id=await rpc('host_add_player',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_name:name.trim(),p_player_secret:secret});
+ const ids=[...snapshot.participants.map(x=>x.player_id),id];
+ await rpc('host_set_participants',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_ids:ids,p_starting_credits:50});
+ await refresh();
+ const link=makePlayerLink(name.trim(),secret);
+ const html='<div class="success"><strong>'+esc(name)+'</strong> added. Give this personal link to that player only:<div class="player-link">'+esc(link)+'</div><div class="actions"><button class="secondary" data-copy-link>Copy Invitation Link</button></div></div>';
+ $('message').innerHTML=html;$('message').querySelector('[data-copy-link]').onclick=()=>copyText(link).then(()=>message('Invitation link copied.'));
+}
+$('addRosterPlayer').onclick=async()=>{try{await addPlayer($('newRosterName').value);$('newRosterName').value=''}catch(e){message(e.message,'error')}};
+function renderHost(){
+ $('hostGameTitle').textContent=snapshot.game.name;
+ $('hostGameCode').textContent='CODE '+session.joinCode;
+ $('rosterCount').textContent=roster.length+' saved';
+ $('participantCount').textContent=snapshot.participants.length+' / 10';
+ $('rosterList').innerHTML=roster.length?roster.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong></div><button class="secondary" data-add-saved="'+esc(p.name)+'">Add to This Game</button></div>').join(''):'<div class="empty">Your saved roster will appear here as you add players.</div>';
+ document.querySelectorAll('[data-add-saved]').forEach(b=>b.onclick=()=>addPlayer(b.dataset.addSaved).catch(e=>message(e.message,'error')));
+ $('participantList').innerHTML=snapshot.participants.length?snapshot.participants.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong><div class="muted">'+fmt(p.starting_credits)+' starting credits</div></div><strong class="balance">'+fmt(p.balance)+'</strong></div>').join(''):'<div class="empty">No players in this game yet.</div>';
+ $('hostRaceList').innerHTML=snapshot.races.length?snapshot.races.map(r=>'<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+r.horses.length+' horses · '+(r.status==='settled'?'Settled':'Betting open')+'</div></div></div>').join(''):'<div class="empty">No races created yet.</div>';
+ renderHostRaces();renderHostLeaderboard();
+}
+$('addRace').onclick=async()=>{
+ try{
+  const lines=$('horseLines').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const horses=lines.map(line=>{const parts=line.split(',').map(x=>x.trim());if(parts.length<3)throw new Error('Each horse line needs number, name, odds.');const [number,name,odds]=parts;return {number:Number(number),name,odds:Number(odds)}});
+  if(!horses.length||horses.some(h=>!Number.isInteger(h.number)||!h.name||!Number.isFinite(h.odds)||h.odds<=0))throw new Error('Check the horse numbers, names and odds.');
+  await rpc('host_add_race',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_race_number:Number($('raceNumber').value),p_race_name:$('raceName').value.trim()||('Race '+$('raceNumber').value),p_horses:horses});
+  $('raceNumber').value=Number($('raceNumber').value)+1;$('raceName').value='';$('horseLines').value='';await refresh();message('Race created.');
+ }catch(e){message(e.message,'error')}
+};
+function renderHostRaces(){
+ $('hostRaceDetails').innerHTML=snapshot.races.length?snapshot.races.map(r=>{
+  const horseOptions=r.horses.map(h=>'<option value="'+h.id+'">'+esc(h.number)+'. '+esc(h.name)+' ('+fmt(h.odds)+'-1)</option>').join('');
+  const bets=r.bets.length?r.bets.map(b=>'<div class="bet-row"><span>'+esc(b.player_name)+' · '+fmt(b.amount)+' on '+esc((r.horses.find(h=>h.id===b.horse_id)||{}).name||'Horse')+'</span><strong>'+ (b.payout?fmt(b.payout)+' paid':'—')+'</strong></div>').join(''):'<div class="empty">No bets placed.</div>';
+  return '<div class="panel"><div class="topline"><h3 style="margin:0">'+esc(r.number)+'. '+esc(r.name)+'</h3><span class="pill">'+(r.status==='settled'?'Settled':'Open')+'</span></div><div class="muted">'+r.horses.map(h=>esc(h.number)+'. '+esc(h.name)+' ('+fmt(h.odds)+'-1)').join(' · ')+'</div><h4>Bets</h4>'+bets+(r.status==='open'?'<label>Winning horse</label><select id="winner-'+r.id+'">'+horseOptions+'</select><div class="actions"><button data-settle="'+r.id+'">Declare Winner & Pay Out</button></div>':'<div class="success">Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||'')+'</div>')+'</div>';
+ }).join(''):'<div class="empty">Create a race to see bets and enter results.</div>';
+ document.querySelectorAll('[data-settle]').forEach(b=>b.onclick=async()=>{try{const rid=b.dataset.settle;const winner=$('winner-'+rid).value;if(!winner)throw new Error('Select a winning horse.');if(!confirm('Settle this race and pay out all winning bets?'))return;await rpc('host_settle_race',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_race_id:rid,p_winning_horse_id:winner});await refresh();message('Race settled and balances updated.')}catch(e){message(e.message,'error')}});
+}
+function renderHostLeaderboard(){
+ const rows=[...snapshot.participants].sort((a,b)=>b.balance-a.balance);
+ $('hostLeaderboard').innerHTML=rows.length?rows.map((p,i)=>'<div class="leader-row"><span><strong>#'+(i+1)+' '+esc(p.name)+'</strong></span><strong class="balance">'+fmt(p.balance)+'</strong></div>').join(''):'<div class="empty">Add players to see the leaderboard.</div>';
+ const settled=snapshot.races.filter(r=>r.status==='settled').length;
+ const bets=snapshot.races.reduce((n,r)=>n+r.bets.length,0);
+ $('hostSummary').innerHTML='<div class="stat"><strong>'+snapshot.participants.length+'</strong><span>Players</span></div><div class="stat"><strong>'+snapshot.races.length+'</strong><span>Races</span></div><div class="stat"><strong>'+settled+'</strong><span>Completed</span></div><div class="stat"><strong>'+bets+'</strong><span>Bets placed</span></div><div class="stat"><strong>'+fmt(snapshot.participants.reduce((n,p)=>n+p.balance,0))+'</strong><span>Credits remaining</span></div><div class="stat"><strong>'+snapshot.races.reduce((n,r)=>n+r.horses.length,0)+'</strong><span>Horses</span></div>';
+}
+function playerRace(){return snapshot.races.find(r=>r.id===$('playerRace').value)||snapshot.races[0]}
+function renderPlayer(){
+ $('playerGameTitle').textContent=snapshot.game.name;
+ $('playerNameBadge').textContent=session.playerName;
+ const me=snapshot.players.find(p=>p.name.toLowerCase()===session.playerName.toLowerCase());
+ $('playerBalance').textContent=fmt(me?.balance);
+ const old=$('playerRace').value;
+ $('playerRace').innerHTML=snapshot.races.map(r=>'<option value="'+r.id+'">'+esc(r.number)+'. '+esc(r.name)+(r.status==='settled'?' · Settled':'')+'</option>').join('');
+ if(snapshot.races.some(r=>r.id===old))$('playerRace').value=old;
+ renderPlayerRace();
+ $('playerRaceResults').innerHTML=snapshot.races.length?snapshot.races.map(r=>'<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+(r.status==='settled'?'Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||''):'Awaiting result')+'</div></div><span class="pill">'+(r.status==='settled'?'Final':'Open')+'</span></div>').join(''):'<div class="empty">No races have been added.</div>';
+ const sorted=[...snapshot.players].sort((a,b)=>b.balance-a.balance);
+ $('playerLeaderboard').innerHTML=sorted.map((p,i)=>'<div class="leader-row"><span>#'+(i+1)+' '+esc(p.name)+'</span><strong class="balance">'+fmt(p.balance)+'</strong></div>').join('');
+}
+function renderPlayerRace(){
+ const r=playerRace();if(!r){$('playerHorseChoices').innerHTML='<div class="empty">The host has not added any races yet.</div>'; $('playerCurrentBets').innerHTML='';return}
+ const myBets=r.bets||[];
+ $('playerHorseChoices').innerHTML=r.status==='settled'?'<div class="notice">This race has been settled. Betting is closed.</div>':r.horses.map(h=>{
+  const b=myBets.find(x=>x.horse_id===h.id);
+  return '<div class="horse-select"><input type="checkbox" data-horse="'+h.id+'" '+(b?'checked':'')+' '+(r.status==='settled'?'disabled':'')+'><div><strong>'+esc(h.number)+'. '+esc(h.name)+'</strong><div class="muted">Odds: <strong>'+fmt(h.odds)+'-1</strong></div></div><input type="number" min="1" step="1" class="wager" data-amount="'+h.id+'" placeholder="Credits" value="'+(b?b.amount:'')+'" '+(r.status==='settled'?'disabled':'')+'></div>';
+ }).join('');
+ document.querySelectorAll('[data-horse],[data-amount]').forEach(el=>el.addEventListener('input',updateWagerTotal));
+ $('playerWagerTotal').textContent=fmt(myBets.reduce((n,b)=>n+b.amount,0))+' credits';
+ $('playerCurrentBets').innerHTML=myBets.length?myBets.map(b=>{const h=r.horses.find(x=>x.id===b.horse_id);return '<div class="bet-row"><span>'+esc(h?.name||'Horse')+' · '+fmt(b.amount)+' credits</span><span>'+(r.status==='settled'?(b.payout?'<strong class="win">+'+fmt(b.payout)+'</strong>':'<span class="loss">Lost</span>'):'Open')+'</span></div>'}).join(''):'<div class="empty">You have not placed bets on this race.</div>';
+ $('submitPlayerBets').disabled=r.status==='settled';
+}
+function updateWagerTotal(){
+ let total=0;document.querySelectorAll('[data-horse]').forEach(c=>{if(c.checked){const a=$('[data-amount="'+c.dataset.horse+'"]');total+=Number(a?.value||0)}});$('playerWagerTotal').textContent=fmt(total)+' credits';
+}
+$('playerRace').onchange=renderPlayerRace;
+$('clearPlayerBets').onclick=()=>{document.querySelectorAll('[data-horse]').forEach(x=>x.checked=false);document.querySelectorAll('[data-amount]').forEach(x=>x.value='');updateWagerTotal()};
+$('submitPlayerBets').onclick=async()=>{
+ try{
+  const r=playerRace();if(!r||r.status!=='open')throw new Error('Betting is closed.');
+  const bets=[];document.querySelectorAll('[data-horse]').forEach(c=>{if(c.checked){const amount=Number($('[data-amount="'+c.dataset.horse+'"]').value);if(!Number.isInteger(amount)||amount<1)throw new Error('Enter a whole-number wager for each selected horse.');bets.push({horse_id:c.dataset.horse,amount})}});
+  if(!bets.length)throw new Error('Select at least one horse and enter a wager.');
+  await rpc('player_submit_bets',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret,p_race_id:r.id,p_bets:bets});
+  await refresh();message('Your bets have been saved.'); 
+ }catch(e){message(e.message,'error')}
+};
+$('playerExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
+$('hostExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
+$('copyGameCode').onclick=()=>copyText(session.joinCode).then(()=>message('Game code copied.'));
+$('newSharedGame').onclick=()=>{if(!confirm('Create a separate new game? The current game and its history will remain saved.'))return;createGame()};
+$('downloadBackup').onclick=()=>{
+ const payload={format:'lets-go-racing-shared-backup-v1',exported_at:new Date().toISOString(),project:SUPABASE_URL,join_code:session.joinCode,host_secret:session.hostSecret,game:snapshot};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lets-go-racing-'+session.joinCode+'-backup.json';a.click();URL.revokeObjectURL(a.href);
+};
+$('restoreBackup').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{const b=JSON.parse(await f.text());if(b.format!=='lets-go-racing-shared-backup-v1'||!b.join_code||!b.host_secret)throw new Error('This file is not a supported backup.');session={mode:'host',joinCode:b.join_code,hostSecret:b.host_secret};saved.hostSecret=b.host_secret;saved.currentGame=b.join_code;persist();await refresh();show('host');message('Backup credentials restored. The database remains the source of truth; this file does not overwrite server records.');startPolling()}catch(err){message(err.message,'error')}e.target.value='';
+};
+function init(){
+ const params=new URLSearchParams(location.search);
+ const c=params.get('code'),n=params.get('name'),k=params.get('key');
+ if(c&&n&&k){$('joinCode').value=c;$('joinName').value=n;$('joinSecret').value=k;joinGame(c,n,k);return}
+ if(saved.hostSecret&&saved.currentGame){
+  session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};
+  refresh().then(()=>{show('host');startPolling()}).catch(()=>{session=null;show('welcome');setStatus('Not connected')});
+ }
+}
+init();
+</script>
+</body>
+</html>
