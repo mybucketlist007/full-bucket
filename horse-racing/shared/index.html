@@ -34,7 +34,7 @@
    <p class="muted">Anyone with the shared link and game code can select a player name. Only share the game code with people who should participate.</p>
   </div>
  </div>
- <div class="panel" id="returnHostPanel" style="display:none"><h2>Already hosting a game?</h2><p class="muted">Return to the existing game saved on this device. This will not create a new game.</p><button id="returnHostGame">Return to Existing Host Game</button></div>
+ <div class="panel" id="returnHostPanel" style="display:none"><h2>Already hosting a game?</h2><p class="muted">Choose the game you originally set up. This will reopen it without creating a new game.</p><button id="returnHostGame">Find My Existing Host Games</button><div id="hostGameChoices" style="margin-top:12px"></div></div>
  <div class="panel"><h2>How it works</h2><p class="muted">The host manages the roster, races, horses and results. All players use the same shared game link and select their name to place bets. Balances and results synchronize across phones. This is a separate shared version; the original one-device game is unchanged.</p></div>
 </section>
 
@@ -157,12 +157,23 @@ async function rpc(name,args){
 function show(which){['welcome','host','player'].forEach(x=>$(x).classList.toggle('hidden',x!==which));if(which==='welcome')updateHostReturnVisibility();if(which==='player')updatePlayerHostReturnVisibility()}
 function updateHostReturnVisibility(){$('returnHostPanel').style.display=saved.hostSecret&&saved.currentGame?'block':'none'}
 async function returnToHostGame(){
- if(!saved.hostSecret||!saved.currentGame){message('No saved host access was found on this device. Use Restore Host Access with your backup file.','error');return}
+ if(!saved.hostSecret){message('No saved host access was found on this device. Use Restore Host Access with your backup file.','error');return}
  try{
-  clearInterval(poll);setStatus('Connecting to your saved host game…');message('');
-  session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};
-  await refresh();show('host');startPolling();message('Returned to your existing host game.');
- }catch(e){session=null;setStatus('Not connected');show('welcome');message('Could not reopen the saved host game: '+(e.message||'Check your host backup.'),'error')}
+  setStatus('Finding your existing games…');message('');
+  const games=await rpc('host_games_snapshot',{p_host_secret:saved.hostSecret});
+  const target=$('hostGameChoices');
+  if(!Array.isArray(games)||!games.length)throw new Error('No games were found for the host access saved on this device.');
+  target.innerHTML=games.map(g=>'<div class="panel" style="padding:12px;margin-top:8px"><div class="topline"><strong>'+esc(g.name||"Let's Go Racing")+'</strong><span class="pill">CODE '+esc(g.join_code)+'</span></div><p class="muted">Status: '+esc(g.status||'')+' · Created: '+esc(new Date(g.created_at).toLocaleString())+'</p><button type="button" data-open-host-game="'+esc(g.join_code)+'">Open This Host Game</button></div>').join('');
+  target.querySelectorAll('[data-open-host-game]').forEach(b=>b.onclick=()=>openSavedHostGame(b.dataset.openHostGame));
+  setStatus('Connected · choose your game');
+ }catch(e){setStatus('Not connected');message('Could not find your host games: '+(e.message||'Check your host access.'),'error')}
+}
+async function openSavedHostGame(joinCode){
+ try{
+  clearInterval(poll);setStatus('Connecting to '+joinCode+'…');message('');
+  session={mode:'host',joinCode,hostSecret:saved.hostSecret};
+  await refresh();saved.currentGame=joinCode;persist();show('host');startPolling();message('Opened your existing host game '+joinCode+'.');
+ }catch(e){session=null;setStatus('Not connected');message('Could not open host game '+joinCode+': '+(e.message||'Check your host access.'),'error')}
 }
 $('returnHostGame').onclick=returnToHostGame;
 function hostTab(id){document.querySelectorAll('#host .tab-content').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-host-tab]').forEach(x=>x.classList.toggle('active',x.dataset.hostTab===id));}
@@ -381,7 +392,7 @@ $('submitPlayerBets').onclick=async()=>{
  }catch(e){message(e.message,'error')}
 };
 function updatePlayerHostReturnVisibility(){$('returnHostFromPlayer').style.display=session?.mode==='player'&&saved.hostSecret&&saved.currentGame===session.joinCode?'inline-flex':'none'}
-async function returnToHostFromPlayer(){const prior=session;if(prior?.mode!=='player'||!saved.hostSecret||saved.currentGame!==prior.joinCode){message('Host access for this game is not saved on this device.','error');return}clearInterval(poll);try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){}delete saved.playerSession;persist();session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};try{await refresh();show('host');startPolling();message('Returned to your existing host game.')}catch(e){session=null;show('welcome');setStatus('Not connected');message('Could not reopen the saved host game: '+(e.message||'Check your host access.'),'error')}}
+async function returnToHostFromPlayer(){const prior=session;if(prior?.mode!=='player'||!saved.hostSecret){message('Host access is not saved on this device.','error');return}clearInterval(poll);try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){}delete saved.playerSession;persist();session=null;show('welcome');await returnToHostGame()}
 $('returnHostFromPlayer').onclick=returnToHostFromPlayer;
 $('playerExit').onclick=async()=>{clearInterval(poll);const prior=session;session=null;if(prior?.mode==='player'){try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){message('Could not release the player name yet. It will become available automatically after the session expires.','error')}}delete saved.playerSession;persist();show('welcome');setStatus('Not connected')};
 $('hostExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
