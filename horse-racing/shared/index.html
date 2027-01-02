@@ -225,7 +225,7 @@ async function renderHostHistory(){
 function renderHost(){
  $('hostGameTitle').textContent=snapshot.game.name;
  $('hostGameCode').textContent='CODE '+session.joinCode;
- $('rosterCount').textContent=roster.length+' saved';
+ $('rosterCount').textContent=roster.filter(p=>p.active!==false).length+' saved';
  $('participantCount').textContent=snapshot.participants.length+' / 10';
  $('rosterList').innerHTML=roster.length?roster.filter(p=>p.active!==false).map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong></div><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="secondary" data-add-saved="'+esc(p.name)+'" '+(snapshot.participants.length>=10?'disabled':'')+'>Add to This Game</button><button class="danger" data-remove-roster="'+esc(p.id)+'" data-roster-name="'+esc(p.name)+'">Delete</button></div></div>').join(''):'<div class="empty">Your saved roster will appear here as you add players.</div>';
  document.querySelectorAll('[data-add-saved]').forEach(b=>b.onclick=()=>addPlayer(b.dataset.addSaved).catch(e=>message(e.message,'error')));
