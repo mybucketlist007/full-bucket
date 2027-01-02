@@ -178,7 +178,7 @@ async function createGame(){
   if(!saved.hostSecret)saved.hostSecret=rand(32);
   const joinCode=code();
   await rpc('create_shared_game',{p_game_name:"Let's Go Racing",p_join_code:joinCode,p_host_secret:saved.hostSecret});
-  session={mode:'host',joinCode,hostSecret:saved.hostSecret};saved.currentGame=joinCode;persist();
+  session={mode:'host',joinCode,hostSecret:saved.hostSecret};delete saved.playerSession;saved.currentGame=joinCode;persist();
   await refresh();show('host');startPolling();message('Your shared game is ready. Add players, then share the single player link and game code.'); 
  }catch(e){setStatus('Not connected');message(e.message||'Could not create game.','error')}
 }
@@ -199,6 +199,7 @@ async function joinGame(codeValue,name){
   if(!name)throw new Error('Choose your player name.');
   setStatus('Connecting…');message('');
   session={mode:'player',joinCode:codeValue.trim().toUpperCase(),playerName:name.trim(),playerSecret:''};
+  saved.playerSession={joinCode:session.joinCode,playerName:session.playerName};persist();
   await refresh();show('player');startPolling();message('You are connected. Your bets and balance are saved online.');
   const u=new URL(location.href);u.search='';history.replaceState({},'',u);
  }catch(e){session=null;setStatus('Not connected');message(e.message||'Could not join. Check the game details.','error')}
@@ -346,7 +347,7 @@ $('submitPlayerBets').onclick=async()=>{
   await refresh();message('Your bets have been saved.'); 
  }catch(e){message(e.message,'error')}
 };
-$('playerExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
+$('playerExit').onclick=()=>{clearInterval(poll);session=null;delete saved.playerSession;persist();show('welcome');setStatus('Not connected')};
 $('hostExit').onclick=()=>{clearInterval(poll);session=null;show('welcome');setStatus('Not connected')};
 $('copyGameCode').onclick=()=>copyText(session.joinCode).then(()=>message('Game code copied.'));
 $('copyPlayerLink').onclick=()=>copyText(makePlayerLink()).then(()=>message('Shared player link copied.'));
@@ -372,6 +373,10 @@ function init(){
  const c=params.get('code'),n=params.get('name'),k=params.get('key');
  if(c&&n&&k){$('joinCode').value=c;loadJoinPlayers().then(()=>{$('joinName').value=n;joinGame(c,n)}).catch(e=>message(e.message,'error'));return}
  if(c){$('joinCode').value=c;$('joinForm').classList.remove('hidden');loadJoinPlayers().catch(e=>message(e.message,'error'));return}
+ if(saved.playerSession?.joinCode&&saved.playerSession?.playerName){
+  session={mode:'player',joinCode:saved.playerSession.joinCode,playerName:saved.playerSession.playerName,playerSecret:''};
+  refresh().then(()=>{show('player');startPolling()}).catch(e=>{session=null;show('welcome');setStatus('Not connected');message('Could not reconnect to your saved game: '+e.message,'error')});return;
+ }
  if(saved.hostSecret&&saved.currentGame){
   session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};
   refresh().then(()=>{show('host');startPolling()}).catch(()=>{session=null;show('welcome');setStatus('Not connected')});
