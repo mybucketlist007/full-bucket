@@ -340,7 +340,7 @@ function init(){
  const params=new URLSearchParams(location.search);
  const c=params.get('code'),n=params.get('name'),k=params.get('key');
  if(c&&n&&k){$('joinCode').value=c;loadJoinPlayers().then(()=>{$('joinName').value=n;joinGame(c,n)}).catch(e=>message(e.message,'error'));return}
- if(c){$('joinCode').value=c;$('joinForm').classList.remove('hidden');loadJoinPlayers().catch(e=>message(e.message,'error'))}
+ if(c){$('joinCode').value=c;$('joinForm').classList.remove('hidden');loadJoinPlayers().catch(e=>message(e.message,'error'))};return
  if(saved.hostSecret&&saved.currentGame){
   session={mode:'host',joinCode:saved.currentGame,hostSecret:saved.hostSecret};
   refresh().then(()=>{show('host');startPolling()}).catch(()=>{session=null;show('welcome');setStatus('Not connected')});
