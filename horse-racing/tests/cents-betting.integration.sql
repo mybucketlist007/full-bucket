@@ -88,6 +88,7 @@ BEGIN
   DELETE FROM public.credit_history WHERE game_player_id = v_gp;
   DELETE FROM public.bets WHERE race_id = v_race;
   DELETE FROM private.player_sessions WHERE game_player_id = v_gp;
+  UPDATE public.races SET winning_horse_id = NULL WHERE id = v_race;
   DELETE FROM public.horses WHERE race_id = v_race;
   DELETE FROM public.races WHERE id = v_race;
   DELETE FROM public.game_players WHERE id = v_gp;
