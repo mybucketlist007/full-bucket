@@ -45,9 +45,12 @@
  <section id="hostsetup" class="tab-content active">
   <div class="panel">
    <div class="topline"><h2>Saved Player Roster</h2><span class="pill" id="rosterCount">0 saved</span></div>
-   <div class="grid"><div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"></div><div style="align-self:end"><button id="addRosterPlayer" style="width:100%">Add to Roster & Game</button></div></div>
-   <div id="rosterList"></div>
-   <p class="muted">Saved names remain available for future games. Adding a player creates a fresh personal invitation link for this game.</p>
+   <div id="rosterContent">
+    <div class="grid"><div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"></div><div style="align-self:end"><button id="addRosterPlayer" style="width:100%">Add Player</button></div></div>
+    <div id="rosterList"></div>
+    <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. Add saved players to a game when a spot is available.</p>
+   </div>
+   <div class="actions"><button class="secondary" id="toggleRoster">Hide Saved Player Roster</button></div>
   </div>
   <div class="panel">
    <div class="topline"><h2>Players in This Game</h2><span class="pill" id="participantCount">0 / 10</span></div>
@@ -172,16 +175,21 @@ async function joinGame(codeValue,name,key){
 $('joinGame').onclick=()=>joinGame($('joinCode').value,$('joinName').value,$('joinSecret').value);
 async function addPlayer(name){
  if(!name.trim())throw new Error('Enter a player name.');
- if(snapshot.players.length>=10)throw new Error('This game is limited to 10 players.');
  const secret=rand(32);
  const id=await rpc('host_add_player',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_name:name.trim(),p_player_secret:secret});
- const ids=[...snapshot.participants.map(x=>x.player_id),id];
- await rpc('host_set_participants',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_ids:ids,p_starting_credits:50});
- await refresh();
- const link=makePlayerLink(name.trim(),secret);
- const html='<div class="success"><strong>'+esc(name)+'</strong> added. Give this personal link to that player only:<div class="player-link">'+esc(link)+'</div><div class="actions"><button class="secondary" data-copy-link>Copy Invitation Link</button></div></div>';
- $('message').innerHTML=html;$('message').querySelector('[data-copy-link]').onclick=()=>copyText(link).then(()=>message('Invitation link copied.'));
+ if(id){
+  const ids=[...snapshot.participants.map(x=>x.player_id),id];
+  await rpc('host_set_participants',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_ids:ids,p_starting_credits:50});
+  await refresh();
+  const link=makePlayerLink(name.trim(),secret);
+  const html='<div class="success"><strong>'+esc(name)+'</strong> added to this game. Give this personal link to that player only:<div class="player-link">'+esc(link)+'</div><div class="actions"><button class="secondary" data-copy-link>Copy Invitation Link</button></div></div>';
+  $('message').innerHTML=html;$('message').querySelector('[data-copy-link]').onclick=()=>copyText(link).then(()=>message('Invitation link copied.'));
+ }else{
+  await refresh();
+  message(name.trim()+' saved to your roster. This game already has 10 players; add this player to a future game or when a spot is available.');
+ }
 }
+$('toggleRoster').onclick=()=>{const hidden=$('rosterContent').classList.toggle('hidden');$('toggleRoster').textContent=hidden?'Show Saved Player Roster':'Hide Saved Player Roster'};
 $('addRosterPlayer').onclick=async()=>{try{await addPlayer($('newRosterName').value);$('newRosterName').value=''}catch(e){message(e.message,'error')}};
 async function renderHostHistory(){
  const games=await rpc('host_games_snapshot',{p_host_secret:session.hostSecret});
@@ -193,7 +201,7 @@ function renderHost(){
  $('hostGameCode').textContent='CODE '+session.joinCode;
  $('rosterCount').textContent=roster.length+' saved';
  $('participantCount').textContent=snapshot.participants.length+' / 10';
- $('rosterList').innerHTML=roster.length?roster.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong></div><button class="secondary" data-add-saved="'+esc(p.name)+'">Add to This Game</button></div>').join(''):'<div class="empty">Your saved roster will appear here as you add players.</div>';
+ $('rosterList').innerHTML=roster.length?roster.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong></div><button class="secondary" data-add-saved="'+esc(p.name)+'" '+(snapshot.participants.length>=10?'disabled':'')+'>Add to This Game</button></div>').join(''):'<div class="empty">Your saved roster will appear here as you add players.</div>';
  document.querySelectorAll('[data-add-saved]').forEach(b=>b.onclick=()=>addPlayer(b.dataset.addSaved).catch(e=>message(e.message,'error')));
  $('participantList').innerHTML=snapshot.participants.length?snapshot.participants.map(p=>'<div class="player-row"><div><strong>'+esc(p.name)+'</strong><div class="muted">'+fmt(p.starting_credits)+' starting credits</div></div><strong class="balance">'+fmt(p.balance)+'</strong></div>').join(''):'<div class="empty">No players in this game yet.</div>';
  $('hostRaceList').innerHTML=snapshot.races.length?snapshot.races.map(r=>'<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+r.horses.length+' horses · '+(r.status==='settled'?'Settled':'Betting open')+'</div></div></div>').join(''):'<div class="empty">No races created yet.</div>';
