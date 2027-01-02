@@ -44,9 +44,8 @@
  </nav>
  <section id="hostsetup" class="tab-content active">
   <div class="panel">
-   <div class="topline"><h2>Saved Player Roster</h2><span class="pill" id="rosterCount">0 saved</span></div>
-   <div class="actions" style="margin:0 0 10px"><button class="secondary" id="toggleRoster">Hide Saved Player Roster</button></div>
-   <div id="rosterContent">
+   <div class="topline"><h2>Saved Player Roster</h2><div style="display:flex;align-items:center;gap:8px"><span class="pill" id="rosterCount">0 saved</span><button class="secondary" id="toggleRoster" style="padding:5px 9px;font-size:12px">Show</button></div></div>
+   <div id="rosterContent" class="hidden">
     <div class="grid"><div><label for="startingCredits">Starting credits per player</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="50"></div><div><label for="newRosterName">Add a player</label><input id="newRosterName" maxlength="28" placeholder="Player name"><button id="addRosterPlayer" style="width:100%;margin-top:7px">Add Player</button></div></div>
     <div id="rosterList"></div>
     <p class="muted">Up to 20 names can be saved. Only 10 players can participate in one game. The starting credit amount applies to players newly added to this game; existing player balances are not changed.</p>
@@ -194,7 +193,7 @@ async function addPlayer(name){
   message(name.trim()+' saved to your roster. This game already has 10 players; add this player to a future game or when a spot is available.');
  }
 }
-$('toggleRoster').onclick=()=>{const hidden=$('rosterContent').classList.toggle('hidden');$('toggleRoster').textContent=hidden?'Show Saved Player Roster':'Hide Saved Player Roster'};
+$('toggleRoster').onclick=()=>{const hidden=$('rosterContent').classList.toggle('hidden');$('toggleRoster').textContent=hidden?'Show':'Hide'};
 $('addRosterPlayer').onclick=async()=>{try{await addPlayer($('newRosterName').value);$('newRosterName').value=''}catch(e){message(e.message,'error')}};
 async function renderHostHistory(){
  const games=await rpc('host_games_snapshot',{p_host_secret:session.hostSecret});
