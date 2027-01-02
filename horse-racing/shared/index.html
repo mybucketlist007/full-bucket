@@ -189,7 +189,7 @@ async function addPlayer(name){
  const secret=rand(32);
  const id=await rpc('host_add_player',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_name:name.trim(),p_player_secret:secret});
  if(id){
-  const ids=[...snapshot.participants.map(x=>x.player_id),id];
+  const ids=[...new Set([...snapshot.participants.map(x=>x.player_id),id])];
   await rpc('host_set_participants',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_player_ids:ids,p_starting_credits:getStartingCredits()});
   await refresh();
   const link=makePlayerLink(name.trim(),secret);
