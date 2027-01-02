@@ -391,7 +391,7 @@ $('submitPlayerBets').onclick=async()=>{
   await refresh();message('Your bets have been saved.'); 
  }catch(e){message(e.message,'error')}
 };
-function updatePlayerHostReturnVisibility(){$('returnHostFromPlayer').style.display=session?.mode==='player'&&saved.hostSecret&&saved.currentGame===session.joinCode?'inline-flex':'none'}
+function updatePlayerHostReturnVisibility(){$('returnHostFromPlayer').style.display=session?.mode==='player'&&saved.hostSecret?'inline-flex':'none'}
 async function returnToHostFromPlayer(){const prior=session;if(prior?.mode!=='player'||!saved.hostSecret){message('Host access is not saved on this device.','error');return}clearInterval(poll);try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){}delete saved.playerSession;persist();session=null;show('welcome');await returnToHostGame()}
 $('returnHostFromPlayer').onclick=returnToHostFromPlayer;
 $('playerExit').onclick=async()=>{clearInterval(poll);const prior=session;session=null;if(prior?.mode==='player'){try{await rpc('player_release_session',{p_join_code:prior.joinCode,p_player_name:prior.playerName,p_player_secret:prior.playerSecret})}catch(e){message('Could not release the player name yet. It will become available automatically after the session expires.','error')}}delete saved.playerSession;persist();show('welcome');setStatus('Not connected')};
