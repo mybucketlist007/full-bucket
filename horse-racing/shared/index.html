@@ -368,7 +368,9 @@ function renderPlayerRace(){
  const r=playerRace();if(!r){$('playerHorseChoices').innerHTML='<div class="empty">The host has not added any races yet.</div>'; $('playerBetSummary').innerHTML='<strong>Bet Summary</strong><div class="muted">No race selected.</div>';return}
  const myBets=r.bets||[];
  if(r.status==='settled'){
-  const mine=myBets.filter(b=>(b.player_name||'').toLowerCase()===session.playerName.toLowerCase());
+  // The player snapshot is already scoped to the signed-in player's bets.
+  // It intentionally omits player_name, so do not filter this list by name.
+  const mine=myBets;
   const winningHorse=r.horses.find(h=>h.id===r.winning_horse_id);
   const totalWagered=mine.reduce((n,b)=>n+Number(b.amount||0),0);
   const totalReturned=mine.reduce((n,b)=>n+Number(b.payout||0),0);
