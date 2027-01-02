@@ -131,6 +131,7 @@ const LS='lets-go-racing-shared-v1';
 const getSaved=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch{return {}}};
 let saved=getSaved(), session=null, snapshot=null, roster=[], poll=null, selectedRace='';
 const playerBetDrafts={};
+let playerBetsJustSaved=false;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n||0).toLocaleString(undefined,{maximumFractionDigits:2});
 const cash=n=>{const value=Number(n||0);return String.fromCharCode(36)+value.toLocaleString(undefined,Number.isInteger(value)?{maximumFractionDigits:0}:{minimumFractionDigits:2,maximumFractionDigits:2})};
@@ -342,7 +343,7 @@ function renderPlayerRace(){
   const amount=draft?draft.amount:(b?b.amount:'');
   return '<div class="horse-select"><div><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Odds: <strong>'+fmt(h.odds)+'-1</strong></div></div><input type="text" inputmode="numeric" pattern="[0-9]*" class="wager" data-amount="'+h.id+'" placeholder="&#36;" aria-label="Dollars to wager on '+esc(h.name)+'" value="'+amount+'" '+(r.status==='settled'?'disabled':'')+'></div>';
  }).join('');
- document.querySelectorAll('[data-amount]').forEach(el=>el.addEventListener('input',()=>{const id=r.id+':'+el.dataset.amount;playerBetDrafts[id]={amount:el.value};updateWagerTotal()}));
+ document.querySelectorAll('[data-amount]').forEach(el=>el.addEventListener('input',()=>{playerBetsJustSaved=false;const id=r.id+':'+el.dataset.amount;playerBetDrafts[id]={amount:el.value};updateWagerTotal()}));
  $('playerWagerTotal').textContent=cash(myBets.reduce((n,b)=>n+b.amount,0));
  $('submitPlayerBets').disabled=r.status==='settled';
  updateWagerTotal();
@@ -350,13 +351,13 @@ function renderPlayerRace(){
 function updateWagerTotal(){
  const r=playerRace();let total=0,potential=0;const lines=[];
  const hasEnteredAmount=[...document.querySelectorAll('[data-amount]')].some(el=>el.value.trim()!=='');
- $('submitPlayerBets').classList.toggle('pending-submit',hasEnteredAmount);
+ $('submitPlayerBets').classList.toggle('pending-submit',hasEnteredAmount&&!playerBetsJustSaved);
  document.querySelectorAll('[data-amount]').forEach(a=>{const amount=Number(a.value||0);if(!Number.isFinite(amount)||amount<=0)return;const h=r?.horses.find(x=>x.id===a.dataset.amount);if(!h)return;const payout=amount*(1+Number(h.odds||0));const savedBet=(r?.bets||[]).find(b=>b.horse_id===h.id);total+=amount;potential+=payout;lines.push('<div class="row" style="padding:7px 0;border-bottom:1px solid #e3e9e2;align-items:center"><span><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted"><strong>Bet '+cash(amount)+'</strong> to <strong>Win</strong> <strong>'+cash(payout)+'</strong></div></span>'+(savedBet&&r.status==='open'?'<button class="danger" style="padding:7px 10px;font-size:12px" data-delete-bet="'+savedBet.id+'">Remove</button>':'')+'</div>')});
  $('playerWagerTotal').textContent=cash(total);
  $('playerBetSummary').innerHTML='<strong>Bet Summary</strong>'+(lines.length?lines.join(''):'<div class="muted" style="margin-top:5px">No wagers entered for this race.</div>');
  document.querySelectorAll('[data-delete-bet]').forEach(b=>b.onclick=async()=>{try{if(!await confirmDialog('Remove this bet and refund its stake to your balance?',{title:'Remove bet',confirmLabel:'Remove bet',danger:true}))return;const removedBet=(r?.bets||[]).find(x=>x.id===b.dataset.deleteBet);await rpc('player_delete_bet',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret,p_bet_id:b.dataset.deleteBet});if(removedBet)delete playerBetDrafts[r.id+':'+removedBet.horse_id];await refresh();message('Bet removed and stake refunded.')}catch(e){message(e.message,'error')}});
 }
-$('playerRace').onchange=renderPlayerRace;
+$('playerRace').onchange=()=>{playerBetsJustSaved=false;renderPlayerRace()};
 $('clearPlayerBets').onclick=()=>{const race=playerRace();document.querySelectorAll('[data-amount]').forEach(x=>{const savedBet=race?.bets?.find(b=>b.horse_id===x.dataset.amount);x.value=savedBet?savedBet.amount:'';if(race)delete playerBetDrafts[race.id+':'+x.dataset.amount]});updateWagerTotal()};
 $('submitPlayerBets').onclick=async()=>{
  try{
@@ -364,6 +365,7 @@ $('submitPlayerBets').onclick=async()=>{
   const bets=[];document.querySelectorAll('[data-amount]').forEach(el=>{const raw=el.value.trim();if(raw==='')return;const amount=Number(raw);if(!Number.isInteger(amount)||amount<1)throw new Error('Enter a whole-number wager for each horse with an amount.');bets.push({horse_id:el.dataset.amount,amount})});
   if(!bets.length)throw new Error('Enter a wager amount for at least one horse.');
   await rpc('player_submit_bets',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret,p_race_id:r.id,p_bets:bets});
+  playerBetsJustSaved=true;
   await refresh();message('Your bets have been saved.'); 
  }catch(e){message(e.message,'error')}
 };
