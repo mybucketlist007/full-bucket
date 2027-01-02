@@ -61,7 +61,7 @@
   </div>
   <div class="panel">
    <h2>Game Settings</h2>
-   <div style="max-width:260px"><label for="startingCredits">Starting bankroll for new players</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="500"></div>
+   <div style="max-width:260px"><label for="startingCredits">Starting bankroll (&#36;) for new players</label><input id="startingCredits" type="number" min="0" max="1000000" step="1" value="500"></div>
    <p class="muted">This amount is assigned only when a player joins this game for the first time. Existing player balances are not changed.</p>
   </div>
   <div class="panel">
@@ -114,7 +114,7 @@
    <h2>Place Your Bets</h2>
    <label for="playerRace">Race</label><select id="playerRace"></select>
    <div id="playerHorseChoices"></div>
-   <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="playerWagerTotal">0 credits</strong></div><div id="playerBetSummary" class="notice" style="margin-top:10px"><strong>Potential winnings</strong><div class="muted" style="margin-top:5px">Enter wager amounts to see your bet, odds and potential payout.</div></div>
+   <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="playerWagerTotal">0 &#36;</strong></div><div id="playerBetSummary" class="notice" style="margin-top:10px"><strong>Potential winnings</strong><div class="muted" style="margin-top:5px">Enter wager amounts to see your bet, odds and potential payout.</div></div>
    <div class="actions"><button id="submitPlayerBets">Submit Bets</button><button class="secondary" id="clearPlayerBets">Clear</button></div>
    <p class="muted">Enter a dollar amount beside each horse you want to back. Saving updates all your bets for this race; blank amounts are not included. Your combined wagers cannot exceed your available balance.</p>
   </div>
@@ -331,7 +331,7 @@ function renderPlayerRace(){
   const b=myBets.find(x=>x.horse_id===h.id);
   const draft=playerBetDrafts[r.id+':'+h.id];
   const amount=draft?draft.amount:(b?b.amount:'');
-  return '<div class="horse-select"><div><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Odds: <strong>'+fmt(h.odds)+'-1</strong></div></div><input type="text" inputmode="numeric" pattern="[0-9]*" class="wager" data-amount="'+h.id+'" placeholder="Dollar amount" aria-label="Dollars to wager on '+esc(h.name)+'" value="'+amount+'" '+(r.status==='settled'?'disabled':'')+'></div>';
+  return '<div class="horse-select"><div><strong>'+'#'+esc(h.number)+' '+esc(h.name)+'</strong><div class="muted">Odds: <strong>'+fmt(h.odds)+'-1</strong></div></div><input type="text" inputmode="numeric" pattern="[0-9]*" class="wager" data-amount="'+h.id+'" placeholder="&#36;" aria-label="Dollars to wager on '+esc(h.name)+'" value="'+amount+'" '+(r.status==='settled'?'disabled':'')+'></div>';
  }).join('');
  document.querySelectorAll('[data-amount]').forEach(el=>el.addEventListener('input',()=>{const id=r.id+':'+el.dataset.amount;playerBetDrafts[id]={amount:el.value};updateWagerTotal()}));
  $('playerWagerTotal').textContent=cash(myBets.reduce((n,b)=>n+b.amount,0));
