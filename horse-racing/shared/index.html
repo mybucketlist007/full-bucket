@@ -316,13 +316,49 @@ function renderHost(){
 }
 function parseRaceCsv(text){
  const rows=[];let row=[],field='',quoted=false;
- for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){field+='"';i++}else if(ch==='"')quoted=false;else field+=ch}else if(ch==='"'){quoted=true}else if(ch===','){row.push(field.trim());field=''}else if(ch==='\\n'||ch==='\\r'){if(ch==='\\r'&&text[i+1]==='\\n')i++;row.push(field.trim());field='';if(row.some(v=>v!==''))rows.push(row);row=[]}else field+=ch}
- if(quoted)throw new Error('The CSV has an unfinished quoted field.');row.push(field.trim());if(row.some(v=>v!==''))rows.push(row);if(rows.length<2)throw new Error('The CSV must contain a header row and at least one horse.');
- const headers=rows.shift().map(h=>h.replace(/^\\uFEFF/,'').toLowerCase().replace(/[\\s-]+/g,'_'));
+ for(let i=0;i<text.length;i++){
+  const ch=text[i];
+  if(quoted){
+   if(ch==='"'&&text[i+1]==='"'){field+='"';i++}
+   else if(ch==='"')quoted=false;
+   else field+=ch;
+  }else if(ch==='"'){quoted=true}
+  else if(ch===','){row.push(field.trim());field=''}
+  else if(ch==='\r'||ch==='\n'){
+   if(ch==='\r'&&text[i+1]==='\n')i++;
+   row.push(field.trim());field='';
+   if(row.some(v=>v!==''))rows.push(row);
+   row=[];
+  }else field+=ch;
+ }
+ if(quoted)throw new Error('The CSV has an unfinished quoted field.');
+ row.push(field.trim());if(row.some(v=>v!==''))rows.push(row);
+ if(rows.length<2)throw new Error('The CSV must contain a header row and at least one horse.');
+ const normalizeHeader=value=>{
+  const h=String(value||'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/\s+/g,' ');
+  if(['race #','race#','race number','race_number','raceno','race no'].includes(h))return 'race_number';
+  if(['race name','race_name'].includes(h))return 'race_name';
+  if(['horse #','horse#','horse number','horse_number','horse no','horse no.'].includes(h))return 'horse_number';
+  if(['horse name','horse_name'].includes(h))return 'horse_name';
+  return h.replace(/[\s-]+/g,'_');
+ };
+ const headers=rows.shift().map(normalizeHeader);
  const idx={raceNumber:headers.indexOf('race_number'),race:headers.indexOf('race_name'),number:headers.indexOf('horse_number'),name:headers.indexOf('horse_name'),odds:headers.indexOf('odds')};
- if(Object.values(idx).some(i=>i<0))throw new Error('Missing required columns. Use: race_number, race_name, horse_number, horse_name, odds.');
- const groups=new Map();rows.forEach((r,i)=>{const raceNum=Number(r[idx.raceNumber]),race=r[idx.race],num=Number(r[idx.number]),name=r[idx.name],odds=Number(r[idx.odds]);if(!Number.isInteger(raceNum)||raceNum<1||!race||!Number.isInteger(num)||num<1||!name||!Number.isFinite(odds)||odds<=0)throw new Error('Invalid data on CSV row '+(i+2)+'. Check race number, race name, horse number, horse name and positive odds.');const key=String(raceNum);if(!groups.has(key))groups.set(key,{number:raceNum,name:race,horses:[]});const group=groups.get(key);if(group.name!==race)throw new Error('Race number '+raceNum+' has more than one race name.');if(group.horses.some(h=>h.number===num||h.name.toLowerCase()===name.toLowerCase()))throw new Error('Duplicate horse number or name in race '+raceNum+'.');group.horses.push({number:num,name,odds})});
- const result=[...groups.values()].sort((a,b)=>a.number-b.number);if(new Set(result.map(g=>g.name.toLowerCase())).size!==result.length)throw new Error('Each race must have a unique race name.');if(new Set(result.map(g=>g.number)).size!==result.length)throw new Error('Each race must have a unique race number.');return result;
+ if(Object.values(idx).some(i=>i<0))throw new Error('Missing required columns. Your headings can be Race #, Race Name, Horse #, Horse Name and Odds.');
+ const groups=new Map();
+ rows.forEach((r,i)=>{
+  const raceNum=Number(r[idx.raceNumber]),race=r[idx.race],num=Number(r[idx.number]),name=r[idx.name],odds=Number(r[idx.odds]);
+  if(!Number.isInteger(raceNum)||raceNum<1||!race||!Number.isInteger(num)||num<1||!name||!Number.isFinite(odds)||odds<=0)throw new Error('Invalid data on CSV row '+(i+2)+'. Check race number, race name, horse number, horse name and positive odds.');
+  const key=String(raceNum);
+  if(!groups.has(key))groups.set(key,{number:raceNum,name:race,horses:[]});
+  const group=groups.get(key);
+  if(group.name!==race)throw new Error('Race number '+raceNum+' has more than one race name.');
+  if(group.horses.some(h=>h.number===num||h.name.toLowerCase()===name.toLowerCase()))throw new Error('Duplicate horse number or name in race '+raceNum+'.');
+  group.horses.push({number:num,name,odds});
+ });
+ const result=[...groups.values()].sort((a,b)=>a.number-b.number);
+ if(new Set(result.map(g=>g.name.toLowerCase())).size!==result.length)throw new Error('Each race must have a unique race name.');
+ return result;
 }
 $('raceCsvFile').onchange=()=>{$('importRaceCsv').disabled=!$('raceCsvFile').files.length;$('raceCsvStatus').textContent=$('raceCsvFile').files[0]?.name||''};
 $('downloadRaceCsvTemplate').onclick=()=>{
