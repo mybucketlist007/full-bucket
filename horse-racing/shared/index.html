@@ -277,7 +277,7 @@ $('restoreAccess').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
  try{
   const b=JSON.parse(await f.text());
-  if(b.format!=='lets-go-racing-shared-backup-v1'||!b.join_code||!b.host_secret)throw new Error('This is not a supported Let's Go Racing backup.');
+  if(b.format!=='lets-go-racing-shared-backup-v1'||!b.join_code||!b.host_secret)throw new Error("This is not a supported Let's Go Racing backup.");
   session={mode:'host',joinCode:b.join_code,hostSecret:b.host_secret};
   saved.hostSecret=b.host_secret;saved.currentGame=b.join_code;persist();
   await refresh();show('host');startPolling();message('Host access restored for game '+b.join_code+'.');
