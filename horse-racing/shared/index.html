@@ -318,8 +318,8 @@ function parseRaceCsv(text){
  const source=String(text||'').replace(/^\uFEFF/,'').replace(/\u0000/g,'');
  const lines=source.split(/\r?\n/).filter(line=>line.trim());
  const firstLine=lines[0]||'';
- const counts=[',',';','\t'].map(delimiter=>{let count=0,quoted=false;for(let i=0;i<firstLine.length;i++){const ch=firstLine[i];if(ch==='"'&&firstLine[i+1]==='"'){i++}else if(ch==='"')quoted=!quoted;else if(ch===delimiter&&!quoted)count++}return count});
- const delimiter=[',',';','\t'][counts.indexOf(Math.max(...counts))];
+ const counts=[',',';','\t','|'].map(delimiter=>{let count=0,quoted=false;for(let i=0;i<firstLine.length;i++){const ch=firstLine[i];if(ch==='"'&&firstLine[i+1]==='"'){i++}else if(ch==='"')quoted=!quoted;else if(ch===delimiter&&!quoted)count++}return count});
+ const delimiter=[',',';','\t','|'][counts.indexOf(Math.max(...counts))];
  const rows=[];let row=[],field='',quoted=false;
  for(let i=0;i<source.length;i++){
   const ch=source[i];
@@ -331,6 +331,7 @@ function parseRaceCsv(text){
  }
  if(quoted)throw new Error('The CSV has an unfinished quoted field.');
  row.push(field.trim());if(row.some(v=>v!==''))rows.push(row);
+ for(let i=rows.length-1;i>=0;i--){const cells=rows[i].map(v=>String(v||'').trim()).filter(Boolean);if(cells.length&&cells.every(v=>/^:?-+:?$/.test(v)))rows.splice(i,1)}
  if(rows.length<2)throw new Error('The CSV must contain a header row and at least one horse.');
  const normalizeHeader=value=>{
   const h=String(value||'').replace(/^\uFEFF/,'').replace(/[\u200B-\u200D\u2060]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
