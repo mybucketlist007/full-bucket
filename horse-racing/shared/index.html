@@ -109,7 +109,7 @@
    <h2>Place Your Bets</h2>
    <label for="playerRace">Race</label><select id="playerRace"></select>
    <div id="playerHorseChoices"></div>
-   <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="playerWagerTotal">0 credits</strong></div>
+   <div class="row" style="margin-top:12px"><span class="muted">Total wager</span><strong id="playerWagerTotal">0 credits</strong></div><div id="playerBetSummary" class="notice" style="margin-top:10px"><strong>Potential winnings</strong><div class="muted" style="margin-top:5px">Enter wager amounts to see your bet, odds and potential payout.</div></div>
    <div class="actions"><button id="submitPlayerBets">Submit Bets</button><button class="secondary" id="clearPlayerBets">Clear</button></div>
    <p class="muted">You can bet on multiple horses. Your combined wagers for this race cannot exceed your available balance. You can change or remove bets until the race is settled.</p>
   </div>
@@ -334,7 +334,10 @@ function renderPlayerRace(){
  $('submitPlayerBets').disabled=r.status==='settled';
 }
 function updateWagerTotal(){
- let total=0;document.querySelectorAll('[data-horse]').forEach(c=>{if(c.checked){const a=document.querySelector('[data-amount="'+c.dataset.horse+'"]');total+=Number(a?.value||0)}});$('playerWagerTotal').textContent=fmt(total)+' credits';
+ const r=playerRace();let total=0,potential=0;const lines=[];
+ document.querySelectorAll('[data-horse]').forEach(c=>{if(!c.checked)return;const a=document.querySelector('[data-amount="'+c.dataset.horse+'"]');const amount=Number(a?.value||0);if(!Number.isFinite(amount)||amount<=0)return;const h=r?.horses.find(x=>x.id===c.dataset.horse);if(!h)return;const payout=amount*(1+Number(h.odds||0));total+=amount;potential+=payout;lines.push('<div class="row" style="padding:5px 0;border-bottom:1px solid #e3e9e2"><span><strong>'+esc(h.number)+'. '+esc(h.name)+'</strong><div class="muted">Bet '+fmt(amount)+' credits · Odds '+fmt(h.odds)+'-1</div></span><strong>'+fmt(payout)+' credits</strong></div>')});
+ $('playerWagerTotal').textContent=fmt(total)+' credits';
+ $('playerBetSummary').innerHTML='<strong>Bet summary</strong>'+(lines.length?lines.join(''):'<div class="muted" style="margin-top:5px">Enter wager amounts to see your bet, odds and potential payout.</div>')+(lines.length?'<div class="row" style="padding-top:9px"><span>Total potential payout</span><strong class="win">'+fmt(potential)+' credits</strong></div><div class="muted">Includes your original wager plus winnings. If the horse loses, the wager is lost.</div>':'');
 }
 $('playerRace').onchange=renderPlayerRace;
 $('clearPlayerBets').onclick=()=>{document.querySelectorAll('[data-horse]').forEach(x=>x.checked=false);document.querySelectorAll('[data-amount]').forEach(x=>x.value='');updateWagerTotal()};
