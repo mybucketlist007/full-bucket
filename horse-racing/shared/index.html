@@ -74,8 +74,10 @@
    <div style="border-top:1px solid var(--line);margin:18px 0 14px"></div>
    <h3 style="font-size:15px;margin:0 0 6px;color:var(--green)">Upload Race Roster (CSV)</h3>
    <p class="muted">Import multiple races and all their horses from one CSV file. Required columns: <strong>race_name, horse_number, horse_name, odds</strong>.</p>
-   <label for="raceCsvFile">Choose CSV file</label>
-   <input id="raceCsvFile" type="file" accept=".csv,text/csv">
+   <div class="actions" style="align-items:end">
+    <div style="flex:1;min-width:220px"><label for="raceCsvFile">Choose CSV file</label><input id="raceCsvFile" type="file" accept=".csv,text/csv"></div>
+    <button class="secondary" type="button" id="downloadRaceCsvTemplate">Download CSV Template</button>
+   </div>
    <div class="actions"><button class="secondary" id="importRaceCsv" disabled>Upload Race Data</button></div>
    <div id="raceCsvStatus" class="muted" aria-live="polite"></div>
    <p class="muted">Example row: Derby Trial, 1, Fast Runner, 2. Each race name groups its horses into one race. Existing race names and duplicate horses are checked before importing.</p>
@@ -323,6 +325,12 @@ function parseRaceCsv(text){
  return [...groups.entries()].map(([name,horses])=>({name,horses}));
 }
 $('raceCsvFile').onchange=()=>{$('importRaceCsv').disabled=!$('raceCsvFile').files.length;$('raceCsvStatus').textContent=$('raceCsvFile').files[0]?.name||''};
+$('downloadRaceCsvTemplate').onclick=()=>{
+ const csv='race_name,horse_number,horse_name,odds\\nDerby Trial,1,Fast Runner,2\\nDerby Trial,2,Lucky Star,5\\nDerby Trial,3,Night Flyer,8\\n';
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='lets-go-racing-race-template.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+};
 $('importRaceCsv').onclick=async()=>{const file=$('raceCsvFile').files[0];if(!file)return;const btn=$('importRaceCsv');btn.disabled=true;try{const groups=parseRaceCsv(await file.text());const existing=new Set(snapshot.races.map(r=>r.name.toLowerCase()));const duplicate=groups.find(g=>existing.has(g.name.toLowerCase()));if(duplicate)throw new Error('A race named "'+duplicate.name+'" already exists in this game. Rename it in the CSV before importing.');if(!await confirmDialog('Import '+groups.length+' races and '+groups.reduce((n,g)=>n+g.horses.length,0)+' horses from '+file.name+'?',{title:'Upload race data',confirmLabel:'Import races'}))return;let next=Math.max(0,...snapshot.races.map(r=>Number(r.number)||0))+1;for(const g of groups){await rpc('host_add_race',{p_join_code:session.joinCode,p_host_secret:session.hostSecret,p_race_number:next++,p_race_name:g.name,p_horses:g.horses})}await refresh();$('raceCsvFile').value='';$('raceCsvStatus').textContent='';message('Imported '+groups.length+' races and '+groups.reduce((n,g)=>n+g.horses.length,0)+' horses.')}catch(e){message(e.message||'Could not import race data.','error')}finally{btn.disabled=!$('raceCsvFile').files.length}};
 $('addRace').onclick=async()=>{
  try{
