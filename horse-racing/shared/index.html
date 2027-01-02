@@ -367,7 +367,26 @@ function renderPlayer(){
 function renderPlayerRace(){
  const r=playerRace();if(!r){$('playerHorseChoices').innerHTML='<div class="empty">The host has not added any races yet.</div>'; $('playerBetSummary').innerHTML='<strong>Bet Summary</strong><div class="muted">No race selected.</div>';return}
  const myBets=r.bets||[];
- $('playerHorseChoices').innerHTML=r.status==='settled'?'<div class="notice">This race has been settled. Betting is closed.</div>':r.horses.map(h=>{
+ if(r.status==='settled'){
+  const mine=myBets.filter(b=>(b.player_name||'').toLowerCase()===session.playerName.toLowerCase());
+  const winningHorse=r.horses.find(h=>h.id===r.winning_horse_id);
+  const totalWagered=mine.reduce((n,b)=>n+Number(b.amount||0),0);
+  const totalReturned=mine.reduce((n,b)=>n+Number(b.payout||0),0);
+  const net=totalReturned-totalWagered;
+  const outcome=totalReturned>0?'You have a winning bet!':(mine.length?'No winning bets this race.':'You did not place a bet in this race.');
+  const betRows=mine.length?mine.map(b=>{
+   const horse=r.horses.find(h=>h.id===b.horse_id);
+   const won=b.horse_id===r.winning_horse_id&&Number(b.payout||0)>0;
+   return '<div class="row" style="padding:9px 0;border-bottom:1px solid #e3e9e2;align-items:center"><span><strong>#'+esc(horse?.number??'')+' '+esc(horse?.name||'Unknown horse')+'</strong><div class="muted">Your bet: '+cash(b.amount)+'</div></span><span style="text-align:right"><strong style="color:'+(won?'#176b45':'#7a4b3b')+'">'+(won?'WON':'LOST')+'</strong><div class="muted">'+(won?'Returned '+cash(b.payout):'Returned '+cash(0))+'</div></span></div>';
+  }).join(''):'<div class="muted">No bets were recorded for you in this race.</div>';
+  $('playerHorseChoices').innerHTML='<div class="notice" style="border-color:#b9d6c5"><strong>Race complete</strong><div style="margin-top:5px">Winning horse: <strong>#'+esc(winningHorse?.number??'')+' '+esc(winningHorse?.name||'Unknown')+'</strong></div></div><div class="panel" style="margin-top:10px"><h4 style="margin-top:0">Your race results</h4><div style="font-weight:700;color:'+(totalReturned>0?'#176b45':'#405047')+';margin-bottom:7px">'+outcome+'</div>'+betRows+'<div class="row" style="padding-top:10px"><span>Total wagered</span><strong>'+cash(totalWagered)+'</strong></div><div class="row"><span>Total returned</span><strong>'+cash(totalReturned)+'</strong></div><div class="row" style="border-top:1px solid #dce4dc;padding-top:9px"><strong>'+(net>=0?'Net result':'Net loss')+'</strong><strong style="color:'+(net>=0?'#176b45':'#7a4b3b')+'">'+(net>0?'+':'')+cash(net)+'</strong></div></div>';
+  $('playerWagerTotal').textContent=cash(0);
+  $('playerBetSummary').innerHTML='<strong>Race settled</strong><div class="muted" style="margin-top:5px">Your final result is shown above. Your available balance is updated at the top of the page.</div>';
+  $('submitPlayerBets').disabled=true;
+  $('submitPlayerBets').classList.remove('pending-submit');
+  return;
+ }
+ $('playerHorseChoices').innerHTML=r.horses.map(h=>{
   const b=myBets.find(x=>x.horse_id===h.id);
   const draft=playerBetDrafts[r.id+':'+h.id];
   const amount=draft?draft.amount:(b?b.amount:'');
