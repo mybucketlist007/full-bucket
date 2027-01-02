@@ -315,17 +315,21 @@ function renderHost(){
  renderHostRaces();renderHostLeaderboard();
 }
 function parseRaceCsv(text){
+ const source=String(text||'').replace(/^\uFEFF/,'').replace(/\u0000/g,'');
+ const firstLine=source.split(/\r?\n/).find(line=>line.trim())||'';
+ const counts=[',',';','\t'].map(delimiter=>{let count=0,quoted=false;for(let i=0;i<firstLine.length;i++){const ch=firstLine[i];if(ch==='"'&&firstLine[i+1]==='"'){i++}else if(ch==='"')quoted=!quoted;else if(ch===delimiter&&!quoted)count++}return count});
+ const delimiter=[',',';','\t'][counts.indexOf(Math.max(...counts))];
  const rows=[];let row=[],field='',quoted=false;
- for(let i=0;i<text.length;i++){
-  const ch=text[i];
+ for(let i=0;i<source.length;i++){
+  const ch=source[i];
   if(quoted){
-   if(ch==='"'&&text[i+1]==='"'){field+='"';i++}
+   if(ch==='"'&&source[i+1]==='"'){field+='"';i++}
    else if(ch==='"')quoted=false;
    else field+=ch;
   }else if(ch==='"'){quoted=true}
-  else if(ch===','){row.push(field.trim());field=''}
+  else if(ch===delimiter){row.push(field.trim());field=''}
   else if(ch==='\r'||ch==='\n'){
-   if(ch==='\r'&&text[i+1]==='\n')i++;
+   if(ch==='\r'&&source[i+1]==='\n')i++;
    row.push(field.trim());field='';
    if(row.some(v=>v!==''))rows.push(row);
    row=[];
@@ -335,16 +339,18 @@ function parseRaceCsv(text){
  row.push(field.trim());if(row.some(v=>v!==''))rows.push(row);
  if(rows.length<2)throw new Error('The CSV must contain a header row and at least one horse.');
  const normalizeHeader=value=>{
-  const h=String(value||'').replace(/^\uFEFF/,'').trim().toLowerCase().replace(/\s+/g,' ');
+  const h=String(value||'').replace(/^\uFEFF/,'').replace(/[\u200B-\u200D\u2060]/g,'').trim().toLowerCase().replace(/\s+/g,' ');
   if(['race #','race#','race number','race_number','raceno','race no'].includes(h))return 'race_number';
   if(['race name','race_name'].includes(h))return 'race_name';
   if(['horse #','horse#','horse number','horse_number','horse no','horse no.'].includes(h))return 'horse_number';
   if(['horse name','horse_name'].includes(h))return 'horse_name';
   return h.replace(/[\s-]+/g,'_');
  };
- const headers=rows.shift().map(normalizeHeader);
+ const required=['race_number','race_name','horse_number','horse_name','odds'];
+ const headerIndex=rows.findIndex(candidate=>required.every(name=>candidate.map(normalizeHeader).includes(name)));
+ if(headerIndex<0)throw new Error('Could not find all required columns. Expected: Race #, Race Name, Horse #, Horse Name, Odds. Save as CSV and make sure the headings are all on one row.');
+ const headers=rows.splice(headerIndex,1)[0].map(normalizeHeader);
  const idx={raceNumber:headers.indexOf('race_number'),race:headers.indexOf('race_name'),number:headers.indexOf('horse_number'),name:headers.indexOf('horse_name'),odds:headers.indexOf('odds')};
- if(Object.values(idx).some(i=>i<0))throw new Error('Missing required columns. Your headings can be Race #, Race Name, Horse #, Horse Name and Odds.');
  const groups=new Map();
  rows.forEach((r,i)=>{
   const raceNum=Number(r[idx.raceNumber]),race=r[idx.race],num=Number(r[idx.number]),name=r[idx.name],odds=Number(r[idx.odds]);
