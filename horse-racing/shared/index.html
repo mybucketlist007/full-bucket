@@ -362,7 +362,7 @@ $('clearPlayerBets').onclick=()=>{const race=playerRace();document.querySelector
 $('submitPlayerBets').onclick=async()=>{
  try{
   const r=playerRace();if(!r||r.status!=='open')throw new Error('Betting is closed.');
-  const bets=[];document.querySelectorAll('[data-amount]').forEach(el=>{const raw=el.value.trim();if(raw==='')return;if(!/^\\d+(\\.\\d{1,2})?$/.test(raw))throw new Error('Enter a wager with no more than two decimal places.');const amount=Number(raw);if(!Number.isFinite(amount)||amount<0.01)throw new Error('Each wager must be at least $0.01.');bets.push({horse_id:el.dataset.amount,amount})});
+  const bets=[];document.querySelectorAll('[data-amount]').forEach(el=>{const raw=el.value.trim();if(raw==='')return;if(!/^\d+(\.\d{1,2})?$/.test(raw))throw new Error('Enter a wager with no more than two decimal places.');const amount=Number(raw);if(!Number.isFinite(amount)||amount<0.01)throw new Error('Each wager must be at least $0.01.');bets.push({horse_id:el.dataset.amount,amount})});
   if(!bets.length)throw new Error('Enter a wager amount for at least one horse.');
   await rpc('player_submit_bets',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret,p_race_id:r.id,p_bets:bets});
   playerBetsJustSaved=true;
