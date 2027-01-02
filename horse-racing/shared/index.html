@@ -360,7 +360,14 @@ function renderPlayer(){
  $('playerRace').innerHTML=snapshot.races.map(r=>'<option value="'+r.id+'">'+esc(r.number)+'. '+esc(r.name)+(r.status==='settled'?' · Settled':'')+'</option>').join('');
  if(snapshot.races.some(r=>r.id===old))$('playerRace').value=old;
  renderPlayerRace();
- $('playerRaceResults').innerHTML=snapshot.races.length?snapshot.races.map(r=>'<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+(r.status==='settled'?'Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||''):'Awaiting result')+'</div></div><span class="pill">'+(r.status==='settled'?'Final':'Open')+'</span></div>').join(''):'<div class="empty">No races have been added.</div>';
+ $('playerRaceResults').innerHTML=snapshot.races.length?snapshot.races.map(r=>{
+  const raceBets=r.bets||[];
+  const wagered=raceBets.reduce((n,b)=>n+Number(b.amount||0),0);
+  const returned=raceBets.reduce((n,b)=>n+Number(b.payout||0),0);
+  const net=returned-wagered;
+  const netLabel=!raceBets.length?'No bet':net>0?'Won '+cash(net):net<0?'Lost '+cash(Math.abs(net)):'Even '+cash(0);
+  return '<div class="race-row"><div><strong>'+esc(r.number)+'. '+esc(r.name)+'</strong><div class="muted">'+(r.status==='settled'?'Winner: '+esc((r.horses.find(h=>h.id===r.winning_horse_id)||{}).name||''):'Awaiting result')+(r.status==='settled'?' · <strong style="color:'+(net>0?'#176b45':net<0?'#7a4b3b':'#405047')+'">'+netLabel+'</strong>':'')+'</div></div><span class="pill">'+(r.status==='settled'?'Final':'Open')+'</span></div>';
+ }).join(''):'<div class="empty">No races have been added.</div>';
  const sorted=[...snapshot.players].sort((a,b)=>b.balance-a.balance);
  $('playerLeaderboard').innerHTML=sorted.map((p,i)=>'<div class="leader-row"><span>#'+(i+1)+' '+esc(p.name)+'</span><strong class="balance">'+cash(p.balance)+'</strong></div>').join('');
 }
