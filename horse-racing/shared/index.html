@@ -65,8 +65,8 @@
   <div class="panel">
    <h2>Backup & Restore</h2>
    <p class="muted">Download a backup of this game's records and your host access key. Keep the file somewhere private.</p>
-   <div class="actions"><button class="secondary" id="downloadBackup">Download Game Backup</button><label class="secondary" style="display:inline-flex;align-items:center;margin:0;padding:10px 13px;border-radius:10px;cursor:pointer"><input id="restoreBackup" type="file" accept="application/json" style="display:none">Restore Backup</label></div>
-   <div class="notice">The backup contains sensitive host credentials. Do not send it to players or post it publicly.</div>
+   <div class="actions"><button class="secondary" id="downloadBackup">Download Game Backup</button></div>
+   <div class="notice">The backup contains game records and sensitive host credentials. Keep it private. A full database restore workflow is still being built; this download is an export, not an automatic restore.</div>
   </div>
  </section>
  <section id="hostbets" class="tab-content">
@@ -176,6 +176,11 @@ async function addPlayer(name){
  $('message').innerHTML=html;$('message').querySelector('[data-copy-link]').onclick=()=>copyText(link).then(()=>message('Invitation link copied.'));
 }
 $('addRosterPlayer').onclick=async()=>{try{await addPlayer($('newRosterName').value);$('newRosterName').value=''}catch(e){message(e.message,'error')}};
+async function renderHostHistory(){
+ const games=await rpc('host_games_snapshot',{p_host_secret:session.hostSecret});
+ $('hostGameHistory').innerHTML=games.length?games.map(g=>'<div class="race-row"><div><strong>'+esc(g.name)+'</strong><div class="muted">Code '+esc(g.join_code)+' · '+esc(g.status)+' · '+new Date(g.created_at).toLocaleDateString()+'</div></div><button class="secondary" data-open-game="'+esc(g.join_code)+'">Open Game</button></div>').join(''):'<div class="empty">No previous games yet.</div>';
+ document.querySelectorAll('[data-open-game]').forEach(b=>b.onclick=async()=>{session.joinCode=b.dataset.openGame;saved.currentGame=session.joinCode;persist();await refresh();message('Opened saved game '+session.joinCode+'.')});
+}
 function renderHost(){
  $('hostGameTitle').textContent=snapshot.game.name;
  $('hostGameCode').textContent='CODE '+session.joinCode;
@@ -234,7 +239,8 @@ function renderPlayerRace(){
  }).join('');
  document.querySelectorAll('[data-horse],[data-amount]').forEach(el=>el.addEventListener('input',updateWagerTotal));
  $('playerWagerTotal').textContent=fmt(myBets.reduce((n,b)=>n+b.amount,0))+' credits';
- $('playerCurrentBets').innerHTML=myBets.length?myBets.map(b=>{const h=r.horses.find(x=>x.id===b.horse_id);return '<div class="bet-row"><span>'+esc(h?.name||'Horse')+' · '+fmt(b.amount)+' credits</span><span>'+(r.status==='settled'?(b.payout?'<strong class="win">+'+fmt(b.payout)+'</strong>':'<span class="loss">Lost</span>'):'Open')+'</span></div>'}).join(''):'<div class="empty">You have not placed bets on this race.</div>';
+ $('playerCurrentBets').innerHTML=myBets.length?myBets.map(b=>{const h=r.horses.find(x=>x.id===b.horse_id);return '<div class="bet-row"><span>'+esc(h?.name||'Horse')+' · '+fmt(b.amount)+' credits</span><span>'+(r.status==='settled'?(b.payout?'<strong class="win">+'+fmt(b.payout)+'</strong>':'<span class="loss">Lost</span>'):'<button class="danger" data-delete-bet="'+b.id+'">Remove</button>')+'</span></div>'}).join(''):'<div class="empty">You have not placed bets on this race.</div>';
+ document.querySelectorAll('[data-delete-bet]').forEach(b=>b.onclick=async()=>{try{if(!confirm('Remove this bet and refund its stake?'))return;await rpc('player_delete_bet',{p_join_code:session.joinCode,p_player_name:session.playerName,p_player_secret:session.playerSecret,p_bet_id:b.dataset.deleteBet});await refresh();message('Bet removed and stake refunded.')}catch(e){message(e.message,'error')}});
  $('submitPlayerBets').disabled=r.status==='settled';
 }
 function updateWagerTotal(){
@@ -259,10 +265,7 @@ $('downloadBackup').onclick=()=>{
  const payload={format:'lets-go-racing-shared-backup-v1',exported_at:new Date().toISOString(),project:SUPABASE_URL,join_code:session.joinCode,host_secret:session.hostSecret,game:snapshot};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='lets-go-racing-'+session.joinCode+'-backup.json';a.click();URL.revokeObjectURL(a.href);
 };
-$('restoreBackup').onchange=async e=>{
- const f=e.target.files[0];if(!f)return;
- try{const b=JSON.parse(await f.text());if(b.format!=='lets-go-racing-shared-backup-v1'||!b.join_code||!b.host_secret)throw new Error('This file is not a supported backup.');session={mode:'host',joinCode:b.join_code,hostSecret:b.host_secret};saved.hostSecret=b.host_secret;saved.currentGame=b.join_code;persist();await refresh();show('host');message('Backup credentials restored. The database remains the source of truth; this file does not overwrite server records.');startPolling()}catch(err){message(err.message,'error')}e.target.value='';
-};
+
 function init(){
  const params=new URLSearchParams(location.search);
  const c=params.get('code'),n=params.get('name'),k=params.get('key');
